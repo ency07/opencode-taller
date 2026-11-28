@@ -36,6 +36,8 @@ const _POOLS = typeof POOLS !== 'undefined' ? POOLS : {};
 const _PRODUCT_BIAS = typeof PRODUCT_BIAS !== 'undefined' ? PRODUCT_BIAS : {};
 const _PLACEMENT = typeof PLACEMENT !== 'undefined' ? PLACEMENT : {};
 const _PRODUCT_RULES = typeof PRODUCT_RULES !== 'undefined' ? PRODUCT_RULES : {};
+const _PRODUCT_TECHNICAL = typeof PRODUCT_TECHNICAL !== 'undefined' ? PRODUCT_TECHNICAL : {};
+const _GET_PRODUCT_TECHNICAL = typeof getProductTechnical === 'function' ? getProductTechnical : null;
 const _SATURACION = typeof SATURACION !== 'undefined' ? SATURACION : {};
 const _OBJECT_BANK_COMMON = typeof OBJECT_BANK_COMMON !== 'undefined' ? OBJECT_BANK_COMMON : [];
 const _OBJECT_BANK_COMMON_EN = typeof OBJECT_BANK_COMMON_EN !== 'undefined' ? OBJECT_BANK_COMMON_EN : [];
@@ -4501,6 +4503,27 @@ function formatPrompt(result) {
   o += 'PRODUCTO / UBICACION / ESCALA: ' + MOTOR_STATE.product + '; ' + (_PLACEMENT[MOTOR_STATE.product] || _PLACEMENT['CAMISETA SOFT'] || 'pecho centrado') + '; ' + ((_PRODUCT_BIAS[MOTOR_STATE.product] || {}).scale || 'escala adecuada al producto') + '\n';
   const safeMarginDirective = String(((_PRODUCT_BIAS[MOTOR_STATE.product] || {}).safeMargin) || '').trim();
   if (safeMarginDirective) o += 'MARGENES DE SEGURIDAD: ' + safeMarginDirective + '\n';
+
+  /* CONTRATO TECNICO POR PRODUCTO (proporciones / composicion / area imprimible).
+     Integracion del contrato tecnico (file, composition, surface). No reemplaza los
+     contratos creativos existentes: solo aporta los datos tecnicos que faltan para
+     controlar proporcion, composicion y escala. Los datos fisicos NO verificados se
+     entregan como estado 'PENDIENTE' (nunca se inventan valores numericos). */
+  const _tech = (typeof _GET_PRODUCT_TECHNICAL === 'function') ? _GET_PRODUCT_TECHNICAL(MOTOR_STATE.product) : null;
+  if (_tech) {
+    const _techFile = _tech.file || {};
+    const _techSurface = _tech.surface || {};
+    const _techComp = _tech.composition || {};
+    const _techPend = Array.isArray(_tech.pendiente) ? _tech.pendiente : [];
+    const _techFileBlock = (_techFile.widthCm != null) ? ('dimensionesArchivo=' + _techFile.widthCm + 'x' + _techFile.heightCm + 'cm') : 'dimensionesArchivo=PENDIENTE';
+    const _techSurfaceBlock = (_techSurface.widthCm != null) ? ('areaImprimible=' + _techSurface.widthCm + 'x' + _techSurface.heightCm + 'cm') : 'areaImprimible=PENDIENTE';
+    const _techCompBlock = 'jerarquia=' + (((_techComp.hierarchy || []).length > 0) ? (_techComp.hierarchy || []).join('/') : 'PENDIENTE');
+    let _techPendBlock = '';
+    if (_techPend.length > 0) _techPendBlock = 'pendientes=' + _techPend.join('; ');
+    o += 'CONTRATO TECNICO (' + (_tech.product || MOTOR_STATE.product) + '): ' + _techSurfaceBlock + '; ' + _techFileBlock + '; ' + _techCompBlock + '; ' + (_tech.scale || '') + '; ' + (_tech.safeMargin || '');
+    if (_techPendBlock) o += ' ' + _techPendBlock;
+    o += '\n';
+  }
   o += '\n';
 
   /* Territorio creativo (Arquitectura Creativa — Fase 1): cuando el usuario

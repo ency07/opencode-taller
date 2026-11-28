@@ -77,7 +77,9 @@ for (const product of products) {
     'MOCHILA': 'mochila',
     'TOTE BAG': 'bolso',
     'FUNDA MÓVIL': 'funda',
-    'DISPLATE': 'placa mural'
+    'DISPLATE': 'placa mural',
+    'STICKER INDIVIDUAL TROQUELADO': 'VISTA FRONTAL',
+    'STICKER SHEET': 'VISTA FRONTAL'
   }[product];
   ok(prompt.includes(viewKey), product + ': falta la vista específica del producto');
   ok(prompt.includes('ACABADO / PREPARACION TECNICA'), product + ': falta la preparación técnica');

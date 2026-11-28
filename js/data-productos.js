@@ -156,6 +156,24 @@ const PRODUCT_BIAS = {
     scale: "composición de póster a lienzo completo rectangular; full-bleed permitido; margen de seguridad obligatorio para marco/montaje; detalle alto permitido; atmósfera y textura ricas; lectura fuerte a distancia variable; fondo completo si la obra lo pide; NO usar lógica de camiseta, pecho ni estampado textil",
     mockup: "lámina metálica en pared (ambiente real) + vista frontal plana",
     safeMargin: "mínimo 5% del lienzo libre en los cuatro bordes para montaje seguro"
+  },
+  "STICKER INDIVIDUAL TROQUELADO": {
+    trat: ["MODERN", "EXPRESSIVE"],
+    layout: ["Emblema circular", "Sello descentrado", "Banda horizontal", "Retícula áurea", "Tarjeta interior", "Editorial asimétrica"],
+    density: ["Minimal", "Balanced"],
+    hierarchy: ["OBJETO_DOMINANTE", "BALANCEADO", "TEXTO_DOMINANTE"],
+    scale: "sticker individual troquelado: un solo foco reconocible en el diseño troquelado; texto breve o nulo; cero microtexto; la medida final del sticker depende del recorte (kiss/die-cut) y debe confirmarse con el proveedor",
+    mockup: "sticker individual sobre superficie objetivo con vista frontal del recorte y vista de montaje",
+    safeMargin: "margen de seguridad para recorte de vinilo pendiente de confirmación con el proveedor"
+  },
+  "STICKER SHEET": {
+    trat: ["MODERN", "EXPRESSIVE"],
+    layout: ["Retícula áurea", "Banda horizontal", "Editorial asimétrica", "Sello descentrado", "Emblema circular", "Split 2/3-1/3"],
+    density: ["Minimal", "Balanced"],
+    hierarchy: ["OBJETO_DOMINANTE", "BALANCEADO"],
+    scale: "sticker sheet con varios diseños en rejilla; cada tile respeta su zona de recorte; cero texto que se corte entre tiles; la medida final de la hoja depende del layout de corte y debe confirmarse con el proveedor",
+    mockup: "hoja de stickers con rejilla de corte y vista de montaje sobre superficie objetivo",
+    safeMargin: "margen de seguridad entre tiles y borde libre para recorte pendiente de confirmación con el proveedor"
   }
 };
 
@@ -169,7 +187,9 @@ const PLACEMENT = {
   "MOCHILA": "panel frontal o bolsillo delantero; composición contenida respetando cierres, costuras y correas",
   "TOTE BAG": "cara frontal centrada en área plana amplia; admite repetición en modelos de sublimación",
   "FUNDA MÓVIL": "trasera completa respetando recorte de cámara y bordes curvos",
-  "DISPLATE": "lienzo rectangular completo con margen de marco; pieza de pared, no prenda"
+  "DISPLATE": "lienzo rectangular completo con margen de marco; pieza de pared, no prenda",
+  "STICKER INDIVIDUAL TROQUELADO": "zona de recorte definida sobre la superficie objetivo; composición contenida en un solo tile",
+  "STICKER SHEET": "rejilla de corte de hojas de stickers; tiles con zona de recorte y margen entre diseños"
 };
 
 const PRODUCT_RULES = {
@@ -182,7 +202,9 @@ const PRODUCT_RULES = {
   "MOCHILA": "MOCHILA: diseña para panel frontal o bolsillo delantero, no lienzo libre. Un solo foco reconocible; no extiendas el arte sobre cierres, costuras, correas ni herrajes. Detalle medio viable en lona o poliéster. La plantilla exacta varía según proveedor y modelo.",
   "TOTE BAG": "TOTE BAG: diseña para cara frontal plana y amplia. Respeta asas, costuras laterales y dobladillo. En modelos de sublimación se permite patrón repetido en toda la superficie; en algodón estándar, composición centrada. No afirmes medidas; varían por proveedor.",
   "FUNDA MÓVIL": "FUNDA MÓVIL: diseña para trasera pequeña con recorte de cámara. Trazo grueso, motivo compacto, texto mínimo o nulo; prohibido microtexto y detalle fino. Nada indispensable bajo el recorte de cámara ni sobre bordes curvos o botones. La plantilla varía por modelo de teléfono.",
-  "DISPLATE": "DISPLATE: esto NO es una camiseta ni un estampado textil. Diseña una obra mural premium para impresión sobre metal. Usa composición rectangular completa (full-bleed permitido). Respeta margen de seguridad mínimo del 5% en los cuatro bordes para montaje. Permite detalle alto, atmósfera, textura rica y fondo completo. La lectura debe funcionar tanto de cerca como de lejos. No uses lógica de pecho, espalda, panel frontal ni placement textil. El mockup debe mostrar la lámina en pared o ambiente real, nunca sobre cuerpo humano. Evita texto pegado a los bordes. La paleta debe ser sólida y limpia para impresión metálica."
+  "DISPLATE": "DISPLATE: esto NO es una camiseta ni un estampado textil. Diseña una obra mural premium para impresión sobre metal. Usa composición rectangular completa (full-bleed permitido). Respeta margen de seguridad mínimo del 5% en los cuatro bordes para montaje. Permite detalle alto, atmósfera, textura rica y fondo completo. La lectura debe funcionar tanto de cerca como de lejos. No uses lógica de pecho, espalda, panel frontal ni placement textil. El mockup debe mostrar la lámina en pared o ambiente real, nunca sobre cuerpo humano. Evita texto pegado a los bordes. La paleta debe ser sólida y limpia para impresión metálica.",
+  "STICKER INDIVIDUAL TROQUELADO": "STICKER INDIVIDUAL TROQUELADO: diseña un solo sticker con recorte definido (kiss o die-cut) sobre la superficie objetivo; un solo foco reconocible; texto breve o nulo; cero microtexto; la medida final del sticker depende del recorte y debe confirmarse con el proveedor. No uses composición repetida ni rejilla de varios diseños.",
+  "STICKER SHEET": "STICKER SHEET: diseña la hoja de stickers como rejilla con varios diseños; cada tile respeta su zona de recorte; cero texto que se corte entre tiles; margen entre tiles; la medida final de la hoja depende del layout de corte y debe confirmarse con el proveedor. No uses un solo sticker individual."
 };
 
 /* La preparacion de impresion es una capa aparte del estilo visual.
@@ -197,7 +219,9 @@ const PRINT_METHODS_BY_PRODUCT = {
   "MOCHILA": ["auto", "dtf", "sublimacion", "bordado", "parche"],
   "TOTE BAG": ["auto", "dtf", "sublimacion", "bordado", "parche"],
   "FUNDA MÓVIL": ["auto", "impresion"],
-  "DISPLATE": ["auto", "impresion"]
+  "DISPLATE": ["auto", "impresion"],
+  "STICKER INDIVIDUAL TROQUELADO": ["auto", "impresion"],
+  "STICKER SHEET": ["auto", "impresion"]
 };
 const PRINT_METHOD_LABELS = {
   auto: "Auto: conservar el arte y aplicar solo cuidados generales",
@@ -304,7 +328,7 @@ function isBag(product) {
 const PRODUCT_SURFACE = {
   prenda: ["CAMISETA SOFT", "CAMISETA APPAREL", "HOODIE", "ILUSTRACION PREMIUM APPAREL"],
   pared: ["DISPLATE"],
-  objeto: ["GORRA", "MUG", "MOCHILA", "TOTE BAG", "FUNDA MÓVIL"]
+  objeto: ["GORRA", "MUG", "MOCHILA", "TOTE BAG", "FUNDA MÓVIL", "STICKER INDIVIDUAL TROQUELADO", "STICKER SHEET"]
 };
 function getProductSurface(product) {
   const p = String(product === undefined || product === null ? "" : product).trim();
@@ -322,6 +346,59 @@ function getProductScaleDirective(product) {
 function getSafeMarginDirective(product) {
   const bias = getProductBias(product);
   return bias.safeMargin || "respetar márgenes de impresión del producto";
+}
+
+/* ============================================================
+   CONTRATO TECNICO POR PRODUCTO — proporciones / composicion / area imprimible
+   Amplia (sin reemplazar) los contratos creativos existentes:
+   PRODUCT_BIAS, PLACEMENT, PRODUCT_RULES, PRODUCT_MOCKUP_RULES,
+   PRINT_METHODS_BY_PRODUCT y PRODUCT_SURFACE.
+   Diferencia que aporta este contrato:
+     - file: dimensiones / proporcion del archivo de arte (lienzo).
+     - composition: distribucion del arte dentro del lienzo (jerarquia, layouts, densidad).
+     - surface: area imprimible real del producto (unidad, dimensiones, safe zone, bleed).
+   Los datos fisicos NO verificados se declaran con `pendiente` (estado de
+   verificacion pendiente) y nunca se inventan valores numericos.
+   ============================================================ */
+const PRODUCT_TECHNICAL = {
+  "CAMISETA SOFT": { pendiente: ["dimensiones del lienzo de la prenda (cm)", "medidas de sangrado (cm)"] },
+  "CAMISETA APPAREL": { pendiente: ["dimensiones del lienzo de la prenda (cm)", "medidas de sangrado (cm)"] },
+  "HOODIE": { pendiente: ["dimensiones del lienzo de la prenda (cm)", "medidas de sangrado (cm)"] },
+  "ILUSTRACION PREMIUM APPAREL": { file: { aspectRatio: "4:5", widthCm: null, heightCm: null, bleedCm: null, safeZoneCm: null, dpi: null, transparency: false, pendiente: ["dimensiones de impresion textil (cm)", "medidas de sangrado (cm)"] }, pendiente: ["medidas de sangrado (cm)"] },
+  "DISPLATE": { file: { aspectRatio: null, widthCm: null, heightCm: null, bleedCm: null, safeZoneCm: "5% del lienzo para montaje", dpi: null, transparency: false, pendiente: ["dimensiones exactas de la lamina metalica (cm)", "medidas de montaje (cm)"] }, pendiente: [] },
+  "GORRA": { pendiente: ["dimensiones del panel de la gorra (cm)", "medidas de recorte (cm)"] },
+  "MUG": { pendiente: ["dimensiones del area imprimible de la taza (cm)", "medidas de recorte/asa (cm)"] },
+  "MOCHILA": { pendiente: ["dimensiones del panel impreso (cm)", "medidas de recorte/herrajes (cm)"] },
+  "TOTE BAG": { pendiente: ["dimensiones de la cara plana (cm)", "medidas de recorte (cm)"] },
+  "FUNDA MÓVIL": { pendiente: ["dimensiones de la trasera (cm)", "medidas de recorte de camara (cm)"] },
+  "STICKER INDIVIDUAL TROQUELADO": { surface: { kind: "objeto", unit: "cm", widthCm: null, heightCm: null, safeZoneCm: null, bleedCm: null }, file: { aspectRatio: null, widthCm: null, heightCm: null, dpi: 300, format: "PNG", transparencia: true, bleedCm: null, safeZoneCm: null, pendiente: ["dimensiones exactas del sticker troquelado (cm)", "medidas de recorte (kiss/die-cut) (cm)"] }, pendiente: ["dimensiones exactas del sticker (cm)", "medidas de recorte (kiss/die-cut) (cm)"] },
+  "STICKER SHEET": { surface: { kind: "objeto", unit: "cm", widthCm: null, heightCm: null, safeZoneCm: null, bleedCm: null }, file: { aspectRatio: null, widthCm: null, heightCm: null, dpi: 300, format: "PNG", transparencia: true, bleedCm: null, safeZoneCm: null, pendiente: ["dimensiones exactas de la hoja de stickers (cm)", "layout de corte (cm)"] }, pendiente: ["dimensiones exactas de la hoja (cm)", "medidas de corte entre tiles (cm)"] }
+};
+
+function getProductTechnical(product) {
+  const p = String(product === undefined || product === null ? "" : product).trim();
+  const entry = PRODUCT_TECHNICAL[p] || {};
+  const bias = getProductBias(p);
+  const surfaceKind = getProductSurface(p);
+  const file = Object.assign({}, entry.file, { pendiente: (Array.isArray(entry.file && entry.file.pendiente) ? entry.file.pendiente.slice() : []) });
+  const surface = Object.assign({ kind: surfaceKind, unit: "cm", widthCm: null, heightCm: null, safeZoneCm: null, bleedCm: null }, entry.surface || {});
+  const composition = {
+    hierarchy: Array.isArray(bias.hierarchy) ? bias.hierarchy.slice() : [],
+    layouts: Array.isArray(bias.layout) ? bias.layout.slice() : [],
+    density: Array.isArray(bias.density) ? bias.density.slice() : []
+  };
+  let pendiente = Array.isArray(entry.pendiente) ? entry.pendiente.slice() : [];
+  const filePend = Array.isArray(file.pendiente) ? file.pendiente : [];
+  for (const item of filePend) { if (pendiente.indexOf(item) === -1) pendiente.push(item); }
+  return {
+    product: p,
+    surface: surface,
+    file: file,
+    composition: composition,
+    pendiente: pendiente,
+    scale: getProductScaleDirective(p),
+    safeMargin: getSafeMarginDirective(p)
+  };
 }
 
 /* Layouts coherentes y producibles por producto (prefijos del catálogo).
@@ -351,6 +428,8 @@ window.getPrintMethods = getPrintMethods;
 window.getPrintPrepRule = getPrintPrepRule;
 window.getProductSurface = getProductSurface;
 window.PRODUCT_SURFACE = PRODUCT_SURFACE;
+window.PRODUCT_TECHNICAL = PRODUCT_TECHNICAL;
+window.getProductTechnical = getProductTechnical;
 window.isDrinkware = isDrinkware;
 window.isCase = isCase;
 window.isBag = isBag;

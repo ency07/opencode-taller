@@ -24,7 +24,7 @@ function el(id, value, options) {
 }
 const PRODUCTOS = ['CAMISETA SOFT', 'CAMISETA APPAREL', 'HOODIE', 'GORRA', 'MUG',
   'MOCHILA', 'TOTE BAG', 'FUNDA MÓVIL', 'ILUSTRACION PREMIUM APPAREL', 'DISPLATE'];
-el('product', 'CAMISETA SOFT', PRODUCTOS);
+el('product', 'CAMISETA SOFT', ['CAMISETA SOFT', 'CAMISETA APPAREL', 'HOODIE', 'ILUSTRACION PREMIUM APPAREL', 'DISPLATE', 'GORRA', 'MUG', 'MOCHILA', 'TOTE BAG', 'FUNDA MÓVIL', 'STICKER INDIVIDUAL TROQUELADO', 'STICKER SHEET']);
 el('market', 'colombia', ['colombia', 'global_en', 'global_es']);
 el('region', 'global', ['global', 'todas']);
 el('brand', 'auto', ['auto', 'BERESHITH_CO', 'CrossLampCo']);
@@ -131,9 +131,27 @@ PRODUCTOS.forEach(p => {
   }
 });
 
+/* --- Lote mixto solicitado: camiseta, Displate y ambos stickers --- */
+const MIXTO = ['CAMISETA SOFT', 'DISPLATE', 'STICKER INDIVIDUAL TROQUELADO', 'STICKER SHEET'];
+const progresoMixto = [];
+const outMixto = window.OrquestadorMultiProducto.generarMuchos(Object.assign({}, CTX, {
+  productos: MIXTO.slice(),
+  onProgreso: function (p) { progresoMixto.push(p); }
+}));
+ok(outMixto && outMixto.total === 4, 'el lote mixto procesa 4 productos (camiseta, Displate, sticker individual, sticker sheet)');
+ok(Array.isArray(outMixto.resultados) && outMixto.resultados.length === 4, 'el lote mixto devuelve 4 resultados');
+ok(progresoMixto.length === 4, 'onProgreso del lote mixto: 4 eventos');
+ok(progresoMixto.map(p => p.producto).join('|') === MIXTO.join('|'), 'lote mixto: orden de productos respetado');
+outMixto.resultados.forEach(r => {
+  ok(!!r.ok, 'mixto ' + r.producto + ': generación correcta');
+  ok(!!r.prompt && r.prompt.length > 1000, 'mixto ' + r.producto + ': prompt no vacío');
+  ok(r.result && r.result.context && r.result.context.product === r.producto, 'mixto ' + r.producto + ': contexto con el producto correcto');
+  ok(r.prompt.indexOf('CONTRATO TECNICO (' + r.producto + ')') !== -1, 'mixto ' + r.producto + ': bloque de contrato técnico en prompt');
+});
+
 if (failures.length) {
   console.error('FAIL multiproducto-contratos (' + duracionMs + ' ms)');
   failures.forEach(f => console.error(' - ' + f));
   process.exit(1);
 }
-console.log('PASS multiproducto-contratos: ' + checks + ' aserciones, 0 fallos (' + duracionMs + ' ms, 10 productos)');
+console.log('PASS multiproducto-contratos: ' + checks + ' aserciones, 0 fallos (' + duracionMs + ' ms)');

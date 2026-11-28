@@ -36,14 +36,16 @@ function ok(cond, msg) { checks++; if (!cond) failures.push(msg); }
 
 const PRODUCTOS = [
   'CAMISETA SOFT', 'CAMISETA APPAREL', 'HOODIE', 'ILUSTRACION PREMIUM APPAREL',
-  'DISPLATE', 'GORRA', 'MUG', 'MOCHILA', 'TOTE BAG', 'FUNDA MÓVIL'
+  'DISPLATE', 'GORRA', 'MUG', 'MOCHILA', 'TOTE BAG', 'FUNDA MÓVIL',
+  'STICKER INDIVIDUAL TROQUELADO', 'STICKER SHEET'
 ];
 const SUPERFICIE = {
   'CAMISETA SOFT': 'prenda', 'CAMISETA APPAREL': 'prenda',
   'HOODIE': 'prenda', 'ILUSTRACION PREMIUM APPAREL': 'prenda',
   'DISPLATE': 'pared',
   'GORRA': 'objeto', 'MUG': 'objeto', 'MOCHILA': 'objeto',
-  'TOTE BAG': 'objeto', 'FUNDA MÓVIL': 'objeto'
+  'TOTE BAG': 'objeto', 'FUNDA MÓVIL': 'objeto',
+  'STICKER INDIVIDUAL TROQUELADO': 'objeto', 'STICKER SHEET': 'objeto'
 };
 const VISTA = {
   'CAMISETA SOFT': 'camiseta',
@@ -55,7 +57,9 @@ const VISTA = {
   'MUG': 'taza',
   'MOCHILA': 'mochila',
   'TOTE BAG': 'bolso',
-  'FUNDA MÓVIL': 'funda'
+  'FUNDA MÓVIL': 'funda',
+  'STICKER INDIVIDUAL TROQUELADO': 'VISTA FRONTAL',
+  'STICKER SHEET': 'VISTA FRONTAL'
 };
 
 function promptFor(product) {
