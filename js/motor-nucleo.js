@@ -1841,9 +1841,14 @@ function _planExploreMotifs(familyObjs, objectPool, anchor, userConcept, userMes
 
   const sourceConcept = String(anchor || userConcept || '').trim();
   // El mensaje es copy, no una fuente alternativa para inventar el concepto o el motivo.
-  if (!sourceConcept) {
+  // En modo Explorar ideas, el concepto es opcional; el motor puede proponerlo.
+  const isExploreMode = MOTOR_STATE.workflowMode === 'explore';
+  const hasExplicitConcept = !!sourceConcept;
+  
+  if (!hasExplicitConcept && !isExploreMode) {
     return { list: [], anchor: '', conflict: 'Falta el concepto principal. El mensaje no puede sustituirlo ni seleccionar un motivo del banco.' };
   }
+
   const compatible = _rankCompatibleMotifs(familyObjs, sourceConcept);
   if (compatible.length) return { list: compatible, anchor: compatible[0], conflict: '' };
 
