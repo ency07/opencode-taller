@@ -835,6 +835,14 @@ function _resolveSecularCopy(message, concept) {
   if (explicit) return explicit;
   const anchor = String(concept || '').trim().replace(/\s+/g, ' ');
   if (!anchor || anchor === '—') return '';
+  const canonical = _canonicalExploreCopy(anchor);
+  if (canonical) return canonical;
+  const bank = /_en$/.test(String(MOTOR_STATE.market || '')) ? SHARED_EXPLORE_COPY.en : SHARED_EXPLORE_COPY.es;
+  if (bank && bank.length) {
+    const idx = _stableHash(String(anchor) + '|' + String(MOTOR_STATE.market || '')) % bank.length;
+    const phrase = String(bank[idx] || '').trim();
+    if (phrase) return phrase;
+  }
   return anchor.charAt(0).toLocaleUpperCase() + anchor.slice(1);
 }
 
@@ -1121,6 +1129,21 @@ function _motifExpressionDirective(key, concept) {
     B: 'MOTIVO ÚNICO: representar la relación o tensión principal del concepto mediante un solo gesto gráfico abstracto, abierto y distinto de la masa de A; no añadir objetos.',
     C: 'MOTIVO ÚNICO: expresar el concepto mediante una estructura geométrica modular y contraformas de silueta distinta a A y B; sin objeto figurativo ni icono independiente.'
   };
+  const conceptText = String(concept || '');
+  const conceptLower = conceptText.toLowerCase();
+  const conceptWords = conceptLower.split(' ').filter(Boolean).length;
+  const isBroadConcept = conceptText.trim().length > 90 || conceptWords > 12;
+  if (isBroadConcept) {
+    const axes = (typeof _semanticAxesFor === 'function') ? _semanticAxesFor(conceptLower, _CONCEPT_MOTIF_AXES, 'concept') : [];
+    const eje = (Array.isArray(axes) && axes.length) ? axes[0] : 'la identidad visual del concepto';
+    const justificacion = 'El motivo se fija desde el eje editorial «' + eje + '» del concepto; debe expresar esa intención con una forma gráfica concreta y justificable, sin objetos físicos ni decoración ajena.';
+    const concretos = {
+      A: 'MOTIVO ÚNICO: expresar «' + eje + '» mediante una masa geométrica o tipográfica concreta derivada del concepto; justificar la relación semántica antes de ejecutar.',
+      B: 'MOTIVO ÚNICO: expresar «' + eje + '» mediante un único gesto gráfico abstracto, abierto y distinto de la masa de la ficha; justificar su relación semántica.',
+      C: 'MOTIVO ÚNICO: expresar «' + eje + '» mediante una estructura modular y contraformas de silueta distinta a las demás fichas; justificar su relación semántica.'
+    };
+    return concretos[key] || genericRoutes[key] || '';
+  }
   return genericRoutes[key] || '';
 }
 function _pickFresh(biasPool, fullPool, used) {
@@ -3638,15 +3661,35 @@ function _pickSharedExploreCopy(seedText, market) {
   return bank[idx];
 }
 /* Resuelve el copy compartido sin inventar: mensaje > concepto literal >
-   banco (solo si no hay ni concepto ni brief). Determinista. El concepto
-   derivado se usa tal cual lo escribió el usuario (mayúscula inicial natural
-   salvo siglas: convertirlo en VERSALES lo convertía en un texto de
-   marquee que la IA terminaba estampando literal). */
+   banco (solo si no hay ni concepto ni brief). Determinista. El concepto se
+   usa como copy CANÓNICO solo cuando es una frase corta (cita, refrán, eslogan
+   breve); una descripción amplia de concepto NO se copia completa como copy,
+   porque eso hacía que CONCEPTO y MENSAJE fueran la misma cosa. */
+const _COPY_CANONICAL_MAX_CHARS = 90;
+function _canonicalExploreCopy(conceptText) {
+  const text = String(conceptText || '').trim().replace(/\s+/g, ' ');
+  if (!text || text === '—') return '';
+  const words = text.split(' ').filter(Boolean);
+  const isPhraseLike = text.length <= _COPY_CANONICAL_MAX_CHARS && words.length <= 12;
+  if (!isPhraseLike) return '';
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 function _resolveSharedCopy(conceptText, market) {
   const text = String(conceptText || '').trim().replace(/\s+/g, ' ');
   if (text && text !== '—') {
-    const primera = text.charAt(0).toUpperCase();
-    return primera + text.slice(1);
+    const canonical = _canonicalExploreCopy(text);
+    if (canonical) return canonical;
+    const capitalizada = text.charAt(0).toUpperCase() + text.slice(1);
+    const isGospel = /gospel/.test(String(market || ''));
+    if (!isGospel) {
+      const bank = /_en$/.test(String(market || '')) ? SHARED_EXPLORE_COPY.en : SHARED_EXPLORE_COPY.es;
+      if (bank && bank.length) {
+        const idx = _stableHash(String(text) + '|' + String(market || '')) % bank.length;
+        const phrase = String(bank[idx] || '').trim();
+        if (phrase) return phrase;
+      }
+    }
+    return isGospel ? capitalizada : '';
   }
   return _pickSharedExploreCopy(text, market);
 }
