@@ -250,9 +250,10 @@ function readStateFromDOM() {
   var _dmDom = String(v('decisionMode', '') || '').trim();
   MOTOR_STATE.decisionMode = _dmDom ? _normalizeDecisionMode(_dmDom) : loadDecisionMode();
   ['A','B','C'].forEach(function (k) {
-    MOTOR_STATE.motivoVisual[k] = String(v('motivoVisual' + k, 'auto') || 'auto');
-    MOTOR_STATE.motivoVisualPersonalizado[k] = String(v('motivoVisualCustom' + k, '') || '').trim();
-    try { if (typeof setJSON === 'function') setJSON(_memKey(['motivoVisual', MOTOR_STATE.market, MOTOR_STATE.region, MOTOR_STATE.product]), { value: MOTOR_STATE.motivoVisual, custom: MOTOR_STATE.motivoVisualPersonalizado, updatedAt: new Date().toISOString() }); } catch (e) {}
+    var sel = document.querySelector('select[data-motivo="motivoVisual' + k + '"]');
+    var inp = document.querySelector('input[data-motivo="motivoVisualCustom' + k + '"]');
+    MOTOR_STATE.motivoVisual[k] = sel ? String(sel.value || 'auto') : 'auto';
+    MOTOR_STATE.motivoVisualPersonalizado[k] = inp ? String(inp.value || '').trim() : '';
   });
   if (imageFile && imageInput.dataset && imageInput.dataset.analysisSignature === MOTOR_STATE.imageReference.signature) {
     try { MOTOR_STATE.imageAnalysis = JSON.parse(imageInput.dataset.analysisSummary || 'null'); }
@@ -4846,6 +4847,15 @@ function renderCards(result) {
       + layoutPool.map(function (e) { return '<option value="' + escHtml(e) + '"' + (layoutLocks[k] === e ? ' selected' : '') + '>' + escHtml(String(e).split(':')[0].trim()) + '</option>'; }).join('')
       + '</select></span></div>';
 
+    html += '<div class="vrow"><span class="vk">Motivo visual principal</span><span class="vv">'
+      + '<select data-card="' + k + '" data-motivo="motivoVisual' + k + '" onchange="setCardMotivoVisual(this)">'
+      + '<option value="auto">Auto</option>'
+      + '<option value="personalizar">Personalizar</option>'
+      + '</select>'
+      + ' <input data-card="' + k + '" data-motivo="motivoVisualCustom' + k + '" onchange="setCardMotivoVisualInput(this)">'
+      + '</span></div>';
+
+
     // Objeto: solo lectura (depende del concepto/banco, no es una decisión lockable).
     html += '<div class="vrow"><span class="vk">Objeto</span><span class="vv">' + escHtml(v.objeto) + '</span></div>';
 
@@ -4887,6 +4897,35 @@ function renderCards(result) {
     card.innerHTML = html;
     root.appendChild(card);
   });
+
+  /* FIX P0.1/P0.2: Cargar y sincronizar motivos visuales después de renderizar las fichas. */
+  if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
+    _loadMotivoVisual();
+    const motivoSelectA = document.querySelector('select[data-motivo="motivoVisualA"]');
+    const motivoSelectB = document.querySelector('select[data-motivo="motivoVisualB"]');
+    const motivoSelectC = document.querySelector('select[data-motivo="motivoVisualC"]');
+    const motivoCustomA = document.querySelector('input[data-motivo="motivoVisualCustomA"]');
+    const motivoCustomB = document.querySelector('input[data-motivo="motivoVisualCustomB"]');
+    const motivoCustomC = document.querySelector('input[data-motivo="motivoVisualCustomC"]');
+    if (motivoSelectA) motivoSelectA.value = MOTOR_STATE.motivoVisual.A;
+    if (motivoSelectB) motivoSelectB.value = MOTOR_STATE.motivoVisual.B;
+    if (motivoSelectC) motivoSelectC.value = MOTOR_STATE.motivoVisual.C;
+    if (motivoCustomA) motivoCustomA.value = MOTOR_STATE.motivoVisualPersonalizado.A;
+    if (motivoCustomB) motivoCustomB.value = MOTOR_STATE.motivoVisualPersonalizado.B;
+    if (motivoCustomC) motivoCustomC.value = MOTOR_STATE.motivoVisualPersonalizado.C;
+  }
+}
+
+function setCardLock(sel) {
+  try {
+    syncContext();
+    var k = sel.getAttribute('data-card');
+    var field = sel.getAttribute('data-lock');
+    var lockMarket = memLocksMarket();
+    var r = _setLockValue(lockMarket, MOTOR_STATE.product, field, k, sel.value);
+    if (typeof rerollSingle === 'function') rerollSingle(k);
+    _avisoLockSinPersistir(r, field, k);
+  } catch (e) { console.warn(e); }
 }
 
 /* --- Matriz comparativa: reconstruirla siempre a partir de las fichas visibles --- */
@@ -4938,15 +4977,39 @@ function _avisoLockSinPersistir(r, field, card) {
   return true;
 }
 
-function setCardLock(sel) {
+function setCardMotivoVisual(sel) {
   try {
-    syncContext();
-    var k = sel.getAttribute('data-card');
-    var field = sel.getAttribute('data-lock');
-    var lockMarket = memLocksMarket();
-    var r = _setLockValue(lockMarket, MOTOR_STATE.product, field, k, sel.value);
-    if (typeof rerollSingle === 'function') rerollSingle(k);
-    _avisoLockSinPersistir(r, field, k);
+    const k = sel.getAttribute('data-card');
+    const modo = sel.value; // 'auto' or 'personalizar'
+    MOTOR_STATE.motivoVisual[k] = modo;
+    if (modo === 'auto') {
+      MOTOR_STATE.motivoVisualPersonalizado[k] = '';
+    } else {
+      const inputEl = sel.parentElement ? sel.parentElement.querySelector('input') : null;
+      if (inputEl) {
+        MOTOR_STATE.motivoVisualPersonalizado[k] = String(inputEl.value || '').trim();
+      } else {
+        MOTOR_STATE.motivoVisualPersonalizado[k] = '';
+      }
+    }
+    // Persistir cambios
+    try { if (typeof setJSON === 'function') setJSON(_memKey(['motivoVisual', MOTOR_STATE.market, MOTOR_STATE.region, MOTOR_STATE.product]), { value: MOTOR_STATE.motivoVisual, custom: MOTOR_STATE.motivoVisualPersonalizado, updatedAt: new Date().toISOString() }); } catch (e) {}
+  } catch (e) { console.warn(e); }
+}
+
+function setCardMotivoVisualInput(sel) {
+  try {
+    const k = sel.getAttribute('data-card');
+    const valor = sel.value.trim();
+    if (valor) {
+      MOTOR_STATE.motivoVisual[k] = 'personalizar';
+      MOTOR_STATE.motivoVisualPersonalizado[k] = valor;
+    } else {
+      MOTOR_STATE.motivoVisual[k] = 'auto';
+      MOTOR_STATE.motivoVisualPersonalizado[k] = '';
+    }
+    // Persistir cambios
+    try { if (typeof setJSON === 'function') setJSON(_memKey(['motivoVisual', MOTOR_STATE.market, MOTOR_STATE.region, MOTOR_STATE.product]), { value: MOTOR_STATE.motivoVisual, custom: MOTOR_STATE.motivoVisualPersonalizado, updatedAt: new Date().toISOString() }); } catch (e) {}
   } catch (e) { console.warn(e); }
 }
 
@@ -5610,6 +5673,8 @@ window.limpiarFichas = limpiarFichas;
 window.borrarMemoria = borrarMemoria;
 window.rerollSingle = rerollSingle;
 window.setCardLock = setCardLock;
+window.setCardMotivoVisual = setCardMotivoVisual;
+window.setCardMotivoVisualInput = setCardMotivoVisualInput;
 window.arbitroSelectores = arbitroSelectores;
 window.renderArbitro = renderArbitro;
 window.verificarArbitro = verificarArbitro;
@@ -5769,8 +5834,25 @@ window.renderColorAudit = renderColorAudit;
       product.addEventListener('change', function () {
         // Capture phase: persistir el contexto anterior antes de cualquier listener
         // de burbuja que pueda sincronizar MOTOR_STATE con el producto nuevo.
+        _saveMotivoVisual(); // Guardar motivos del producto actual
         switchVisualIdentityContext(syncAestheticPreferenceContext);
         refreshPrintMethodSelector();
+        // Cargar motivos del nuevo producto
+        if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
+          _loadMotivoVisual();
+          const motivoSelectA = document.querySelector('select[data-motivo="motivoVisualA"]');
+          const motivoSelectB = document.querySelector('select[data-motivo="motivoVisualB"]');
+          const motivoSelectC = document.querySelector('select[data-motivo="motivoVisualC"]');
+          const motivoCustomA = document.querySelector('input[data-motivo="motivoVisualCustomA"]');
+          const motivoCustomB = document.querySelector('input[data-motivo="motivoVisualCustomB"]');
+          const motivoCustomC = document.querySelector('input[data-motivo="motivoVisualCustomC"]');
+          if (motivoSelectA) motivoSelectA.value = MOTOR_STATE.motivoVisual.A;
+          if (motivoSelectB) motivoSelectB.value = MOTOR_STATE.motivoVisual.B;
+          if (motivoSelectC) motivoSelectC.value = MOTOR_STATE.motivoVisual.C;
+          if (motivoCustomA) motivoCustomA.value = MOTOR_STATE.motivoVisualPersonalizado.A;
+          if (motivoCustomB) motivoCustomB.value = MOTOR_STATE.motivoVisualPersonalizado.B;
+          if (motivoCustomC) motivoCustomC.value = MOTOR_STATE.motivoVisualPersonalizado.C;
+        }
       }, true);
       product.__podPrintMethodBound = true;
     }
@@ -5856,6 +5938,23 @@ window.renderColorAudit = renderColorAudit;
       }
       const storedDM = loadDecisionMode();
       decisionModeSel.value = storedDM;
+    }
+
+    /* FIX P0.1: Cargar motivos visuales persistidos al inicializar. */
+    if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
+      _loadMotivoVisual();
+      const motivoSelectA = document.querySelector('select[data-motivo="motivoVisualA"]');
+      const motivoSelectB = document.querySelector('select[data-motivo="motivoVisualB"]');
+      const motivoSelectC = document.querySelector('select[data-motivo="motivoVisualC"]');
+      const motivoCustomA = document.querySelector('input[data-motivo="motivoVisualCustomA"]');
+      const motivoCustomB = document.querySelector('input[data-motivo="motivoVisualCustomB"]');
+      const motivoCustomC = document.querySelector('input[data-motivo="motivoVisualCustomC"]');
+      if (motivoSelectA) motivoSelectA.value = MOTOR_STATE.motivoVisual.A;
+      if (motivoSelectB) motivoSelectB.value = MOTOR_STATE.motivoVisual.B;
+      if (motivoSelectC) motivoSelectC.value = MOTOR_STATE.motivoVisual.C;
+      if (motivoCustomA) motivoCustomA.value = MOTOR_STATE.motivoVisualPersonalizado.A;
+      if (motivoCustomB) motivoCustomB.value = MOTOR_STATE.motivoVisualPersonalizado.B;
+      if (motivoCustomC) motivoCustomC.value = MOTOR_STATE.motivoVisualPersonalizado.C;
     }
 
     refreshContextSelectors(true);
