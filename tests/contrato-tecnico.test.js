@@ -56,10 +56,20 @@ function promptFor(product) {
 
 /* --- Contrato tecnico por producto --- */
 const techSoft = getProductTechnical('CAMISETA SOFT');
-ok(techSoft.pendiente && techSoft.pendiente.length > 0, 'CAMISETA SOFT debe exponer estado de dimensiones pendientes (no inventar valores)');
+// CAMISETA SOFT: verificar estructura TechnicalField con procedencia por campo
+ok(techSoft._technical && techSoft._technical.file, 'CAMISETA SOFT debe exponer _technical.file con estructura TechnicalField');
+ok(techSoft._technical.file.widthCm && techSoft._technical.file.widthCm.measurementStatus === 'official', 'CAMISETA SOFT widthCm debe tener measurementStatus official');
+ok(techSoft._technical.file.safeZoneCm && typeof techSoft._technical.file.safeZoneCm.value === 'number', 'CAMISETA SOFT safeZoneCm debe ser numérico en TechnicalField');
+// Legacy compat: file.safeZoneCm debe ser numérico (extraído via extractValue)
+ok(typeof techSoft.file.safeZoneCm === 'number', 'CAMISETA SOFT legacy file.safeZoneCm debe ser numérico');
 
 const techDisplate = getProductTechnical('DISPLATE');
-ok(techDisplate.file.safeZoneCm === '5% del lienzo para montaje', 'DISPLATE debe exponer el margen de montaje del 5%');
+// DISPLATE: safeZoneCm es numérico (1.0 cm) en TechnicalField; el margen del 5% está en safeMargin
+ok(techDisplate._technical && techDisplate._technical.file, 'DISPLATE debe exponer _technical.file con estructura TechnicalField');
+ok(techDisplate._technical.file.safeZoneCm && typeof techDisplate._technical.file.safeZoneCm.value === 'number', 'DISPLATE safeZoneCm debe ser numérico en TechnicalField');
+ok(typeof techDisplate.file.safeZoneCm === 'number', 'DISPLATE legacy file.safeZoneCm debe ser numérico');
+// Verificar que el margen del 5% está documentado en safeMargin
+ok(techDisplate.safeMargin && techDisplate.safeMargin.includes('5%'), 'DISPLATE safeMargin debe documentar el margen del 5%');
 
 const techSticker = getProductTechnical('STICKER INDIVIDUAL TROQUELADO');
 ok(techSticker.surface.kind === 'objeto', 'STICKER INDIVIDUAL TROQUELADO debe clasificar superficie como objeto');
