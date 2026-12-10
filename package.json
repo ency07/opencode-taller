@@ -1,0 +1,19 @@
+{
+  "name": "taller-pod",
+  "version": "1.0.0",
+  "description": "POD Production Pipeline",
+  "main": "js/motor-nucleo.js",
+  "scripts": {
+    "test": "node tests/integration/fase2-integration.test.js",
+    "test:phase3": "node tests/integration/phase3-production.test.js",
+    "test:phase4": "node tests/integration/phase4-mockup.test.js",
+    "test:phase5": "node tests/integration/phase5-final-validation.test.js",
+    "test:all": "npm run test && npm run test:phase3 && npm run test:phase4 && npm run test:phase5",
+    "generate:mockups": "node scripts/mockup-generator.js"
+  },
+  "dependencies": {
+    "sharp": "0.33.5"
+  },
+  "devDependencies": {},
+  "license": "ISC"
+}
