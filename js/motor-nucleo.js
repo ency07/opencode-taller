@@ -4760,8 +4760,126 @@ function formatPrompt(result) {
   return o;
 }
 
-  // Restore the escHtml function that was accidentally removed
-  function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+/* ============================================================
+   FASE 2 — Integración MASTER ARTWORK FIRST
+   Generación de archivos de producción desde Master aprobado.
+   Mínima integración: no refactoriza motor-nucleo.js.
+   ============================================================ */
+
+/**
+ * Genera archivos de producción para un Master aprobado y lista de productos.
+ * @param {string} masterId - UUID del Master Artwork aprobado
+ * @param {string[]} products - Lista de productos destino
+ * @returns {Promise<Object>} Resultados por producto: { spec, png, validation }
+ */
+async function generateProductionFiles(masterId, products) {
+  // 1. Obtener MasterStore y Master aprobado
+  const MasterStore = window.MasterStore;
+  const getMasterStore = window.getMasterStore;
+  const buildProductionFileSpec = window.buildProductionFileSpec;
+  const exportProduction = window.exportProduction;
+  const ValidacionArchivo = window.ValidacionArchivo;
+
+  if (!MasterStore || !getMasterStore) {
+    throw new Error('FASE 2: MasterStore no disponible (cargar master-store.js)');
+  }
+  if (!buildProductionFileSpec) {
+    throw new Error('FASE 2: buildProductionFileSpec no disponible (cargar product-artwork-adapter.js)');
+  }
+  if (!exportProduction) {
+    throw new Error('FASE 2: exportProduction no disponible (cargar export-production.js)');
+  }
+  if (!ValidacionArchivo || !ValidacionArchivo.validarArchivo) {
+    throw new Error('FASE 2: ValidacionArchivo.validarArchivo no disponible (cargar validacion-archivo.js)');
+  }
+
+  const store = getMasterStore();
+  if (!store) {
+    throw new Error('FASE 2: getMasterStore() retornó null');
+  }
+
+  const master = await store.get(masterId);
+  if (!master) {
+    throw new Error('FASE 2: Master no encontrado: ' + masterId);
+  }
+  if (!master.isApproved()) {
+    throw new Error('FASE 2: Master debe estar aprobado (status: ' + master.status + ')');
+  }
+
+  // 2. Recuperar imagen PNG del Master
+  const masterPng = await store.getImage(masterId);
+  if (!masterPng || !Buffer.isBuffer(masterPng) || masterPng.length === 0) {
+    throw new Error('FASE 2: Master PNG no disponible o vacío para ' + masterId);
+  }
+
+  // 3. Generar spec + export + validar para cada producto
+  const results = {};
+
+  for (const product of products) {
+    // 3.1 Build ProductionFileSpec (Adapter + Scale Lock)
+    const spec = buildProductionFileSpec(master, product);
+    if (!spec || spec._trace?.validation?.valid === false) {
+      results[product] = {
+        spec,
+        png: null,
+        validation: { estado: 'invalido', faltantes: spec?._trace?.validation?.errors || ['Spec generada inválida'] },
+        error: 'Adapter/Scale Lock generó spec con validación FAIL'
+      };
+      continue;
+    }
+
+    // 3.2 Exportar PNG final
+    let pngBuffer;
+    try {
+      const exportResult = await exportProduction(spec, masterPng);
+      pngBuffer = exportResult.pngBuffer;
+    } catch (e) {
+      results[product] = {
+        spec,
+        png: null,
+        validation: { estado: 'invalido', faltantes: ['Error en exportProduction: ' + e.message] },
+        error: e.message
+      };
+      continue
+    }
+
+    // 3.3 Validación post-export contra Spec
+    let validation;
+    try {
+      validation = await ValidacionArchivo.validarArchivo(pngBuffer, spec);
+    } catch (e) {
+      validation = { estado: 'pendiente', faltantes: ['Validación falló: ' + e.message], metadata: null, _trace: {} };
+    }
+
+    // 3.4 Guardar resultado
+    results[product] = { spec, png: pngBuffer, validation };
+  }
+
+  return results;
+}
+
+/**
+ * Punto de integración mínima: generar producción tras formatPrompt.
+ * Se llama desde la UI cuando el usuario solicita "Generar producción".
+ * @param {string} masterId - UUID del Master aprobado
+ * @param {string[]} products - Productos a generar
+ * @returns {Promise<Object>} Resultados
+ */
+async function generateProductionFromPrompt(masterId, products) {
+  return generateProductionFiles(masterId, products);
+}
+
+// Exportar globalmente
+if (typeof window !== 'undefined') {
+  window.generateProductionFiles = generateProductionFiles;
+  window.generateProductionFromPrompt = generateProductionFromPrompt;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { generateProductionFiles, generateProductionFromPrompt };
+}
+
+// Restore the escHtml function that was accidentally removed
+function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 function safeCssColor(value) {
   const color = String(value == null ? '' : value).trim();
   return /^#[0-9a-f]{3}(?:[0-9a-f]{3})?(?:[0-9a-f]{2})?$/i.test(color) ? color : '#777777';

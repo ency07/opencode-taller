@@ -93,3 +93,55 @@ window.ValidacionArchivo = {
   validarRequisitos: validarRequisitos,
   inspeccionarArchivoMetadata: inspeccionarArchivoMetadata
 };
+
+/* ============================================================
+   FASE 2 — Validación contra ProductionFileSpec
+   Nueva función: validarArchivo(pngBuffer, spec)
+   No rompe validarRequisitos() legacy — convive en paralelo.
+   ============================================================ */
+
+/**
+ * Valida un archivo PNG generado contra su ProductionFileSpec
+ * @param {Buffer|Uint8Array} pngBuffer - Buffer PNG a validar
+ * @param {Object} spec - ProductionFileSpec contra la que validar
+ * @returns {Promise<Object>} ValidationResult { estado, faltantes, metadata, _trace }
+ */
+async function validarArchivoConSpec(pngBuffer, spec) {
+  // Delegar a export-production.js si está disponible (tiene implementación completa con Sharp)
+  if (typeof window !== 'undefined' && window.validarArchivo) {
+    return window.validarArchivo(pngBuffer, spec);
+  }
+  // Fallback Node.js: intentar requerir export-production
+  try {
+    const mod = require('./export-production.js');
+    if (mod && mod.validarArchivo) {
+      return mod.validarArchivo(pngBuffer, spec);
+    }
+  } catch (e) {
+    // Ignorar si no está disponible
+  }
+  // Fallback básico sin Sharp: validar solo spec y estructura
+  const trace = { specId: spec?.masterId + '_v' + spec?.masterVersion + '_' + spec?.product, validatedAt: new Date().toISOString(), checks: [] };
+  if (!pngBuffer || !Buffer.isBuffer(pngBuffer) || pngBuffer.length === 0) {
+    return { estado: 'invalido', faltantes: ['PNG buffer vacío o inválido'], metadata: null, _trace: trace };
+  }
+  if (!spec || typeof spec !== 'object') {
+    return { estado: 'invalido', faltantes: ['Spec inválido o ausente'], metadata: null, _trace: trace };
+  }
+  // Validación básica de spec
+  const required = ['masterId', 'masterVersion', 'masterHash', 'product', 'productionCanvas', 'printableArea', 'artworkInProduction', 'occupancy', 'finalDimensionsCm', 'transparency', 'safeZonePx', 'bleedPx', 'occupancyValidation', '_trace'];
+  const missing = required.filter(f => !(f in spec));
+  if (missing.length > 0) {
+    return { estado: 'invalido', faltantes: ['Spec incompleto: faltan ' + missing.join(', ')], metadata: null, _trace: trace };
+  }
+  trace.checks.push({ check: 'spec_structure', passed: true });
+  return {
+    estado: 'pendiente',
+    faltantes: ['Validación completa requiere Sharp (no disponible en este entorno)'],
+    metadata: { sizeBytes: pngBuffer.length },
+    _trace: trace
+  };
+}
+
+// Exportar nueva función junto a las legacy
+window.ValidacionArchivo.validarArchivo = validarArchivoConSpec;

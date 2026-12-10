@@ -72,6 +72,9 @@ function buildProductionFileSpec(master, product, options = {}) {
     // Posición y tamaño del arte dentro del lienzo de producción
     artworkInProduction: lock.artworkInProduction,
 
+    // Escalado aplicado al master
+    scale: lock.scale,
+
     // Ocupación (resultado medible)
     occupancy: lock.occupancy,
 

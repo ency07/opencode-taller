@@ -193,3 +193,4 @@ window.getProductionCanvas = getProductionCanvas;
 window.getPrintableArea = getPrintableArea;
 window.scaleLock = scaleLock;
 window.OCCUPANCY_SPECS = OCCUPANCY_SPECS;
+window.validateProductionFileSpec = validateProductionFileSpec;
