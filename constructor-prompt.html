@@ -267,6 +267,35 @@
       </div>
     </div>
 
+    <!-- FORMATO DE SALIDA -->
+    <div class="panel">
+      <h2>2. Formato de salida solicitado</h2>
+      <h3>¿Qué tipo de propuestas necesitas?</h3>
+      <div class="radio-group" id="outputFormatGroup">
+        <label class="radio-item selected">
+          <input type="radio" name="outputFormat" value="ideas" checked>
+          <div class="label-text">
+            <strong>Lista de ideas / conceptos variados</strong>
+            <small>Propón múltiples conceptos independientes, cada uno con su frase clave, tensión emocional y aplicación visual.</small>
+          </div>
+        </label>
+        <label class="radio-item">
+          <input type="radio" name="outputFormat" value="series">
+          <div class="label-text">
+            <strong>Variantes / series estructuradas</strong>
+            <small>Crea 5 artes coordinados con hilo conductor, usando el formato de serie completa.</small>
+          </div>
+        </label>
+        <label class="radio-item">
+          <input type="radio" name="outputFormat" value="exploration">
+          <div class="label-text">
+            <strong>Exploración por familias / bancos</strong>
+            <small>Propón ideas alineadas a las familias y bancos del mercado seleccionado.</small>
+          </div>
+        </label>
+      </div>
+    </div>
+
     <!-- REGLAS GOSPEL (solo en modo gospel) -->
     <div class="panel" id="gospelPanel">
       <h2 style="color: var(--gospel);">2. Reglas Gospel / Teológicas</h2>
@@ -516,6 +545,22 @@ Frases: Con ritmo, identidad brasileña, conexión emocional o cultural`
   }
 };
 
+
+// ===== FAMILIAS/BANCOS POR MERCADO (referencias simples) =====
+const FAMILIAS_BANCOS = {
+  gospel: {
+    ES: ['Salvación', 'Resiliencia', 'Comunidad', 'Fe en medio de la lucha', 'Esperanza', 'Identidad en Cristo', 'Gracia', 'Tensión bíblica'],
+    EN: ['Salvation', 'Resilience', 'Community', 'Faith in the struggle', 'Hope', 'Identity in Christ', 'Grace', 'Biblical tension'],
+    PT: ['Salvación', 'Resiliência', 'Comunidade', 'Fé no meio da luta', 'Esperança', 'Identidade em Cristo', 'Graça', 'Tensão bíblica']
+  },
+  secular: {
+    ES: ['Streetwear', 'Arte urbano', 'Identidad cultural', 'Resiliencia', 'Comunidad', 'Tendencias', 'Motivación', 'Deporte'],
+    EN: ['Streetwear', 'Urban art', 'Cultural identity', 'Resilience', 'Community', 'Trends', 'Motivation', 'Sports'],
+    PT: ['Streetwear', 'Arte urbano', 'Identidade cultural', 'Resiliência', 'Comunidade', 'Tendências', 'Motivação', 'Esportes']
+  }
+};
+
+
 // ===== ELEMENTOS =====
 const $ = id => document.getElementById(id);
 const toggleNoGospel = $('toggleNoGospel');
@@ -560,6 +605,28 @@ function renderMarkets() {
       document.querySelectorAll('.radio-item').forEach(i => i.classList.remove('selected'));
       e.target.closest('.radio-item').classList.add('selected');
       otroFields.classList.toggle('hidden', e.target.value !== 'OTRO');
+    });
+  });
+}
+
+
+// ===== RENDER FORMATO DE SALIDA =====
+function renderOutputFormat() {
+  const group = $('outputFormatGroup');
+  const items = [
+    { value: 'ideas', label: 'Lista de ideas / conceptos variados', desc: 'Propón múltiples conceptos independientes, cada uno con su frase clave, tensión emocional y aplicación visual.' },
+    { value: 'series', label: 'Variantes / series estructuradas', desc: 'Crea 5 artes coordinados con hilo conductor, usando el formato de serie completa.' },
+    { value: 'exploration', label: 'Exploración por familias / bancos', desc: 'Propón ideas alineadas a las familias y bancos del mercado seleccionado.' }
+  ];
+  
+  group.innerHTML = items.map((item, i) => `\n    <label class="radio-item ${i === 0 ? 'selected' : ''}">\n      <input type="radio" name="outputFormat" value="${escapeHtml(item.value)}" ${i === 0 ? 'checked' : ''}>\n      <div class="label-text">\n        <strong>${escapeHtml(item.label)}</strong>\n        <small>${escapeHtml(item.desc)}</small>\n      </div>\n    </label>\n  `).join('');
+
+  group.querySelectorAll('.radio-item').forEach(item => {
+    item.addEventListener('click', () => {
+      group.querySelectorAll('.radio-item').forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+      // Auto-check the input for form submission
+      item.querySelector('input').checked = true;
     });
   });
 }
@@ -778,8 +845,10 @@ $('btnGenerar').addEventListener('click', () => {
   const secularRules = Array.from(document.querySelectorAll('.secular-rule:checked')).map(cb => cb.dataset.rule);
   const designRules = Array.from(document.querySelectorAll('.design-rule:checked')).map(cb => cb.dataset.rule);
 
+  const outputFormat = document.querySelector('input[name="outputFormat"]:checked').value;
+
   const prompt = construirPrompt({
-    market, tema, estilo, restricciones, numSerie, memoria,
+    market, tema, estilo, restricciones, numSerie, memoria, outputFormat,
     noGospel: state.noGospel, gospelRules, secularRules, designRules
   });
 
@@ -791,6 +860,7 @@ $('btnGenerar').addEventListener('click', () => {
     mercado: market,
     tema: tema,
     noGospel: state.noGospel,
+    outputFormat: outputFormat,
     prompt: prompt
   };
   state.historial.unshift(entry);
@@ -897,6 +967,7 @@ function showToast(msg, isWarn = false) {
 
 // ===== INIT =====
 renderMarkets();
+renderOutputFormat();
 renderHistorial();
 marketPanel.classList.add('gospel-mode');
 </script>
