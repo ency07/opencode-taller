@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagrama — Constructor de Prompt</title>
+<style>
+  :root {
+    --text-primary: #1a1a18;
+    --text-secondary: #5f5e5a;
+    --text-tertiary: #88877f;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f6f5f0;
+    --bg-tertiary: #eeedeb;
+    --border: rgba(0,0,0,0.15);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text-primary: #e8e6de;
+      --text-secondary: #b4b2a9;
+      --text-tertiary: #888780;
+      --bg-primary: #1a1a18;
+      --bg-secondary: #2c2c2a;
+      --bg-tertiary: #3d3d3a;
+      --border: rgba(255,255,255,0.15);
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg-tertiary);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  .card {
+    background: var(--bg-primary);
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 780px;
+    width: 100%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  h1 { font-size: 18px; font-weight: 500; color: var(--text-primary); margin-bottom: 8px; }
+  .subtitle { font-size: 13px; color: var(--text-tertiary); margin-bottom: 24px; }
+  svg { width: 100%; height: auto; }
+
+  .t  { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; fill: var(--text-primary); }
+  .ts { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: var(--text-secondary); }
+  .th { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; fill: var(--text-primary); font-weight: 500; }
+  .box { fill: var(--bg-secondary); stroke: var(--border); stroke-width: 0.5px; }
+  .arr { stroke: var(--text-secondary); stroke-width: 1.5px; fill: none; }
+  .node { cursor: pointer; transition: opacity 0.15s; }
+  .node:hover { opacity: 0.82; }
+
+  .c-purple > rect, .c-purple > circle, .c-purple > ellipse { fill: #EEEDFE; stroke: #534AB7; }
+  .c-purple > .th, .c-purple > text.th { fill: #3C3489; }
+  .c-purple > .ts, .c-purple > text.ts { fill: #534AB7; }
+  .c-purple > .t,  .c-purple > text.t  { fill: #3C3489; }
+
+  .c-teal > rect, .c-teal > circle, .c-teal > ellipse { fill: #E1F5EE; stroke: #0F6E56; }
+  .c-teal > .th, .c-teal > text.th { fill: #085041; }
+  .c-teal > .ts, .c-teal > text.ts { fill: #0F6E56; }
+
+  .c-coral > rect, .c-coral > circle, .c-coral > ellipse { fill: #FAECE7; stroke: #993C1D; }
+  .c-coral > .th, .c-coral > text.th { fill: #712B13; }
+  .c-coral > .ts, .c-coral > text.ts { fill: #993C1D; }
+
+  .c-gray > rect, .c-gray > circle, .c-gray > ellipse { fill: #F1EFE8; stroke: #5F5E5A; }
+  .c-gray > .th, .c-gray > text.th { fill: #444441; }
+  .c-gray > .ts, .c-gray > text.ts { fill: #5F5E5A; }
+  .c-gray > .t,  .c-gray > text.t  { fill: #444441; }
+
+  .c-amber > rect, .c-amber > circle, .c-amber > ellipse { fill: #FAEEDA; stroke: #854F0B; }
+  .c-amber > .th, .c-amber > text.th { fill: #633806; }
+  .c-amber > .ts, .c-amber > text.ts { fill: #854F0B; }
+  .c-amber > .t,  .c-amber > text.t  { fill: #633806; }
+
+  @media (prefers-color-scheme: dark) {
+    .c-purple > rect, .c-purple > circle, .c-purple > ellipse { fill: #3C3489; stroke: #AFA9EC; }
+    .c-purple > .th, .c-purple > text.th { fill: #CECBF6; }
+    .c-purple > .ts, .c-purple > text.ts { fill: #AFA9EC; }
+
+    .c-gray > rect, .c-gray > circle, .c-gray > ellipse { fill: #444441; stroke: #B4B2A9; }
+    .c-gray > .th, .c-gray > text.th { fill: #D3D1C7; }
+    .c-gray > .ts, .c-gray > text.ts { fill: #B4B2A9; }
+
+    .c-amber > rect, .c-amber > circle, .c-amber > ellipse { fill: #633806; stroke: #EF9F27; }
+    .c-amber > .th, .c-amber > text.th { fill: #FAC775; }
+    .c-amber > .ts, .c-amber > text.ts { fill: #FAC775; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Qué debe verse en el Constructor de Prompt</h1>
+  <p class="subtitle">El panel 2 ya existía en tu captura — el cambio aparece en el prompt generado (panel 7).</p>
+  <svg width="100%" viewBox="0 0 680 960" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- ===== MOCKUP DE LA INTERFAZ ===== -->
+  <rect class="box" x="40" y="40" width="600" height="444" rx="16" stroke-width="0.5"/>
+
+  <!-- Fila 1: 3 columnas -->
+  <rect class="box" x="60" y="72" width="180" height="72" rx="8" stroke-width="0.5"/>
+  <text class="th" x="72" y="104" dominant-baseline="central">1. Mercado</text>
+  <text class="ts" x="72" y="124" dominant-baseline="central">ES · EN · PT</text>
+
+  <g class="c-amber">
+    <rect x="250" y="72" width="180" height="72" rx="8" stroke-width="0.5"/>
+    <text class="th" x="262" y="94" dominant-baseline="central">2. Formato</text>
+    <text class="ts" x="262" y="114" dominant-baseline="central">ideas · series</text>
+    <text class="ts" x="262" y="130" dominant-baseline="central">exploration</text>
+  </g>
+
+  <rect class="box" x="440" y="72" width="180" height="72" rx="8" stroke-width="0.5"/>
+  <text class="th" x="452" y="104" dominant-baseline="central">3. Reglas</text>
+  <text class="ts" x="452" y="124" dominant-baseline="central">gospel / secular</text>
+
+  <!-- Fila 2: 2 columnas -->
+  <rect class="box" x="60" y="160" width="272" height="64" rx="8" stroke-width="0.5"/>
+  <text class="th" x="72" y="185" dominant-baseline="central">4. Reglas de diseño</text>
+  <text class="ts" x="72" y="205" dominant-baseline="central">anti-literalidad, coherencia</text>
+
+  <rect class="box" x="348" y="160" width="272" height="64" rx="8" stroke-width="0.5"/>
+  <text class="th" x="360" y="185" dominant-baseline="central">5. Datos de la serie</text>
+  <text class="ts" x="360" y="205" dominant-baseline="central">tema · estilo · nº de serie</text>
+
+  <!-- Fila 3: Memoria -->
+  <rect class="box" x="60" y="240" width="560" height="44" rx="8" stroke-width="0.5"/>
+  <text class="th" x="72" y="262" dominant-baseline="central">6. Memoria / registro anterior</text>
+  <text class="ts" x="608" y="262" text-anchor="end" dominant-baseline="central">evitar repetición</text>
+
+  <!-- Fila 4: Boton -->
+  <rect class="box" x="60" y="300" width="560" height="36" rx="8" stroke-width="0.5"/>
+  <text class="th" x="72" y="318" dominant-baseline="central">Generar Prompt</text>
+  <text class="ts" x="608" y="318" text-anchor="end" dominant-baseline="central">se pulsa aquí</text>
+
+  <!-- Fila 5: Prompt generado (PURPLE = salida) -->
+  <g class="c-purple">
+    <rect x="60" y="350" width="560" height="56" rx="8" stroke-width="0.5"/>
+    <text class="th" x="72" y="372" dominant-baseline="central">7. Prompt generado</text>
+    <text class="ts" x="72" y="391" dominant-baseline="central">el bloque FORMATO DE SALIDA cambia según el formato elegido</text>
+  </g>
+
+  <!-- Fila 6: Historial -->
+  <rect class="box" x="60" y="422" width="560" height="42" rx="8" stroke-width="0.5"/>
+  <text class="th" x="72" y="443" dominant-baseline="central">8. Historial de prompts</text>
+
+  <!-- ===== LEYENDA: FLUJO DE 3 PASOS ===== -->
+  <g class="c-amber">
+    <rect x="40" y="505" width="180" height="40" rx="8" stroke-width="0.5"/>
+    <text class="ts" x="130" y="525" text-anchor="middle" dominant-baseline="central">1 · Eliges formato</text>
+  </g>
+  <g class="c-gray">
+    <rect x="232" y="505" width="160" height="40" rx="8" stroke-width="0.5"/>
+    <text class="ts" x="312" y="525" text-anchor="middle" dominant-baseline="central">2 · Generas prompt</text>
+  </g>
+  <g class="c-purple">
+    <rect x="404" y="505" width="236" height="40" rx="8" stroke-width="0.5"/>
+    <text class="ts" x="522" y="525" text-anchor="middle" dominant-baseline="central">3 · El prompt cambia</text>
+  </g>
+
+  <!-- ===== TITULO + FLECHA ===== -->
+  <text class="th" x="40" y="570" dominant-baseline="central">Qué se ve en el prompt generado, según el formato</text>
+  <line x1="340" y1="582" x2="340" y2="604" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- ===== FILA IDEAS ===== -->
+  <g class="c-purple">
+    <rect x="56" y="628" width="150" height="56" rx="8" stroke-width="0.5"/>
+    <text class="th" x="131" y="648" text-anchor="middle" dominant-baseline="central">ideas</text>
+    <text class="ts" x="131" y="666" text-anchor="middle" dominant-baseline="central">Ideas variadas</text>
+  </g>
+  <rect class="box" x="222" y="628" width="402" height="56" rx="8" stroke-width="0.5"/>
+  <text class="ts" x="236" y="644" dominant-baseline="central">FORMATO DE SALIDA: LISTA DE IDEAS VARIADAS</text>
+  <text class="ts" x="236" y="662" dominant-baseline="central">(5 propuestas independientes)</text>
+  <text class="ts" x="236" y="678" dominant-baseline="central">CONCEPTO · MENSAJE VISIBLE · FRASE DE APOYO · AUDIENCIA</text>
+
+  <!-- ===== FILA SERIES ===== -->
+  <g class="c-purple">
+    <rect x="56" y="724" width="150" height="56" rx="8" stroke-width="0.5"/>
+    <text class="th" x="131" y="744" text-anchor="middle" dominant-baseline="central">series</text>
+    <text class="ts" x="131" y="762" text-anchor="middle" dominant-baseline="central">Series y variantes</text>
+  </g>
+  <rect class="box" x="222" y="724" width="402" height="56" rx="8" stroke-width="0.5"/>
+  <text class="ts" x="236" y="740" dominant-baseline="central">--- SERIE #1 ---  (5 artes coordinadas)</text>
+  <text class="ts" x="236" y="758" dominant-baseline="central">NOMBRE DE LA SERIE · CONCEPTO CENTRAL · TENSIÓN</text>
+  <text class="ts" x="236" y="774" dominant-baseline="central">ARTE 1..5 → Frase principal · Metáfora visual</text>
+
+  <!-- ===== FILA EXPLORATION ===== -->
+  <g class="c-purple">
+    <rect x="56" y="820" width="150" height="56" rx="8" stroke-width="0.5"/>
+    <text class="th" x="131" y="840" text-anchor="middle" dominant-baseline="central">exploration</text>
+    <text class="ts" x="131" y="858" text-anchor="middle" dominant-baseline="central">Familias y bancos</text>
+  </g>
+  <rect class="box" x="222" y="820" width="402" height="56" rx="8" stroke-width="0.5"/>
+  <text class="ts" x="236" y="836" dominant-baseline="central">FORMATO DE SALIDA: EXPLORACIÓN POR FAMILIAS / BANCOS</text>
+  <text class="ts" x="236" y="854" dominant-baseline="central">- Salvación · - Resiliencia · - Comunidad · - Esperanza</text>
+  <text class="ts" x="236" y="870" dominant-baseline="central">5-7 propuestas, una por familia/banco del mercado</text>
+
+  <!-- ===== NOTA FINAL ===== -->
+  <text class="ts" x="40" y="920" dominant-baseline="central">El resto del prompt (rol, mercado, reglas y datos) es idéntico en los tres formatos.</text>
+</svg>
+</div>
+</body>
+</html>

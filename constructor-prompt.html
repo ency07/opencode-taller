@@ -443,9 +443,52 @@
 
   </div>
 
+
+    <!-- DIRECCIÓN VISUAL Y COMPETENCIA (módulo AtelieRUTA, opcional) -->
+    <div class="panel" id="panelAtelieruta" style="border-color: rgba(91,141,239,0.35);">
+      <h2 style="color: var(--accent-2);">6. Dirección visual y competencia</h2>
+      <h3>Opcional: reglas de compatibilidad, paleta y búsquedas de mercado para explorar antes de producir</h3>
+
+      <label class="radio-item" style="margin-bottom: 12px;">
+        <input type="checkbox" id="toggleAtelieruta">
+        <div class="label-text">
+          <strong>Incluir dirección visual y competencia en el prompt</strong>
+          <small>Desactívalo y el prompt queda idéntico que ahora. Actívalo y se añaden: coherencia de estilo, paleta con contraste real y búsquedas de competencia.</small>
+        </div>
+      </label>
+
+      <div id="atelierutaBody" class="hidden">
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+          <div>
+            <label style="font-size: 0.8rem; color: var(--text-dim);">Estilo visual (lenguaje AtelieRUTA):</label>
+            <select id="atStyle"></select>
+          </div>
+          <div>
+            <label style="font-size: 0.8rem; color: var(--text-dim);">Industria / lenguaje visual:</label>
+            <select id="atIndustry"></select>
+          </div>
+          <div>
+            <label style="font-size: 0.8rem; color: var(--text-dim);">Región cultural:</label>
+            <select id="atRegion"></select>
+          </div>
+          <div>
+            <label style="font-size: 0.8rem; color: var(--text-dim);">Época / momento histórico:</label>
+            <select id="atEra"></select>
+          </div>
+        </div>
+
+        <div id="atCoherence" style="margin-top: 14px; padding: 12px; background: var(--bg-3); border: 1px solid var(--border); border-radius: 8px;"></div>
+
+        <details style="margin-top: 12px;">
+          <summary style="cursor: pointer; font-size: 0.85rem; color: var(--accent-2); font-weight: 600;">Ver búsquedas de competencia generadas</summary>
+          <div id="atSearches" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;"></div>
+        </details>
+      </div>
+    </div>
+
   <!-- MEMORIA -->
   <div class="panel">
-    <h2>6. Memoria / Registro Anterior</h2>
+    <h2>7. Memoria / Registro Anterior</h2>
     <h3>Pega aquí el REGISTRO DE MEMORIA de series anteriores para evitar repetición</h3>
     <textarea id="memoria" placeholder="Pega aquí el bloque 'REGISTRO DE MEMORIA' de series previas..."></textarea>
   </div>
@@ -462,13 +505,13 @@
 
   <!-- OUTPUT -->
   <div class="panel">
-    <h2>7. Prompt Generado</h2>
+    <h2>8. Prompt Generado</h2>
     <div class="output-box" id="output">El prompt generado aparecerá aquí...</div>
   </div>
 
   <!-- HISTORIAL -->
   <div class="panel">
-    <h2>8. Historial de Prompts Generados</h2>
+    <h2>9. Historial de Prompts Generados</h2>
     <div id="historial"><p style="color: var(--text-dim); font-size: 0.9rem;">Aún no has generado ningún prompt.</p></div>
   </div>
 
@@ -476,6 +519,892 @@
 
 <div class="toast" id="toast">Copiado ✓</div>
 
+<script type="application/json" id="atelierutaConfig">
+{
+ "styles": [
+  "Brutalist",
+  "Swiss",
+  "Retro Futurism",
+  "Cyberpunk",
+  "Techwear",
+  "Minimalist",
+  "Constructivist",
+  "Neo Gothic",
+  "Vintage",
+  "Grunge"
+ ],
+ "industries": [
+  "Military Insignia",
+  "Architecture",
+  "Luxury Branding",
+  "Museum Graphics",
+  "Editorial Design",
+  "Tattoo Art",
+  "Album Covers",
+  "Packaging",
+  "Sportswear",
+  "Esports"
+ ],
+ "regions": [
+  "Japan",
+  "Germany",
+  "USA",
+  "Eastern Europe",
+  "Nordic",
+  "Brazil",
+  "Korea",
+  "United Kingdom",
+  "LATAM",
+  "Caribbean",
+  "Middle East",
+  "Africa",
+  "India"
+ ],
+ "eras": [
+  "Medieval",
+  "Renaissance",
+  "Victorian",
+  "1920s",
+  "1950s",
+  "1980s",
+  "Y2K",
+  "Future"
+ ],
+ "audiences": [
+  "Men 18-30",
+  "Men 30-50",
+  "Women",
+  "Youth",
+  "Families",
+  "Streetwear"
+ ],
+ "palettes": {
+  "Brutalist": [
+   "#0a0a0a",
+   "#ffffff",
+   "#ff3b00",
+   "#666666"
+  ],
+  "Swiss": [
+   "#111111",
+   "#ffffff",
+   "#d32f2f",
+   "#f4f4f4"
+  ],
+  "Retro Futurism": [
+   "#0b1a3a",
+   "#ffd86b",
+   "#ff2975",
+   "#00e5ff"
+  ],
+  "Cyberpunk": [
+   "#0a0014",
+   "#00fff0",
+   "#ff007a",
+   "#7a00ff"
+  ],
+  "Techwear": [
+   "#0e0e10",
+   "#c8ff00",
+   "#8a8a92",
+   "#2b2b30"
+  ],
+  "Minimalist": [
+   "#111111",
+   "#fafafa",
+   "#888888",
+   "#e6e6e6"
+  ],
+  "Constructivist": [
+   "#1a1a1a",
+   "#f4f1de",
+   "#e63946",
+   "#1d3557"
+  ],
+  "Neo Gothic": [
+   "#0d0b14",
+   "#e8e2d0",
+   "#c9a227",
+   "#8c1c1c"
+  ],
+  "Vintage": [
+   "#3a2f1f",
+   "#efe6cf",
+   "#a87532",
+   "#6b4423"
+  ],
+  "Grunge": [
+   "#1c1a18",
+   "#cfc4a8",
+   "#7a2e1f",
+   "#9c8a5e"
+  ]
+ },
+ "eraTone": {
+  "Medieval": {
+   "s": -0.15,
+   "l": -0.04
+  },
+  "Renaissance": {
+   "s": -0.1,
+   "l": -0.02
+  },
+  "Victorian": {
+   "s": -0.12,
+   "l": -0.05
+  },
+  "1920s": {
+   "s": -0.05,
+   "l": 0.0
+  },
+  "1950s": {
+   "s": 0.0,
+   "l": 0.03
+  },
+  "1980s": {
+   "s": 0.15,
+   "l": 0.0
+  },
+  "Y2K": {
+   "s": 0.18,
+   "l": 0.04
+  },
+  "Future": {
+   "s": 0.1,
+   "l": -0.02
+  }
+ },
+ "compat": [
+  {
+   "if": {
+    "style": "Cyberpunk",
+    "era": "Medieval"
+   },
+   "score": -24,
+   "note": "Fusión futurista-medieval: alto contraste temporal. Resuélvelo con un ancla visual fuerte o será ruido."
+  },
+  {
+   "if": {
+    "style": "Cyberpunk",
+    "era": [
+     "Renaissance",
+     "Victorian"
+    ]
+   },
+   "score": -12,
+   "note": "Neón sobre época clásica: funciona solo con una regla clara de color o tipografía."
+  },
+  {
+   "if": {
+    "style": [
+     "Minimalist",
+     "Techwear",
+     "Retro Futurism"
+    ],
+    "era": [
+     "Medieval",
+     "Renaissance",
+     "Victorian"
+    ]
+   },
+   "score": -12,
+   "note": "Estilo moderno sobre época antigua: útil si se busca anacronismo deliberado."
+  },
+  {
+   "if": {
+    "style": "Neo Gothic",
+    "era": [
+     "Future",
+     "Y2K"
+    ]
+   },
+   "score": -30,
+   "note": "Estilo clásico con época futurista: revisa la intención antes de avanzar."
+  },
+  {
+   "if": {
+    "style": "Vintage",
+    "era": "Future"
+   },
+   "score": -12,
+   "note": "Anacronismo deliberado: potente, pero necesita una regla de coherencia (color o tipografía)."
+  },
+  {
+   "if": {
+    "style": "Constructivist",
+    "industry": "Luxury Branding"
+   },
+   "score": -22,
+   "note": "Choque entre lo utilitario y lo premium: cuidado con la intención de marca."
+  },
+  {
+   "if": {
+    "style": "Brutalist",
+    "industry": "Luxury Branding"
+   },
+   "score": -14,
+   "note": "Tensión entre lo crudo y lo exclusivo: funciona solo si el lujo se expresa con disciplina."
+  },
+  {
+   "if": {
+    "style": "Grunge",
+    "industry": "Luxury Branding"
+   },
+   "score": -16,
+   "note": "El desgaste grunge contradice la limpieza que exige el lujo."
+  },
+  {
+   "if": {
+    "style": "Minimalist",
+    "industry": "Tattoo Art"
+   },
+   "score": -16,
+   "note": "Minimalismo frente a un lenguaje denso de tatuaje: elige cuál lidera y reduce el otro al 20%."
+  },
+  {
+   "if": {
+    "style": "Swiss",
+    "industry": [
+     "Museum Graphics",
+     "Editorial Design"
+    ]
+   },
+   "score": 12,
+   "note": "Afinidad natural: rejilla y jerarquía suizas encajan con gráfica de museo y editorial."
+  },
+  {
+   "if": {
+    "style": "Brutalist",
+    "industry": "Architecture"
+   },
+   "score": 14,
+   "note": "El brutalismo nace en la arquitectura: referencia directa y rica."
+  },
+  {
+   "if": {
+    "style": "Constructivist",
+    "industry": "Museum Graphics"
+   },
+   "score": 10,
+   "note": "Constructivismo y gráfica de museo comparten lenguaje de bloques y diagonales."
+  },
+  {
+   "if": {
+    "style": "Cyberpunk",
+    "industry": "Esports"
+   },
+   "score": 12,
+   "note": "Estética de neón y HUD muy alineada con esports."
+  },
+  {
+   "if": {
+    "style": "Techwear",
+    "industry": "Sportswear"
+   },
+   "score": 12,
+   "note": "Techwear y ropa deportiva comparten funcionalidad y tipografía técnica."
+  },
+  {
+   "if": {
+    "style": "Neo Gothic",
+    "industry": "Tattoo Art"
+   },
+   "score": 12,
+   "note": "El neo-gótico y el tatuaje comparten ornamento y simbolismo."
+  },
+  {
+   "if": {
+    "style": "Vintage",
+    "industry": [
+     "Packaging",
+     "Military Insignia"
+    ]
+   },
+   "score": 9,
+   "note": "Lo vintage funciona de forma natural en empaque e insignias."
+  },
+  {
+   "if": {
+    "style": [
+     "Retro Futurism",
+     "Grunge"
+    ],
+    "industry": "Album Covers"
+   },
+   "score": 11,
+   "note": "Portadas de álbum: terreno histórico de ambos estilos."
+  },
+  {
+   "if": {
+    "style": "Constructivist",
+    "era": "1920s"
+   },
+   "score": 14,
+   "note": "Constructivismo en su época de origen: máxima autenticidad."
+  },
+  {
+   "if": {
+    "style": "Swiss",
+    "era": "1950s"
+   },
+   "score": 10,
+   "note": "El estilo suizo se consolida en los años 50."
+  },
+  {
+   "if": {
+    "style": "Cyberpunk",
+    "era": "1980s"
+   },
+   "score": 12,
+   "note": "Cyberpunk nace en la estética de los 80."
+  },
+  {
+   "if": {
+    "style": "Retro Futurism",
+    "era": [
+     "1950s",
+     "1980s"
+    ]
+   },
+   "score": 10,
+   "note": "Retrofuturismo: época de origen de la imaginería espacial."
+  },
+  {
+   "if": {
+    "style": "Neo Gothic",
+    "era": [
+     "Medieval",
+     "Victorian"
+    ]
+   },
+   "score": 12,
+   "note": "Neo-gótico en sus épocas de referencia."
+  },
+  {
+   "if": {
+    "style": "Vintage",
+    "era": [
+     "1920s",
+     "1950s",
+     "Victorian"
+    ]
+   },
+   "score": 10,
+   "note": "Vintage en épocas clásicas: combinación sólida y reconocible."
+  },
+  {
+   "if": {
+    "style": "Techwear",
+    "era": "Future"
+   },
+   "score": 10,
+   "note": "Techwear proyectado al futuro: coherencia directa."
+  },
+  {
+   "if": {
+    "style": "Grunge",
+    "era": [
+     "1980s",
+     "Y2K"
+    ]
+   },
+   "score": 8,
+   "note": "El grunge tiene raíces en la estética de fin de siglo."
+  },
+  {
+   "if": {
+    "region": "Nordic",
+    "era": "Medieval"
+   },
+   "score": 8,
+   "note": "Iconografía nórdica medieval: simbología rica y reconocible."
+  },
+  {
+   "if": {
+    "region": [
+     "Japan",
+     "Germany",
+     "Middle East"
+    ],
+    "era": "Medieval"
+   },
+   "score": 7,
+   "note": "Tradición heráldica o de oficio medieval muy documentada en esta región."
+  },
+  {
+   "if": {
+    "region": "United Kingdom",
+    "era": "Victorian"
+   },
+   "score": 10,
+   "note": "Época victoriana en su región de origen."
+  },
+  {
+   "if": {
+    "region": "USA",
+    "era": "1950s"
+   },
+   "score": 8,
+   "note": "Americana de los años 50: imaginería muy explorada y reconocible."
+  },
+  {
+   "if": {
+    "region": "Eastern Europe",
+    "era": "1920s"
+   },
+   "score": 8,
+   "note": "Vanguardias de los años 20 en su región de origen."
+  },
+  {
+   "if": {
+    "market": "Christian POD",
+    "style": [
+     "Cyberpunk",
+     "Grunge"
+    ]
+   },
+   "score": -12,
+   "note": "Tono visual en tensión con un mercado devoto: puede funcionar con ironía, pero arriesga rechazo."
+  },
+  {
+   "if": {
+    "market": "Christian POD",
+    "style": [
+     "Neo Gothic",
+     "Vintage",
+     "Minimalist"
+    ]
+   },
+   "score": 10,
+   "note": "Estilo con buena afinidad con la iconografía cristiana."
+  },
+  {
+   "if": {
+    "market": "Patriotic POD",
+    "style": "Constructivist"
+   },
+   "score": -14,
+   "note": "Estética con carga ideológica ajena al mercado patriótico estadounidense."
+  },
+  {
+   "if": {
+    "market": "Patriotic POD",
+    "style": [
+     "Vintage",
+     "Grunge"
+    ]
+   },
+   "score": 10,
+   "note": "Americana desgastada: estilo muy probado en este mercado."
+  },
+  {
+   "if": {
+    "market": "Fitness POD",
+    "style": [
+     "Brutalist",
+     "Techwear",
+     "Cyberpunk"
+    ]
+   },
+   "score": 10,
+   "note": "Estilo agresivo y funcional: encaja con la identidad fitness."
+  },
+  {
+   "if": {
+    "market": "Motorcycle POD",
+    "style": [
+     "Grunge",
+     "Vintage",
+     "Brutalist"
+    ]
+   },
+   "score": 10,
+   "note": "Estética de taller y carretera: afinidad natural."
+  },
+  {
+   "if": {
+    "market": [
+     "Camping POD",
+     "Fishing"
+    ],
+    "style": [
+     "Vintage",
+     "Minimalist"
+    ]
+   },
+   "score": 8,
+   "note": "Naturaleza + estilo vintage o limpio: combinación probada."
+  },
+  {
+   "if": {
+    "market": [
+     "Gaming",
+     "Anime Culture"
+    ],
+    "style": [
+     "Cyberpunk",
+     "Retro Futurism",
+     "Techwear"
+    ]
+   },
+   "score": 9,
+   "note": "Estética tecnológica alineada con cultura gamer y anime."
+  },
+  {
+   "if": {
+    "market": "Coffee",
+    "style": [
+     "Vintage",
+     "Minimalist",
+     "Swiss"
+    ]
+   },
+   "score": 8,
+   "note": "Cultura de café: estilos limpios o de oficio funcionan bien."
+  },
+  {
+   "if": {
+    "market": "Teachers & Nurses",
+    "style": "Grunge"
+   },
+   "score": -6,
+   "note": "Estética áspera para un mercado de tono cálido: úsala con humor."
+  },
+  {
+   "if": {
+    "audience": "Families",
+    "style": [
+     "Grunge",
+     "Cyberpunk"
+    ]
+   },
+   "score": -8,
+   "note": "Estética agresiva para audiencia familiar."
+  },
+  {
+   "if": {
+    "audience": "Streetwear",
+    "style": [
+     "Techwear",
+     "Grunge",
+     "Brutalist"
+    ]
+   },
+   "score": 10,
+   "note": "Estilo nativo del streetwear."
+  },
+  {
+   "if": {
+    "audience": "Youth",
+    "style": [
+     "Retro Futurism",
+     "Cyberpunk"
+    ]
+   },
+   "score": 6,
+   "note": "Estética con tracción en audiencia joven."
+  },
+  {
+   "if": {
+    "audience": "Men 30-50",
+    "style": "Vintage"
+   },
+   "score": 6,
+   "note": "Vintage conecta bien con el público de 30 a 50."
+  },
+  {
+   "if": {
+    "language": "Spanish",
+    "region": [
+     "LATAM",
+     "Caribbean"
+    ]
+   },
+   "score": 8,
+   "note": "Idioma y región alineados culturalmente."
+  },
+  {
+   "if": {
+    "language": "Japanese",
+    "region": "Japan"
+   },
+   "score": 10,
+   "note": "Idioma y región alineados: tipografía y cultura coherentes."
+  },
+  {
+   "if": {
+    "language": "Korean",
+    "region": "Korea"
+   },
+   "score": 10,
+   "note": "Idioma y región alineados: tipografía y cultura coherentes."
+  },
+  {
+   "if": {
+    "language": "German",
+    "region": "Germany"
+   },
+   "score": 10,
+   "note": "Idioma y región alineados: tipografía y cultura coherentes."
+  },
+  {
+   "if": {
+    "language": "Portuguese",
+    "region": "Brazil"
+   },
+   "score": 10,
+   "note": "Idioma y región alineados: tipografía y cultura coherentes."
+  },
+  {
+   "if": {
+    "language": "Russian",
+    "region": "Eastern Europe"
+   },
+   "score": 8,
+   "note": "Idioma y región alineados: cirílico y cultura coherentes."
+  }
+ ],
+ "searchLayers": [
+  {
+   "id": "discover",
+   "label": "Descubrimiento",
+   "icon": "explore",
+   "platforms": [
+    "pinterest",
+    "behance"
+   ],
+   "templates": [
+    [
+     "{region} {era} {industry}",
+     "{region} {era} {industry} {lt}"
+    ],
+    [
+     "{style} {industry} inspiration",
+     "{style} {industry} moodboard"
+    ],
+    [
+     "{style} poster design",
+     "{style} poster layout"
+    ],
+    [
+     "{region} visual culture archive",
+     "{region} cultural symbols and iconography"
+    ],
+    [
+     "{era} symbols and motifs",
+     "{era} emblems and ornament"
+    ]
+   ]
+  },
+  {
+   "id": "reference",
+   "label": "Referencia histórica",
+   "icon": "museum",
+   "platforms": [
+    "google",
+    "pinterest"
+   ],
+   "templates": [
+    [
+     "{region} {era} graphic design archive",
+     "{region} {era} poster archive"
+    ],
+    [
+     "{region} museum exhibition graphics",
+     "{region} museum collection graphic design"
+    ],
+    [
+     "{era} heraldry and ornament",
+     "{era} typography specimens"
+    ],
+    [
+     "{era} illustration style {region}",
+     "{era} woodcut and engraving {region}"
+    ],
+    [
+     "{industry} emblem and insignia design",
+     "{industry} typography system"
+    ]
+   ]
+  },
+  {
+   "id": "competition",
+   "label": "Competencia",
+   "icon": "storefront",
+   "platforms": [
+    "etsy",
+    "redbubble"
+   ],
+   "templates": [
+    [
+     "{niche} {style} {shirt}",
+     "{niche} {style} {shirt} design"
+    ],
+    [
+     "{niche} {product} {gift}",
+     "{niche} {product} gift"
+    ],
+    [
+     "{style} {niche} graphic {shirt}",
+     "{style} {niche} apparel"
+    ],
+    [
+     "{region} inspired {niche} {product}",
+     "{region} {niche} design"
+    ],
+    [
+     "{niche} {era} vintage {product}",
+     "{niche} retro {era} {product}"
+    ]
+   ]
+  },
+  {
+   "id": "execution",
+   "label": "Ejecución",
+   "icon": "construction",
+   "platforms": [
+    "pinterest",
+    "behance",
+    "google"
+   ],
+   "templates": [
+    [
+     "{product} mockup {style}",
+     "{style} {product} mockup flat lay"
+    ],
+    [
+     "{style} clothing graphics {niche}",
+     "{style} print design for {audience}"
+    ],
+    [
+     "{industry} logo system",
+     "{industry} branding reference"
+    ],
+    [
+     "{style} typography lockup {niche}",
+     "{style} editorial layout"
+    ],
+    [
+     "{style} {niche} vector illustration",
+     "{style} {industry} {lt}"
+    ]
+   ]
+  }
+ ],
+ "langTerms": {
+  "English": {
+   "lt": "design",
+   "shirt": "t-shirt"
+  },
+  "Spanish": {
+   "lt": "diseño",
+   "shirt": "camiseta"
+  },
+  "German": {
+   "lt": "Design",
+   "shirt": "T-Shirt"
+  },
+  "Portuguese": {
+   "lt": "design",
+   "shirt": "camiseta"
+  },
+  "Japanese": {
+   "lt": "デザイン",
+   "shirt": "Tシャツ"
+  },
+  "Korean": {
+   "lt": "디자인",
+   "shirt": "티셔츠"
+  },
+  "Russian": {
+   "lt": "дизайн",
+   "shirt": "футболка"
+  },
+  "French": {
+   "lt": "design",
+   "shirt": "t-shirt"
+  }
+ },
+ "audienceGift": {
+  "Men 18-30": [
+   "Gift for Him",
+   "gift for him"
+  ],
+  "Men 30-50": [
+   "Gift for Men",
+   "gift for men"
+  ],
+  "Women": [
+   "Gift for Her",
+   "gift for her"
+  ],
+  "Youth": [
+   "Gift for Teens",
+   "teen gift"
+  ],
+  "Families": [
+   "Family Gift",
+   "family gift"
+  ],
+  "Streetwear": [
+   "Streetwear Gift",
+   "streetwear"
+  ]
+ },
+ "typo": {
+  "Brutalist": {
+   "display": "Space Grotesk / Helvetica Neue",
+   "body": "Inter",
+   "fontClass": "font-title"
+  },
+  "Swiss": {
+   "display": "Helvetica Neue",
+   "body": "Inter",
+   "fontClass": "font-title"
+  },
+  "Retro Futurism": {
+   "display": "Orbitron / Futura",
+   "body": "Inter",
+   "fontClass": "font-title"
+  },
+  "Cyberpunk": {
+   "display": "Rajdhani / Orbitron",
+   "body": "JetBrains Mono",
+   "fontClass": "font-mono"
+  },
+  "Techwear": {
+   "display": "Bebas Neue",
+   "body": "IBM Plex Mono",
+   "fontClass": "font-title"
+  },
+  "Minimalist": {
+   "display": "Inter Display",
+   "body": "Inter",
+   "fontClass": "font-title"
+  },
+  "Constructivist": {
+   "display": "DIN / Akzidenz Grotesk",
+   "body": "Inter",
+   "fontClass": "font-title"
+  },
+  "Neo Gothic": {
+   "display": "Cinzel / UnifrakturMaguntia",
+   "body": "EB Garamond",
+   "fontClass": "font-headline"
+  },
+  "Vintage": {
+   "display": "Playfair Display",
+   "body": "Lora",
+   "fontClass": "font-headline"
+  },
+  "Grunge": {
+   "display": "Special Elite / Stencil",
+   "body": "Courier Prime",
+   "fontClass": "font-headline"
+  }
+ }
+}
+</script>
 <script>
 // ===== ESTADO =====
 const state = {
@@ -861,6 +1790,334 @@ function buildOutputSection(d) {
     ? `--- SERIE #${d.numSerie} --- [formato secular]`
     : `--- SERIE #${d.numSerie} --- [formato gospel]`;
 }
+
+// ================================================================
+// MÓDULO ATELIERUTA (opcional) — dirección visual + competencia
+// Fuente única de verdad: config embebida en #atelierutaConfig
+// ================================================================
+const ATELIERUTA = JSON.parse(document.getElementById('atelierutaConfig').textContent);
+
+// --- Estado del módulo (persistido) ---
+const atState = {
+  enabled: false,
+  values: { style: 'Brutalist', industry: 'Architecture', region: 'LATAM', era: 'Medieval' }
+};
+
+function atLoadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('constructorAtelieruta') || 'null');
+    if (raw && typeof raw === 'object') {
+      atState.enabled = !!raw.enabled;
+      if (raw.values) Object.assign(atState.values, raw.values);
+    }
+  } catch (e) {}
+}
+function atSaveState() {
+  try { localStorage.setItem('constructorAtelieruta', JSON.stringify(atState)); } catch (e) {}
+}
+
+// --- Color: HSL + WCAG (para paleta con contraste real) ---
+function atHexToRgb(hex) {
+  let h = String(hex).replace('#', '');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function atRgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0;
+  const l = (max + min) / 2, d = max - min;
+  if (d) {
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+  }
+  return [h, s, l];
+}
+function atHslToHex(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60) { r = c; g = x; }
+  else if (h < 120) { r = x; g = c; }
+  else if (h < 180) { g = c; b = x; }
+  else if (h < 240) { g = x; b = c; }
+  else if (h < 300) { r = x; b = c; }
+  else { r = c; b = x; }
+  const to = v => Math.round((v + m) * 255).toString(16).padStart(2, '0');
+  return '#' + to(r) + to(g) + to(b);
+}
+function atRelLum(hex) {
+  const [r, g, b] = atHexToRgb(hex).map(v => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function atContrast(a, b) {
+  const la = atRelLum(a), lb = atRelLum(b);
+  const hi = Math.max(la, lb), lo = Math.min(la, lb);
+  return (hi + 0.05) / (lo + 0.05);
+}
+const AT_GARMENTS = [
+  { name: 'Negra', hex: '#111111' },
+  { name: 'Blanca', hex: '#fafafa' },
+  { name: 'Crema', hex: '#efe6cf' }
+];
+const AT_HARMONY_NAMES = {
+  analogous: 'Análoga', complementary: 'Complementaria',
+  triadic: 'Triádica', split: 'Complementaria dividida'
+};
+
+// --- Paleta derivada de estilo + época (determinista, sin random) ---
+function atBuildPalette(style, era) {
+  const base = (ATELIERUTA.palettes[style] || ATELIERUTA.palettes.Minimalist || ['#111111','#fafafa','#888888','#e6e6e6']).slice(0, 4);
+  while (base.length < 4) base.push('#888888');
+  const tone = (ATELIERUTA.eraTone && ATELIERUTA.eraTone[era]) || { s: 0, l: 0 };
+  const adj = hex => {
+    const [h, s, l] = atRgbToHsl(...atHexToRgb(hex));
+    if (s < 0.08) return hex;
+    return atHslToHex(h, Math.max(0.05, Math.min(1, s + tone.s)), Math.max(0.08, Math.min(0.92, l + tone.l)));
+  };
+  const accent = adj(base[2]);
+  let [h, s, l] = atRgbToHsl(...atHexToRgb(accent));
+  if (s < 0.15) { h = (h + 200) % 360; s = 0.55; l = 0.5; }
+  // Armonía análoga determinista (no aleatoria: misma entrada = mismo resultado)
+  const extra = [
+    atHslToHex(h + 30, Math.max(0.3, Math.min(0.95, s + 0.05)), Math.max(0.32, Math.min(0.68, l))),
+    atHslToHex(h - 30, Math.max(0.3, Math.min(0.95, s - 0.05)), Math.max(0.32, Math.min(0.68, l)))
+  ];
+  const colors = [base[0], base[1], accent, adj(base[3]), ...extra];
+  const garments = AT_GARMENTS.map(g => {
+    const items = colors.map(c => ({ hex: c, ratio: atContrast(c, g.hex) }));
+    return { name: g.name, hex: g.hex, items, pass: items.filter(i => i.ratio >= 3).length };
+  });
+  let best = 0;
+  garments.forEach((g, i) => { if (g.pass > garments[best].pass) best = i; });
+  return { colors, harmony: 'analogous', garments, bestGarment: best };
+}
+
+// --- Reglas de compatibilidad (las 50 de AtelieRUTA) ---
+function atRuleMatches(cond, v) {
+  return Object.keys(cond).every(k => {
+    const want = cond[k];
+    const got = v[k];
+    if (Array.isArray(want)) return want.includes(got);
+    return want === got;
+  });
+}
+function atComputeCoherence(v) {
+  let score = 72;
+  const hits = [];
+  (ATELIERUTA.compat || []).forEach(r => {
+    if (r && r.if && typeof r.score === 'number' && atRuleMatches(r.if, v)) {
+      score += r.score;
+      hits.push(r);
+    }
+  });
+  score = Math.max(5, Math.min(99, score));
+  const level = score >= 70 ? 'good' : score >= 45 ? 'warn' : 'bad';
+  const label = level === 'good'
+    ? (score >= 85 ? 'Afinidad fuerte' : 'Coherente')
+    : level === 'warn' ? 'Fusión de alto contraste' : 'Incoherente';
+  const sorted = hits.slice().sort((a, b) => level === 'good' ? b.score - a.score : a.score - b.score);
+  let notes = sorted.slice(0, 3).map(r => ({ text: r.note || '', delta: r.score }));
+  if (!notes.length) notes = [{ text: 'Sin reglas especiales para esta combinación: terreno neutral, explorable.', delta: 0 }];
+  return { level, label, score, notes, hits: hits.length };
+}
+
+// --- Búsquedas de competencia / inspiración (4 capas de AtelieRUTA) ---
+const AT_PLATFORMS = {
+  pinterest: { name: 'Pinterest', url: q => 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(q) },
+  etsy: { name: 'Etsy', url: q => 'https://www.etsy.com/search?q=' + encodeURIComponent(q) },
+  behance: { name: 'Behance', url: q => 'https://www.behance.net/search/projects?search=' + encodeURIComponent(q) },
+  google: { name: 'Google Img', url: q => 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) },
+  redbubble: { name: 'Redbubble', url: q => 'https://www.redbubble.com/shop/?query=' + encodeURIComponent(q) }
+};
+const AT_LANG_TERMS = {
+  ES: { lt: 'diseño', shirt: 'camiseta' },
+  EN: { lt: 'design', shirt: 't-shirt' },
+  PT: { lt: 'design', shirt: 'camiseta' }
+};
+function atFillTemplate(tpl, v) {
+  const lang = AT_LANG_TERMS[v.market] || AT_LANG_TERMS.EN;
+  const map = {
+    region: v.region, era: v.era, industry: v.industry, style: v.style,
+    niche: v.niche, audience: v.audience, product: 'camiseta',
+    lt: lang.lt, shirt: lang.shirt
+  };
+  return String(tpl).replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m)).replace(/\s+/g, ' ').trim();
+}
+function atBuildSearches(v) {
+  const out = [];
+  let n = 0;
+  (ATELIERUTA.searchLayers || []).forEach(L => {
+    (L.templates || []).forEach(variants => {
+      const arr = Array.isArray(variants) ? variants : [variants];
+      // Determinista: alterna variantes según el índice (no random)
+      const idx = n % arr.length;
+      out.push({ n: ++n, layer: L.id, label: L.label, q: atFillTemplate(arr[idx], v) });
+    });
+  });
+  return out;
+}
+
+// --- Valores actuales del módulo ---
+function atCurrentValues() {
+  const v = {
+    style: $('atStyle').value,
+    industry: $('atIndustry').value,
+    region: $('atRegion').value,
+    era: $('atEra').value,
+    audience: 'Men 18-30',
+    market: state.noGospel ? 'secular' : 'gospel',
+    niche: $('concept').value.trim() || '[TEMA NO ESPECIFICADO]'
+  };
+  // market del módulo: usa el nombre largo solo si la regla lo pide por nombre
+  v.marketLong = state.noGospel ? 'Secular' : 'Christian POD';
+  return v;
+}
+
+// --- Render del panel ---
+function atRenderSelects() {
+  const defs = [
+    ['atStyle', ATELIERUTA.styles],
+    ['atIndustry', ATELIERUTA.industries],
+    ['atRegion', ATELIERUTA.regions],
+    ['atEra', ATELIERUTA.eras]
+  ];
+  defs.forEach(([id, opts]) => {
+    const sel = $(id);
+    if (!sel) return;
+    sel.innerHTML = opts.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+    if (opts.includes(atState.values[id.replace('at', '').toLowerCase()])) {
+      sel.value = atState.values[id.replace('at', '').toLowerCase()];
+    }
+  });
+}
+
+function atRenderCoherence() {
+  const v = atCurrentValues();
+  const coh = atComputeCoherence(v);
+  const pal = atBuildPalette(v.style, v.era);
+  const searches = atBuildSearches(v);
+
+  const badge = coh.level === 'good' ? 'var(--accent)'
+    : coh.level === 'warn' ? 'var(--warning)' : 'var(--danger)';
+  const notesHtml = coh.notes.map(n =>
+    `<div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 4px;">
+      • ${escapeHtml(n.text)}
+      ${n.delta ? `<span style="font-family: monospace;">(${n.delta > 0 ? '+' : ''}${n.delta})</span>` : ''}
+    </div>`).join('');
+
+  $('atCoherence').innerHTML = `
+    <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;">
+      <strong style="font-size: 0.9rem;">Coherencia de estilo</strong>
+      <span style="font-family: monospace; font-weight: 700; color: ${badge};">${coh.score}/100 · ${escapeHtml(coh.label)}</span>
+      <span style="font-size: 0.75rem; color: var(--text-dim);">${coh.hits} regla(s) aplicaron</span>
+    </div>
+    ${notesHtml}
+    <div style="margin-top: 10px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+      <span style="font-size: 0.75rem; color: var(--text-dim);">Paleta (${AT_HARMONY_NAMES[pal.harmony]}):</span>
+      ${pal.colors.map(h => `<span title="${escapeHtml(h)}" style="display:inline-block; width:20px; height:20px; border-radius:4px; background:${escapeHtml(h)}; border:1px solid var(--border);"></span>`).join('')}
+      <span style="font-family: monospace; font-size: 0.7rem; color: var(--text-dim);">${pal.colors.join(' ')}</span>
+    </div>
+    <div style="margin-top: 6px; font-size: 0.75rem; color: var(--text-dim);">
+      Contraste ≥ 3:1 →
+      ${pal.garments.map(g => `${escapeHtml(g.name)} ${g.pass}/${g.items.length}`).join(' · ')}
+      (mejor: ${escapeHtml(pal.garments[pal.bestGarment].name)})
+    </div>`;
+
+  $('atSearches').innerHTML = searches.map(s => {
+    const L = (ATELIERUTA.searchLayers || []).find(x => x.id === s.layer) || {};
+    const plats = (L.platforms || ['pinterest']).filter(p => AT_PLATFORMS[p]);
+    return `
+      <div style="padding: 8px 10px; background: var(--bg-3); border: 1px solid var(--border); border-radius: 6px;">
+        <div style="font-size: 0.72rem; color: var(--accent-2); font-weight: 600;">${escapeHtml(s.label)}</div>
+        <div style="font-family: monospace; font-size: 0.78rem; color: var(--text); margin-top: 3px;">${escapeHtml(s.q)}</div>
+        <div style="display:flex; gap:5px; margin-top:5px; flex-wrap:wrap;">
+          ${plats.map(p => `<a href="${escapeHtml(AT_PLATFORMS[p].url(s.q))}" target="_blank" rel="noopener"
+             style="font-size:0.68rem; padding:2px 7px; border-radius:4px; border:1px solid var(--border);
+                    color:var(--text-dim); text-decoration:none;">${escapeHtml(AT_PLATFORMS[p].name)}</a>`).join('')}
+        </div>
+      </div>`;
+  }).join('');
+
+  return { coh, pal, searches, v };
+}
+
+// --- Toggle ---
+function atApplyToggle() {
+  const on = atState.enabled;
+  $('toggleAtelieruta').checked = on;
+  $('atelierutaBody').classList.toggle('hidden', !on);
+}
+
+function atOnToggleChange() {
+  atState.enabled = $('toggleAtelieruta').checked;
+  atSaveState();
+  atApplyToggle();
+  if (atState.enabled) atRenderCoherence();
+}
+
+function atTypographyLine(style) {
+  const t = (ATELIERUTA.typo && ATELIERUTA.typo[style]) || null;
+  if (!t) return 'sin fijar';
+  const disp = t.display || '—';
+  const body = t.body ? ` / cuerpo: ${t.body}` : '';
+  return `${disp}${body}`;
+}
+
+// --- Bloque de texto para el prompt ---
+function atBuildPromptSection() {
+  if (!atState.enabled) return '';
+  const { coh, pal, searches } = atRenderCoherence();
+  const v = atCurrentValues();
+
+  const notes = coh.notes.map(n =>
+    `- ${n.text}${n.delta ? ` (${n.delta > 0 ? '+' : ''}${n.delta})` : ''}`).join('\n');
+
+  const contrastLine = pal.garments.map(g => `${g.name}: ${g.pass}/${g.items.length} colores ≥ 3:1`).join(' · ');
+
+  const searchByLayer = {};
+  searches.forEach(s => {
+    if (!searchByLayer[s.label]) searchByLayer[s.label] = [];
+    searchByLayer[s.label].push(s.q);
+  });
+  const searchBlock = Object.keys(searchByLayer).map(label => {
+    const qs = searchByLayer[label].map((q, i) => `${i + 1}. ${q}`).join('\n');
+    return `[${label}]\n${qs}`;
+  }).join('\n\n');
+
+  return `================================================================
+DIRECCIÓN VISUAL Y COMPETENCIA (módulo AtelieRUTA)
+================================================================
+
+Dirección: ${v.industry} × ${v.style} · ${v.region} ${v.era}
+Coherencia de estilo: ${coh.score}/100 — ${coh.label}
+Criterio de la dirección:
+${notes}
+
+Paleta sugerida (${AT_HARMONY_NAMES[pal.harmony]}): ${pal.colors.join(', ')}
+Contraste verificado (WCAG ≥ 3:1): ${contrastLine}
+Prenda recomendada por contraste: ${pal.garments[pal.bestGarment].name}
+Tipografía sugerida: ${atTypographyLine(v.style)}
+
+BÚSQUEDAS DE REFERENCIA Y COMPETENCIA (usar como contexto de exploración, NO copiar literalmente):
+${searchBlock}
+
+IMPORTANTE: estas búsquedas son puntos de partida para entender qué existe en el mercado.
+No repitas los patrones que ya están saturados; úsalas para detectar el espacio libre
+y para extraer patrones visuales (composición, jerarquía, tratamiento de tipografía)
+que puedas reinterpretar desde el concepto de esta serie.
+`;
+}
+
 // ===== CONSTRUIR PROMPT =====
 function construirPrompt(d) {
   const set = d.noGospel ? MARKETS.secular : MARKETS.gospel;
@@ -919,6 +2176,9 @@ Adapta tono, estética y referencias culturales a ese mercado.`;
   // Usar el selector de formato de salida
   const formatoSalida = buildOutputSection(d);
 
+  // Módulo opcional: dirección visual y competencia (AtelieRUTA)
+  const seccionAtelieruta = atBuildPromptSection();
+
   return `================================================================
 PROMPT — SERIE #${d.numSerie} · ${d.noGospel ? 'MODO SECULAR' : 'MODO GOSPEL'}
 ================================================================
@@ -945,6 +2205,7 @@ Estilo visual preferido: ${d.estilo}
 Restricciones: ${d.restricciones || 'Ninguna'}
 Número de serie: #${d.numSerie}
 ${memoriaBlock}
+${seccionAtelieruta}
 ================================================================
 FORMATO DE SALIDA OBLIGATORIO
 ================================================================
@@ -977,6 +2238,15 @@ $('btnGenerar').addEventListener('click', () => {
   const designRules = Array.from(document.querySelectorAll('.design-rule:checked')).map(cb => cb.dataset.rule);
 
   const outputFormat = document.querySelector('input[name="outputFormat"]:checked').value;
+
+  // Guardar dirección visual seleccionada (para persistencia)
+  if (atState.enabled) {
+    atState.values.style = $('atStyle').value;
+    atState.values.industry = $('atIndustry').value;
+    atState.values.region = $('atRegion').value;
+    atState.values.era = $('atEra').value;
+    atSaveState();
+  }
 
   const prompt = construirPrompt({
     market, tema, estilo, restricciones, numSerie, memoria, outputFormat,
@@ -1097,6 +2367,18 @@ function showToast(msg, isWarn = false) {
 }
 
 // ===== INIT =====
+atLoadState();
+atRenderSelects();
+atApplyToggle();
+$('toggleAtelieruta').addEventListener('change', atOnToggleChange);
+['atStyle', 'atIndustry', 'atRegion', 'atEra'].forEach(id => {
+  const el = $(id);
+  if (el) el.addEventListener('change', () => {
+    atState.values[id.replace('at', '').toLowerCase()] = el.value;
+    atSaveState();
+    if (atState.enabled) atRenderCoherence();
+  });
+});
 renderMarkets();
 renderOutputFormat();
 renderHistorial();
