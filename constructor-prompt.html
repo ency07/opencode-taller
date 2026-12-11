@@ -298,7 +298,7 @@
 
     <!-- REGLAS GOSPEL (solo en modo gospel) -->
     <div class="panel" id="gospelPanel">
-      <h2 style="color: var(--gospel);">2. Reglas Gospel / Teológicas</h2>
+      <h2 style="color: var(--gospel);">3. Reglas Gospel / Teológicas</h2>
       <h3>Obligatorias por defecto en mercados cristianos</h3>
       <div class="check-group">
         <label class="check-item">
@@ -348,7 +348,7 @@
 
     <!-- REGLAS SECULARES (solo en modo secular) -->
     <div class="panel hidden" id="secularPanel">
-      <h2 style="color: var(--secular);">2. Reglas de Contenido Secular</h2>
+      <h2 style="color: var(--secular);">3. Reglas de Contenido Secular</h2>
       <h3>Aplicables cuando el mercado no es cristiano</h3>
       <div class="check-group">
         <label class="check-item">
@@ -384,7 +384,7 @@
 
     <!-- REGLAS DE DISEÑO (siempre activas) -->
     <div class="panel">
-      <h2>3. Reglas de Diseño</h2>
+      <h2>4. Reglas de Diseño</h2>
       <h3>Siempre activas, aplican a cualquier mercado</h3>
       <div class="check-group">
         <label class="check-item">
@@ -420,7 +420,7 @@
 
     <!-- ENTRADA -->
     <div class="panel">
-      <h2>4. Datos de la Serie</h2>
+      <h2>5. Datos de la Serie</h2>
       <label style="font-size: 0.85rem; color: var(--text-dim);" id="temaLabel">Tema / concepto teológico o central:</label>
       <input type="text" id="concept" placeholder="Ej: La gracia escandalosa, la paz en el caos...">
 
@@ -445,7 +445,7 @@
 
   <!-- MEMORIA -->
   <div class="panel">
-    <h2>5. Memoria / Registro Anterior</h2>
+    <h2>6. Memoria / Registro Anterior</h2>
     <h3>Pega aquí el REGISTRO DE MEMORIA de series anteriores para evitar repetición</h3>
     <textarea id="memoria" placeholder="Pega aquí el bloque 'REGISTRO DE MEMORIA' de series previas..."></textarea>
   </div>
@@ -462,13 +462,13 @@
 
   <!-- OUTPUT -->
   <div class="panel">
-    <h2>6. Prompt Generado</h2>
+    <h2>7. Prompt Generado</h2>
     <div class="output-box" id="output">El prompt generado aparecerá aquí...</div>
   </div>
 
   <!-- HISTORIAL -->
   <div class="panel">
-    <h2>7. Historial de Prompts Generados</h2>
+    <h2>8. Historial de Prompts Generados</h2>
     <div id="historial"><p style="color: var(--text-dim); font-size: 0.9rem;">Aún no has generado ningún prompt.</p></div>
   </div>
 
@@ -666,6 +666,201 @@ toggleNoGospel.addEventListener('change', e => {
   renderMarkets();
 });
 
+
+// ===== FORMATOS DE SALIDA =====
+
+/**
+ * Formato "ideas": Lista de ideas / conceptos variados
+ * Propón múltiples conceptos independientes, cada uno estructurado con:
+ * - concepto central
+ * - frase clave / mensaje visible
+ * - tensión emocional / tema
+ * - motivo visual sugerido
+ * - audiencia objetivo
+ * - notas de estilo
+ */
+function buildFormatIdeas(d, marketLabel, families) {
+  const count = 5; // Número de ideas a proponer
+  return `================================================================
+FORMATO DE SALIDA: LISTA DE IDEAS VARIADAS (${count} propuestas independientes)
+================================================================
+
+PROPIEDADES CADA IDEA:
+- CONCEPTO: Idea central con su tensión o temática
+- MENSAJE VISIBLE: Frase corta que aparecería en el diseño
+- FRASE DE APOYO: Detalle adicional o contexto breve
+- DOMINIO/FAMILIA: ${families ? families.join(', ') : '[usar familias del mercado]'}
+- MOTIVO VISUAL: Sugerencia de motivo principal (sin objetos literales)
+- AUDIENCIA: Perfil específico
+- ESTILO: Dirección visual (adaptar al estilo general)
+- PRODUCTO: Camiseta (variants: A, B, C)
+
+--- IDEAS GENERADAS ---
+
+Para cada idea escribe:
+1. CONCEPTO: [tema central con tensión o paradoja]
+2. MENSAJE VISIBLE: [frase clave en el idioma del mercado]
+3. FRASE DE APOYO: [dato adicional o contexto]
+4. DOMINIO/FAMILIA: [familia relevante del mercado]
+5. MOTIVO VISUAL: [motivo principal - metáfora visual, no objetos literales]
+6. AUDIENCIA: [perfil específico]
+7. ESTILO: [dirección visual]
+8. NOTAS: [cualquier ajuste técnico]
+
+[REPETIR para las ${count} ideas]`;
+}
+
+/**
+ * Formato "series": Series / variantes estructuradas
+ * Crea 5 artes coordinados con hilo conductor, usando el formato de serie completa.
+ */
+function buildFormatSeries(d, marketLabel, families) {
+  return `--- SERIE #${d.numSerie} ---
+
+NOMBRE DE LA SERIE: [nombre corto y memorable]
+MERCADO: [${d.market}]
+CONCEPTO CENTRAL: [1-2 líneas]
+TENSIÓN / CONFLICTO CENTRAL: [qué paradoja, emoción o idea mueve la serie]
+AUDIENCIA: [demografía específica]
+ESTILO VISUAL GENERAL: [${d.estilo}]
+
+--- ARTE 1 de 5 ---
+Título: [nombre interno]
+Frase principal: [texto en camiseta — EN EL IDIOMA DEL MERCADO]
+Frase de apoyo: [subtexto opcional]
+Concepto abstracto: [qué idea representa]
+Metáfora visual: [qué se dibuja y POR QUÉ no es literal]
+Tensión que comunica: [qué paradoja, emoción o conflicto]
+Contextos de uso: [dónde sirve]
+Audiencia específica: [a quién le habla]
+Producto: [Camiseta + variantes]
+
+--- ARTE 2 de 5 ---
+[Título, frase principal, etc...]
+
+--- ARTE 3 de 5 ---
+[Título, frase principal, etc...]
+
+--- ARTE 4 de 5 ---
+[Título, frase principal, etc...]
+
+--- ARTE 5 de 5 ---
+[Título, frase principal, etc...]
+
+--- COHERENCIA DE SERIE ---
+[2-3 párrafos explicando el hilo conductor]
+
+--- DATOS DEL TALLER ---
+Concepto central: [usar ${d.tema}]
+Mensaje visible: [frase principal por arte]
+Frase de apoyo: [subtexto]
+Dominio/Familia: [${families ? families.join(' / ') : 'usar familias del mercado'}]
+Motivo visual: [motivo por arte - metáforas visuales]
+Audiencia: [perfil específico]
+Producto: Camiseta SOFT (variants: A, B, C)
+Preparación: Impresión (DTF/Sublimación según preferencia)
+Cara: Frente (por defecto)
+Marketplace: Etsy/Amazon según preferencia
+
+--- REGISTRO DE MEMORIA (COPIAR Y GUARDAR) ---
+Mercado: [${d.market}]
+Modo: ${d.noGospel ? 'SECULAR' : 'GOSPEL'}
+Series completadas:
+1. [Nombre] - [Concepto] - [Frases clave]
+Temas YA USADOS: [lista]
+Próximo paso sugerido: [sugerencia]`;
+}
+
+/**
+ * Formato "exploration": Exploración por familias / bancos
+ * Propón ideas alineadas a las familias y bancos del mercado seleccionado.
+ */
+function buildFormatExploration(d, marketLabel, families) {
+  return `================================================================
+FORMATO DE SALIDA: EXPLORACIÓN POR FAMILIAS / BANCOS (${d.market})
+================================================================
+
+FAMILIAS/BANCOS DEL MERCADO:
+${families ? families.map(f => `- ${f}`).join('\n') : '[usar familias dinámicas del mercado]'}
+
+--- PROPIEDADES REQUERIDAS PARA CADA PROPUESTA ---
+
+1. CONCEPTO CENTRAL: [idea con tensión o temática]
+2. MENSAJE VISIBLE: [frase corta que aparecería en el diseño]
+3. FRASE DE APOYO: [dato adicional o contexto]
+4. DOMINIO/FAMILIA: [una de las familias del mercado]
+5. MOTIVO VISUAL: [motivo principal - metáfora visual, no objetos literales]
+6. AUDIENCIA: [perfil específico coherente con el mercado]
+7. RELACIÓN CON BANCO: [cómo se alinea con la familia elegida]
+8. ESTILO VISUAL: [dirección visual]
+9. NOTAS DE ESTILO: [preferencias específicas]
+
+--- CONTEXTO DEL TALLER (usar estos campos en la IA) ---
+
+Concepto central: ${d.tema}
+Mensaje visible: [frase que el usuario quiere transmitir]
+Frase de apoyo: [dato extra, referencia cultural]
+Dominio/Familia: [${families ? families.join(' / ') : 'seleccionar según familia del mercado'}]
+Motivo visual: [motivo principal - evitar objetos literales, usar metáforas]
+Audiencia: [demografía específica]
+Producto: Camiseta (variants: A, B, C)
+Preparación de impresión: DTF/Sublimación/Bordado (según preferencia)
+Cara del estampado: Frente (por defecto)
+Marketplace: Etsy/Amazon/TeePublic (según preferencia)
+
+--- INSTRUCCIONES FINALES ---
+- NO usar objetos literales: cruz, paloma, corazón, etc.
+- Usar metáforas visuales que transmitan el concepto
+- Cada propuesta debe ser viable para producción POD
+- Todo el texto en el idioma del mercado objetivo (${marketLabel})
+
+[REPETIR para 5-7 propuestas, una por familia/banco]`;
+}
+
+/**
+ * Obtiene las familias del mercado según el idioma y modo
+ */
+function getFamiliesForMarket(noGospel, marketKey) {
+  const market = noGospel ? 'secular' : 'gospel';
+  if (marketKey === 'OTRO') return null;
+  
+  const marketObj = (noGospel ? MARKETS.secular : MARKETS.gospel)[marketKey.split('_')[0]];
+  if (!marketObj) return null;
+  
+  // Detectar idioma del mercado
+  const id = marketKey.toUpperCase();
+  if (id.includes('ES') || id.includes('SPAIN') || id.includes('COLOMBIA') || id.includes('LATAM') || id.includes('DIA')) {
+    return (noGospel ? FAMILIAS_BANCOS.secular : FAMILIAS_BANCOS.gospel).ES;
+  } else if (id.includes('EN') || id.includes('USA') || id.includes('UK') || id.includes('ANGLO') || id.includes('GLOBAL_EN')) {
+    return (noGospel ? FAMILIAS_BANCOS.secular : FAMILIAS_BANCOS.gospel).EN;
+  } else if (id.includes('PT') || id.includes('BRAZIL') || id.includes('BR')) {
+    return (noGospel ? FAMILIAS_BANCOS.secular : FAMILIAS_BANCOS.gospel).PT;
+  }
+  return (noGospel ? FAMILIAS_BANCOS.secular : FAMILIAS_BANCOS.gospel).ES;
+}
+
+/**
+ * Genera el bloque de formato de salida según el tipo seleccionado
+ */
+function buildOutputSection(d) {
+  const marketKey = d.market === 'OTRO' ? d.otroIdioma : d.market;
+  const families = getFamiliesForMarket(d.noGospel, marketKey);
+  const marketLabel = d.market === 'OTRO' 
+    ? `OTRO — ${$('otroIdioma').value || 'no especificado'}`
+    : ((d.noGospel ? MARKETS.secular : MARKETS.gospel)[d.market] || {}).label;
+  
+  if (d.outputFormat === 'ideas') {
+    return buildFormatIdeas(d, marketLabel, families);
+  } else if (d.outputFormat === 'series') {
+    return buildFormatSeries(d, marketLabel, families);
+  } else if (d.outputFormat === 'exploration') {
+    return buildFormatExploration(d, marketLabel, families);
+  }
+  // Fallback: formato series (como antes)
+  return d.noGospel 
+    ? `--- SERIE #${d.numSerie} --- [formato secular]`
+    : `--- SERIE #${d.numSerie} --- [formato gospel]`;
+}
 // ===== CONSTRUIR PROMPT =====
 function construirPrompt(d) {
   const set = d.noGospel ? MARKETS.secular : MARKETS.gospel;
@@ -721,72 +916,8 @@ Adapta tono, estética y referencias culturales a ese mercado.`;
 
   const memoriaBlock = d.memoria ? `\n--- REGISTRO DE MEMORIA PREVIO ---\n${d.memoria}\n----------------------------------\n` : '';
 
-  // FORMATO DE SALIDA con el nuevo campo de identidad
-  const formatoSalida = d.noGospel ? `--- SERIE #${d.numSerie} ---
-
-NOMBRE DE LA SERIE: [nombre corto y memorable]
-MERCADO: [${d.market}]
-CONCEPTO CENTRAL: [1-2 líneas]
-TENSIÓN / CONFLICTO CENTRAL: [qué paradoja, emoción o idea mueve la serie]
-AUDIENCIA: [demografía específica]
-ESTILO VISUAL GENERAL: [${d.estilo}]
-
---- ARTE 1 de 5 ---
-Título: [nombre interno]
-Frase principal: [texto en camiseta — EN EL IDIOMA DEL MERCADO]
-Frase de apoyo: [subtexto opcional]
-Concepto abstracto: [qué idea representa]
-Metáfora visual: [qué se dibuja y POR QUÉ no es literal]
-Tensión que comunica: [qué paradoja, emoción o conflicto]
-Contextos de uso: [dónde sirve]
-Audiencia específica: [a quién le habla]
-Producto: [Camiseta + variantes]
-
-[REPETIR PARA ARTE 2, 3, 4, 5]
-
---- COHERENCIA DE SERIE ---
-[2-3 párrafos explicando el hilo conductor]
-
---- REGISTRO DE MEMORIA (COPIAR Y GUARDAR) ---
-Mercado: [${d.market}]
-Modo: SECULAR
-Series completadas:
-1. [Nombre] - [Concepto] - [Frases clave]
-Temas YA USADOS: [lista]
-Próximo paso sugerido: [sugerencia]` : `--- SERIE #${d.numSerie} ---
-
-NOMBRE DE LA SERIE: [nombre corto y memorable]
-MERCADO: [${d.market}]
-CONCEPTO CENTRAL: [1-2 líneas]
-TENSIÓN TEOLÓGICA: [paradoja o verdad profunda]
-VERSO ANCLA: [referencia bíblica]
-AUDIENCIA: [demografía específica]
-ESTILO VISUAL GENERAL: [${d.estilo}]
-
---- ARTE 1 de 5 ---
-Título: [nombre interno]
-Frase principal: [texto en camiseta — EN EL IDIOMA DEL MERCADO]
-Frase de apoyo: [subtexto opcional]
-Concepto abstracto: [qué idea representa]
-Metáfora visual: [qué se dibuja y POR QUÉ no es literal]
-🚨 Señal de Identidad Cristiana (3 seg): [Explicar cuál de las 3 vías se usó: Léxico pesado, Subversión de tropo, o Anclaje visual sutil. Probar que NO es un cliché literal].
-Tensión que comunica: [paradoja o verdad]
-Contextos de uso: [dónde sirve]
-Audiencia específica: [a quién le habla]
-Producto: [Camiseta + variantes]
-
-[REPETIR PARA ARTE 2, 3, 4, 5]
-
---- COHERENCIA DE SERIE ---
-[2-3 párrafos explicando el hilo conductor]
-
---- REGISTRO DE MEMORIA (COPIAR Y GUARDAR) ---
-Mercado: [${d.market}]
-Modo: GOSPEL
-Series completadas:
-1. [Nombre] - [Concepto] - [Frases clave]
-Temas YA USADOS: [lista]
-Próximo paso sugerido: [sugerencia]`;
+  // Usar el selector de formato de salida
+  const formatoSalida = buildOutputSection(d);
 
   return `================================================================
 PROMPT — SERIE #${d.numSerie} · ${d.noGospel ? 'MODO SECULAR' : 'MODO GOSPEL'}
