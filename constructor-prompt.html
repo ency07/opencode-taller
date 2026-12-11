@@ -421,8 +421,41 @@
     <!-- ENTRADA -->
     <div class="panel">
       <h2>5. Datos de la Serie</h2>
+      
+      <!-- Contexto adicional -->
+      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px;">
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Idioma:</label>
+          <select id="language">
+            <option value="auto">Auto (según mercado)</option>
+            <option value="es">Español</option>
+            <option value="en">English</option>
+            <option value="pt">Português</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="it">Italiano</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Marca:</label>
+          <input type="text" id="brand" placeholder="Ej: Bereshith Co, mi marca...">
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Set / Colección:</label>
+          <input type="text" id="set" placeholder="Ej: Otoño 2026, Serie Alpha...">
+        </div>
+      </div>
+
       <label style="font-size: 0.85rem; color: var(--text-dim);" id="temaLabel">Tema / concepto teológico o central:</label>
       <input type="text" id="concept" placeholder="Ej: La gracia escandalosa, la paz en el caos...">
+
+      <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Mensaje visible (frase en la camiseta):</label>
+      <input type="text" id="message" placeholder="Ej: Grace Changes Everything">
+
+      <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Frase de apoyo / dato extra:</label>
+      <input type="text" id="support" placeholder="Ej: Referencia cultural, versículo, dato curioso...">
 
       <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Estilo visual preferido (vocabulario del Taller POD):</label>
       <input type="text" id="estiloSearch" placeholder="Filtrar estilos (escribe para buscar)..." autocomplete="off" style="margin-bottom:6px;">
@@ -435,6 +468,82 @@
         <span id="dadoNota" style="font-size:0.75rem; color:var(--text-dim);"></span>
       </div>
 
+      <!-- Audiencia y motivos visuales -->
+      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Audiencia principal:</label>
+          <select id="audienceSet">
+            <option value="">— selecciona —</option>
+            <option value="Men 18-30">Men 18-30</option>
+            <option value="Men 30-50">Men 30-50</option>
+            <option value="Women">Women</option>
+            <option value="Youth">Youth</option>
+            <option value="Families">Families</option>
+            <option value="Streetwear">Streetwear</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Audiencias adicionales (múltiple):</label>
+          <select id="audienceMulti" multiple size="3" style="height:auto;">
+            <option value="Men 18-30">Men 18-30</option>
+            <option value="Men 30-50">Men 30-50</option>
+            <option value="Women">Women</option>
+            <option value="Youth">Youth</option>
+            <option value="Families">Families</option>
+            <option value="Streetwear">Streetwear</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Modo de flujo de trabajo:</label>
+          <select id="workflowMode">
+            <option value="exploracion">Exploración</option>
+            <option value="serie">Serie estructurada</option>
+            <option value="variante">Variante de existente</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Modo de decisión:</label>
+          <select id="decisionMode">
+            <option value="auto">Automático</option>
+            <option value="manual">Manual</option>
+            <option value="hibrido">Híbrido</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Motivos visuales (A, B, C + Custom) -->
+      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual A:</label>
+          <input type="text" id="motivoVisualA" placeholder="Ej: Cruz abstracta, geometría sagrada...">
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual B:</label>
+          <input type="text" id="motivoVisualB" placeholder="Ej: Luz partida, rayos, halo...">
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual C:</label>
+          <input type="text" id="motivoVisualC" placeholder="Ej: Texto tipográfico, palabra clave...">
+        </div>
+      </div>
+      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px;">
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual Custom A:</label>
+          <input type="text" id="motivoVisualCustomA" placeholder="Ej: Tu motivo personalizado 1...">
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual Custom B:</label>
+          <input type="text" id="motivoVisualCustomB" placeholder="Ej: Tu motivo personalizado 2...">
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual Custom C:</label>
+          <input type="text" id="motivoVisualCustomC" placeholder="Ej: Tu motivo personalizado 3...">
+        </div>
+      </div>
+
       <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Restricciones (opcional):</label>
       <input type="text" id="restricciones" placeholder="Ej: No usar cruces, palomas, colores neón...">
 
@@ -442,8 +551,116 @@
       <input type="number" id="numSerie" value="1" min="1">
     </div>
 
+    </div>
+
   </div>
 
+    <!-- PRODUCTO E IMPRESIÓN -->
+    <div class="panel">
+      <h2>6. Producto e Impresión</h2>
+      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Producto:</label>
+          <select id="product">
+            <option value="Camiseta">Camiseta</option>
+            <option value="Sticker">Sticker</option>
+            <option value="Poster">Poster</option>
+            <option value="Mug">Mug</option>
+            <option value="Tote Bag">Tote Bag</option>
+            <option value="Gorra">Gorra</option>
+            <option value="Sudadera">Sudadera</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Marketplace:</label>
+          <select id="marketplace">
+            <option value="Etsy">Etsy</option>
+            <option value="Amazon">Amazon</option>
+            <option value="Redbubble">Redbubble</option>
+            <option value="TeePublic">TeePublic</option>
+            <option value="Shopify">Shopify</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Método de impresión:</label>
+          <select id="printMethod">
+            <option value="DTF">DTF</option>
+            <option value="Sublimación">Sublimación</option>
+            <option value="Serigrafía">Serigrafía</option>
+            <option value="Bordado">Bordado</option>
+            <option value="DTG">DTG</option>
+            <option value="Vinilo">Vinilo</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Cara del estampado:</label>
+          <select id="stampSide">
+            <option value="Frente">Frente</option>
+            <option value="Espalda">Espalda</option>
+            <option value="Manga">Manga</option>
+            <option value="Frente + Espalda">Frente + Espalda</option>
+            <option value="Total (All-over)">Total (All-over)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Aplicación en gorra:</label>
+          <select id="capApplication">
+            <option value="Frontal">Frontal</option>
+            <option value="Lateral">Lateral</option>
+            <option value="Trasera">Trasera</option>
+            <option value="Visera">Visera</option>
+            <option value="360°">360°</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- AVANZADO Y BANCOS -->
+    <div class="panel">
+      <h2>7. Avanzado y Bancos</h2>
+      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Subnicho:</label>
+          <input type="text" id="subniche" placeholder="Ej: streetwear cristiano, fitness gospel...">
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Dominio:</label>
+          <select id="dominio">
+            <option value="">— selecciona —</option>
+            <option value="OFICIO">Oficio</option>
+            <option value="METAS">Metas</option>
+            <option value="COMUNIDAD">Comunidad</option>
+            <option value="VIAJE">Viaje</option>
+            <option value="CELEBRACION">Celebración</option>
+            <option value="CALLE">Calle</option>
+            <option value="RESISTENCIA">Resistencia</option>
+            <option value="SONIDO">Sonido</option>
+            <option value="CONCRETO">Concreto</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Territorio creativo:</label>
+          <input type="text" id="creativeTerritory" placeholder="Ej: Neo-gótico, brutalismo sagrado...">
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Identidad visual:</label>
+          <input type="text" id="visualIdentity" placeholder="Ej: Minimalista, bold, ornamental...")
+        </div>
+      </div>
+      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Preferencia estética:</label>
+          <input type="text" id="aestheticPreference" placeholder="Ej: Oscuro, luminoso, monocromo...")
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; color: var(--text-dim);">Subnicho (extra):</label>
+          <input type="text" id="subnicheExtra" placeholder="Ej: nicho específico dentro del dominio...")
+        </div>
+      </div>
+    </div>
 
     <!-- DIRECCIÓN VISUAL Y COMPETENCIA (módulo AtelieRUTA, opcional) -->
     <div class="panel" id="panelAtelieruta" style="border-color: rgba(91,141,239,0.35);">
@@ -3022,7 +3239,7 @@ PROMPT — SERIE #${d.numSerie} · ${d.noGospel ? 'MODO SECULAR' : 'MODO GOSPEL'
 ================================================================
 
 ROL:
-${rol}
+Actúa como Director Creativo, ${d.noGospel ? 'Cultural Strategist' : 'Teólogo Visual'} y Especialista en Merchandise.
 Genera una serie de 5 artes para camisetas (y productos derivados).
 
 ================================================================
@@ -3030,20 +3247,77 @@ MERCADO OBJETIVO: ${marketLabel}
 ================================================================
 
 CONFIGURACIÓN DEL MERCADO:
-${marketConfig}
+${mercadoConfig.config}
 
 IMPORTANTE: Todo el output (conceptos, frases, giros idiomáticos, referencias culturales) debe adaptarse ESTRICTAMENTE al mercado indicado. Si es inglés, piensa en inglés. Si es español, piensa en español. No traduzcas literalmente.
-${reglasEspecificas}${reglasDiseno}
+
+${d.noGospel ? 'REGLAS DE CONTENIDO SECULAR (activas):' : 'REGLAS DE CONTENIDO GOSPEL (activas):'}
+${d.noGospel ? reglasSeculares : reglasGospel}
+
+REGLAS DE DISEÑO (activas):
+- Anti-literalidad: prohibido traducir palabras a objetos literales. Usar metáforas visuales.
+- Coherencia de serie: los 5 artes deben tener hilo conductor conceptual y visual.
+- Anti-repetición: revisar REGISTRO DE MEMORIA antes de generar. No repetir conceptos previos.
+- Validación semántica: justificar cada motivo visual (qué idea comunica y qué tensión representa).
 ================================================================
-DATOS DE LA SERIE
+DATOS DE LA SERIE (TALLER POD COMPLETO)
 ================================================================
 
-Tema / concepto central: ${d.tema}
-Estilo visual preferido: ${d.estilo}
-Restricciones: ${d.restricciones || 'Ninguna'}
+=== CONTEXTO ===
+Mercado: ${d.market}
+Idioma: ${d.language || 'auto'}
+Marca: ${d.brand || '—'}
+Región: ${d.regionRaw || d.region || '—'}
+Serie: ${d.numSerie}
+Set/Colección: ${d.set || '—'}
+
+=== PRODUCTO E IMPRESIÓN ===
+Producto: ${d.product || 'Camiseta'}
+Marketplace: ${d.marketplace || 'Etsy'}
+Método de impresión: ${d.printMethod || 'DTF'}
+Cara del estampado: ${d.stampSide || 'Frente'}
+Aplicación en gorra: ${d.capApplication || 'Frontal'}
+
+=== LA IDEA Y AUDIENCIA ===
+Concepto central: ${d.tema}
+Mensaje visible (frase en camiseta): ${d.message || '—'}
+Frase de apoyo / dato extra: ${d.support || '—'}
+Audiencia principal: ${d.audienceSet || '—'}
+Audiencias adicionales: ${d.audienceMulti || '—'}
+Modo de flujo de trabajo: ${d.workflowMode || 'exploracion'}
+Modo de decisión: ${d.decisionMode || 'auto'}
+
+=== MOTIVOS VISUALES ===
+Motivo visual A: ${d.motivoVisualA || '—'}
+Motivo visual B: ${d.motivoVisualB || '—'}
+Motivo visual C: ${d.motivoVisualC || '—'}
+Motivo visual Custom A: ${d.motivoVisualCustomA || '—'}
+Motivo visual Custom B: ${d.motivoVisualCustomB || '—'}
+Motivo visual Custom C: ${d.motivoVisualCustomC || '—'}
+
+=== AVANZADO Y BANCOS ===
+Subnicho: ${d.subniche || '—'}
+Dominio: ${d.dominio || '—'}
+Territorio creativo: ${d.creativeTerritory || '—'}
+Identidad visual: ${d.visualIdentity || '—'}
+Preferencia estética: ${d.aestheticPreference || '—'}
+Subnicho (extra): ${d.subnicheExtra || '—'}
+
+=== ESTILO ===
+Estilo visual (Taller POD): ${d.estilo}
+${d.estiloTaller && TALLER_ESTILOS[d.estiloTaller] ? `Dirección del estilo: ${TALLER_ESTILOS[d.estiloTaller]}` : ''}
+
+=== RESTRICCIONES ===
+${d.restricciones || 'Ninguna'}
 Número de serie: #${d.numSerie}
-${memoriaBlock}
-${seccionAtelieruta}
+
+${d.memoria ? `================================================================
+MEMORIA / REGISTRO ANTERIOR
+================================================================
+
+${d.memoria}` : ''}
+
+${d.seccionAtelieruta || ''}
 ================================================================
 FORMATO DE SALIDA OBLIGATORIO
 ================================================================
@@ -3059,17 +3333,42 @@ INSTRUCCIONES FINALES
 3. Al final, pregunta: "¿Quieres otra serie? ¿Mismo concepto con variación o concepto diferente?"
 4. Si pido variación de un arte, mantén concepto pero cambia estilo/paleta/audiencia.
 5. Todo el texto del output debe estar en el idioma del mercado objetivo.
-6. ${d.noGospel ? 'NO incluyas contenido teológico, bíblico ni religioso a menos que el concepto lo exija explícitamente.' : 'Mantén la solidez teológica y hermenéutica en todo el output. CUMPLE ESTRICTAMENTE LA REGLA DE IDENTIDAD CRISTIANA DE 3 SEGUNDOS.'}`;
-}
+6. ${d.noGospel ? 'NO incluyas contenido teológico, bíblico ni religioso a menos que el concepto lo exija explícitamente.' : 'Mantén la solidez teológica y hermenéutica en todo el output. CUMPLE ESTRICTAMENTE LA REGLA DE IDENTIDAD CRISTIANA DE 3 SEGUNDOS.'}`;}
 
 // ===== GENERAR =====
 $('btnGenerar').addEventListener('click', () => {
   const market = document.querySelector('input[name="market"]:checked').value;
   const tema = $('concept').value.trim() || '[TEMA NO ESPECIFICADO]';
+  const message = $('message').value.trim();
+  const support = $('support').value.trim();
   const estilo = $('estilo').value;
   const restricciones = $('restricciones').value.trim();
   const numSerie = $('numSerie').value || '1';
   const memoria = $('memoria').value.trim();
+  const language = $('language').value || 'auto';
+  const brand = $('brand').value.trim();
+  const set = $('set').value.trim();
+  const audienceSet = $('audienceSet').value;
+  const audienceMulti = Array.from($('audienceMulti').selectedOptions).map(o => o.value).join(', ');
+  const workflowMode = $('workflowMode').value;
+  const decisionMode = $('decisionMode').value;
+  const motivoVisualA = $('motivoVisualA').value.trim();
+  const motivoVisualB = $('motivoVisualB').value.trim();
+  const motivoVisualC = $('motivoVisualC').value.trim();
+  const motivoVisualCustomA = $('motivoVisualCustomA').value.trim();
+  const motivoVisualCustomB = $('motivoVisualCustomB').value.trim();
+  const motivoVisualCustomC = $('motivoVisualCustomC').value.trim();
+  const product = $('product').value;
+  const marketplace = $('marketplace').value;
+  const printMethod = $('printMethod').value;
+  const stampSide = $('stampSide').value;
+  const capApplication = $('capApplication').value;
+  const subniche = $('subniche').value.trim();
+  const dominio = $('dominio').value;
+  const creativeTerritory = $('creativeTerritory').value.trim();
+  const visualIdentity = $('visualIdentity').value.trim();
+  const aestheticPreference = $('aestheticPreference').value.trim();
+  const subnicheExtra = $('subnicheExtra').value.trim();
 
   const gospelRules = Array.from(document.querySelectorAll('.gospel-rule:checked')).map(cb => cb.dataset.rule);
   const secularRules = Array.from(document.querySelectorAll('.secular-rule:checked')).map(cb => cb.dataset.rule);
@@ -3088,8 +3387,12 @@ $('btnGenerar').addEventListener('click', () => {
   }
 
   const prompt = construirPrompt({
-    market, tema, estilo, restricciones, numSerie, memoria, outputFormat,
-    noGospel: state.noGospel, gospelRules, secularRules, designRules
+    market, tema, message, support, estilo, restricciones, numSerie, memoria, outputFormat,
+    noGospel: state.noGospel, gospelRules, secularRules, designRules,
+    language, brand, set, audienceSet, audienceMulti, workflowMode, decisionMode,
+    motivoVisualA, motivoVisualB, motivoVisualC, motivoVisualCustomA, motivoVisualCustomB, motivoVisualCustomC,
+    product, marketplace, printMethod, stampSide, capApplication,
+    subniche, dominio, creativeTerritory, visualIdentity, aestheticPreference, subnicheExtra
   });
 
   output.textContent = prompt;
