@@ -96,3 +96,35 @@ Smoke `_cp_taller_smoke.html`: **15/15 PASS**.
 - `TallerPOD-UI-rediseno.html` y `constructor-prompt*.html` no se tocaron en esta rama.
 - `PRUEBAS WORKFLOW/09_CHECKPOINTS/etapa5_zip/muestra_10.zip` sigue modificado en
   working tree por trabajo previo; no se tocó aquí.
+
+---
+
+## Batería 2 — Multiproducto y exportación ZIP offline (27/27 PASS)
+
+`_cp_taller_ext.html` (flujos que no dependen de IA/red):
+
+- **Selección del lote (offline):** catálogo de 12 productos; por defecto todos
+  seleccionados (`mpSelCount` = 12). "Ninguno" → 0 y botón `Generar` sin sufijo.
+  "Todos" → 12 y `Generar 12 productos`. Cambio de modo conserva la selección.
+  `Guardar` y `ZIP` correctamente deshabilitados sin lote; estado inicial
+  "Selecciona los productos y pulsa Generar."
+- **ZIP sin dependencias externas** (`window.MultiproductoZip.generarZip`, lote
+  sintético de 2 productos): `ok:true`, nombre `lote-multiproducto-test-20261211.zip`,
+  `tamano == bytes.length` (1385), cabecera `PK\u0003\u0004`, EOCD
+  `PK\u0005\u0006`, 4 entradas (`00_LOTE` + 2 productos + `99_RESUMEN`), ambas
+  marcas presentes, CRC por entrada consistente (4/4).
+- **Casos de error:** lote sin array `productos` → `ok:false` con mensaje;
+  producto repetido → el prefijo numérico garantiza archivos únicos (4 archivos,
+  sin duplicados); `descargarZip` no lanza.
+- **Validación de set (`#btnBuild`):** no lanza y actualiza `#status`.
+- **Historial del lote:** `#mpHistorial` renderiza.
+- Sin errores de consola.
+
+Nota de diseño verificado: la aserción inicial de "nombres duplicados → error"
+falló porque el formato añade prefijo numérico precisamente para que los archivos
+sean únicos; se corrigió al invariante real (archivos únicos). No era un bug de app.
+
+### Total acumulado
+- 148/148 (estructura, shell, acordeones, pie fijo, registro de paletas)
+- 15/15 (smoke de estilos y botones)
+- 27/27 (multiproducto + ZIP offline)
