@@ -3537,6 +3537,18 @@ $('btnCopiar').addEventListener('click', () => {
   navigator.clipboard.writeText(text).then(() => showToast('Copiado ✓'));
 });
 
+// ===== REVISAR CON IA (barra superior, integrada en utilidades) =====
+$('btnRevisarIA').addEventListener('click', () => {
+  const text = output.textContent;
+  if (!text || text === 'El prompt generado aparecerá aquí...') {
+    showToast('Genera un prompt antes de revisarlo con IA', true);
+    return;
+  }
+  navigator.clipboard.writeText(text)
+    .then(() => showToast('Prompt copiado ✓ listo para revisar con IA'))
+    .catch(() => showToast('No se pudo copiar al portapapeles', true));
+});
+
 // ===== LIMPIAR =====
 $('btnLimpiar').addEventListener('click', () => {
   if (!confirm('¿Limpiar el formulario? (el historial se mantiene)')) return;
