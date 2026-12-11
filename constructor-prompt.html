@@ -3,747 +3,861 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Constructor de Prompt — Series de Arte Gospel</title>
+<title>Constructor de Prompt — Taller POD</title>
 <link rel="icon" href="data:," />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Spline+Sans:wght@400;500;600&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
 <style>
+  /* ===== TOKENS DEL SISTEMA DE DISEÑO (Taller POD / Constructor de Prompt) =====
+     Paleta oscura técnica, tipografías Montserrat / Spline Sans / Fira Code,
+     radios 4/8/12/16/9999, escala de espaciado 4-8-12-16-24-32, jerarquía de superficies. */
   :root {
-    --bg: #0f1115;
-    --bg-2: #171a21;
-    --bg-3: #1f232c;
-    --border: #2a2f3a;
-    --text: #e6e8ec;
-    --text-dim: #9aa3b2;
-    --accent: #6ee7b7;
-    --accent-2: #60a5fa;
-    --danger: #f87171;
-    --warning: #fbbf24;
-    --gospel: #a78bfa;
-    --secular: #fb923c;
-    --radius: 10px;
+    --bg: #0E131F;              /* surface */
+    --bg-2: #161B28;            /* surface-container-low */
+    --bg-3: #1A1F2C;            /* surface-container */
+    --bg-4: #252A37;            /* surface-container-high */
+    --bg-5: #303542;            /* surface-container-highest */
+    --border: #2B303D;          /* outline-variant */
+    --text: #DEE2F3;            /* on-surface */
+    --text-dim: #A6ABBB;        /* on-surface-variant */
+    --accent: #F66018;          /* primary-container (amber) — acciones de generación */
+    --accent-2: #0566D9;        /* secondary-container (cobalto) — tabs activos, diagnóstico */
+    --accent-soft: #ADC6FF;     /* secondary */
+    --danger: #FFB4AB;          /* error */
+    --warning: #F59E0B;
+    --success: #10B981;
+    --gospel: #0566D9;
+    --secular: #F66018;
+    --radius-sm: 4px;
+    --radius: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+    --font-head: 'Montserrat', sans-serif;
+    --font-body: 'Spline Sans', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-body);
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding: 0;
+    font-size: 13px;
+  }
+  .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+    box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+  }
+  summary::-webkit-details-marker { display: none; }
+
+  .app { max-width: 1440px; margin: 0 auto; padding: 0 20px 40px; }
+
+  /* ===== BARRA SUPERIOR COMPARTIDA (fija, 6 enlaces + utilidades con Revisar con IA) ===== */
+  .pod-nav {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .pod-nav .pod-nav-title { color: var(--text-dim); margin-right: 4px; font-weight: 600; }
+  .pod-nav nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pod-nav a {
+    color: var(--text-dim); text-decoration: none; padding: 6px 12px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--bg-3); font-size: 13px; transition: border-color .12s, color .12s, background .12s;
+  }
+  .pod-nav a:hover { color: var(--text); border-color: var(--accent-2); }
+  .pod-nav a[aria-current="page"] { color: #fff; background: rgba(5,102,217,.16); border-color: var(--accent-2); }
+  .pod-nav .utilidades { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  /* ===== Botones ===== */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: var(--radius);
+    font-weight: 600; font-size: 13px; cursor: pointer; border: 1px solid transparent;
+    transition: opacity .12s, background .12s, border-color .12s, color .12s;
+    font-family: var(--font-body);
+  }
+  .btn:hover { opacity: .9; }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--accent); color: #1A0500; }
+  .btn-secondary { background: var(--bg-3); color: var(--text); border-color: var(--border); }
+  .btn-danger { background: var(--danger); color: #690005; }
+  .btn-ghost { background: var(--bg-3); color: var(--accent-soft); border-color: var(--border); }
+  .btn-ghost:hover { background: var(--bg-4); }
+  .btn-icon { padding: 8px; justify-content: center; }
+  .btn.small { padding: 6px 12px; font-size: 12px; }
+  .btn .count {
+    padding: 2px 8px; border-radius: var(--radius-sm); background: var(--bg-2);
+    color: var(--text-dim); font-size: 11px; font-weight: 600;
   }
 
-  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
-  h1 { margin: 0 0 6px; font-size: 1.6rem; }
-  h2 { margin: 0 0 12px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em; }
-  h3 { margin: 0 0 8px; font-size: 0.95rem; color: var(--text-dim); }
-  .subtitle { color: var(--text-dim); margin: 0 0 24px; font-size: 0.9rem; }
+  /* ===== Sub-barra del módulo: título + switch Modo Gospel / Comercial ===== */
+  .subheader {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .subheader-left { display: flex; align-items: center; gap: 12px; }
+  .subheader-icon {
+    width: 36px; height: 36px; border-radius: var(--radius-md);
+    background: var(--bg-3); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; color: var(--accent);
+    font-size: 20px;
+  }
+  .subheader-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .subheader-title h1 { margin: 0; font-family: var(--font-head); font-size: 20px; font-weight: 700; letter-spacing: -.2px; }
+  .subheader-desc { margin: 4px 0 0; color: var(--text-dim); font-size: 12px; }
   .mode-indicator {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    margin-left: 10px;
-    vertical-align: middle;
+    display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+    font-size: 11px; font-weight: 700; letter-spacing: .05em;
   }
-  .mode-gospel { background: var(--gospel); color: #0f1115; }
-  .mode-secular { background: var(--secular); color: #0f1115; }
-  .panel {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    margin-bottom: 16px;
-    transition: border-color 0.2s;
-  }
-  .panel.gospel-mode { border-color: rgba(167, 139, 250, 0.3); }
-  .panel.secular-mode { border-color: rgba(251, 146, 60, 0.3); }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-  }
-  input[type="text"], input[type="number"], textarea, select {
-    width: 100%;
-    background: var(--bg-3);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-family: inherit;
-    resize: vertical;
-  }
-  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
-  textarea { min-height: 90px; }
-  .radio-group, .check-group { display: flex; flex-direction: column; gap: 8px; }
-  .radio-item, .check-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    background: var(--bg-3);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    transition: border-color 0.15s, background 0.15s;
-    cursor: pointer;
-  }
-  .radio-item:hover, .check-item:hover { border-color: var(--accent); }
-  .radio-item input, .check-item input { margin-top: 3px; accent-color: var(--accent); }
-  .radio-item .label-text, .check-item .label-text { flex: 1; }
-  .radio-item .label-text strong, .check-item .label-text strong { display: block; color: var(--text); }
-  .radio-item .label-text small, .check-item .label-text small { color: var(--text-dim); font-size: 0.82rem; }
-  .radio-item.selected { border-color: var(--accent); background: rgba(110, 231, 183, 0.05); }
-  button {
-    background: var(--accent);
-    color: #0f1115;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 0.95rem;
-    transition: transform 0.1s, opacity 0.15s;
-  }
-  button:hover { opacity: 0.9; }
-  button:active { transform: scale(0.98); }
-  button.secondary { background: var(--bg-3); color: var(--text); border: 1px solid var(--border); }
-  button.danger { background: var(--danger); color: #fff; }
-  button.small { padding: 6px 12px; font-size: 0.85rem; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .mode-gospel { background: var(--gospel); color: #fff; }
+  .mode-secular { background: var(--secular); color: #1A0500; }
+
   .toggle-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 18px;
-    background: var(--bg-3);
-    border-radius: 8px;
-    margin-bottom: 16px;
-    border: 2px solid var(--gospel);
-    transition: border-color 0.2s, background 0.2s;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 18px; background: var(--bg-3); border-radius: var(--radius);
+    border: 2px solid var(--gospel); transition: border-color .2s, background .2s;
   }
-  .toggle-bar.secular { border-color: var(--secular); background: rgba(251, 146, 60, 0.05); }
-  .toggle-bar .label-text strong { color: var(--gospel); transition: color 0.2s; }
+  .toggle-bar.secular { border-color: var(--secular); background: rgba(246,96,24,.05); }
+  .toggle-bar .label-text strong { color: var(--gospel); font-size: 14px; }
   .toggle-bar.secular .label-text strong { color: var(--secular); }
+  .toggle-bar .label-text small { display: block; color: var(--text-dim); margin-top: 4px; font-size: 12px; }
+
   .switch { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
   .switch input { opacity: 0; width: 0; height: 0; }
   .slider {
     position: absolute; cursor: pointer; inset: 0;
-    background: var(--border); border-radius: 26px; transition: 0.2s;
+    background: var(--border); border-radius: 26px; transition: .2s;
   }
   .slider:before {
     content: ""; position: absolute; height: 20px; width: 20px;
-    left: 3px; top: 3px; background: white; border-radius: 50%; transition: 0.2s;
+    left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s;
   }
-  input:checked + .slider { background: var(--secular); }
-  input:checked + .slider:before { transform: translateX(22px); }
+  .switch input:checked + .slider { background: var(--secular); }
+  .switch input:checked + .slider:before { transform: translateX(22px); }
+
+  /* ===== LAYOUT: columna izquierda (4 pestañas) + columna derecha fija ===== */
+  .workspace {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px; align-items: start; padding-top: 24px;
+  }
+  @media (max-width: 1100px) { .workspace { grid-template-columns: 1fr; } }
+
+  .tabs {
+    display: flex; gap: 4px; flex-wrap: wrap; padding: 4px;
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: var(--radius-md); margin-bottom: 16px;
+  }
+  .tab {
+    padding: 8px 14px; border-radius: var(--radius); border: none; cursor: pointer;
+    background: transparent; color: var(--text-dim); font-weight: 600; font-size: 13px;
+    font-family: var(--font-body); transition: background .12s, color .12s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { background: var(--accent-2); color: #fff; }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .tabpanel { display: none; }
+  .tabpanel.active { display: block; }
+
+  /* ===== Paneles y campos ===== */
+  .panel {
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 18px; margin-bottom: 16px;
+    transition: border-color .2s;
+  }
+  .panel.gospel-mode { border-color: rgba(5,102,217,.35); }
+  .panel.secular-mode { border-color: rgba(246,96,24,.35); }
+  .panel h2 { margin: 0 0 4px; font-family: var(--font-head); font-size: 16px; font-weight: 700; letter-spacing: -.1px; }
+  .panel h3 { margin: 0 0 12px; font-size: 13px; color: var(--text-dim); }
+  .panel > h3:first-child { margin-top: 0; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .field-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin-bottom: 12px;
+  }
+  .field-row:last-child { margin-bottom: 0; }
+
+  input[type="text"], input[type="number"], textarea, select {
+    width: 100%; background: var(--bg-3); border: 1px solid var(--border);
+    color: var(--text); padding: 10px 12px; border-radius: var(--radius);
+    font-size: 14px; font-family: var(--font-body); resize: vertical;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent-2); }
+  textarea { min-height: 90px; }
+  label { font-size: 12px; color: var(--text-dim); display: block; margin-bottom: 6px; }
+  label.block-label { margin-top: 10px; }
+
+  .radio-group, .check-group { display: flex; flex-direction: column; gap: 8px; }
+  .radio-item, .check-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+    background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--radius);
+    transition: border-color .15s, background .15s; cursor: pointer;
+  }
+  .radio-item:hover, .check-item:hover { border-color: var(--accent-2); }
+  .radio-item input, .check-item input { margin-top: 3px; accent-color: var(--accent-2); }
+  .radio-item .label-text, .check-item .label-text { flex: 1; }
+  .radio-item .label-text strong, .check-item .label-text strong { display: block; color: var(--text); }
+  .radio-item .label-text small, .check-item .label-text small { color: var(--text-dim); font-size: 12px; }
+  .radio-item.selected { border-color: var(--accent-2); background: rgba(5,102,217,.05); }
+  .check-item:has(input:checked) { border-color: var(--accent-2); background: rgba(5,102,217,.05); }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+  /* ===== Output ===== */
   .output-box {
-    background: #0a0c10;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px;
-    font-family: "SF Mono", Consolas, monospace;
-    font-size: 0.85rem;
-    white-space: pre-wrap;
-    word-break: break-word;
-    max-height: 400px;
-    overflow-y: auto;
-    color: #d1d5db;
+    background: #090E1A; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55;
+    white-space: pre-wrap; word-break: break-word; max-height: 400px; overflow-y: auto;
+    color: #DEE2F3;
   }
   .history-item {
-    background: var(--bg-3);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px;
-    margin-bottom: 10px;
+    background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px; margin-bottom: 10px;
   }
   .history-item .meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    font-size: 0.82rem;
-    color: var(--text-dim);
-    flex-wrap: wrap;
-    gap: 6px;
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    font-size: 12px; color: var(--text-dim); flex-wrap: wrap; gap: 6px;
   }
   .history-item .preview {
-    font-family: "SF Mono", Consolas, monospace;
-    font-size: 0.8rem;
-    background: #0a0c10;
-    padding: 8px;
-    border-radius: 6px;
-    max-height: 120px;
-    overflow-y: auto;
-    white-space: pre-wrap;
-    word-break: break-word;
-    color: #9aa3b2;
+    font-family: var(--font-mono); font-size: 12px; background: #090E1A; padding: 8px;
+    border-radius: 6px; max-height: 120px; overflow-y: auto; white-space: pre-wrap;
+    word-break: break-word; color: var(--text-dim);
   }
   .badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    background: var(--accent);
-    color: #0f1115;
+    display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm);
+    font-size: 11px; font-weight: 600; background: var(--accent-2); color: #fff;
   }
   .badge.gospel { background: var(--gospel); }
   .badge.secular { background: var(--secular); }
-  .hidden { display: none !important; }
+
+  /* ===== Columna derecha fija ===== */
+  .right-col { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 16px; }
+  @media (max-width: 1100px) { .right-col { position: static; } }
+
+  /* ===== AtelieRUTA ===== */
+  #atelierutaBody p { color: var(--text-dim); font-size: 12px; margin: 0 0 12px; }
+  #atCoherence { margin-top: 14px; padding: 12px; background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--radius); }
+  #atSearches { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  #atSearches > div { padding: 8px 10px; background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--radius); }
+  details summary { cursor: pointer; font-size: 13px; color: var(--accent-2); font-weight: 600; }
+
+  /* ===== Toast ===== */
   .toast {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: var(--accent);
-    color: #0f1115;
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-weight: 600;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.2s, transform 0.2s;
-    pointer-events: none;
-    z-index: 100;
+    position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #1A0500;
+    padding: 12px 20px; border-radius: var(--radius); font-weight: 600;
+    opacity: 0; transform: translateY(10px); transition: opacity .2s, transform .2s;
+    pointer-events: none; z-index: 100;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
+
   @media (max-width: 600px) {
-    .container { padding: 12px; }
-    h1 { font-size: 1.3rem; }
+    .app { padding: 0 12px 32px; }
+    .subheader-title h1 { font-size: 18px; }
+    .toggle-bar { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
 <body>
 
-<style>
-  .pod-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;background:#0E1016;border-bottom:1px solid #2A2E38;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px}
-  .pod-nav .pod-nav-title{color:#8A90A0;margin-right:4px}
-  .pod-nav a{color:#B9C0CF;text-decoration:none;padding:6px 12px;border:1px solid #2A2E38;border-radius:6px;background:#161920}
-  .pod-nav a:hover{color:#fff;border-color:#5B8DEF}
-  .pod-nav a[aria-current="page"]{color:#fff;background:rgba(91,141,239,.16);border-color:#5B8DEF}
-</style>
-<nav class="pod-nav" aria-label="Herramientas POD">
-  <span class="pod-nav-title">Taller POD ·</span>
-  <a href="index.html">Taller</a>
-  <a href="editor-bancos.html">Editor de bancos</a>
-  <a href="motor-lenguajes-visuales.html">Motor de lenguajes</a>
-  <a href="sistema_matriz.html">Sistema matriz</a>
-  <a href="constructor-prompt.html" aria-current="page">Constructor de Prompt</a>
-  <a href="constructor-prompt-ia.html">Constructor de Prompt IA</a>
-</nav>
+<div class="app">
 
-<div class="container">
-
-  <h1>🎨 Constructor de Prompt <span id="modeBadge" class="mode-indicator mode-gospel">MODO GOSPEL</span></h1>
-  <p class="subtitle">Configura mercado, reglas y genera el prompt. El modo cambia TODO: mercados, rol, formato de salida.</p>
-
-  <!-- TOGGLE MODO -->
-  <div class="toggle-bar" id="toggleBar">
-    <div class="label-text">
-      <strong id="toggleTitle">✝️ Modo Gospel (mercado cristiano)</strong>
-      <small id="toggleDesc" style="display:block; color: var(--text-dim); margin-top: 4px;">
-        Activo: reglas teológicas, hermenéuticas y mercados cristianos.
-      </small>
+  <!-- 1. BARRA SUPERIOR COMPARTIDA: fija, 6 enlaces + Revisar con IA en utilidades -->
+  <header class="pod-nav">
+    <span class="pod-nav-title">Taller POD ·</span>
+    <nav>
+      <a href="../taller-pod/TallerPOD.html">Taller</a>
+      <a href="#editor-bancos">Editor de bancos</a>
+      <a href="#motor-lenguajes">Motor de lenguajes</a>
+      <a href="#sistema-matriz">Sistema matriz</a>
+      <a href="#constructor-prompt" aria-current="page">Constructor de Prompt</a>
+      <a href="#constructor-prompt-ia">Constructor de Prompt IA</a>
+    </nav>
+    <div class="utilidades">
+      <button type="button" id="btnRevisarIA" class="btn btn-ghost small">
+        <span class="material-symbols-outlined" style="font-size:16px;">auto_awesome</span>
+        Revisar con IA
+      </button>
+      <button type="button" class="btn btn-icon" title="Asistente rápido" aria-label="Asistente rápido">
+        <span class="material-symbols-outlined" style="font-size:16px;">lightbulb</span>
+      </button>
+      <button type="button" class="btn btn-icon" title="Configuración del sistema" aria-label="Configuración del sistema">
+        <span class="material-symbols-outlined" style="font-size:16px;">settings</span>
+      </button>
     </div>
-    <label class="switch">
-      <input type="checkbox" id="toggleNoGospel">
-      <span class="slider"></span>
+  </header>
+
+  <!-- 2. SUB-BARRA DEL MÓDULO: título + interruptor Modo Gospel / Comercial -->
+  <div class="subheader">
+    <div class="subheader-left">
+      <div class="subheader-icon"><span class="material-symbols-outlined">edit_note</span></div>
+      <div>
+        <div class="subheader-title">
+          <h1>Constructor de Prompt</h1>
+          <span id="modeBadge" class="mode-indicator mode-gospel">MODO GOSPEL</span>
+        </div>
+        <p class="subheader-desc">Configura mercado, reglas y genera el prompt. El modo cambia TODO: mercados, rol, formato de salida.</p>
+      </div>
+    </div>
+
+    <label class="toggle-bar" id="toggleBar">
+      <div class="label-text">
+        <strong id="toggleTitle">✝️ Modo Gospel (mercado cristiano)</strong>
+        <small id="toggleDesc">Activo: reglas teológicas, hermenéuticas y mercados cristianos.</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="toggleNoGospel">
+        <span class="slider"></span>
+      </label>
     </label>
   </div>
 
-  <div class="grid">
+  <!-- 3. WORKSPACE: izquierda 4 pestañas + derecha fija -->
+  <main class="workspace">
 
-    <!-- MERCADO -->
-    <div class="panel" id="marketPanel">
-      <h2 id="marketTitle">1. Mercado Objetivo</h2>
-      <div class="radio-group" id="marketGroup">
-        <!-- Se rellena dinámicamente según el modo -->
-      </div>
-      <div id="otroFields" class="hidden" style="margin-top: 12px;">
-        <label style="font-size: 0.85rem; color: var(--text-dim);">Idioma:</label>
-        <input type="text" id="otroIdioma" placeholder="Ej: FR, DE, JA...">
-        <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 8px; display:block;">Contexto cultural:</label>
-        <input type="text" id="otroContexto" placeholder="Ej: Streetwear urbano parisino, joven">
-      </div>
-    </div>
+    <!-- COLUMNA IZQUIERDA: 4 pestañas paso a paso -->
+    <section class="left-col">
 
-    <!-- FORMATO DE SALIDA -->
-    <div class="panel">
-      <h2>2. Formato de salida solicitado</h2>
-      <h3>¿Qué tipo de propuestas necesitas?</h3>
-      <div class="radio-group" id="outputFormatGroup">
-        <label class="radio-item selected">
-          <input type="radio" name="outputFormat" value="ideas" checked>
-          <div class="label-text">
-            <strong>Lista de ideas / conceptos variados</strong>
-            <small>Propón múltiples conceptos independientes, cada uno con su frase clave, tensión emocional y aplicación visual.</small>
-          </div>
-        </label>
-        <label class="radio-item">
-          <input type="radio" name="outputFormat" value="series">
-          <div class="label-text">
-            <strong>Variantes / series estructuradas</strong>
-            <small>Crea 5 artes coordinados con hilo conductor, usando el formato de serie completa.</small>
-          </div>
-        </label>
-        <label class="radio-item">
-          <input type="radio" name="outputFormat" value="exploration">
-          <div class="label-text">
-            <strong>Exploración por familias / bancos</strong>
-            <small>Propón ideas alineadas a las familias y bancos del mercado seleccionado.</small>
-          </div>
-        </label>
+      <div class="tabs" role="tablist" aria-label="Secciones del constructor">
+        <button role="tab" id="tab-1" class="tab active" aria-selected="true" aria-controls="panel-1">1. Mercado y Salida</button>
+        <button role="tab" id="tab-2" class="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">2. Reglas (10)</button>
+        <button role="tab" id="tab-3" class="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">3. Datos de la serie</button>
+        <button role="tab" id="tab-4" class="tab" aria-selected="false" aria-controls="panel-4" tabindex="-1">4. Producto y Bancos</button>
       </div>
-    </div>
 
-    <!-- REGLAS GOSPEL (solo en modo gospel) -->
-    <div class="panel" id="gospelPanel">
-      <h2 style="color: var(--gospel);">3. Reglas Gospel / Teológicas</h2>
-      <h3>Obligatorias por defecto en mercados cristianos</h3>
-      <div class="check-group">
-        <label class="check-item">
-          <input type="checkbox" class="gospel-rule" data-rule="coherencia" checked>
-          <div class="label-text">
-            <strong>Coherencia teológica</strong>
-            <small>Doctrina sólida, sin sincretismo ni herejías.</small>
+      <!-- PESTAÑA 1: MERCADO + FORMATO DE SALIDA -->
+      <div role="tabpanel" id="panel-1" class="tabpanel active" aria-labelledby="tab-1">
+        <div class="panel gospel-mode" id="marketPanel">
+          <h2 id="marketTitle">1. Mercado Objetivo</h2>
+          <h3>Selecciona el mercado y el idioma de salida.</h3>
+          <div class="radio-group" id="marketGroup"></div>
+          <div id="otroFields" class="hidden">
+            <label class="block-label" for="otroIdioma">Idioma:</label>
+            <input type="text" id="otroIdioma" placeholder="Ej: FR, DE, JA...">
+            <label class="block-label" for="otroContexto">Contexto cultural:</label>
+            <input type="text" id="otroContexto" placeholder="Ej: Streetwear urbano parisino, joven">
           </div>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="gospel-rule" data-rule="hermeneutica" checked>
-          <div class="label-text">
-            <strong>Solidez hermenéutica</strong>
-            <small>Exégesis correcta, no proof-texting.</small>
+        </div>
+
+        <div class="panel">
+          <h2>2. Formato de salida solicitado</h2>
+          <h3>¿Qué tipo de propuestas necesitas?</h3>
+          <div class="radio-group" id="outputFormatGroup">
+            <label class="radio-item selected">
+              <input type="radio" name="outputFormat" value="ideas" checked>
+              <div class="label-text">
+                <strong>Lista de ideas / conceptos variados</strong>
+                <small>Propón múltiples conceptos independientes, cada uno con su frase clave, tensión emocional y aplicación visual.</small>
+              </div>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="outputFormat" value="series">
+              <div class="label-text">
+                <strong>Variantes / series estructuradas</strong>
+                <small>Crea 5 artes coordinados con hilo conductor, usando el formato de serie completa.</small>
+              </div>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="outputFormat" value="exploration">
+              <div class="label-text">
+                <strong>Exploración por familias / bancos</strong>
+                <small>Propón ideas alineadas a las familias y bancos del mercado seleccionado.</small>
+              </div>
+            </label>
           </div>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="gospel-rule" data-rule="fidelidad" checked>
-          <div class="label-text">
-            <strong>Fidelidad bíblica</strong>
-            <small>Versículo ancla obligatorio en cada serie.</small>
-          </div>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="gospel-rule" data-rule="cristocentrismo" checked>
-          <div class="label-text">
-            <strong>Cristocentrismo</strong>
-            <small>Cristo como centro, no autoayuda ni moralismo.</small>
-          </div>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="gospel-rule" data-rule="tension" checked>
-          <div class="label-text">
-            <strong>Tensión teológica real</strong>
-            <small>Paradojas bíblicas (justicia/misericordia, ley/gracia).</small>
-          </div>
-        </label>
-        <label class="check-item" style="border-color: var(--gospel); background: rgba(167, 139, 250, 0.05);">
-          <input type="checkbox" class="gospel-rule" data-rule="identidad" checked>
-          <div class="label-text">
-            <strong>🚨 Identidad Cristiana Inmediata (Regla de los 3 seg)</strong>
-            <small>Cada diseño debe ser reconocible como cristiano en 3 segundos sin usar clichés literales (cruces gigantes, palomas). Usar: 1) Léxico teológico pesado, 2) Subversión de tropos seculares, o 3) Anclaje visual sutil (ej. Alfa/Omega en tipografía).</small>
-          </div>
-        </label>
+        </div>
       </div>
-    </div>
 
-    <!-- REGLAS SECULARES (solo en modo secular) -->
-    <div class="panel hidden" id="secularPanel">
-      <h2 style="color: var(--secular);">3. Reglas de Contenido Secular</h2>
-      <h3>Aplicables cuando el mercado no es cristiano</h3>
-      <div class="check-group">
-        <label class="check-item">
-          <input type="checkbox" class="secular-rule" data-rule="coherencia-cultural" checked>
-          <div class="label-text">
-            <strong>Coherencia cultural</strong>
-            <small>Respeto al contexto del mercado, sin apropiación indebida.</small>
+      <!-- PESTAÑA 2: REGLAS (Gospel / Secular / Diseño) -->
+      <div role="tabpanel" id="panel-2" class="tabpanel" aria-labelledby="tab-2">
+        <div class="panel" id="gospelPanel">
+          <h2 style="color: var(--gospel);">3. Reglas Gospel / Teológicas</h2>
+          <h3>Obligatorias por defecto en mercados cristianos</h3>
+          <div class="check-group">
+            <label class="check-item">
+              <input type="checkbox" class="gospel-rule" data-rule="coherencia" checked>
+              <div class="label-text">
+                <strong>Coherencia teológica</strong>
+                <small>Doctrina sólida, sin sincretismo ni herejías.</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="gospel-rule" data-rule="hermeneutica" checked>
+              <div class="label-text">
+                <strong>Solidez hermenéutica</strong>
+                <small>Exégesis correcta, no proof-texting.</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="gospel-rule" data-rule="fidelidad" checked>
+              <div class="label-text">
+                <strong>Fidelidad bíblica</strong>
+                <small>Versículo ancla obligatorio en cada serie.</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="gospel-rule" data-rule="cristocentrismo" checked>
+              <div class="label-text">
+                <strong>Cristocentrismo</strong>
+                <small>Cristo como centro, no autoayuda ni moralismo.</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="gospel-rule" data-rule="tension" checked>
+              <div class="label-text">
+                <strong>Tensión teológica real</strong>
+                <small>Paradojas bíblicas (justicia/misericordia, ley/gracia).</small>
+              </div>
+            </label>
+            <label class="check-item" style="border-color: var(--gospel); background: rgba(5,102,217,.05);">
+              <input type="checkbox" class="gospel-rule" data-rule="identidad" checked>
+              <div class="label-text">
+                <strong>🚨 Identidad Cristiana Inmediata (Regla de los 3 seg)</strong>
+                <small>Cada diseño debe ser reconocible como cristiano en 3 segundos sin usar clichés literales (cruces gigantes, palomas). Usar: 1) Léxico teológico pesado, 2) Subversión de tropos seculares, o 3) Anclaje visual sutil (ej. Alfa/Omega en tipografía).</small>
+              </div>
+            </label>
           </div>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="secular-rule" data-rule="autenticidad" checked>
-          <div class="label-text">
-            <strong>Autenticidad de marca</strong>
-            <small>El mensaje debe ser genuino, no cliché motivacional vacío.</small>
+        </div>
+
+        <div class="panel hidden" id="secularPanel">
+          <h2 style="color: var(--secular);">3. Reglas de Contenido Secular</h2>
+          <h3>Aplicables cuando el mercado no es cristiano</h3>
+          <div class="check-group">
+            <label class="check-item">
+              <input type="checkbox" class="secular-rule" data-rule="coherencia-cultural" checked>
+              <div class="label-text">
+                <strong>Coherencia cultural</strong>
+                <small>Respeto al contexto del mercado, sin apropiación indebida.</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="secular-rule" data-rule="autenticidad" checked>
+              <div class="label-text">
+                <strong>Autenticidad de marca</strong>
+                <small>El mensaje debe ser genuino, no cliché motivacional vacío.</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="secular-rule" data-rule="relevancia" checked>
+              <div class="label-text">
+                <strong>Relevancia cultural</strong>
+                <small>Conectar con tendencias, movimientos o valores del mercado objetivo.</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="secular-rule" data-rule="no-ofensivo" checked>
+              <div class="label-text">
+                <strong>Sensibilidad cultural</strong>
+                <small>Evitar ofensas gratuitas, estereotipos dañinos o apropiación.</small>
+              </div>
+            </label>
           </div>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="secular-rule" data-rule="relevancia" checked>
-          <div class="label-text">
-            <strong>Relevancia cultural</strong>
-            <small>Conectar con tendencias, movimientos o valores del mercado objetivo.</small>
+        </div>
+
+        <div class="panel">
+          <h2>4. Reglas de Diseño</h2>
+          <h3>Siempre activas, aplican a cualquier mercado</h3>
+          <div class="check-group">
+            <label class="check-item">
+              <input type="checkbox" class="design-rule" data-rule="antiliteral" checked>
+              <div class="label-text">
+                <strong>Anti-literalidad</strong>
+                <small>Prohibido traducir palabras a objetos. Usar metáforas visuales.</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="design-rule" data-rule="coherencia-serie" checked>
+              <div class="label-text">
+                <strong>Coherencia de serie</strong>
+                <small>Los 5 artes deben tener hilo conductor conceptual y visual.</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="design-rule" data-rule="antirepeticion" checked>
+              <div class="label-text">
+                <strong>Anti-repetición</strong>
+                <small>Revisar REGISTRO DE MEMORIA antes de generar.</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="design-rule" data-rule="validacion" checked>
+              <div class="label-text">
+                <strong>Validación semántica</strong>
+                <small>Justificar cada motivo: qué idea comunica y qué tensión representa.</small>
+              </div>
+            </label>
           </div>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="secular-rule" data-rule="no-ofensivo" checked>
-          <div class="label-text">
-            <strong>Sensibilidad cultural</strong>
-            <small>Evitar ofensas gratuitas, estereotipos dañinos o apropiación.</small>
-          </div>
-        </label>
+        </div>
       </div>
-    </div>
 
-    <!-- REGLAS DE DISEÑO (siempre activas) -->
-    <div class="panel">
-      <h2>4. Reglas de Diseño</h2>
-      <h3>Siempre activas, aplican a cualquier mercado</h3>
-      <div class="check-group">
-        <label class="check-item">
-          <input type="checkbox" class="design-rule" data-rule="antiliteral" checked>
-          <div class="label-text">
-            <strong>Anti-literalidad</strong>
-            <small>Prohibido traducir palabras a objetos. Usar metáforas visuales.</small>
-          </div>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="design-rule" data-rule="coherencia-serie" checked>
-          <div class="label-text">
-            <strong>Coherencia de serie</strong>
-            <small>Los 5 artes deben tener hilo conductor conceptual y visual.</small>
-          </div>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="design-rule" data-rule="antirepeticion" checked>
-          <div class="label-text">
-            <strong>Anti-repetición</strong>
-            <small>Revisar REGISTRO DE MEMORIA antes de generar.</small>
-          </div>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="design-rule" data-rule="validacion" checked>
-          <div class="label-text">
-            <strong>Validación semántica</strong>
-            <small>Justificar cada motivo: qué idea comunica y qué tensión representa.</small>
-          </div>
-        </label>
-      </div>
-    </div>
+      <!-- PESTAÑA 3: DATOS DE LA SERIE -->
+      <div role="tabpanel" id="panel-3" class="tabpanel" aria-labelledby="tab-3">
+        <div class="panel">
+          <h2>5. Datos de la Serie</h2>
+          <h3>Contexto, concepto, mensaje y motivos visuales del Taller POD.</h3>
 
-    <!-- ENTRADA -->
-    <div class="panel">
-      <h2>5. Datos de la Serie</h2>
-      
-      <!-- Contexto adicional -->
-      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px;">
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Idioma:</label>
-          <select id="language">
-            <option value="auto">Auto (según mercado)</option>
-            <option value="es">Español</option>
-            <option value="en">English</option>
-            <option value="pt">Português</option>
-            <option value="de">Deutsch</option>
-            <option value="fr">Français</option>
-            <option value="it">Italiano</option>
-            <option value="ja">日本語</option>
-            <option value="ko">한국어</option>
+          <div class="field-row">
+            <div>
+              <label for="language">Idioma:</label>
+              <select id="language">
+                <option value="auto">Auto (según mercado)</option>
+                <option value="es">Español</option>
+                <option value="en">English</option>
+                <option value="pt">Português</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+                <option value="it">Italiano</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+              </select>
+            </div>
+            <div>
+              <label for="brand">Marca:</label>
+              <input type="text" id="brand" placeholder="Ej: Bereshith Co, mi marca...">
+            </div>
+            <div>
+              <label for="set">Set / Colección:</label>
+              <input type="text" id="set" placeholder="Ej: Otoño 2026, Serie Alpha...">
+            </div>
+          </div>
+
+          <label class="block-label" for="concept" id="temaLabel">Tema / concepto teológico o central:</label>
+          <input type="text" id="concept" placeholder="Ej: La gracia escandalosa, la paz en el caos...">
+
+          <label class="block-label" for="message">Mensaje visible (frase en la camiseta):</label>
+          <input type="text" id="message" placeholder="Ej: Grace Changes Everything">
+
+          <label class="block-label" for="support">Frase de apoyo / dato extra:</label>
+          <input type="text" id="support" placeholder="Ej: Referencia cultural, versículo, dato curioso...">
+
+          <label class="block-label" for="estiloSearch">Estilo visual preferido (vocabulario del Taller POD):</label>
+          <input type="text" id="estiloSearch" placeholder="Filtrar estilos (escribe para buscar)..." autocomplete="off" style="margin-bottom:6px;">
+          <select id="estilo" size="1" style="height:auto; max-height:190px; overflow-y:auto;">
+            <option value="">— se cargan los estilos del Taller —</option>
           </select>
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Marca:</label>
-          <input type="text" id="brand" placeholder="Ej: Bereshith Co, mi marca...">
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Set / Colección:</label>
-          <input type="text" id="set" placeholder="Ej: Otoño 2026, Serie Alpha...">
-        </div>
-      </div>
-
-      <label style="font-size: 0.85rem; color: var(--text-dim);" id="temaLabel">Tema / concepto teológico o central:</label>
-      <input type="text" id="concept" placeholder="Ej: La gracia escandalosa, la paz en el caos...">
-
-      <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Mensaje visible (frase en la camiseta):</label>
-      <input type="text" id="message" placeholder="Ej: Grace Changes Everything">
-
-      <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Frase de apoyo / dato extra:</label>
-      <input type="text" id="support" placeholder="Ej: Referencia cultural, versículo, dato curioso...">
-
-      <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Estilo visual preferido (vocabulario del Taller POD):</label>
-      <input type="text" id="estiloSearch" placeholder="Filtrar estilos (escribe para buscar)..." autocomplete="off" style="margin-bottom:6px;">
-      <select id="estilo" size="1" style="height:auto; max-height:190px; overflow-y:auto;">
-        <option value="">— se cargan los estilos del Taller —</option>
-      </select>
-      <div id="estiloDesc" style="font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; min-height: 1.2em;"></div>
-      <div style="display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap;">
-        <button type="button" id="btnDadoEstilo" class="small secondary">🎲 Sorpréndeme (estilo + dirección)</button>
-        <span id="dadoNota" style="font-size:0.75rem; color:var(--text-dim);"></span>
-      </div>
-
-      <!-- Audiencia y motivos visuales -->
-      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Audiencia principal:</label>
-          <select id="audienceSet">
-            <option value="">— selecciona —</option>
-            <option value="Men 18-30">Men 18-30</option>
-            <option value="Men 30-50">Men 30-50</option>
-            <option value="Women">Women</option>
-            <option value="Youth">Youth</option>
-            <option value="Families">Families</option>
-            <option value="Streetwear">Streetwear</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Audiencias adicionales (múltiple):</label>
-          <select id="audienceMulti" multiple size="3" style="height:auto;">
-            <option value="Men 18-30">Men 18-30</option>
-            <option value="Men 30-50">Men 30-50</option>
-            <option value="Women">Women</option>
-            <option value="Youth">Youth</option>
-            <option value="Families">Families</option>
-            <option value="Streetwear">Streetwear</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Modo de flujo de trabajo:</label>
-          <select id="workflowMode">
-            <option value="exploracion">Exploración</option>
-            <option value="serie">Serie estructurada</option>
-            <option value="variante">Variante de existente</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Modo de decisión:</label>
-          <select id="decisionMode">
-            <option value="auto">Automático</option>
-            <option value="manual">Manual</option>
-            <option value="hibrido">Híbrido</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Motivos visuales (A, B, C + Custom) -->
-      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual A:</label>
-          <input type="text" id="motivoVisualA" placeholder="Ej: Cruz abstracta, geometría sagrada...">
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual B:</label>
-          <input type="text" id="motivoVisualB" placeholder="Ej: Luz partida, rayos, halo...">
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual C:</label>
-          <input type="text" id="motivoVisualC" placeholder="Ej: Texto tipográfico, palabra clave...">
-        </div>
-      </div>
-      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px;">
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual Custom A:</label>
-          <input type="text" id="motivoVisualCustomA" placeholder="Ej: Tu motivo personalizado 1...">
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual Custom B:</label>
-          <input type="text" id="motivoVisualCustomB" placeholder="Ej: Tu motivo personalizado 2...">
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Motivo visual Custom C:</label>
-          <input type="text" id="motivoVisualCustomC" placeholder="Ej: Tu motivo personalizado 3...">
-        </div>
-      </div>
-
-      <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Restricciones (opcional):</label>
-      <input type="text" id="restricciones" placeholder="Ej: No usar cruces, palomas, colores neón...">
-
-      <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Número de serie actual:</label>
-      <input type="number" id="numSerie" value="1" min="1">
-    </div>
-
-    </div>
-
-  </div>
-
-    <!-- PRODUCTO E IMPRESIÓN -->
-    <div class="panel">
-      <h2>6. Producto e Impresión</h2>
-      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Producto:</label>
-          <select id="product">
-            <option value="Camiseta">Camiseta</option>
-            <option value="Sticker">Sticker</option>
-            <option value="Poster">Poster</option>
-            <option value="Mug">Mug</option>
-            <option value="Tote Bag">Tote Bag</option>
-            <option value="Gorra">Gorra</option>
-            <option value="Sudadera">Sudadera</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Marketplace:</label>
-          <select id="marketplace">
-            <option value="Etsy">Etsy</option>
-            <option value="Amazon">Amazon</option>
-            <option value="Redbubble">Redbubble</option>
-            <option value="TeePublic">TeePublic</option>
-            <option value="Shopify">Shopify</option>
-            <option value="Otro">Otro</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Método de impresión:</label>
-          <select id="printMethod">
-            <option value="DTF">DTF</option>
-            <option value="Sublimación">Sublimación</option>
-            <option value="Serigrafía">Serigrafía</option>
-            <option value="Bordado">Bordado</option>
-            <option value="DTG">DTG</option>
-            <option value="Vinilo">Vinilo</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Cara del estampado:</label>
-          <select id="stampSide">
-            <option value="Frente">Frente</option>
-            <option value="Espalda">Espalda</option>
-            <option value="Manga">Manga</option>
-            <option value="Frente + Espalda">Frente + Espalda</option>
-            <option value="Total (All-over)">Total (All-over)</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Aplicación en gorra:</label>
-          <select id="capApplication">
-            <option value="Frontal">Frontal</option>
-            <option value="Lateral">Lateral</option>
-            <option value="Trasera">Trasera</option>
-            <option value="Visera">Visera</option>
-            <option value="360°">360°</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <!-- AVANZADO Y BANCOS -->
-    <div class="panel">
-      <h2>7. Avanzado y Bancos</h2>
-      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Subnicho:</label>
-          <input type="text" id="subniche" placeholder="Ej: streetwear cristiano, fitness gospel...">
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Dominio:</label>
-          <select id="dominio">
-            <option value="">— selecciona —</option>
-            <option value="OFICIO">Oficio</option>
-            <option value="METAS">Metas</option>
-            <option value="COMUNIDAD">Comunidad</option>
-            <option value="VIAJE">Viaje</option>
-            <option value="CELEBRACION">Celebración</option>
-            <option value="CALLE">Calle</option>
-            <option value="RESISTENCIA">Resistencia</option>
-            <option value="SONIDO">Sonido</option>
-            <option value="CONCRETO">Concreto</option>
-          </select>
-        </div>
-      </div>
-      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Territorio creativo:</label>
-          <input type="text" id="creativeTerritory" placeholder="Ej: Neo-gótico, brutalismo sagrado...">
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Identidad visual:</label>
-          <input type="text" id="visualIdentity" placeholder="Ej: Minimalista, bold, ornamental...")
-        </div>
-      </div>
-      <div class="field-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;">
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Preferencia estética:</label>
-          <input type="text" id="aestheticPreference" placeholder="Ej: Oscuro, luminoso, monocromo...")
-        </div>
-        <div>
-          <label style="font-size: 0.85rem; color: var(--text-dim);">Subnicho (extra):</label>
-          <input type="text" id="subnicheExtra" placeholder="Ej: nicho específico dentro del dominio...")
-        </div>
-      </div>
-    </div>
-
-    <!-- DIRECCIÓN VISUAL Y COMPETENCIA (módulo AtelieRUTA, opcional) -->
-    <div class="panel" id="panelAtelieruta" style="border-color: rgba(91,141,239,0.35);">
-      <h2 style="color: var(--accent-2);">6. Dirección visual y competencia</h2>
-      <h3>Opcional: reglas de compatibilidad, paleta y búsquedas de mercado para explorar antes de producir</h3>
-
-      <label class="radio-item" style="margin-bottom: 12px;">
-        <input type="checkbox" id="toggleAtelieruta">
-        <div class="label-text">
-          <strong>Incluir dirección visual y competencia en el prompt</strong>
-          <small>Desactívalo y el prompt queda idéntico que ahora. Actívalo y se añaden: coherencia de estilo, paleta con contraste real y búsquedas de competencia.</small>
-        </div>
-      </label>
-
-      <div id="atelierutaBody" class="hidden">
-        <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 12px;">
-          El estilo visual se toma del <strong>panel 5</strong> (vocabulario del Taller). Aquí defines el
-          <strong>contexto de mercado</strong> que mueve las reglas de coherencia y las búsquedas de competencia.
-        </p>
-        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
-          <div>
-            <label style="font-size: 0.8rem; color: var(--text-dim);">Dominio / nicho de mercado:</label>
-            <select id="atIndustry"></select>
+          <div id="estiloDesc" style="font-size:12px; color: var(--text-dim); margin-top: 6px; min-height: 1.2em;"></div>
+          <div style="display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap;">
+            <button type="button" id="btnDadoEstilo" class="btn btn-secondary small">🎲 Sorpréndeme (estilo + dirección)</button>
+            <span id="dadoNota" style="font-size:12px; color:var(--text-dim);"></span>
           </div>
-          <div>
-            <label style="font-size: 0.8rem; color: var(--text-dim);">Lenguaje visual de referencia:</label>
-            <select id="atIndustryRef"></select>
+
+          <div class="field-row" style="margin-top:12px;">
+            <div>
+              <label for="audienceSet">Audiencia principal:</label>
+              <select id="audienceSet">
+                <option value="">— selecciona —</option>
+                <option value="Men 18-30">Men 18-30</option>
+                <option value="Men 30-50">Men 30-50</option>
+                <option value="Women">Women</option>
+                <option value="Youth">Youth</option>
+                <option value="Families">Families</option>
+                <option value="Streetwear">Streetwear</option>
+              </select>
+            </div>
+            <div>
+              <label for="audienceMulti">Audiencias adicionales (múltiple):</label>
+              <select id="audienceMulti" multiple size="3" style="height:auto;">
+                <option value="Men 18-30">Men 18-30</option>
+                <option value="Men 30-50">Men 30-50</option>
+                <option value="Women">Women</option>
+                <option value="Youth">Youth</option>
+                <option value="Families">Families</option>
+                <option value="Streetwear">Streetwear</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label style="font-size: 0.8rem; color: var(--text-dim);">Región cultural:</label>
-            <select id="atRegion"></select>
+
+          <div class="field-row">
+            <div>
+              <label for="workflowMode">Modo de flujo de trabajo:</label>
+              <select id="workflowMode">
+                <option value="exploracion">Exploración</option>
+                <option value="serie">Serie estructurada</option>
+                <option value="variante">Variante de existente</option>
+              </select>
+            </div>
+            <div>
+              <label for="decisionMode">Modo de decisión:</label>
+              <select id="decisionMode">
+                <option value="auto">Automático</option>
+                <option value="manual">Manual</option>
+                <option value="hibrido">Híbrido</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label style="font-size: 0.8rem; color: var(--text-dim);">Época / momento histórico:</label>
-            <select id="atEra"></select>
+
+          <div class="field-row">
+            <div>
+              <label for="motivoVisualA">Motivo visual A:</label>
+              <input type="text" id="motivoVisualA" placeholder="Ej: Cruz abstracta, geometría sagrada...">
+            </div>
+            <div>
+              <label for="motivoVisualB">Motivo visual B:</label>
+              <input type="text" id="motivoVisualB" placeholder="Ej: Luz partida, rayos, halo...">
+            </div>
+            <div>
+              <label for="motivoVisualC">Motivo visual C:</label>
+              <input type="text" id="motivoVisualC" placeholder="Ej: Texto tipográfico, palabra clave...">
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="motivoVisualCustomA">Motivo visual Custom A:</label>
+              <input type="text" id="motivoVisualCustomA" placeholder="Ej: Tu motivo personalizado 1...">
+            </div>
+            <div>
+              <label for="motivoVisualCustomB">Motivo visual Custom B:</label>
+              <input type="text" id="motivoVisualCustomB" placeholder="Ej: Tu motivo personalizado 2...">
+            </div>
+            <div>
+              <label for="motivoVisualCustomC">Motivo visual Custom C:</label>
+              <input type="text" id="motivoVisualCustomC" placeholder="Ej: Tu motivo personalizado 3...">
+            </div>
+          </div>
+
+          <label class="block-label" for="restricciones">Restricciones (opcional):</label>
+          <input type="text" id="restricciones" placeholder="Ej: No usar cruces, palomas, colores neón...">
+
+          <label class="block-label" for="numSerie">Número de serie actual:</label>
+          <input type="number" id="numSerie" value="1" min="1">
+        </div>
+      </div>
+
+      <!-- PESTAÑA 4: PRODUCTO, BANCOS Y ATELIERUTA -->
+      <div role="tabpanel" id="panel-4" class="tabpanel" aria-labelledby="tab-4">
+        <div class="panel">
+          <h2>6. Producto e Impresión</h2>
+          <h3>Producto, marketplace y método de impresión.</h3>
+          <div class="field-row">
+            <div>
+              <label for="product">Producto:</label>
+              <select id="product">
+                <option value="Camiseta">Camiseta</option>
+                <option value="Sticker">Sticker</option>
+                <option value="Poster">Poster</option>
+                <option value="Mug">Mug</option>
+                <option value="Tote Bag">Tote Bag</option>
+                <option value="Gorra">Gorra</option>
+                <option value="Sudadera">Sudadera</option>
+              </select>
+            </div>
+            <div>
+              <label for="marketplace">Marketplace:</label>
+              <select id="marketplace">
+                <option value="Etsy">Etsy</option>
+                <option value="Amazon">Amazon</option>
+                <option value="Redbubble">Redbubble</option>
+                <option value="TeePublic">TeePublic</option>
+                <option value="Shopify">Shopify</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div>
+              <label for="printMethod">Método de impresión:</label>
+              <select id="printMethod">
+                <option value="DTF">DTF</option>
+                <option value="Sublimación">Sublimación</option>
+                <option value="Serigrafía">Serigrafía</option>
+                <option value="Bordado">Bordado</option>
+                <option value="DTG">DTG</option>
+                <option value="Vinilo">Vinilo</option>
+              </select>
+            </div>
+            <div>
+              <label for="stampSide">Cara del estampado:</label>
+              <select id="stampSide">
+                <option value="Frente">Frente</option>
+                <option value="Espalda">Espalda</option>
+                <option value="Manga">Manga</option>
+                <option value="Frente + Espalda">Frente + Espalda</option>
+                <option value="Total (All-over)">Total (All-over)</option>
+              </select>
+            </div>
+            <div>
+              <label for="capApplication">Aplicación en gorra:</label>
+              <select id="capApplication">
+                <option value="Frontal">Frontal</option>
+                <option value="Lateral">Lateral</option>
+                <option value="Trasera">Trasera</option>
+                <option value="Visera">Visera</option>
+                <option value="360°">360°</option>
+              </select>
+            </div>
           </div>
         </div>
-        <div style="display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap;">
-          <button type="button" id="btnDadoDireccion" class="small secondary">🎲 Sorpréndeme (dirección de mercado)</button>
-          <span id="dadoDireccionNota" style="font-size:0.75rem; color:var(--text-dim);"></span>
+
+        <div class="panel">
+          <h2>7. Avanzado y Bancos</h2>
+          <h3>Subnicho, dominio y territorios creativos.</h3>
+          <div class="field-row">
+            <div>
+              <label for="subniche">Subnicho:</label>
+              <input type="text" id="subniche" placeholder="Ej: streetwear cristiano, fitness gospel...">
+            </div>
+            <div>
+              <label for="dominio">Dominio:</label>
+              <select id="dominio">
+                <option value="">— selecciona —</option>
+                <option value="OFICIO">Oficio</option>
+                <option value="METAS">Metas</option>
+                <option value="COMUNIDAD">Comunidad</option>
+                <option value="VIAJE">Viaje</option>
+                <option value="CELEBRACION">Celebración</option>
+                <option value="CALLE">Calle</option>
+                <option value="RESISTENCIA">Resistencia</option>
+                <option value="SONIDO">Sonido</option>
+                <option value="CONCRETO">Concreto</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="creativeTerritory">Territorio creativo:</label>
+              <input type="text" id="creativeTerritory" placeholder="Ej: Neo-gótico, brutalismo sagrado...">
+            </div>
+            <div>
+              <label for="visualIdentity">Identidad visual:</label>
+              <input type="text" id="visualIdentity" placeholder="Ej: Minimalista, bold, ornamental...">
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="aestheticPreference">Preferencia estética:</label>
+              <input type="text" id="aestheticPreference" placeholder="Ej: Oscuro, luminoso, monocromo...">
+            </div>
+            <div>
+              <label for="subnicheExtra">Subnicho (extra):</label>
+              <input type="text" id="subnicheExtra" placeholder="Ej: nicho específico dentro del dominio...">
+            </div>
+          </div>
         </div>
 
-        <div id="atCoherence" style="margin-top: 14px; padding: 12px; background: var(--bg-3); border: 1px solid var(--border); border-radius: 8px;"></div>
+        <!-- MÓDULO ATELIERUTA (opcional) -->
+        <div class="panel" id="panelAtelieruta" style="border-color: rgba(5,102,217,.35);">
+          <h2 style="color: var(--accent-2);">8. Dirección visual y competencia (AtelieRUTA)</h2>
+          <h3>Opcional: reglas de compatibilidad, paleta y búsquedas de mercado para explorar antes de producir</h3>
 
-        <details style="margin-top: 12px;">
-          <summary style="cursor: pointer; font-size: 0.85rem; color: var(--accent-2); font-weight: 600;">Ver búsquedas de competencia generadas</summary>
-          <div id="atSearches" style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;"></div>
+          <label class="radio-item" style="margin-bottom: 12px;">
+            <input type="checkbox" id="toggleAtelieruta">
+            <div class="label-text">
+              <strong>Incluir dirección visual y competencia en el prompt</strong>
+              <small>Desactívalo y el prompt queda idéntico que ahora. Actívalo y se añaden: coherencia de estilo, paleta con contraste real y búsquedas de competencia.</small>
+            </div>
+          </label>
+
+          <div id="atelierutaBody" class="hidden">
+            <p style="font-size: 12px; color: var(--text-dim); margin-bottom: 12px;">
+              El estilo visual se toma del <strong>panel 3</strong> (vocabulario del Taller). Aquí defines el
+              <strong>contexto de mercado</strong> que mueve las reglas de coherencia y las búsquedas de competencia.
+            </p>
+            <div class="grid">
+              <div>
+                <label for="atIndustry">Dominio / nicho de mercado:</label>
+                <select id="atIndustry"></select>
+              </div>
+              <div>
+                <label for="atIndustryRef">Lenguaje visual de referencia:</label>
+                <select id="atIndustryRef"></select>
+              </div>
+              <div>
+                <label for="atRegion">Región cultural:</label>
+                <select id="atRegion"></select>
+              </div>
+              <div>
+                <label for="atEra">Época / momento histórico:</label>
+                <select id="atEra"></select>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap;">
+              <button type="button" id="btnDadoDireccion" class="btn btn-secondary small">🎲 Sorpréndeme (dirección de mercado)</button>
+              <span id="dadoDireccionNota" style="font-size:12px; color:var(--text-dim);"></span>
+            </div>
+
+            <div id="atCoherence"></div>
+
+            <details style="margin-top: 12px;">
+              <summary>Ver búsquedas de competencia generadas</summary>
+              <div id="atSearches"></div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- COLUMNA DERECHA FJA: prompt, memoria, historial y acciones -->
+    <aside class="right-col">
+      <div class="panel">
+        <h2>9. Prompt Generado</h2>
+        <div class="output-box" id="output">El prompt generado aparecerá aquí...</div>
+        <div class="actions">
+          <button id="btnGenerar" class="btn btn-primary">⚡ Generar Prompt</button>
+          <button id="btnCopiar" class="btn btn-secondary">📋 Copiar al portapapeles</button>
+          <button id="btnLimpiar" class="btn btn-secondary">🗑️ Limpiar formulario</button>
+          <button id="btnLimpiarHistorial" class="btn btn-danger small">Borrar historial</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>7. Memoria / Registro Anterior</h2>
+        <h3>Pega aquí el REGISTRO DE MEMORIA de series anteriores para evitar repetición</h3>
+        <details>
+          <summary>Ver / editar memoria</summary>
+          <div style="margin-top: 10px;">
+            <textarea id="memoria" placeholder="Pega aquí el bloque 'REGISTRO DE MEMORIA' de series previas..."></textarea>
+          </div>
         </details>
       </div>
-    </div>
 
-  <!-- MEMORIA -->
-  <div class="panel">
-    <h2>7. Memoria / Registro Anterior</h2>
-    <h3>Pega aquí el REGISTRO DE MEMORIA de series anteriores para evitar repetición</h3>
-    <textarea id="memoria" placeholder="Pega aquí el bloque 'REGISTRO DE MEMORIA' de series previas..."></textarea>
-  </div>
+      <div class="panel">
+        <h2>10. Historial de Prompts Generados</h2>
+        <div id="historial"><p style="color: var(--text-dim); font-size: 13px;">Aún no has generado ningún prompt.</p></div>
+      </div>
+    </aside>
 
-  <!-- ACCIONES -->
-  <div class="panel">
-    <div class="actions">
-      <button id="btnGenerar">⚡ Generar Prompt</button>
-      <button id="btnCopiar" class="secondary">📋 Copiar al portapapeles</button>
-      <button id="btnLimpiar" class="secondary">🗑️ Limpiar formulario</button>
-      <button id="btnLimpiarHistorial" class="danger small">Borrar historial</button>
-    </div>
-  </div>
-
-  <!-- OUTPUT -->
-  <div class="panel">
-    <h2>8. Prompt Generado</h2>
-    <div class="output-box" id="output">El prompt generado aparecerá aquí...</div>
-  </div>
-
-  <!-- HISTORIAL -->
-  <div class="panel">
-    <h2>9. Historial de Prompts Generados</h2>
-    <div id="historial"><p style="color: var(--text-dim); font-size: 0.9rem;">Aún no has generado ningún prompt.</p></div>
-  </div>
-
+  </main>
 </div>
 
 <div class="toast" id="toast">Copiado ✓</div>
+
+<script>
+  // Navegación por pestañas (1-4) con soporte de teclado
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.tabpanel'));
+
+    function activate(idx) {
+      tabs.forEach(function (t, i) {
+        var on = i === idx;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (p) p.classList.toggle('active', on);
+      });
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { activate(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var next = e.key === 'ArrowRight' ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
+          activate(next);
+          tabs[next].focus();
+        }
+      });
+    });
+  })();
+</script>
+
 
 <script type="application/json" id="atelierutaConfig">
 {
@@ -3247,12 +3361,12 @@ MERCADO OBJETIVO: ${marketLabel}
 ================================================================
 
 CONFIGURACIÓN DEL MERCADO:
-${mercadoConfig.config}
+${marketConfig}
 
 IMPORTANTE: Todo el output (conceptos, frases, giros idiomáticos, referencias culturales) debe adaptarse ESTRICTAMENTE al mercado indicado. Si es inglés, piensa en inglés. Si es español, piensa en español. No traduzcas literalmente.
 
 ${d.noGospel ? 'REGLAS DE CONTENIDO SECULAR (activas):' : 'REGLAS DE CONTENIDO GOSPEL (activas):'}
-${d.noGospel ? reglasSeculares : reglasGospel}
+${reglasEspecificas}
 
 REGLAS DE DISEÑO (activas):
 - Anti-literalidad: prohibido traducir palabras a objetos literales. Usar metáforas visuales.
@@ -3317,7 +3431,7 @@ MEMORIA / REGISTRO ANTERIOR
 
 ${d.memoria}` : ''}
 
-${d.seccionAtelieruta || ''}
+${seccionAtelieruta || ''}
 ================================================================
 FORMATO DE SALIDA OBLIGATORIO
 ================================================================
