@@ -70,3 +70,64 @@ node --check sobre el script inline extraido: exit 0 (OK)
 ## Estado de ramas
 main / origin/main = d0ca672 (sin cambios)
 origin/feat/constructor-prompt-expansion = faac263 (pusheado)
+
+
+---
+
+## Actualizacion 2026-12-11 (commit b10a23a)
+
+Rama: feat/constructor-prompt-redesign-2026 y feat/constructor-prompt-expansion (ambas en b10a23a, fast-forward)
+Main: d0ca672 (INTACTO)
+
+### 1. Rediseño de interfaz (sistema del Taller)
+- Head nuevo con tokens: --bg #0E131F, --bg-2 #161B28, --bg-3 #1A1F2C, --bg-4 #252A37,
+  --text, --text-dim, --accent #F66018, --gospel, --secular, radios 4/8/12/16/9999,
+  --font-head Montserrat / --font-body Spline Sans / --font-mono Fira Code.
+- Barra superior fija compartida: 6 enlaces (Taller, Editor de bancos, Motor de lenguajes,
+  Sistema matriz, Constructor de Prompt, Constructor de Prompt IA) + accion
+  "Revisar con IA" en la barra de utilidades.
+- Sub-barra del modulo: titulo + interruptor Modo Gospel / Comercial (badge cambia a
+  MODO GOSPEL / MODO SECULAR y el panel de reglas intercambia).
+- Columna izquierda: 4 pestanas paso a paso - 1. Mercado y Salida, 2. Reglas,
+  3. Datos de la serie, 4. Producto y Bancos.
+- Columna derecha fija: 9. Prompt Generado + Generar/Copiar/Limpiar,
+  7. Memoria / Registro Anterior (colapsable), 10. Historial de Prompts Generados.
+- Recordatorio tecnico de paletas movido a un desplegable dentro de Control de calidad.
+
+### 2. Bugs de runtime corregidos (pre-existentes en 6e208c6)
+1. `${mercadoConfig.config}` -> `${marketConfig}` (mercadoConfig es string).
+   Error: "ReferenceError: mercadoConfig is not defined @3364".
+2. `${d.noGospel ? reglasSeculares : reglasGospel}` -> `${reglasEspecificas}`
+   (variables inexistentes). Error: "ReferenceError: reglasGospel is not defined @3369".
+   Sin esta correccion el prompt quedaba truncado en 36 caracteres.
+3. SECUENCIA CORRECTA: el prompt generado pasa de 36 chars a 7.783 chars.
+4. ${d.seccionAtelieruta} nunca se pasaba al construir el prompt: la seccion de
+   AtelieRUTA se calculaba y se descartaba. Corregido a la variable local
+   seccionAtelieruta. Ahora el bloque "DIRECCION VISUAL Y COMPETENCIA" aparece
+   solo cuando el toggle esta activo.
+
+### 3. Verificacion automatica (Chrome headless --dump-dom, perfil limpio)
+Bateria cp_final.html: 47/47 PASS (antes 50/53 con 3 FAIL por el bug AtelieRUTA).
+
+Checks clave:
+- 4 tabs / 4 tabpanels; 69 estilos; atIndustry 20; atRegion 34; atEra 20;
+  atIndustryRef 10; market 4 radios; outputFormat 3 radios; reglas gospel 6 /
+  secular 4 / diseno 4.
+- Tab por clic + flecha derecha del teclado.
+- Modo secular: badge SECULAR, panel secular visible, gospel oculto, placeholder
+  "Michael Jordan", sin "REGLAS GOSPEL (activas)".
+- 3 formatos: ideas != series != exploration; ideas contiene
+  "LISTA DE IDEAS VARIADAS"; series contiene "SERIE #"; exploration contiene
+  "EXPLORACION POR FAMILIAS"; ideas pide 5 propuestas.
+- Determinismo OFF: misma entrada -> mismo prompt (d1 === d2).
+- AtelieRUTA ON: incluye DIRECCION VISUAL Y COMPETENCIA, "Coherencia de estilo
+  NN/100", "Paleta sugerida", "BUSQUEDAS DE REFERENCIA" y difiere del prompt OFF.
+- Persistencia: constructorAtelieruta.enabled = true en localStorage.
+- Secular + AtelieRUTA ON: incluye AtelieRUTA y marca MODO SECULAR, sin reglas gospel.
+- Memoria: el texto del textarea aparece inyectado en el prompt.
+- Historial: >= 3 entradas tras varias generaciones.
+
+### 4. Entrega visual
+Screenshot: PRUEBAS WORKFLOW/CONSTRUCTOR_PROMPT_FORMATOS_2026-12-11/constructor-prompt-rediseño-2026-12-11.png
+(1440x1400, tema oscuro aplicado: body rgb(14,19,31), Montserrat en h1 20px,
+Spline Sans en body, .output-box mono 12.5px, .pod-nav sticky top 0 con 6 enlaces).
