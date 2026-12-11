@@ -424,15 +424,16 @@
       <label style="font-size: 0.85rem; color: var(--text-dim);" id="temaLabel">Tema / concepto teológico o central:</label>
       <input type="text" id="concept" placeholder="Ej: La gracia escandalosa, la paz en el caos...">
 
-      <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Estilo visual preferido:</label>
-      <select id="estilo">
-        <option value="Minimalista">Minimalista</option>
-        <option value="Bold / Tipográfico">Bold / Tipográfico</option>
-        <option value="Vintage / Retro">Vintage / Retro</option>
-        <option value="Abstracto">Abstracto</option>
-        <option value="Distressed / Urbano">Distressed / Urbano</option>
-        <option value="Artístico / Ilustrativo">Artístico / Ilustrativo</option>
+      <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Estilo visual preferido (vocabulario del Taller POD):</label>
+      <input type="text" id="estiloSearch" placeholder="Filtrar estilos (escribe para buscar)..." autocomplete="off" style="margin-bottom:6px;">
+      <select id="estilo" size="1" style="height:auto; max-height:190px; overflow-y:auto;">
+        <option value="">— se cargan los estilos del Taller —</option>
       </select>
+      <div id="estiloDesc" style="font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; min-height: 1.2em;"></div>
+      <div style="display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap;">
+        <button type="button" id="btnDadoEstilo" class="small secondary">🎲 Sorpréndeme (estilo + dirección)</button>
+        <span id="dadoNota" style="font-size:0.75rem; color:var(--text-dim);"></span>
+      </div>
 
       <label style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; display:block;">Restricciones (opcional):</label>
       <input type="text" id="restricciones" placeholder="Ej: No usar cruces, palomas, colores neón...">
@@ -458,14 +459,18 @@
       </label>
 
       <div id="atelierutaBody" class="hidden">
+        <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 12px;">
+          El estilo visual se toma del <strong>panel 5</strong> (vocabulario del Taller). Aquí defines el
+          <strong>contexto de mercado</strong> que mueve las reglas de coherencia y las búsquedas de competencia.
+        </p>
         <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
           <div>
-            <label style="font-size: 0.8rem; color: var(--text-dim);">Estilo visual (lenguaje AtelieRUTA):</label>
-            <select id="atStyle"></select>
+            <label style="font-size: 0.8rem; color: var(--text-dim);">Dominio / nicho de mercado:</label>
+            <select id="atIndustry"></select>
           </div>
           <div>
-            <label style="font-size: 0.8rem; color: var(--text-dim);">Industria / lenguaje visual:</label>
-            <select id="atIndustry"></select>
+            <label style="font-size: 0.8rem; color: var(--text-dim);">Lenguaje visual de referencia:</label>
+            <select id="atIndustryRef"></select>
           </div>
           <div>
             <label style="font-size: 0.8rem; color: var(--text-dim);">Región cultural:</label>
@@ -475,6 +480,10 @@
             <label style="font-size: 0.8rem; color: var(--text-dim);">Época / momento histórico:</label>
             <select id="atEra"></select>
           </div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap;">
+          <button type="button" id="btnDadoDireccion" class="small secondary">🎲 Sorpréndeme (dirección de mercado)</button>
+          <span id="dadoDireccionNota" style="font-size:0.75rem; color:var(--text-dim);"></span>
         </div>
 
         <div id="atCoherence" style="margin-top: 14px; padding: 12px; background: var(--bg-3); border: 1px solid var(--border); border-radius: 8px;"></div>
@@ -521,886 +530,1450 @@
 
 <script type="application/json" id="atelierutaConfig">
 {
- "styles": [
-  "Brutalist",
-  "Swiss",
-  "Retro Futurism",
-  "Cyberpunk",
-  "Techwear",
-  "Minimalist",
-  "Constructivist",
-  "Neo Gothic",
-  "Vintage",
-  "Grunge"
- ],
- "industries": [
-  "Military Insignia",
-  "Architecture",
-  "Luxury Branding",
-  "Museum Graphics",
-  "Editorial Design",
-  "Tattoo Art",
-  "Album Covers",
-  "Packaging",
-  "Sportswear",
-  "Esports"
- ],
- "regions": [
-  "Japan",
-  "Germany",
-  "USA",
-  "Eastern Europe",
-  "Nordic",
-  "Brazil",
-  "Korea",
-  "United Kingdom",
-  "LATAM",
-  "Caribbean",
-  "Middle East",
-  "Africa",
-  "India"
- ],
- "eras": [
-  "Medieval",
-  "Renaissance",
-  "Victorian",
-  "1920s",
-  "1950s",
-  "1980s",
-  "Y2K",
-  "Future"
- ],
- "audiences": [
-  "Men 18-30",
-  "Men 30-50",
-  "Women",
-  "Youth",
-  "Families",
-  "Streetwear"
- ],
- "palettes": {
-  "Brutalist": [
-   "#0a0a0a",
-   "#ffffff",
-   "#ff3b00",
-   "#666666"
+ "atelieruta": {
+  "styles": [
+   "Brutalist",
+   "Swiss",
+   "Retro Futurism",
+   "Cyberpunk",
+   "Techwear",
+   "Minimalist",
+   "Constructivist",
+   "Neo Gothic",
+   "Vintage",
+   "Grunge"
   ],
-  "Swiss": [
-   "#111111",
-   "#ffffff",
-   "#d32f2f",
-   "#f4f4f4"
+  "industries": [
+   "Military Insignia",
+   "Architecture",
+   "Luxury Branding",
+   "Museum Graphics",
+   "Editorial Design",
+   "Tattoo Art",
+   "Album Covers",
+   "Packaging",
+   "Sportswear",
+   "Esports"
   ],
-  "Retro Futurism": [
-   "#0b1a3a",
-   "#ffd86b",
-   "#ff2975",
-   "#00e5ff"
+  "regions": [
+   "Japan",
+   "Germany",
+   "USA",
+   "Eastern Europe",
+   "Nordic",
+   "Brazil",
+   "Korea",
+   "United Kingdom",
+   "LATAM",
+   "Caribbean",
+   "Middle East",
+   "Africa",
+   "India"
   ],
-  "Cyberpunk": [
-   "#0a0014",
-   "#00fff0",
-   "#ff007a",
-   "#7a00ff"
+  "eras": [
+   "Medieval",
+   "Renaissance",
+   "Victorian",
+   "1920s",
+   "1950s",
+   "1980s",
+   "Y2K",
+   "Future"
   ],
-  "Techwear": [
-   "#0e0e10",
-   "#c8ff00",
-   "#8a8a92",
-   "#2b2b30"
+  "audiences": [
+   "Men 18-30",
+   "Men 30-50",
+   "Women",
+   "Youth",
+   "Families",
+   "Streetwear"
   ],
-  "Minimalist": [
-   "#111111",
-   "#fafafa",
-   "#888888",
-   "#e6e6e6"
-  ],
-  "Constructivist": [
-   "#1a1a1a",
-   "#f4f1de",
-   "#e63946",
-   "#1d3557"
-  ],
-  "Neo Gothic": [
-   "#0d0b14",
-   "#e8e2d0",
-   "#c9a227",
-   "#8c1c1c"
-  ],
-  "Vintage": [
-   "#3a2f1f",
-   "#efe6cf",
-   "#a87532",
-   "#6b4423"
-  ],
-  "Grunge": [
-   "#1c1a18",
-   "#cfc4a8",
-   "#7a2e1f",
-   "#9c8a5e"
-  ]
- },
- "eraTone": {
-  "Medieval": {
-   "s": -0.15,
-   "l": -0.04
+  "palettes": {
+   "Brutalist": [
+    "#0a0a0a",
+    "#ffffff",
+    "#ff3b00",
+    "#666666"
+   ],
+   "Swiss": [
+    "#111111",
+    "#ffffff",
+    "#d32f2f",
+    "#f4f4f4"
+   ],
+   "Retro Futurism": [
+    "#0b1a3a",
+    "#ffd86b",
+    "#ff2975",
+    "#00e5ff"
+   ],
+   "Cyberpunk": [
+    "#0a0014",
+    "#00fff0",
+    "#ff007a",
+    "#7a00ff"
+   ],
+   "Techwear": [
+    "#0e0e10",
+    "#c8ff00",
+    "#8a8a92",
+    "#2b2b30"
+   ],
+   "Minimalist": [
+    "#111111",
+    "#fafafa",
+    "#888888",
+    "#e6e6e6"
+   ],
+   "Constructivist": [
+    "#1a1a1a",
+    "#f4f1de",
+    "#e63946",
+    "#1d3557"
+   ],
+   "Neo Gothic": [
+    "#0d0b14",
+    "#e8e2d0",
+    "#c9a227",
+    "#8c1c1c"
+   ],
+   "Vintage": [
+    "#3a2f1f",
+    "#efe6cf",
+    "#a87532",
+    "#6b4423"
+   ],
+   "Grunge": [
+    "#1c1a18",
+    "#cfc4a8",
+    "#7a2e1f",
+    "#9c8a5e"
+   ]
   },
-  "Renaissance": {
-   "s": -0.1,
-   "l": -0.02
+  "eraTone": {
+   "Medieval": {
+    "s": -0.15,
+    "l": -0.04
+   },
+   "Renaissance": {
+    "s": -0.1,
+    "l": -0.02
+   },
+   "Victorian": {
+    "s": -0.12,
+    "l": -0.05
+   },
+   "1920s": {
+    "s": -0.05,
+    "l": 0.0
+   },
+   "1950s": {
+    "s": 0.0,
+    "l": 0.03
+   },
+   "1980s": {
+    "s": 0.15,
+    "l": 0.0
+   },
+   "Y2K": {
+    "s": 0.18,
+    "l": 0.04
+   },
+   "Future": {
+    "s": 0.1,
+    "l": -0.02
+   }
   },
-  "Victorian": {
-   "s": -0.12,
-   "l": -0.05
+  "compat": [
+   {
+    "if": {
+     "style": "Cyberpunk",
+     "era": "Medieval"
+    },
+    "score": -24,
+    "note": "Fusión futurista-medieval: alto contraste temporal. Resuélvelo con un ancla visual fuerte o será ruido."
+   },
+   {
+    "if": {
+     "style": "Cyberpunk",
+     "era": [
+      "Renaissance",
+      "Victorian"
+     ]
+    },
+    "score": -12,
+    "note": "Neón sobre época clásica: funciona solo con una regla clara de color o tipografía."
+   },
+   {
+    "if": {
+     "style": [
+      "Minimalist",
+      "Techwear",
+      "Retro Futurism"
+     ],
+     "era": [
+      "Medieval",
+      "Renaissance",
+      "Victorian"
+     ]
+    },
+    "score": -12,
+    "note": "Estilo moderno sobre época antigua: útil si se busca anacronismo deliberado."
+   },
+   {
+    "if": {
+     "style": "Neo Gothic",
+     "era": [
+      "Future",
+      "Y2K"
+     ]
+    },
+    "score": -30,
+    "note": "Estilo clásico con época futurista: revisa la intención antes de avanzar."
+   },
+   {
+    "if": {
+     "style": "Vintage",
+     "era": "Future"
+    },
+    "score": -12,
+    "note": "Anacronismo deliberado: potente, pero necesita una regla de coherencia (color o tipografía)."
+   },
+   {
+    "if": {
+     "style": "Constructivist",
+     "industry": "Luxury Branding"
+    },
+    "score": -22,
+    "note": "Choque entre lo utilitario y lo premium: cuidado con la intención de marca."
+   },
+   {
+    "if": {
+     "style": "Brutalist",
+     "industry": "Luxury Branding"
+    },
+    "score": -14,
+    "note": "Tensión entre lo crudo y lo exclusivo: funciona solo si el lujo se expresa con disciplina."
+   },
+   {
+    "if": {
+     "style": "Grunge",
+     "industry": "Luxury Branding"
+    },
+    "score": -16,
+    "note": "El desgaste grunge contradice la limpieza que exige el lujo."
+   },
+   {
+    "if": {
+     "style": "Minimalist",
+     "industry": "Tattoo Art"
+    },
+    "score": -16,
+    "note": "Minimalismo frente a un lenguaje denso de tatuaje: elige cuál lidera y reduce el otro al 20%."
+   },
+   {
+    "if": {
+     "style": "Swiss",
+     "industry": [
+      "Museum Graphics",
+      "Editorial Design"
+     ]
+    },
+    "score": 12,
+    "note": "Afinidad natural: rejilla y jerarquía suizas encajan con gráfica de museo y editorial."
+   },
+   {
+    "if": {
+     "style": "Brutalist",
+     "industry": "Architecture"
+    },
+    "score": 14,
+    "note": "El brutalismo nace en la arquitectura: referencia directa y rica."
+   },
+   {
+    "if": {
+     "style": "Constructivist",
+     "industry": "Museum Graphics"
+    },
+    "score": 10,
+    "note": "Constructivismo y gráfica de museo comparten lenguaje de bloques y diagonales."
+   },
+   {
+    "if": {
+     "style": "Cyberpunk",
+     "industry": "Esports"
+    },
+    "score": 12,
+    "note": "Estética de neón y HUD muy alineada con esports."
+   },
+   {
+    "if": {
+     "style": "Techwear",
+     "industry": "Sportswear"
+    },
+    "score": 12,
+    "note": "Techwear y ropa deportiva comparten funcionalidad y tipografía técnica."
+   },
+   {
+    "if": {
+     "style": "Neo Gothic",
+     "industry": "Tattoo Art"
+    },
+    "score": 12,
+    "note": "El neo-gótico y el tatuaje comparten ornamento y simbolismo."
+   },
+   {
+    "if": {
+     "style": "Vintage",
+     "industry": [
+      "Packaging",
+      "Military Insignia"
+     ]
+    },
+    "score": 9,
+    "note": "Lo vintage funciona de forma natural en empaque e insignias."
+   },
+   {
+    "if": {
+     "style": [
+      "Retro Futurism",
+      "Grunge"
+     ],
+     "industry": "Album Covers"
+    },
+    "score": 11,
+    "note": "Portadas de álbum: terreno histórico de ambos estilos."
+   },
+   {
+    "if": {
+     "style": "Constructivist",
+     "era": "1920s"
+    },
+    "score": 14,
+    "note": "Constructivismo en su época de origen: máxima autenticidad."
+   },
+   {
+    "if": {
+     "style": "Swiss",
+     "era": "1950s"
+    },
+    "score": 10,
+    "note": "El estilo suizo se consolida en los años 50."
+   },
+   {
+    "if": {
+     "style": "Cyberpunk",
+     "era": "1980s"
+    },
+    "score": 12,
+    "note": "Cyberpunk nace en la estética de los 80."
+   },
+   {
+    "if": {
+     "style": "Retro Futurism",
+     "era": [
+      "1950s",
+      "1980s"
+     ]
+    },
+    "score": 10,
+    "note": "Retrofuturismo: época de origen de la imaginería espacial."
+   },
+   {
+    "if": {
+     "style": "Neo Gothic",
+     "era": [
+      "Medieval",
+      "Victorian"
+     ]
+    },
+    "score": 12,
+    "note": "Neo-gótico en sus épocas de referencia."
+   },
+   {
+    "if": {
+     "style": "Vintage",
+     "era": [
+      "1920s",
+      "1950s",
+      "Victorian"
+     ]
+    },
+    "score": 10,
+    "note": "Vintage en épocas clásicas: combinación sólida y reconocible."
+   },
+   {
+    "if": {
+     "style": "Techwear",
+     "era": "Future"
+    },
+    "score": 10,
+    "note": "Techwear proyectado al futuro: coherencia directa."
+   },
+   {
+    "if": {
+     "style": "Grunge",
+     "era": [
+      "1980s",
+      "Y2K"
+     ]
+    },
+    "score": 8,
+    "note": "El grunge tiene raíces en la estética de fin de siglo."
+   },
+   {
+    "if": {
+     "region": "Nordic",
+     "era": "Medieval"
+    },
+    "score": 8,
+    "note": "Iconografía nórdica medieval: simbología rica y reconocible."
+   },
+   {
+    "if": {
+     "region": [
+      "Japan",
+      "Germany",
+      "Middle East"
+     ],
+     "era": "Medieval"
+    },
+    "score": 7,
+    "note": "Tradición heráldica o de oficio medieval muy documentada en esta región."
+   },
+   {
+    "if": {
+     "region": "United Kingdom",
+     "era": "Victorian"
+    },
+    "score": 10,
+    "note": "Época victoriana en su región de origen."
+   },
+   {
+    "if": {
+     "region": "USA",
+     "era": "1950s"
+    },
+    "score": 8,
+    "note": "Americana de los años 50: imaginería muy explorada y reconocible."
+   },
+   {
+    "if": {
+     "region": "Eastern Europe",
+     "era": "1920s"
+    },
+    "score": 8,
+    "note": "Vanguardias de los años 20 en su región de origen."
+   },
+   {
+    "if": {
+     "market": "Christian POD",
+     "style": [
+      "Cyberpunk",
+      "Grunge"
+     ]
+    },
+    "score": -12,
+    "note": "Tono visual en tensión con un mercado devoto: puede funcionar con ironía, pero arriesga rechazo."
+   },
+   {
+    "if": {
+     "market": "Christian POD",
+     "style": [
+      "Neo Gothic",
+      "Vintage",
+      "Minimalist"
+     ]
+    },
+    "score": 10,
+    "note": "Estilo con buena afinidad con la iconografía cristiana."
+   },
+   {
+    "if": {
+     "market": "Patriotic POD",
+     "style": "Constructivist"
+    },
+    "score": -14,
+    "note": "Estética con carga ideológica ajena al mercado patriótico estadounidense."
+   },
+   {
+    "if": {
+     "market": "Patriotic POD",
+     "style": [
+      "Vintage",
+      "Grunge"
+     ]
+    },
+    "score": 10,
+    "note": "Americana desgastada: estilo muy probado en este mercado."
+   },
+   {
+    "if": {
+     "market": "Fitness POD",
+     "style": [
+      "Brutalist",
+      "Techwear",
+      "Cyberpunk"
+     ]
+    },
+    "score": 10,
+    "note": "Estilo agresivo y funcional: encaja con la identidad fitness."
+   },
+   {
+    "if": {
+     "market": "Motorcycle POD",
+     "style": [
+      "Grunge",
+      "Vintage",
+      "Brutalist"
+     ]
+    },
+    "score": 10,
+    "note": "Estética de taller y carretera: afinidad natural."
+   },
+   {
+    "if": {
+     "market": [
+      "Camping POD",
+      "Fishing"
+     ],
+     "style": [
+      "Vintage",
+      "Minimalist"
+     ]
+    },
+    "score": 8,
+    "note": "Naturaleza + estilo vintage o limpio: combinación probada."
+   },
+   {
+    "if": {
+     "market": [
+      "Gaming",
+      "Anime Culture"
+     ],
+     "style": [
+      "Cyberpunk",
+      "Retro Futurism",
+      "Techwear"
+     ]
+    },
+    "score": 9,
+    "note": "Estética tecnológica alineada con cultura gamer y anime."
+   },
+   {
+    "if": {
+     "market": "Coffee",
+     "style": [
+      "Vintage",
+      "Minimalist",
+      "Swiss"
+     ]
+    },
+    "score": 8,
+    "note": "Cultura de café: estilos limpios o de oficio funcionan bien."
+   },
+   {
+    "if": {
+     "market": "Teachers & Nurses",
+     "style": "Grunge"
+    },
+    "score": -6,
+    "note": "Estética áspera para un mercado de tono cálido: úsala con humor."
+   },
+   {
+    "if": {
+     "audience": "Families",
+     "style": [
+      "Grunge",
+      "Cyberpunk"
+     ]
+    },
+    "score": -8,
+    "note": "Estética agresiva para audiencia familiar."
+   },
+   {
+    "if": {
+     "audience": "Streetwear",
+     "style": [
+      "Techwear",
+      "Grunge",
+      "Brutalist"
+     ]
+    },
+    "score": 10,
+    "note": "Estilo nativo del streetwear."
+   },
+   {
+    "if": {
+     "audience": "Youth",
+     "style": [
+      "Retro Futurism",
+      "Cyberpunk"
+     ]
+    },
+    "score": 6,
+    "note": "Estética con tracción en audiencia joven."
+   },
+   {
+    "if": {
+     "audience": "Men 30-50",
+     "style": "Vintage"
+    },
+    "score": 6,
+    "note": "Vintage conecta bien con el público de 30 a 50."
+   },
+   {
+    "if": {
+     "language": "Spanish",
+     "region": [
+      "LATAM",
+      "Caribbean"
+     ]
+    },
+    "score": 8,
+    "note": "Idioma y región alineados culturalmente."
+   },
+   {
+    "if": {
+     "language": "Japanese",
+     "region": "Japan"
+    },
+    "score": 10,
+    "note": "Idioma y región alineados: tipografía y cultura coherentes."
+   },
+   {
+    "if": {
+     "language": "Korean",
+     "region": "Korea"
+    },
+    "score": 10,
+    "note": "Idioma y región alineados: tipografía y cultura coherentes."
+   },
+   {
+    "if": {
+     "language": "German",
+     "region": "Germany"
+    },
+    "score": 10,
+    "note": "Idioma y región alineados: tipografía y cultura coherentes."
+   },
+   {
+    "if": {
+     "language": "Portuguese",
+     "region": "Brazil"
+    },
+    "score": 10,
+    "note": "Idioma y región alineados: tipografía y cultura coherentes."
+   },
+   {
+    "if": {
+     "language": "Russian",
+     "region": "Eastern Europe"
+    },
+    "score": 8,
+    "note": "Idioma y región alineados: cirílico y cultura coherentes."
+   }
+  ],
+  "searchLayers": [
+   {
+    "id": "discover",
+    "label": "Descubrimiento",
+    "icon": "explore",
+    "platforms": [
+     "pinterest",
+     "behance"
+    ],
+    "templates": [
+     [
+      "{region} {era} {industry}",
+      "{region} {era} {industry} {lt}"
+     ],
+     [
+      "{style} {industry} inspiration",
+      "{style} {industry} moodboard"
+     ],
+     [
+      "{style} poster design",
+      "{style} poster layout"
+     ],
+     [
+      "{region} visual culture archive",
+      "{region} cultural symbols and iconography"
+     ],
+     [
+      "{era} symbols and motifs",
+      "{era} emblems and ornament"
+     ]
+    ]
+   },
+   {
+    "id": "reference",
+    "label": "Referencia histórica",
+    "icon": "museum",
+    "platforms": [
+     "google",
+     "pinterest"
+    ],
+    "templates": [
+     [
+      "{region} {era} graphic design archive",
+      "{region} {era} poster archive"
+     ],
+     [
+      "{region} museum exhibition graphics",
+      "{region} museum collection graphic design"
+     ],
+     [
+      "{era} heraldry and ornament",
+      "{era} typography specimens"
+     ],
+     [
+      "{era} illustration style {region}",
+      "{era} woodcut and engraving {region}"
+     ],
+     [
+      "{industry} emblem and insignia design",
+      "{industry} typography system"
+     ]
+    ]
+   },
+   {
+    "id": "competition",
+    "label": "Competencia",
+    "icon": "storefront",
+    "platforms": [
+     "etsy",
+     "redbubble"
+    ],
+    "templates": [
+     [
+      "{niche} {style} {shirt}",
+      "{niche} {style} {shirt} design"
+     ],
+     [
+      "{niche} {product} {gift}",
+      "{niche} {product} gift"
+     ],
+     [
+      "{style} {niche} graphic {shirt}",
+      "{style} {niche} apparel"
+     ],
+     [
+      "{region} inspired {niche} {product}",
+      "{region} {niche} design"
+     ],
+     [
+      "{niche} {era} vintage {product}",
+      "{niche} retro {era} {product}"
+     ]
+    ]
+   },
+   {
+    "id": "execution",
+    "label": "Ejecución",
+    "icon": "construction",
+    "platforms": [
+     "pinterest",
+     "behance",
+     "google"
+    ],
+    "templates": [
+     [
+      "{product} mockup {style}",
+      "{style} {product} mockup flat lay"
+     ],
+     [
+      "{style} clothing graphics {niche}",
+      "{style} print design for {audience}"
+     ],
+     [
+      "{industry} logo system",
+      "{industry} branding reference"
+     ],
+     [
+      "{style} typography lockup {niche}",
+      "{style} editorial layout"
+     ],
+     [
+      "{style} {niche} vector illustration",
+      "{style} {industry} {lt}"
+     ]
+    ]
+   }
+  ],
+  "langTerms": {
+   "English": {
+    "lt": "design",
+    "shirt": "t-shirt"
+   },
+   "Spanish": {
+    "lt": "diseño",
+    "shirt": "camiseta"
+   },
+   "German": {
+    "lt": "Design",
+    "shirt": "T-Shirt"
+   },
+   "Portuguese": {
+    "lt": "design",
+    "shirt": "camiseta"
+   },
+   "Japanese": {
+    "lt": "デザイン",
+    "shirt": "Tシャツ"
+   },
+   "Korean": {
+    "lt": "디자인",
+    "shirt": "티셔츠"
+   },
+   "Russian": {
+    "lt": "дизайн",
+    "shirt": "футболка"
+   },
+   "French": {
+    "lt": "design",
+    "shirt": "t-shirt"
+   }
   },
-  "1920s": {
-   "s": -0.05,
-   "l": 0.0
+  "audienceGift": {
+   "Men 18-30": [
+    "Gift for Him",
+    "gift for him"
+   ],
+   "Men 30-50": [
+    "Gift for Men",
+    "gift for men"
+   ],
+   "Women": [
+    "Gift for Her",
+    "gift for her"
+   ],
+   "Youth": [
+    "Gift for Teens",
+    "teen gift"
+   ],
+   "Families": [
+    "Family Gift",
+    "family gift"
+   ],
+   "Streetwear": [
+    "Streetwear Gift",
+    "streetwear"
+   ]
   },
-  "1950s": {
-   "s": 0.0,
-   "l": 0.03
-  },
-  "1980s": {
-   "s": 0.15,
-   "l": 0.0
-  },
-  "Y2K": {
-   "s": 0.18,
-   "l": 0.04
-  },
-  "Future": {
-   "s": 0.1,
-   "l": -0.02
+  "typo": {
+   "Brutalist": {
+    "display": "Space Grotesk / Helvetica Neue",
+    "body": "Inter",
+    "fontClass": "font-title"
+   },
+   "Swiss": {
+    "display": "Helvetica Neue",
+    "body": "Inter",
+    "fontClass": "font-title"
+   },
+   "Retro Futurism": {
+    "display": "Orbitron / Futura",
+    "body": "Inter",
+    "fontClass": "font-title"
+   },
+   "Cyberpunk": {
+    "display": "Rajdhani / Orbitron",
+    "body": "JetBrains Mono",
+    "fontClass": "font-mono"
+   },
+   "Techwear": {
+    "display": "Bebas Neue",
+    "body": "IBM Plex Mono",
+    "fontClass": "font-title"
+   },
+   "Minimalist": {
+    "display": "Inter Display",
+    "body": "Inter",
+    "fontClass": "font-title"
+   },
+   "Constructivist": {
+    "display": "DIN / Akzidenz Grotesk",
+    "body": "Inter",
+    "fontClass": "font-title"
+   },
+   "Neo Gothic": {
+    "display": "Cinzel / UnifrakturMaguntia",
+    "body": "EB Garamond",
+    "fontClass": "font-headline"
+   },
+   "Vintage": {
+    "display": "Playfair Display",
+    "body": "Lora",
+    "fontClass": "font-headline"
+   },
+   "Grunge": {
+    "display": "Special Elite / Stencil",
+    "body": "Courier Prime",
+    "fontClass": "font-headline"
+   }
   }
  },
- "compat": [
-  {
-   "if": {
-    "style": "Cyberpunk",
-    "era": "Medieval"
-   },
-   "score": -24,
-   "note": "Fusión futurista-medieval: alto contraste temporal. Resuélvelo con un ancla visual fuerte o será ruido."
+ "taller": {
+  "estilos": {
+   "Bohemian": "orgánico, botánico, cálido, hecho a mano",
+   "Anime / Manga": "dinámico, líneas de acción, expresivo, alto impacto",
+   "Retro 70s": "halftone, colores tierra, letras redondeadas, nostálgico",
+   "Dark Tattoo": "grabado, línea negra, confrontacional, ritual",
+   "Brutalist": "bloques, tipografía masiva, crudo, industrial",
+   "Y2K / Cyber": "digital, glitch, interfaz, neón o cromado",
+   "Hand-Drawn": "boceto, línea imperfecta, íntimo, de cuaderno",
+   "Minimal Modern": "geometría limpia, mucho espacio, contemporáneo",
+   "Vitral / Mosaico": "vidrio emplomado, luz transmitida, teselas, solemnidad",
+   "Grabado / Linóleo": "talla en madera, alto contraste blanco/negro, marca de gubia",
+   "Gótico Ornamental": "blackletter, heráldica, incunable, negro profundo",
+   "Stencil Urbano": "plantilla de spray, bordes duros, calle, capas",
+   "Cómic / Halftone": "tramas de puntos, contorno grueso, viñeta, acción",
+   "Pixel / 8-bit": "retícula de píxeles, paleta limitada, HUD, dithering",
+   "Acuarela Suelta": "mancha húmeda, reserva de papel, respiración, luz",
+   "Sumi-e / Tinta Lavada": "pincel oriental, vacío activo, un gesto, papel washi",
+   "Barroco Ornamental": "talla dorada, claroscuro, drama, retablo",
+   "Vintage Desgastado": "tinta agrietada, halftone fantasma, emblema de oficio",
+   "Bordado / Puntada": "hilo, parche, textura de tela, oficio a mano",
+   "Folk Popular": "exvoto popular, papel picado, brocha, alegría de pueblo",
+   "Grunge / DIY": "fotocopia rasgada, cinta adhesiva, tinta corrida, honestidad cruda",
+   "Risograph": "dos tintas desregistradas, grano de riso, flúor sobre papel",
+   "Surf / Skate 90s": "curvas de tabla, sun-fade, contorno doble, cultura de calle",
+   "Retro 80s Neon": "rejilla en perspectiva, neón sobre negro, cromados",
+   "Vaporwave": "pasteles ácidos, estatuas, glitch suave, nostalgia eterna",
+   "Collage Cut-Paper": "recortes superpuestos, bordes blancos, sombra de capa",
+   "Papercraft 3D": "capas de papel con sombra, profundidad física, relieve",
+   "Airbrush Smooth": "degradados suaves, brillos, luz difusa, acabado custom",
+   "Blueprint / Technical": "línea técnica sobre azul, cotas, plano de ingeniería",
+   "Paste-up Wheatpaste": "póster pegado en muro, arrugas, capas de ciudad",
+   "Photomontage / Dada": "fotografía B/N recortada, un acento de color, montaje",
+   "Kids Storybook": "formas amables, paleta de cuento, trazo orgánico",
+   "Ukiyo-e / Woodblock": "ola de Hokusai, contorno plano, papel envejecido, sello rojo",
+   "Irezumi / Wabori": "tatuaje japonés, barras de viento, negro denso, koi",
+   "Tattoo Old School": "línea gruesa, flash americano, paleta limitada, permanente",
+   "Foil Stamp / Metallic": "oro estampado, relieve, reflejo dirigido, fondo limpio",
+   "Puff Print / 3D Ink": "tinta expandida, relieve redondeado, brillo mate, tangible",
+   "Indexed Palette / Paleta indizada": "paleta fija 16-32 colores, RIP directo, colores consistentes",
+   "Vector Flat / Plano vectorial": "sin degradados, contornos nítidos, escala infinita, ideal corte/plotter",
+   "Spot Color Simulated / Tintas planas simuladas": "simula separaciones CMYK + tintas especiales en un solo archivo",
+   "Halftone Controlled / Tramado controlado": "tramado AM/FM predecible, evita moiré en tejido, 1 tinta = tonos",
+   "Knockout / Reserva blanca": "base blanca automática para tejidos oscuros (DTF), 0 tinta donde no imprime",
+   "Choke/Spread Trapping": "compensa registro entre colores, evita líneas blancas en bordes",
+   "Distress Production / Desgaste de producción": "textura repetible (no aleatoria), predecible en trama DTF",
+   "White Ink Optimized / Tinta blanca optimizada": "capa blanca mínima necesaria, reduce coste y tiempo de curado",
+   "CMYK Safe Gamut / Gamut CMYK seguro": "colores dentro de gamut imprimible, sin sorpresas en salida",
+   "Metallic Foil Ready / Listo para foil": "áreas planas = adhesivo + foil en post-proceso (DTF)",
+   "Glitter Zone / Zona glitter": "zona plana = base + glitter, sin detalle fino",
+   "Glow Zone / Zona fosforescente": "capa plana fosforescente sobre blanco",
+   "Deportiva / Sports": "deporte, atletismo, movimiento, contraste de intensidad, energía",
+   "Neón punk": "neón agresivo, negro profundo, rebeldía urbana, alto contraste",
+   "Cómic grunge": "viñeta sucia, trama rota, tinta corrida, actitud underground",
+   "Noir gráfico": "blanco y negro, sombras duras, contraste extremo, misterio",
+   "Superflat": "planos de color, contorno fino, pop japonés, superficie lisa",
+   "Neoexpresionismo": "pincelada violenta, color crudo, emoción directa, textura",
+   "Cartoon moderno": "línea limpia, formas redondeadas, color plano, expresivo",
+   "Constructivismo": "geometría angular, rojo y negro, tipografía funcional, propaganda",
+   "Caricatura": "exageración, rasgos distorsionados, humor, trazo rápido",
+   "Art déco": "geométrico simétrico, dorado y negro, elegancia, década de 1920",
+   "Bauhaus": "funcional, geométrico primario, tipografía sans, rojo/azul/amarillo",
+   "Line art minimalista": "línea continua, sin relleno, elegancia, espacio negativo",
+   "Pop art": "colores saturados, repetición, ícono de masa, Ben-Day dots",
+   "Pintura al óleo": "pincelada visible, textura rica, claroscuro, tradición",
+   "Cartoon retro": "línea gruesa, colores vintage, expresión exagerada, años 30-50",
+   "Flat geométrico": "formas geométricas planas, sin degradados, color sólido, moderno",
+   "Doodle a dos colores": "garabato a mano, dos tintas, espontáneo, divertido",
+   "Línea a dos tintas": "dos colores de línea, sin relleno, elegante, minimal",
+   "Línea art de una tinta": "una sola tinta, línea pura, sin sombreado, clásico",
+   "Blanco y negro": "monocromo, contraste, sin color, atemporal"
   },
-  {
-   "if": {
-    "style": "Cyberpunk",
-    "era": [
-     "Renaissance",
-     "Victorian"
-    ]
-   },
-   "score": -12,
-   "note": "Neón sobre época clásica: funciona solo con una regla clara de color o tipografía."
+  "categorias": {
+   "Gráficos / Editorial": [
+    "Brutalist",
+    "Y2K / Cyber",
+    "Minimal Modern",
+    "Cómic / Halftone",
+    "Pixel / 8-bit",
+    "Retro 80s Neon",
+    "Vaporwave",
+    "Blueprint / Technical",
+    "Paste-up Wheatpaste",
+    "Photomontage / Dada",
+    "Neón punk",
+    "Cómic grunge",
+    "Noir gráfico",
+    "Superflat",
+    "Cartoon moderno",
+    "Constructivismo",
+    "Caricatura",
+    "Art déco",
+    "Bauhaus",
+    "Line art minimalista",
+    "Pop art",
+    "Flat geométrico",
+    "Doodle a dos colores",
+    "Línea a dos tintas",
+    "Línea art de una tinta",
+    "Blanco y negro"
+   ],
+   "Ilustrativos / Orgánicos": [
+    "Bohemian",
+    "Anime / Manga",
+    "Hand-Drawn",
+    "Acuarela Suelta",
+    "Sumi-e / Tinta Lavada",
+    "Folk Popular",
+    "Kids Storybook",
+    "Ukiyo-e / Woodblock",
+    "Irezumi / Wabori",
+    "Neoexpresionismo",
+    "Pintura al óleo"
+   ],
+   "Retros / Era": [
+    "Retro 70s",
+    "Vintage Desgastado",
+    "Surf / Skate 90s",
+    "Cartoon retro"
+   ],
+   "Urbano / DIY": [
+    "Stencil Urbano",
+    "Grunge / DIY",
+    "Risograph",
+    "Collage Cut-Paper",
+    "Papercraft 3D",
+    "Airbrush Smooth"
+   ],
+   "Tatuaje / Ornamental / Ritual": [
+    "Dark Tattoo",
+    "Vitral / Mosaico",
+    "Grabado / Linóleo",
+    "Gótico Ornamental",
+    "Barroco Ornamental",
+    "Bordado / Puntada",
+    "Tattoo Old School"
+   ],
+   "Producción / Impresión (DTF, Sublimación)": [
+    "Foil Stamp / Metallic",
+    "Puff Print / 3D Ink",
+    "Indexed Palette / Paleta indizada",
+    "Vector Flat / Plano vectorial",
+    "Spot Color Simulated / Tintas planas simuladas",
+    "Halftone Controlled / Tramado controlado",
+    "Knockout / Reserva blanca",
+    "Choke/Spread Trapping",
+    "Distress Production / Desgaste de producción",
+    "White Ink Optimized / Tinta blanca optimizada",
+    "CMYK Safe Gamut / Gamut CMYK seguro",
+    "Metallic Foil Ready / Listo para foil",
+    "Glitter Zone / Zona glitter",
+    "Glow Zone / Zona fosforescente"
+   ],
+   "Deportivo": [
+    "Deportiva / Sports"
+   ]
   },
-  {
-   "if": {
-    "style": [
-     "Minimalist",
-     "Techwear",
-     "Retro Futurism"
-    ],
-    "era": [
-     "Medieval",
-     "Renaissance",
-     "Victorian"
-    ]
-   },
-   "score": -12,
-   "note": "Estilo moderno sobre época antigua: útil si se busca anacronismo deliberado."
-  },
-  {
-   "if": {
-    "style": "Neo Gothic",
-    "era": [
-     "Future",
-     "Y2K"
-    ]
-   },
-   "score": -30,
-   "note": "Estilo clásico con época futurista: revisa la intención antes de avanzar."
-  },
-  {
-   "if": {
-    "style": "Vintage",
-    "era": "Future"
-   },
-   "score": -12,
-   "note": "Anacronismo deliberado: potente, pero necesita una regla de coherencia (color o tipografía)."
-  },
-  {
-   "if": {
-    "style": "Constructivist",
-    "industry": "Luxury Branding"
-   },
-   "score": -22,
-   "note": "Choque entre lo utilitario y lo premium: cuidado con la intención de marca."
-  },
-  {
-   "if": {
-    "style": "Brutalist",
-    "industry": "Luxury Branding"
-   },
-   "score": -14,
-   "note": "Tensión entre lo crudo y lo exclusivo: funciona solo si el lujo se expresa con disciplina."
-  },
-  {
-   "if": {
-    "style": "Grunge",
-    "industry": "Luxury Branding"
-   },
-   "score": -16,
-   "note": "El desgaste grunge contradice la limpieza que exige el lujo."
-  },
-  {
-   "if": {
-    "style": "Minimalist",
-    "industry": "Tattoo Art"
-   },
-   "score": -16,
-   "note": "Minimalismo frente a un lenguaje denso de tatuaje: elige cuál lidera y reduce el otro al 20%."
-  },
-  {
-   "if": {
-    "style": "Swiss",
-    "industry": [
-     "Museum Graphics",
-     "Editorial Design"
-    ]
-   },
-   "score": 12,
-   "note": "Afinidad natural: rejilla y jerarquía suizas encajan con gráfica de museo y editorial."
-  },
-  {
-   "if": {
-    "style": "Brutalist",
-    "industry": "Architecture"
-   },
-   "score": 14,
-   "note": "El brutalismo nace en la arquitectura: referencia directa y rica."
-  },
-  {
-   "if": {
-    "style": "Constructivist",
-    "industry": "Museum Graphics"
-   },
-   "score": 10,
-   "note": "Constructivismo y gráfica de museo comparten lenguaje de bloques y diagonales."
-  },
-  {
-   "if": {
-    "style": "Cyberpunk",
-    "industry": "Esports"
-   },
-   "score": 12,
-   "note": "Estética de neón y HUD muy alineada con esports."
-  },
-  {
-   "if": {
-    "style": "Techwear",
-    "industry": "Sportswear"
-   },
-   "score": 12,
-   "note": "Techwear y ropa deportiva comparten funcionalidad y tipografía técnica."
-  },
-  {
-   "if": {
-    "style": "Neo Gothic",
-    "industry": "Tattoo Art"
-   },
-   "score": 12,
-   "note": "El neo-gótico y el tatuaje comparten ornamento y simbolismo."
-  },
-  {
-   "if": {
-    "style": "Vintage",
-    "industry": [
+  "ordenGlobal": [
+   "Bohemian",
+   "Anime / Manga",
+   "Retro 70s",
+   "Dark Tattoo",
+   "Brutalist",
+   "Y2K / Cyber",
+   "Hand-Drawn",
+   "Minimal Modern",
+   "Vitral / Mosaico",
+   "Grabado / Linóleo",
+   "Gótico Ornamental",
+   "Stencil Urbano",
+   "Cómic / Halftone",
+   "Pixel / 8-bit",
+   "Acuarela Suelta",
+   "Sumi-e / Tinta Lavada",
+   "Barroco Ornamental",
+   "Vintage Desgastado",
+   "Bordado / Puntada",
+   "Folk Popular",
+   "Grunge / DIY",
+   "Risograph",
+   "Surf / Skate 90s",
+   "Retro 80s Neon",
+   "Vaporwave",
+   "Collage Cut-Paper",
+   "Papercraft 3D",
+   "Airbrush Smooth",
+   "Blueprint / Technical",
+   "Paste-up Wheatpaste",
+   "Photomontage / Dada",
+   "Kids Storybook",
+   "Ukiyo-e / Woodblock",
+   "Irezumi / Wabori",
+   "Tattoo Old School",
+   "Foil Stamp / Metallic",
+   "Puff Print / 3D Ink",
+   "Indexed Palette / Paleta indizada",
+   "Vector Flat / Plano vectorial",
+   "Spot Color Simulated / Tintas planas simuladas",
+   "Halftone Controlled / Tramado controlado",
+   "Knockout / Reserva blanca",
+   "Choke/Spread Trapping",
+   "Distress Production / Desgaste de producción",
+   "White Ink Optimized / Tinta blanca optimizada",
+   "CMYK Safe Gamut / Gamut CMYK seguro",
+   "Metallic Foil Ready / Listo para foil",
+   "Glitter Zone / Zona glitter",
+   "Glow Zone / Zona fosforescente",
+   "Deportiva / Sports",
+   "Neón punk",
+   "Cómic grunge",
+   "Noir gráfico",
+   "Superflat",
+   "Neoexpresionismo",
+   "Cartoon moderno",
+   "Constructivismo",
+   "Caricatura",
+   "Art déco",
+   "Bauhaus",
+   "Line art minimalista",
+   "Pop art",
+   "Pintura al óleo",
+   "Cartoon retro",
+   "Flat geométrico",
+   "Doodle a dos colores",
+   "Línea a dos tintas",
+   "Línea art de una tinta",
+   "Blanco y negro"
+  ],
+  "industrias": [
+   [
+    "Oficio",
+    [
+     "Architecture",
+     "Tattoo Art",
      "Packaging",
+     "Editorial Design",
+     "Museum Graphics"
+    ]
+   ],
+   [
+    "Metas",
+    [
+     "Sportswear",
+     "Esports",
+     "Luxury Branding",
+     "Album Covers",
      "Military Insignia"
     ]
-   },
-   "score": 9,
-   "note": "Lo vintage funciona de forma natural en empaque e insignias."
-  },
-  {
-   "if": {
-    "style": [
-     "Retro Futurism",
-     "Grunge"
-    ],
-    "industry": "Album Covers"
-   },
-   "score": 11,
-   "note": "Portadas de álbum: terreno histórico de ambos estilos."
-  },
-  {
-   "if": {
-    "style": "Constructivist",
-    "era": "1920s"
-   },
-   "score": 14,
-   "note": "Constructivismo en su época de origen: máxima autenticidad."
-  },
-  {
-   "if": {
-    "style": "Swiss",
-    "era": "1950s"
-   },
-   "score": 10,
-   "note": "El estilo suizo se consolida en los años 50."
-  },
-  {
-   "if": {
-    "style": "Cyberpunk",
-    "era": "1980s"
-   },
-   "score": 12,
-   "note": "Cyberpunk nace en la estética de los 80."
-  },
-  {
-   "if": {
-    "style": "Retro Futurism",
-    "era": [
-     "1950s",
-     "1980s"
+   ],
+   [
+    "Comunidad",
+    [
+     "Album Covers",
+     "Editorial Design",
+     "Museum Graphics",
+     "Packaging",
+     "Sportswear"
     ]
-   },
-   "score": 10,
-   "note": "Retrofuturismo: época de origen de la imaginería espacial."
-  },
-  {
-   "if": {
-    "style": "Neo Gothic",
-    "era": [
+   ],
+   [
+    "Viaje",
+    [
+     "Editorial Design",
+     "Museum Graphics",
+     "Tattoo Art",
+     "Packaging",
+     "Architecture"
+    ]
+   ],
+   [
+    "Celebración",
+    [
+     "Packaging",
+     "Album Covers",
+     "Sportswear",
+     "Luxury Branding",
+     "Museum Graphics"
+    ]
+   ],
+   [
+    "Calle",
+    [
+     "Military Insignia",
+     "Esports",
+     "Tattoo Art",
+     "Packaging",
+     "Luxury Branding"
+    ]
+   ],
+   [
+    "Resistencia",
+    [
+     "Military Insignia",
+     "Tattoo Art",
+     "Luxury Branding",
+     "Esports",
+     "Sportswear"
+    ]
+   ],
+   [
+    "Sonido",
+    [
+     "Album Covers",
+     "Esports",
+     "Packaging",
+     "Editorial Design",
+     "Luxury Branding"
+    ]
+   ],
+   [
+    "Concreto",
+    [
+     "Architecture",
+     "Military Insignia",
+     "Editorial Design",
+     "Museum Graphics",
+     "Tattoo Art"
+    ]
+   ],
+   [
+    "Religious / Church",
+    [
+     "Museum Graphics",
+     "Editorial Design",
+     "Tattoo Art",
+     "Packaging",
+     "Luxury Branding"
+    ]
+   ],
+   [
+    "Fitness / Gym",
+    [
+     "Sportswear",
+     "Esports",
+     "Luxury Branding",
+     "Architecture",
+     "Editorial Design"
+    ]
+   ],
+   [
+    "Barber / Grooming",
+    [
+     "Tattoo Art",
+     "Luxury Branding",
+     "Museum Graphics",
+     "Packaging",
+     "Editorial Design"
+    ]
+   ],
+   [
+    "Skate / Surf",
+    [
+     "Sportswear",
+     "Album Covers",
+     "Esports",
+     "Editorial Design",
+     "Packaging"
+    ]
+   ],
+   [
+    "Motorsport / Moto",
+    [
+     "Sportswear",
+     "Luxury Branding",
+     "Military Insignia",
+     "Tattoo Art",
+     "Editorial Design"
+    ]
+   ],
+   [
+    "Outdoor / Camp",
+    [
+     "Military Insignia",
+     "Editorial Design",
+     "Museum Graphics",
+     "Architecture",
+     "Packaging"
+    ]
+   ],
+   [
+    "Coffee / Café",
+    [
+     "Packaging",
+     "Editorial Design",
+     "Museum Graphics",
+     "Architecture",
+     "Luxury Branding"
+    ]
+   ],
+   [
+    "Cerveza / Bar",
+    [
+     "Packaging",
+     "Album Covers",
+     "Luxury Branding",
+     "Editorial Design",
+     "Sportswear"
+    ]
+   ],
+   [
+    "Gamer / Tech",
+    [
+     "Esports",
+     "Architecture",
+     "Museum Graphics",
+     "Editorial Design",
+     "Luxury Branding"
+    ]
+   ],
+   [
+    "Veteranos / Militaria",
+    [
+     "Military Insignia",
+     "Luxury Branding",
+     "Sportswear",
+     "Tattoo Art",
+     "Packaging"
+    ]
+   ],
+   [
+    "Maternidad / Familia",
+    [
+     "Packaging",
+     "Museum Graphics",
+     "Editorial Design",
+     "Luxury Branding",
+     "Album Covers"
+    ]
+   ]
+  ],
+  "industriasAt": [
+   "Military Insignia",
+   "Architecture",
+   "Luxury Branding",
+   "Museum Graphics",
+   "Editorial Design",
+   "Tattoo Art",
+   "Album Covers",
+   "Packaging",
+   "Sportswear",
+   "Esports"
+  ],
+  "epocas": [
+   [
+    "AtelieRUTA (base)",
+    [
      "Medieval",
-     "Victorian"
-    ]
-   },
-   "score": 12,
-   "note": "Neo-gótico en sus épocas de referencia."
-  },
-  {
-   "if": {
-    "style": "Vintage",
-    "era": [
+     "Renaissance",
+     "Victorian",
      "1920s",
      "1950s",
-     "Victorian"
-    ]
-   },
-   "score": 10,
-   "note": "Vintage en épocas clásicas: combinación sólida y reconocible."
-  },
-  {
-   "if": {
-    "style": "Techwear",
-    "era": "Future"
-   },
-   "score": 10,
-   "note": "Techwear proyectado al futuro: coherencia directa."
-  },
-  {
-   "if": {
-    "style": "Grunge",
-    "era": [
      "1980s",
-     "Y2K"
+     "Y2K",
+     "Future"
     ]
-   },
-   "score": 8,
-   "note": "El grunge tiene raíces en la estética de fin de siglo."
-  },
-  {
-   "if": {
-    "region": "Nordic",
-    "era": "Medieval"
-   },
-   "score": 8,
-   "note": "Iconografía nórdica medieval: simbología rica y reconocible."
-  },
-  {
-   "if": {
-    "region": [
+   ],
+   [
+    "Visual / cultura",
+    [
+     "Antiguo / Clásico",
+     "Época Dorada / Renacimiento",
+     "Edad Oscura / Gótico",
+     "Años 20 Jazz",
+     "Años 50 Retro",
+     "Años 60 Pop",
+     "Años 70 Disco",
+     "Años 80 Neon",
+     "Años 90 Grunge / Vapor",
+     "Años 00 Digital",
+     "Contemporáneo",
+     "Futuro próximo"
+    ]
+   ]
+  ],
+  "regiones": [
+   [
+    "Taller — Colombia",
+    [
+     "Barranquilla",
+     "Costa Caribe",
+     "Rolo / Bogotá",
+     "Paisa",
+     "Andina",
+     "Pacífica",
+     "Llanos",
+     "Amazonía",
+     "Colombia (general)"
+    ]
+   ],
+   [
+    "Taller — Hispanoamérica",
+    [
+     "LATAM general",
+     "México",
+     "Caribe hispano",
+     "Cono Sur",
+     "España",
+     "Global hispano"
+    ]
+   ],
+   [
+    "Taller — Anglo",
+    [
+     "United States",
+     "United Kingdom",
+     "Canada",
+     "Australia",
+     "Global (anglo)",
+     "Global (universal)"
+    ]
+   ],
+   [
+    "AtelieRUTA (base)",
+    [
      "Japan",
      "Germany",
-     "Middle East"
-    ],
-    "era": "Medieval"
-   },
-   "score": 7,
-   "note": "Tradición heráldica o de oficio medieval muy documentada en esta región."
-  },
-  {
-   "if": {
-    "region": "United Kingdom",
-    "era": "Victorian"
-   },
-   "score": 10,
-   "note": "Época victoriana en su región de origen."
-  },
-  {
-   "if": {
-    "region": "USA",
-    "era": "1950s"
-   },
-   "score": 8,
-   "note": "Americana de los años 50: imaginería muy explorada y reconocible."
-  },
-  {
-   "if": {
-    "region": "Eastern Europe",
-    "era": "1920s"
-   },
-   "score": 8,
-   "note": "Vanguardias de los años 20 en su región de origen."
-  },
-  {
-   "if": {
-    "market": "Christian POD",
-    "style": [
-     "Cyberpunk",
-     "Grunge"
-    ]
-   },
-   "score": -12,
-   "note": "Tono visual en tensión con un mercado devoto: puede funcionar con ironía, pero arriesga rechazo."
-  },
-  {
-   "if": {
-    "market": "Christian POD",
-    "style": [
-     "Neo Gothic",
-     "Vintage",
-     "Minimalist"
-    ]
-   },
-   "score": 10,
-   "note": "Estilo con buena afinidad con la iconografía cristiana."
-  },
-  {
-   "if": {
-    "market": "Patriotic POD",
-    "style": "Constructivist"
-   },
-   "score": -14,
-   "note": "Estética con carga ideológica ajena al mercado patriótico estadounidense."
-  },
-  {
-   "if": {
-    "market": "Patriotic POD",
-    "style": [
-     "Vintage",
-     "Grunge"
-    ]
-   },
-   "score": 10,
-   "note": "Americana desgastada: estilo muy probado en este mercado."
-  },
-  {
-   "if": {
-    "market": "Fitness POD",
-    "style": [
-     "Brutalist",
-     "Techwear",
-     "Cyberpunk"
-    ]
-   },
-   "score": 10,
-   "note": "Estilo agresivo y funcional: encaja con la identidad fitness."
-  },
-  {
-   "if": {
-    "market": "Motorcycle POD",
-    "style": [
-     "Grunge",
-     "Vintage",
-     "Brutalist"
-    ]
-   },
-   "score": 10,
-   "note": "Estética de taller y carretera: afinidad natural."
-  },
-  {
-   "if": {
-    "market": [
-     "Camping POD",
-     "Fishing"
-    ],
-    "style": [
-     "Vintage",
-     "Minimalist"
-    ]
-   },
-   "score": 8,
-   "note": "Naturaleza + estilo vintage o limpio: combinación probada."
-  },
-  {
-   "if": {
-    "market": [
-     "Gaming",
-     "Anime Culture"
-    ],
-    "style": [
-     "Cyberpunk",
-     "Retro Futurism",
-     "Techwear"
-    ]
-   },
-   "score": 9,
-   "note": "Estética tecnológica alineada con cultura gamer y anime."
-  },
-  {
-   "if": {
-    "market": "Coffee",
-    "style": [
-     "Vintage",
-     "Minimalist",
-     "Swiss"
-    ]
-   },
-   "score": 8,
-   "note": "Cultura de café: estilos limpios o de oficio funcionan bien."
-  },
-  {
-   "if": {
-    "market": "Teachers & Nurses",
-    "style": "Grunge"
-   },
-   "score": -6,
-   "note": "Estética áspera para un mercado de tono cálido: úsala con humor."
-  },
-  {
-   "if": {
-    "audience": "Families",
-    "style": [
-     "Grunge",
-     "Cyberpunk"
-    ]
-   },
-   "score": -8,
-   "note": "Estética agresiva para audiencia familiar."
-  },
-  {
-   "if": {
-    "audience": "Streetwear",
-    "style": [
-     "Techwear",
-     "Grunge",
-     "Brutalist"
-    ]
-   },
-   "score": 10,
-   "note": "Estilo nativo del streetwear."
-  },
-  {
-   "if": {
-    "audience": "Youth",
-    "style": [
-     "Retro Futurism",
-     "Cyberpunk"
-    ]
-   },
-   "score": 6,
-   "note": "Estética con tracción en audiencia joven."
-  },
-  {
-   "if": {
-    "audience": "Men 30-50",
-    "style": "Vintage"
-   },
-   "score": 6,
-   "note": "Vintage conecta bien con el público de 30 a 50."
-  },
-  {
-   "if": {
-    "language": "Spanish",
-    "region": [
+     "Eastern Europe",
+     "Nordic",
+     "Brazil",
+     "Korea",
+     "Middle East",
+     "Africa",
+     "India",
+     "USA",
+     "United Kingdom",
      "LATAM",
      "Caribbean"
     ]
-   },
-   "score": 8,
-   "note": "Idioma y región alineados culturalmente."
-  },
-  {
-   "if": {
-    "language": "Japanese",
-    "region": "Japan"
-   },
-   "score": 10,
-   "note": "Idioma y región alineados: tipografía y cultura coherentes."
-  },
-  {
-   "if": {
-    "language": "Korean",
-    "region": "Korea"
-   },
-   "score": 10,
-   "note": "Idioma y región alineados: tipografía y cultura coherentes."
-  },
-  {
-   "if": {
-    "language": "German",
-    "region": "Germany"
-   },
-   "score": 10,
-   "note": "Idioma y región alineados: tipografía y cultura coherentes."
-  },
-  {
-   "if": {
-    "language": "Portuguese",
-    "region": "Brazil"
-   },
-   "score": 10,
-   "note": "Idioma y región alineados: tipografía y cultura coherentes."
-  },
-  {
-   "if": {
-    "language": "Russian",
-    "region": "Eastern Europe"
-   },
-   "score": 8,
-   "note": "Idioma y región alineados: cirílico y cultura coherentes."
-  }
- ],
- "searchLayers": [
-  {
-   "id": "discover",
-   "label": "Descubrimiento",
-   "icon": "explore",
-   "platforms": [
-    "pinterest",
-    "behance"
-   ],
-   "templates": [
-    [
-     "{region} {era} {industry}",
-     "{region} {era} {industry} {lt}"
-    ],
-    [
-     "{style} {industry} inspiration",
-     "{style} {industry} moodboard"
-    ],
-    [
-     "{style} poster design",
-     "{style} poster layout"
-    ],
-    [
-     "{region} visual culture archive",
-     "{region} cultural symbols and iconography"
-    ],
-    [
-     "{era} symbols and motifs",
-     "{era} emblems and ornament"
-    ]
    ]
-  },
-  {
-   "id": "reference",
-   "label": "Referencia histórica",
-   "icon": "museum",
-   "platforms": [
-    "google",
-    "pinterest"
-   ],
-   "templates": [
-    [
-     "{region} {era} graphic design archive",
-     "{region} {era} poster archive"
-    ],
-    [
-     "{region} museum exhibition graphics",
-     "{region} museum collection graphic design"
-    ],
-    [
-     "{era} heraldry and ornament",
-     "{era} typography specimens"
-    ],
-    [
-     "{era} illustration style {region}",
-     "{era} woodcut and engraving {region}"
-    ],
-    [
-     "{industry} emblem and insignia design",
-     "{industry} typography system"
-    ]
-   ]
-  },
-  {
-   "id": "competition",
-   "label": "Competencia",
-   "icon": "storefront",
-   "platforms": [
-    "etsy",
-    "redbubble"
-   ],
-   "templates": [
-    [
-     "{niche} {style} {shirt}",
-     "{niche} {style} {shirt} design"
-    ],
-    [
-     "{niche} {product} {gift}",
-     "{niche} {product} gift"
-    ],
-    [
-     "{style} {niche} graphic {shirt}",
-     "{style} {niche} apparel"
-    ],
-    [
-     "{region} inspired {niche} {product}",
-     "{region} {niche} design"
-    ],
-    [
-     "{niche} {era} vintage {product}",
-     "{niche} retro {era} {product}"
-    ]
-   ]
-  },
-  {
-   "id": "execution",
-   "label": "Ejecución",
-   "icon": "construction",
-   "platforms": [
-    "pinterest",
-    "behance",
-    "google"
-   ],
-   "templates": [
-    [
-     "{product} mockup {style}",
-     "{style} {product} mockup flat lay"
-    ],
-    [
-     "{style} clothing graphics {niche}",
-     "{style} print design for {audience}"
-    ],
-    [
-     "{industry} logo system",
-     "{industry} branding reference"
-    ],
-    [
-     "{style} typography lockup {niche}",
-     "{style} editorial layout"
-    ],
-    [
-     "{style} {niche} vector illustration",
-     "{style} {industry} {lt}"
-    ]
-   ]
-  }
- ],
- "langTerms": {
-  "English": {
-   "lt": "design",
-   "shirt": "t-shirt"
-  },
-  "Spanish": {
-   "lt": "diseño",
-   "shirt": "camiseta"
-  },
-  "German": {
-   "lt": "Design",
-   "shirt": "T-Shirt"
-  },
-  "Portuguese": {
-   "lt": "design",
-   "shirt": "camiseta"
-  },
-  "Japanese": {
-   "lt": "デザイン",
-   "shirt": "Tシャツ"
-  },
-  "Korean": {
-   "lt": "디자인",
-   "shirt": "티셔츠"
-  },
-  "Russian": {
-   "lt": "дизайн",
-   "shirt": "футболка"
-  },
-  "French": {
-   "lt": "design",
-   "shirt": "t-shirt"
-  }
- },
- "audienceGift": {
-  "Men 18-30": [
-   "Gift for Him",
-   "gift for him"
   ],
-  "Men 30-50": [
-   "Gift for Men",
-   "gift for men"
-  ],
-  "Women": [
-   "Gift for Her",
-   "gift for her"
-  ],
-  "Youth": [
-   "Gift for Teens",
-   "teen gift"
-  ],
-  "Families": [
-   "Family Gift",
-   "family gift"
-  ],
-  "Streetwear": [
-   "Streetwear Gift",
-   "streetwear"
-  ]
- },
- "typo": {
-  "Brutalist": {
-   "display": "Space Grotesk / Helvetica Neue",
-   "body": "Inter",
-   "fontClass": "font-title"
-  },
-  "Swiss": {
-   "display": "Helvetica Neue",
-   "body": "Inter",
-   "fontClass": "font-title"
-  },
-  "Retro Futurism": {
-   "display": "Orbitron / Futura",
-   "body": "Inter",
-   "fontClass": "font-title"
-  },
-  "Cyberpunk": {
-   "display": "Rajdhani / Orbitron",
-   "body": "JetBrains Mono",
-   "fontClass": "font-mono"
-  },
-  "Techwear": {
-   "display": "Bebas Neue",
-   "body": "IBM Plex Mono",
-   "fontClass": "font-title"
-  },
-  "Minimalist": {
-   "display": "Inter Display",
-   "body": "Inter",
-   "fontClass": "font-title"
-  },
-  "Constructivist": {
-   "display": "DIN / Akzidenz Grotesk",
-   "body": "Inter",
-   "fontClass": "font-title"
-  },
-  "Neo Gothic": {
-   "display": "Cinzel / UnifrakturMaguntia",
-   "body": "EB Garamond",
-   "fontClass": "font-headline"
-  },
-  "Vintage": {
-   "display": "Playfair Display",
-   "body": "Lora",
-   "fontClass": "font-headline"
-  },
-  "Grunge": {
-   "display": "Special Elite / Stencil",
-   "body": "Courier Prime",
-   "fontClass": "font-headline"
+  "mapeoEstiloAt": {
+   "Brutalist": "Brutalist",
+   "Minimal Modern": "Minimalist",
+   "Neón punk": "Cyberpunk",
+   "Y2K / Cyber": "Cyberpunk",
+   "Retro 80s Neon": "Retro Futurism",
+   "Vaporwave": "Retro Futurism",
+   "Gótico Ornamental": "Neo Gothic",
+   "Barroco Ornamental": "Neo Gothic",
+   "Grunge / DIY": "Grunge",
+   "Vintage Desgastado": "Vintage",
+   "Retro 70s": "Vintage",
+   "Cartoon retro": "Vintage",
+   "Constructivismo": "Constructivist",
+   "Bauhaus": "Constructivist",
+   "Art déco": "Constructivist",
+   "Pop art": "Constructivist",
+   "Noir gráfico": "Minimalist",
+   "Line art minimalista": "Minimalist",
+   "Flat geométrico": "Minimalist",
+   "Blanco y negro": "Minimalist",
+   "Superflat": "Minimalist",
+   "Tattoo Old School": "Neo Gothic",
+   "Dark Tattoo": "Neo Gothic",
+   "Irezumi / Wabori": "Neo Gothic",
+   "Stencil Urbano": "Brutalist",
+   "Cómic / Halftone": "Brutalist",
+   "Pixel / 8-bit": "Techwear",
+   "Blueprint / Technical": "Techwear",
+   "Risograph": "Techwear"
   }
  }
 }
@@ -1795,12 +2368,55 @@ function buildOutputSection(d) {
 // MÓDULO ATELIERUTA (opcional) — dirección visual + competencia
 // Fuente única de verdad: config embebida en #atelierutaConfig
 // ================================================================
-const ATELIERUTA = JSON.parse(document.getElementById('atelierutaConfig').textContent);
+const CONFIG_UNIFIED = JSON.parse(document.getElementById('atelierutaConfig').textContent);
+const ATELIERUTA = CONFIG_UNIFIED.atelieruta;
+const TALLER = CONFIG_UNIFIED.taller;
+
+// Vocabulario de estilos del Taller POD (69 estilos + descriptor)
+const TALLER_ESTILOS = TALLER.estilos;
+const TALLER_CATEGORIAS = TALLER.categorias;
+const TALLER_ORDEN = TALLER.ordenGlobal;
+
+// Mapeo estilo del Taller -> estilo AtelieRUTA (para disparar las 50 reglas de coherencia)
+const MAPEO_ESTILO_AT = TALLER.mapeoEstiloAt || {};
+
+// Mapeo epoca/region del vocabulario ampliado -> valores que AtelieRUTA conoce.
+// Las 50 reglas usan "1950s", "Japan", "LATAM"... Sin este mapeo ninguna regla
+// con clave "era" o "region" podria dispararse.
+const MAPEO_EPOCA_AT = {
+  'Antiguo / Clásico': 'Medieval',
+  'Época Dorada / Renacimiento': 'Renaissance',
+  'Edad Oscura / Gótico': 'Medieval',
+  'Años 20 Jazz': '1920s',
+  'Años 50 Retro': '1950s',
+  'Años 60 Pop': '1950s',
+  'Años 70 Disco': '1950s',
+  'Años 80 Neon': '1980s',
+  'Años 90 Grunge / Vapor': 'Y2K',
+  'Años 00 Digital': 'Y2K',
+  'Contemporáneo': '1980s',
+  'Futuro próximo': 'Future'
+};
+const MAPEO_REGION_AT = {
+  'Barranquilla': 'LATAM', 'Costa Caribe': 'Caribbean', 'Rolo / Bogotá': 'LATAM',
+  'Paisa': 'LATAM', 'Andina': 'LATAM', 'Pacífica': 'LATAM', 'Llanos': 'LATAM',
+  'Amazonía': 'LATAM', 'Colombia (general)': 'LATAM',
+  'LATAM general': 'LATAM', 'México': 'LATAM', 'Caribe hispano': 'Caribbean',
+  'Cono Sur': 'LATAM', 'España': 'LATAM', 'Global hispano': 'LATAM',
+  'United States': 'USA', 'United Kingdom': 'United Kingdom', 'Canada': 'USA',
+  'Australia': 'USA', 'Global (anglo)': 'USA', 'Global (universal)': 'USA'
+};
 
 // --- Estado del módulo (persistido) ---
 const atState = {
   enabled: false,
-  values: { style: 'Brutalist', industry: 'Architecture', region: 'LATAM', era: 'Medieval' }
+  values: {
+    style: 'Brutalist',        // estilo del Taller (panel 5)
+    industry: 'Oficio',        // dominio / nicho de mercado (panel 6)
+    industryRef: 'Architecture', // lenguaje visual de referencia (AtelieRUTA)
+    region: 'Barranquilla',
+    era: 'Contemporáneo'
+  }
 };
 
 function atLoadState() {
@@ -1876,7 +2492,8 @@ const AT_HARMONY_NAMES = {
 
 // --- Paleta derivada de estilo + época (determinista, sin random) ---
 function atBuildPalette(style, era) {
-  const base = (ATELIERUTA.palettes[style] || ATELIERUTA.palettes.Minimalist || ['#111111','#fafafa','#888888','#e6e6e6']).slice(0, 4);
+  const palKey = ATELIERUTA.palettes[style] ? style : 'Minimalist';
+  const base = (ATELIERUTA.palettes[palKey] || ATELIERUTA.palettes.Minimalist || ['#111111','#fafafa','#888888','#e6e6e6']).slice(0, 4);
   while (base.length < 4) base.push('#888888');
   const tone = (ATELIERUTA.eraTone && ATELIERUTA.eraTone[era]) || { s: 0, l: 0 };
   const adj = hex => {
@@ -1969,36 +2586,94 @@ function atBuildSearches(v) {
 
 // --- Valores actuales del módulo ---
 function atCurrentValues() {
+  const estiloTaller = $('estilo').value || '';
   const v = {
-    style: $('atStyle').value,
-    industry: $('atIndustry').value,
-    region: $('atRegion').value,
-    era: $('atEra').value,
+    // Estilo: viene del panel 5 (Taller). Se mapea a AtelieRUTA para las reglas.
+    estiloTaller: estiloTaller,
+    style: MAPEO_ESTILO_AT[estiloTaller] || estiloTaller || 'Minimalist',
+    // Industria: el dominio elegido + el lenguaje visual de referencia
+    industry: $('atIndustryRef').value || 'Architecture',
+    dominio: $('atIndustry').value || 'Oficio',
+    region: MAPEO_REGION_AT[$('atRegion').value] || $('atRegion').value || 'LATAM',
+    era: MAPEO_EPOCA_AT[$('atEra').value] || $('atEra').value || '1980s',
+    regionRaw: $('atRegion').value || 'Barranquilla',
+    eraRaw: $('atEra').value || 'Contemporáneo',
     audience: 'Men 18-30',
     market: state.noGospel ? 'secular' : 'gospel',
     niche: $('concept').value.trim() || '[TEMA NO ESPECIFICADO]'
   };
-  // market del módulo: usa el nombre largo solo si la regla lo pide por nombre
   v.marketLong = state.noGospel ? 'Secular' : 'Christian POD';
   return v;
 }
 
 // --- Render del panel ---
-function atRenderSelects() {
-  const defs = [
-    ['atStyle', ATELIERUTA.styles],
-    ['atIndustry', ATELIERUTA.industries],
-    ['atRegion', ATELIERUTA.regions],
-    ['atEra', ATELIERUTA.eras]
-  ];
-  defs.forEach(([id, opts]) => {
-    const sel = $(id);
-    if (!sel) return;
-    sel.innerHTML = opts.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
-    if (opts.includes(atState.values[id.replace('at', '').toLowerCase()])) {
-      sel.value = atState.values[id.replace('at', '').toLowerCase()];
-    }
+// --- Estilos del Taller con optgroups por categoría ---
+function atBuildEstiloOptions(filter) {
+  const q = (filter || '').trim().toLowerCase();
+  const sel = $('estilo');
+  if (!sel) return;
+  const prev = sel.value;
+  const groups = [];
+  Object.keys(TALLER_CATEGORIAS).forEach(cat => {
+    const items = TALLER_CATEGORIAS[cat].filter(name => {
+      if (!q) return true;
+      const desc = (TALLER_ESTILOS[name] || '').toLowerCase();
+      return name.toLowerCase().includes(q) || desc.includes(q);
+    });
+    if (items.length) groups.push({ cat, items });
   });
+  if (!groups.length) {
+    sel.innerHTML = '<option value="">— sin coincidencias —</option>';
+    return;
+  }
+  sel.innerHTML = groups.map(g =>
+    `<optgroup label="${escapeHtml(g.cat)}">` +
+    g.items.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('') +
+    `</optgroup>`).join('');
+  if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+  atRenderEstiloDesc();
+}
+
+function atRenderEstiloDesc() {
+  const el = $('estilo');
+  const desc = $('estiloDesc');
+  if (!el || !desc) return;
+  const v = el.value;
+  desc.textContent = v && TALLER_ESTILOS[v]
+    ? TALLER_ESTILOS[v]
+    : 'Elige un estilo para ver su dirección. El nombre exacto lo reconoce el motor del Taller.';
+}
+
+// --- Selects de mercado (grupos) ---
+// groups: array de [label, valores[]]  (optgroup label + options)
+function atFillGroupedSelect(id, groups, selected) {
+  const sel = $(id);
+  if (!sel) return;
+  sel.innerHTML = groups.map(g =>
+    `<optgroup label="${escapeHtml(g[0])}">` +
+    g[1].map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('') +
+    `</optgroup>`).join('');
+  if (selected && [...sel.options].some(o => o.value === selected)) sel.value = selected;
+}
+
+// Normaliza a array de pares [categoria, valores[]].
+// Acepta dict {cat: [vals]} o array de pares [[cat, [vals]], ...].
+function atToPairs(obj) {
+  if (Array.isArray(obj)) {
+    return obj.map(g => [g[0], Array.isArray(g[1]) ? g[1] : [g[1]]]);
+  }
+  return Object.keys(obj).map(k => [k, obj[k]]);
+}
+
+function atRenderSelects() {
+  // Dominio / nicho de mercado: el value es el NOMBRE del dominio (p.ej. "Oficio").
+  // Sus refs AtelieRUTA se usan aparte como "lenguaje visual de referencia".
+  const dominios = atToPairs(TALLER.industrias).map(([nombre]) => [nombre, [nombre]]);
+  atFillGroupedSelect('atIndustry', dominios, atState.values.industry);
+  atFillGroupedSelect('atIndustryRef', [['Lenguaje visual (AtelieRUTA)', ATELIERUTA.industries]], atState.values.industryRef);
+  atFillGroupedSelect('atRegion', atToPairs(TALLER.regiones), atState.values.region);
+  atFillGroupedSelect('atEra', atToPairs(TALLER.epocas), atState.values.era);
+  atBuildEstiloOptions('');
 }
 
 function atRenderCoherence() {
@@ -2051,6 +2726,165 @@ function atRenderCoherence() {
   return { coh, pal, searches, v };
 }
 
+
+// ================================================================
+// DADOS INTELIGENTES —azan con validación de coherencia
+// No es azar total: filtra por las reglas de compatibilidad y por
+// el modo actual (Gospel / Secular). Si no hay coincidencia, avisa.
+// ================================================================
+
+// PRNG simple y reproducible (para poder repetir la tirada)
+let atTiradaCounter = 0;
+function atHashSeed(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function atRng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = a;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+// Seed nueva por tirada: Date.now() solo cambia cada ms y dos clicks seguidos
+// darian la misma combinacion. El contador garantiza tiradas distintas.
+function atNuevaSeed(base) {
+  atTiradaCounter++;
+  return atHashSeed(String(base || '') + '|' + Date.now() + '|' + atTiradaCounter);
+}
+
+// Estilos que el modo actual tolera (evita propones EMGMA en un mercado devoto,
+// y evita lo visualmente pobre en un mercado de moda)
+function atEstilosPermitidos() {
+  const todos = TALLER_ORDEN;
+  const gospelOK = new Set([
+    'Vitral / Mosaico','Barroco Ornamental','Gótico Ornamental','Grabado / Linóleo',
+    'Bordado / Puntada','Hand-Drawn','Foil Stamp / Metallic','Vintage Desgastado',
+    'Ukiyo-e / Woodblock','Acuarela Suelta','Minimal Modern','Blueprint / Technical',
+    'Brutalist','Dark Tattoo','Folk Popular','Stencil Urbano','Retro 70s','Noir gráfico'
+  ]);
+  const secularFuera = new Set([
+    'Neoexpresionismo','Kids Storybook','Dark Tattoo','Irezumi / Wabori',
+    'Barroco Ornamental','Vitral / Mosaico','Gótico Ornamental','Tattoo Old School'
+  ]);
+  if (state.noGospel) return todos.filter(s => !secularFuera.has(s));
+  return todos.filter(s => gospelOK.has(s));
+}
+
+// Tirar un estilo + una dirección de mercado coherente con ese estilo
+function atTirarEstilo() {
+  const permitidos = atEstilosPermitidos();
+  if (!permitidos.length) return null;
+  const rng = atRng(atNuevaSeed('estilo'));
+  const estilo = permitidos[Math.floor(rng() * permitidos.length)];
+
+  // Dirección de mercado: probar combinaciones hasta que la coherencia sea aceptable
+  const dominios = atToPairs(TALLER.industrias).map(([nombre]) => [nombre, [nombre]]);
+  const refs = ATELIERUTA.industries;
+  const regiones = atToPairs(TALLER.regiones).flatMap(g => g[1]);
+  const epocas = atToPairs(TALLER.epocas).flatMap(g => g[1]);
+
+  let mejor = null;
+  for (let i = 0; i < 40; i++) {
+    const dom = dominios[Math.floor(rng() * dominios.length)];
+    const ref = refs[Math.floor(rng() * refs.length)];
+    const reg = regiones[Math.floor(rng() * regiones.length)];
+    const ep = epocas[Math.floor(rng() * epocas.length)];
+    const cand = {
+      estiloTaller: estilo, style: MAPEO_ESTILO_AT[estilo] || estilo,
+      industry: ref, dominio: dom[0],
+      region: MAPEO_REGION_AT[reg] || reg, era: MAPEO_EPOCA_AT[ep] || ep,
+      regionRaw: reg, eraRaw: ep,
+      audience: 'Men 18-30', market: state.noGospel ? 'secular' : 'gospel',
+      niche: $('concept').value.trim() || '[TEMA NO ESPECIFICADO]'
+    };
+    const coh = atComputeCoherence(cand);
+    if (!mejor || coh.score > mejor.coh.score) mejor = { dom, ref, reg, ep, coh, cand };
+    if (coh.score >= 70) break;  // buena combinación: no seguir buscando
+  }
+  return { estilo, ...mejor };
+}
+
+function atAplicarEstilo(tirada) {
+  if (!tirada) return;
+  const sel = $('estilo');
+  if ([...sel.options].some(o => o.value === tirada.estilo)) sel.value = tirada.estilo;
+  atRenderEstiloDesc();
+
+  // Si el módulo está activo, alinea también la dirección de mercado
+  if (tirada.dom) $('atIndustry').value = tirada.dom[0];
+  if (tirada.ref) $('atIndustryRef').value = tirada.ref;
+  if (tirada.reg) $('atRegion').value = tirada.reg;
+  if (tirada.ep) $('atEra').value = tirada.ep;
+
+  atState.values.style = tirada.estilo;
+  atState.values.industry = $('atIndustry').value;
+  atState.values.industryRef = $('atIndustryRef').value;
+  atState.values.region = $('atRegion').value;
+  atState.values.era = $('atEra').value;
+  atSaveState();
+
+  const nota = $('dadoNota');
+  if (nota) {
+    nota.textContent = tirada.coh
+      ? `Coherencia ${tirada.coh.score}/100 · ${tirada.coh.label}`
+      : 'listo';
+    nota.style.color = tirada.coh && tirada.coh.score >= 70 ? 'var(--accent)'
+      : tirada.coh && tirada.coh.score >= 45 ? 'var(--warning)' : 'var(--danger)';
+  }
+  if (atState.enabled) atRenderCoherence();
+}
+
+// Tirar SOLO la dirección de mercado (deja el estilo intacto)
+function atTirarDireccion() {
+  const estilo = $('estilo').value || 'Brutalist';
+  const rng = atRng(atNuevaSeed('direccion|' + estilo));
+  const dominios = atToPairs(TALLER.industrias).map(([nombre]) => [nombre, [nombre]]);
+  const refs = ATELIERUTA.industries;
+  const regiones = atToPairs(TALLER.regiones).flatMap(g => g[1]);
+  const epocas = atToPairs(TALLER.epocas).flatMap(g => g[1]);
+
+  let mejor = null;
+  for (let i = 0; i < 40; i++) {
+    const dom = dominios[Math.floor(rng() * dominios.length)];
+    const ref = refs[Math.floor(rng() * refs.length)];
+    const reg = regiones[Math.floor(rng() * regiones.length)];
+    const ep = epocas[Math.floor(rng() * epocas.length)];
+    const cand = {
+      estiloTaller: estilo, style: MAPEO_ESTILO_AT[estilo] || estilo,
+      industry: ref, dominio: dom[0],
+      region: MAPEO_REGION_AT[reg] || reg, era: MAPEO_EPOCA_AT[ep] || ep,
+      regionRaw: reg, eraRaw: ep,
+      audience: 'Men 18-30', market: state.noGospel ? 'secular' : 'gospel',
+      niche: $('concept').value.trim() || '[TEMA NO ESPECIFICADO]'
+    };
+    const coh = atComputeCoherence(cand);
+    if (!mejor || coh.score > mejor.coh.score) mejor = { dom, ref, reg, ep, coh };
+    if (coh.score >= 70) break;
+  }
+  if (!mejor) return;
+  $('atIndustry').value = mejor.dom[0];
+  $('atIndustryRef').value = mejor.ref;
+  $('atRegion').value = mejor.reg;
+  $('atEra').value = mejor.ep;
+  atState.values.industry = mejor.dom[0];
+  atState.values.industryRef = mejor.ref;
+  atState.values.region = mejor.reg;
+  atState.values.era = mejor.ep;
+  atSaveState();
+  const nota = $('dadoDireccionNota');
+  if (nota) {
+    nota.textContent = `${mejor.dom[0]} · ${mejor.ref} · ${mejor.reg} · ${mejor.ep} — coherencia ${mejor.coh.score}/100`;
+    nota.style.color = mejor.coh.score >= 70 ? 'var(--accent)'
+      : mejor.coh.score >= 45 ? 'var(--warning)' : 'var(--danger)';
+  }
+  if (atState.enabled) atRenderCoherence();
+}
+
 // --- Toggle ---
 function atApplyToggle() {
   const on = atState.enabled;
@@ -2098,7 +2932,11 @@ function atBuildPromptSection() {
 DIRECCIÓN VISUAL Y COMPETENCIA (módulo AtelieRUTA)
 ================================================================
 
-Dirección: ${v.industry} × ${v.style} · ${v.region} ${v.era}
+Estilo visual (Taller POD): ${v.estiloTaller || '[sin elegir]'}
+${v.estiloTaller && TALLER_ESTILOS[v.estiloTaller] ? `Dirección del estilo: ${TALLER_ESTILOS[v.estiloTaller]}` : ''}
+Dominio de mercado: ${v.dominio}
+Región: ${v.regionRaw || v.region} · Época: ${v.eraRaw || v.era}
+Dirección de referencia (lenguaje AtelieRUTA): ${v.industry} × ${v.style}
 Coherencia de estilo: ${coh.score}/100 — ${coh.label}
 Criterio de la dirección:
 ${notes}
@@ -2240,9 +3078,10 @@ $('btnGenerar').addEventListener('click', () => {
   const outputFormat = document.querySelector('input[name="outputFormat"]:checked').value;
 
   // Guardar dirección visual seleccionada (para persistencia)
+  atState.values.style = $('estilo').value;
   if (atState.enabled) {
-    atState.values.style = $('atStyle').value;
     atState.values.industry = $('atIndustry').value;
+    atState.values.industryRef = $('atIndustryRef').value;
     atState.values.region = $('atRegion').value;
     atState.values.era = $('atEra').value;
     atSaveState();
@@ -2369,16 +3208,39 @@ function showToast(msg, isWarn = false) {
 // ===== INIT =====
 atLoadState();
 atRenderSelects();
+
+// Restaurar estilo del Taller guardado (si existe en la lista)
+if (atState.values.style && [...$('estilo').options].some(o => o.value === atState.values.style)) {
+  $('estilo').value = atState.values.style;
+}
+atRenderEstiloDesc();
+
 atApplyToggle();
 $('toggleAtelieruta').addEventListener('change', atOnToggleChange);
-['atStyle', 'atIndustry', 'atRegion', 'atEra'].forEach(id => {
+
+// Buscador de estilos del Taller
+$('estiloSearch').addEventListener('input', e => atBuildEstiloOptions(e.target.value));
+$('estilo').addEventListener('change', () => {
+  atRenderEstiloDesc();
+  atState.values.style = $('estilo').value;
+  atSaveState();
+  if (atState.enabled) atRenderCoherence();
+});
+
+// Selects de dirección de mercado
+[['atIndustry', 'industry'], ['atIndustryRef', 'industryRef'], ['atRegion', 'region'], ['atEra', 'era']].forEach(([id, key]) => {
   const el = $(id);
   if (el) el.addEventListener('change', () => {
-    atState.values[id.replace('at', '').toLowerCase()] = el.value;
+    atState.values[key] = el.value;
     atSaveState();
     if (atState.enabled) atRenderCoherence();
   });
 });
+
+// Dados inteligentes
+$('btnDadoEstilo').addEventListener('click', () => atAplicarEstilo(atTirarEstilo()));
+$('btnDadoDireccion').addEventListener('click', () => atTirarDireccion());
+
 renderMarkets();
 renderOutputFormat();
 renderHistorial();
