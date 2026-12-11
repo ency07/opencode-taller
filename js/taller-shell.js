@@ -361,7 +361,9 @@
       idea: 'La idea',
       avanzado: 'Avanzado'
     };
-    var abiertos = { contexto: true, producto: true };
+    /* Por defecto queda abierta la idea y audiencia (workspace creativa principal);
+     el resto de acordeones arranca colapsado con su resumen de conteo. */
+    var abiertos = { idea: true };
 
     Object.keys(titulos).forEach(function (g) {
       var det = document.createElement('details');

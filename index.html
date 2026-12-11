@@ -6,59 +6,65 @@
   <title>Taller POD — Dirección de Arte Comercial</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="styles.css" />
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Spline+Sans:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
 <body>
 
-  <style>
-    .pod-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;background:#0E1016;border-bottom:1px solid #2A2E38;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px}
-    .pod-nav .pod-nav-title{color:#8A90A0;margin-right:4px}
-    .pod-nav a{color:#B9C0CF;text-decoration:none;padding:6px 12px;border:1px solid #2A2E38;border-radius:6px;background:#161920}
-    .pod-nav a:hover{color:#fff;border-color:#5B8DEF}
-    .pod-nav a[aria-current="page"]{color:#fff;background:rgba(91,141,239,.16);border-color:#5B8DEF}
-  </style>
-  <nav class="pod-nav" aria-label="Herramientas POD">
-    <span class="pod-nav-title">Taller POD ·</span>
-    <a href="index.html" aria-current="page">Taller</a>
-    <a href="editor-bancos.html">Editor de bancos</a>
-    <a href="motor-lenguajes-visuales.html">Motor de lenguajes</a>
-    <a href="sistema_matriz.html">Sistema matriz</a>
-    <a href="constructor-prompt.html">Constructor de Prompt</a>
-    <a href="constructor-prompt-ia.html">Constructor de Prompt IA</a>
-  </nav>
+<div class="app-topbar">
+        <div class="shell">
+          <header class="topbar">
+          <div class="topbar-left">
+            <div class="logo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+              <span>Taller POD</span>
+              <span class="logo-sub">Dirección de Arte Comercial</span>
+            </div>
 
-  <div class="shell">
-    <header class="topbar">
-      <div class="topbar-left">
-        <div class="logo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-          </svg>
-          <span>Taller POD</span>
-          <span class="logo-sub">Dirección de Arte Comercial</span>
-        </div>
+            <nav class="topbar-nav" aria-label="Módulos principales">
+              <a href="index.html" aria-current="page">Taller</a>
+              <a href="editor-bancos.html">Editor de bancos</a>
+              <a href="motor-lenguajes-visuales.html">Motor de lenguajes</a>
+              <a href="sistema_matriz.html">Sistema matriz</a>
+              <a href="constructor-prompt.html">Constructor de Prompt</a>
+              <a href="constructor-prompt-ia.html">Constructor de Prompt IA</a>
+            </nav>
+          </div>
+
+          <div class="topbar-right">
+            <button id="btnRevisarIA" class="btn-revisar" type="button" title="Revisar el prompt actual con IA">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              Revisar con IA
+              <span class="count" id="contadorRevisarIA">0</span>
+            </button>
+
+            <button id="btnMemory" class="ghost icon-btn" type="button" title="Memoria portable">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19a4.5 4.5 0 1 0 0-9h-1.8A7 7 0 1 0 4 14.9"></path>
+                <path d="M12 12v9"></path>
+                <path d="m8 17 4 4 4-4"></path>
+              </svg>
+            </button>
+
+            <button id="btnAI" class="ghost icon-btn" type="button" title="Configurar IA">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </header>
       </div>
-
-      <div class="topbar-right">
-        <button id="btnMemory" class="ghost icon-btn" type="button" title="Memoria portable">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17.5 19a4.5 4.5 0 1 0 0-9h-1.8A7 7 0 1 0 4 14.9"></path>
-            <path d="M12 12v9"></path>
-            <path d="m8 17 4 4 4-4"></path>
-          </svg>
-        </button>
-
-        <button id="btnAI" class="ghost icon-btn" type="button" title="Configurar IA">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-        </button>
-      </div>
-    </header>
-  </div>
+    </div>
 
   <div class="shell">
     <div class="main-grid">
@@ -597,22 +603,24 @@
           </div>
         </details>
 
-        <div class="actions-primary">
-          <button id="btnDirector" class="primary" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="6 3 20 12 6 21 6 3"></polygon>
-            </svg>
-            Crear los 3 diseños
-          </button>
-        </div>
+        <footer class="rail-footer">
+                <div class="actions-primary">
+                  <button id="btnDirector" class="primary" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                    </svg>
+                    Crear los 3 diseños
+                  </button>
+                </div>
 
-        <div class="actions">
-          <button id="btnBuild" class="ghost secondary" type="button">Validar set actual</button>
-          <button id="btnNewSet" class="ghost secondary" type="button">Limpiar fichas</button>
-          <button id="btnReset" class="ghost destructive" type="button">Borrar memoria</button>
-        </div>
+                <div class="actions">
+                  <button id="btnBuild" class="ghost secondary" type="button">Validar set actual</button>
+                  <button id="btnNewSet" class="ghost secondary" type="button">Limpiar fichas</button>
+                  <button id="btnReset" class="ghost destructive" type="button">Borrar memoria</button>
+                </div>
+              </footer>
 
-      </div>
+              </div>
 
       <div class="right-col">
 
@@ -631,9 +639,19 @@
           </div>
 
           <div id="gate" class="gates">
-            <span class="badge">Aún no hay diseños</span>
-          </div>
-        </section>
+                      <span class="badge">Aún no hay diseños</span>
+                    </div>
+
+                    <details class="palette-log" id="paletaLog">
+                      <summary>
+                        <span>Registro técnico de paletas</span>
+                        <span class="palette-hint">01A · 01B · 01C</span>
+                      </summary>
+                      <div id="registroPaletas" class="palette-body">
+                        <p class="hint">Los diseños aún no han generado paletas.</p>
+                      </div>
+                    </details>
+                  </section>
 
         <section class="panel">
           <div class="panel-title">
@@ -751,5 +769,6 @@
   <script src="js/multiproducto-zip.js" defer></script>
   <script src="js/multiproducto-ui.js" defer></script>
   <script src="js/taller-shell.js" defer></script>
+  <script src="js/registro-paletas.js" defer></script>
 </body>
 </html>
