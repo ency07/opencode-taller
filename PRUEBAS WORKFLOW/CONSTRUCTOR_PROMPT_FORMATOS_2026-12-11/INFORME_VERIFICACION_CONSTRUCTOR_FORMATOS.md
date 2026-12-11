@@ -107,7 +107,7 @@ Main: d0ca672 (INTACTO)
    solo cuando el toggle esta activo.
 
 ### 3. Verificacion automatica (Chrome headless --dump-dom, perfil limpio)
-Bateria cp_final.html: 47/47 PASS (antes 50/53 con 3 FAIL por el bug AtelieRUTA).
+Bateria cp_final3.html: 49/49 PASS (antes 50/53 con 3 FAIL por el bug AtelieRUTA).
 
 Checks clave:
 - 4 tabs / 4 tabpanels; 69 estilos; atIndustry 20; atRegion 34; atEra 20;
@@ -125,7 +125,9 @@ Checks clave:
 - Persistencia: constructorAtelieruta.enabled = true en localStorage.
 - Secular + AtelieRUTA ON: incluye AtelieRUTA y marca MODO SECULAR, sin reglas gospel.
 - Memoria: el texto del textarea aparece inyectado en el prompt.
-- Historial: >= 3 entradas tras varias generaciones.
+- Historial: >= 3 entradas tras varias generaciones (8 en la prueba).
+- Boton "Revisar con IA" enganchado en la barra superior: copia el prompt y
+  muestra toast; sin prompt pide generarlo antes (no lanza excepcion).
 
 ### 4. Entrega visual
 Screenshot: PRUEBAS WORKFLOW/CONSTRUCTOR_PROMPT_FORMATOS_2026-12-11/constructor-prompt-rediseño-2026-12-11.png
