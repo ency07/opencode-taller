@@ -54,6 +54,26 @@ ok(/EL CONCEPTO NO ES TEXTO DEL ARTE/.test(motor), 'el prompt aclara que el conc
 ok(/MARCA \(«' \+ _marcaPerfil\.label|_celda = 'MARCA \(«'/.test(motor) && /prohibido dibujarla o escribirla dentro del arte/.test(motor), 'la marca elegida se rotula solo en la banda superior de la hoja');
 ok(/function _recentTypeSet\(\)/.test(motor) && /typeRecentSets/.test(motor), 'la tipografía rota respecto a los últimos sets');
 
+const mpui = fs.readFileSync(path.join(JS, 'multiproducto-ui.js'), 'utf8');
+const revisor = fs.readFileSync(path.join(JS, 'ia-revisor.js'), 'utf8');
+ok(/const _marcaSel = _activeBrandId\(\)/.test(motor), 'con marca Auto la hoja rotula la marca que el motor decidió');
+ok(/window\._splitPrompt = _splitPrompt/.test(motor) && /window\._splitPrompt\(txt\)/.test(mpui) && !/function parteDelPrompt/.test(mpui), 'multiproducto copia por partes con el mismo corte que Un producto (sin cortar a media frase)');
+ok(/parteActual = n === 1 \? 2 : 1/.test(mpui), 'multiproducto alterna parte 1/2 y 2/2');
+ok(/getElementById\('btnRevisarIA'\)/.test(revisor) && /_btnTop\.onclick = lanzarRevision/.test(revisor), 'el botón Revisar con IA de la barra superior tiene función');
+{
+  /* El corte por partes nunca cae a media frase y no pierde texto. */
+  const vmx = require('vm'); const cx = { window: {}, document: { getElementById() { return null; } } };
+  vmx.createContext(cx);
+  const fn = motor.slice(motor.indexOf('function _splitPrompt'), motor.indexOf('window._splitPrompt = _splitPrompt;') + 'window._splitPrompt = _splitPrompt;'.length);
+  vmx.runInContext(fn, cx);
+  const t = 'Linea uno largo.\nLinea dos.\n\nBloque dos con mas texto aqui.\nOtra linea del bloque.\n\nBloque tres final.';
+  const [a, b] = cx.window._splitPrompt(t);
+  ok(a + b === t && /\n\n$/.test(a), 'sin «### 01B» el prompt se parte en un salto de bloque y no pierde texto');
+  const t2 = 'intro\n### 01A x\ncuerpo\n### 01B y\nresto';
+  const [c, d] = cx.window._splitPrompt(t2);
+  ok(c === 'intro\n### 01A x\ncuerpo\n' && d.indexOf('### 01B') === 0, 'con «### 01B» la parte 2 empieza en la ficha 01B');
+}
+
 /* 4) Historial por marca */
 const store = {}; 
 const hctx = { console, Date, Math, JSON, Object, String, Array, window: {}, localStorage: { getItem: function (k) { return k in store ? store[k] : null; }, setItem: function (k, v) { store[k] = String(v); }, removeItem: function (k) { delete store[k]; } } };

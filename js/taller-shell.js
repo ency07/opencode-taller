@@ -270,7 +270,7 @@
       ['mpSave', 'Guardar el lote en el historial local'],
       ['mpZip', 'Exportar el lote como ZIP'],
       ['mpCopy', 'Copiar el prompt al portapapeles'],
-      ['mpCopyPart', 'Copiar la primera mitad del prompt'],
+      ['mpCopyPart', 'Copiar el prompt por partes: parte 1 y, al pulsar otra vez, parte 2'],
       ['mpReroll', 'Regenerar solo este producto']
     ].forEach(function (par) {
       var b = $(par[0]);

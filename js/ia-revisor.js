@@ -227,6 +227,7 @@
 
     var apply = autoApply();
     var fixes = 0;
+    var totalProblemas = 0;
     var verds = [];
 
     tellStatus('Revisando fichas con IA...');
@@ -247,7 +248,8 @@
         var res = out.res;
         verds.push((res.veredicto || '?') + '·' + out.via);
 
-        v._ia = { verdict: res.veredicto || 'SIN_DATOS', via: out.via };
+        v._ia = { verdict: res.veredicto || 'SIN_DATOS', via: out.via, problemas: Array.isArray(res.problemas) ? res.problemas.map(String).slice(0, 8) : [] };
+        totalProblemas += v._ia.problemas.length;
         v._iafix = v._iafix || {};
 
         if (res.correcciones) {
@@ -277,7 +279,9 @@
     var done = (fixes > 0 ? ' · ' + fixes + ' ajuste(s) aplicado(s)' : '') +
       (verds.length ? ' · veredictos: ' + verds.join(' / ') : '');
 
-    tellStatus('Auditoría completada' + done);
+    var cont = document.getElementById('contadorRevisarIA');
+    if (cont) cont.textContent = String(totalProblemas);
+    tellStatus('Auditoría completada' + done + (totalProblemas ? ' · ' + totalProblemas + ' problema(s) detectado(s)' : ''));
   }
 
   function tellStatus(msg) {
@@ -531,15 +535,23 @@
 
     document.body.appendChild(bar);
 
-    bar.querySelector('#aiRevB').onclick = function () {
-      this.disabled = true;
+    function lanzarRevision() {
+      var b1 = bar.querySelector('#aiRevB');
+      var b0 = document.getElementById('btnRevisarIA');
+      if (b1) b1.disabled = true;
+      if (b0) b0.disabled = true;
       runAudit().catch(function (e) {
         tellStatus('IA: ' + e.message);
       }).finally(function () {
         var b2 = bar.querySelector('#aiRevB');
         if (b2) b2.disabled = false;
+        if (b0) b0.disabled = false;
       });
-    };
+    }
+    bar.querySelector('#aiRevB').onclick = lanzarRevision;
+    /* El botón «Revisar con IA» de la barra superior estaba sin función conectada. */
+    var _btnTop = document.getElementById('btnRevisarIA');
+    if (_btnTop) _btnTop.onclick = lanzarRevision;
 
     bar.querySelector('#aiCfgB').onclick = openPanel;
 

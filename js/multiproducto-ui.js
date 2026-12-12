@@ -351,16 +351,39 @@
 
   var ultimoMecanismoCopiado = '';
 
-  async function pulsarCopiar(parte) {
+  /* Copiar por partes (igual que en «Un producto»): parte 1 = hasta «### 01B»
+     (sin incluirla), parte 2 = el resto. Cada pulsación alterna 1/2 → 2/2 y,
+     si cambia el texto del visor, vuelve a empezar. Nunca corta a media frase. */
+  var parteActual = 1;
+  var parteTextoBase = null;
+
+  function pulsarCopiar(parte) {
     var ta = $('mpPrompt');
     var txt = ta ? ta.value : '';
-    var texto = parte ? parteDelPrompt(txt, 1, 2) : txt;
+    if (!parte) return copiarTexto(txt, 'Prompt copiado');
+    if (parteTextoBase !== txt) { parteActual = 1; parteTextoBase = txt; }
+    var partes = (typeof window._splitPrompt === 'function') ? window._splitPrompt(txt) : [txt, ''];
+    var n = parteActual === 2 ? 2 : 1;
+    var trozo = partes[n - 1] || '';
+    return copiarTexto(trozo, 'Parte ' + n + '/2 copiada (' + trozo.length + ' caracteres)', function (ok) {
+      if (!ok) return;
+      parteActual = n === 1 ? 2 : 1;
+      var b = $('mpCopyPart');
+      if (b) b.textContent = 'Copiar parte ' + parteActual + '/2';
+      setStatus('Parte ' + n + '/2 copiada (' + trozo.length + ' caracteres, ' + ultimoMecanismoCopiado + '). ' +
+        (n === 1 ? 'Pégala en el chat y pulsa otra vez para copiar la parte 2/2.'
+                 : 'Pega la parte 1 antes: parte 1 + parte 2 = prompt íntegro.'), 'good');
+    });
+  }
+
+  async function copiarTexto(texto, etiqueta, alTerminar) {
     var ok = await copiarAlPortapapeles(texto);
     if (ok) {
-      setStatus((parte ? 'Primera mitad copiada' : 'Prompt copiado') + ' (' + ultimoMecanismoCopiado + ').', 'good');
+      if (!alTerminar) setStatus(etiqueta + ' (' + ultimoMecanismoCopiado + ').', 'good');
     } else {
       setStatus('No se pudo copiar automáticamente: el texto sigue en el visor; selecciónalo y usa Ctrl+C.', 'warn');
     }
+    if (alTerminar) alTerminar(ok);
     return ok;
   }
 
@@ -397,14 +420,6 @@
       ultimoMecanismoCopiado = ok ? 'fallback-temporal' : '';
       return !!ok;
     } catch (e) { return false; }
-  }
-
-  function parteDelPrompt(texto, parte, total) {
-    var s = String(texto || '');
-    if (total <= 1) return s;
-    var n = Math.ceil(s.length / total);
-    var desde = (parte - 1) * n;
-    return s.slice(desde, desde + n);
   }
 
   /* ---------- historial ---------- */

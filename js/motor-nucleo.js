@@ -4651,7 +4651,8 @@ function formatPrompt(result) {
         : 'REGLAS DEL MOCKUP COMERCIAL (el objeto en uso o en escena — NO el arte): ');
     /* Marca elegida por el usuario: se rotula SOLO en la banda superior de la hoja,
        para saber a qué marca pertenece cada hoja. Nunca dentro del arte ni de las prendas. */
-    const _marcaSel = String(MOTOR_STATE.brand || 'auto');
+    /* Con «Auto» se rotula la marca que el motor decidió por mercado (si hay una). */
+    const _marcaSel = _activeBrandId();
     const _marcaPerfil = (typeof getBrandProfile === 'function') ? getBrandProfile(_marcaSel) : null;
     let _reglaHoja = mockupRule;
     if (_marcaPerfil) {
@@ -5909,9 +5910,21 @@ function _splitPrompt(texto) {
   if (!texto) return [];
   const i = texto.indexOf('### 01B');
   if (i > 0 && i < texto.length) return [texto.slice(0, i), texto.slice(i)];
+  /* Sin «### 01B»: se corta en el salto de línea más cercano a la mitad
+     (nunca a media frase) y se prefiere un salto de bloque (línea en blanco). */
   const mid = Math.ceil(texto.length / 2);
-  return [texto.slice(0, mid), texto.slice(mid)];
+  const antes = texto.lastIndexOf('\n\n', mid);
+  const despues = texto.indexOf('\n\n', mid);
+  let corte = -1;
+  let largoSalto = 2;
+  if (antes > 0 && despues > 0) corte = (mid - antes) <= (despues - mid) ? antes : despues;
+  else if (antes > 0 || despues > 0) corte = antes > 0 ? antes : despues;
+  else { corte = texto.lastIndexOf('\n', mid); largoSalto = 1; }
+  if (corte <= 0 || corte >= texto.length - 2) corte = mid;
+  else corte += largoSalto;
+  return [texto.slice(0, corte), texto.slice(corte)];
 }
+window._splitPrompt = _splitPrompt;
 async function copiarPartePrompt() {
   const outEl = document.getElementById('out');
   const statusEl = document.getElementById('status');
