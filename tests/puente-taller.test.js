@@ -1,0 +1,70 @@
+'use strict';
+/* Puente Constructor ⇄ chat de IA ⇄ Taller: vocabulario real, bloque para el chat,
+   lectura y validación de la respuesta pegada. */
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const JS = path.join(__dirname, '..', 'js');
+let fallos = 0;
+function ok(c, msg) { if (!c) { fallos++; console.error('  X ' + msg); } }
+
+const ctx = { console, Math, Date, JSON, Array, Object, String, Number, Set, RegExp, Error };
+ctx.window = ctx; vm.createContext(ctx);
+['data-mercados.js', 'data-audiencias.js', 'data-bancos.js', 'banco-gospel-es.js', 'banco-gospel-en.js', 'banco-global.js',
+  'dominios.js', 'data-estilos.js', 'data-productos.js', 'puente-taller.js'].forEach(function (f) {
+  vm.runInContext(fs.readFileSync(path.join(JS, f), 'utf8'), ctx, { filename: f });
+});
+const P = ctx.PuenteTaller;
+ok(!!P, 'el módulo del puente carga con los mismos data-*.js del Taller');
+
+/* Los tratamientos de producción coinciden con los que el motor excluye. */
+const motor = fs.readFileSync(path.join(JS, 'motor-nucleo.js'), 'utf8');
+const fnMotor = motor.slice(motor.indexOf('function _styleCandidatesForContext'), motor.indexOf('function _getStyleUsageScore'));
+const enMotor = (fnMotor.match(/"[^"]+"/g) || []).map(function (s) { return s.slice(1, -1); });
+ok(enMotor.length === P.ESTILOS_PRODUCCION.length && P.ESTILOS_PRODUCCION.every(function (s) { return enMotor.indexOf(s) !== -1; }), 'ESTILOS_PRODUCCION coincide con el motor');
+ok(P.estilos().length === ctx.ESTILOS_LIST.length - P.ESTILOS_PRODUCCION.length && P.estilos().length === 57, 'el puente ofrece los 57 estilos de arte');
+
+/* Vocabulario por mercado */
+const vg = P.vocabulario('gospel_es');
+ok(vg.mercados.length === 10 && vg.productos.length === 12, '10 mercados y 12 productos del Taller');
+ok(vg.audiencias.some(function (a) { return a.id === 'gospel_hombre'; }) && vg.dominios.some(function (d) { return d.id === 'BATTLE'; }), 'audiencias y dominios gospel_es');
+ok(P.vocabulario('global_en').audiencias.some(function (a) { return a.id === 'global_family_en'; }), 'audiencias de global_en');
+
+/* Bloque para el chat */
+const blq = P.bloquePrompt({ mercado: 'gospel_es', producto: 'HOODIE', serie: 'Armadura', numIdeas: 5 });
+ok(/taller-pod-ideas/.test(blq) && /"producto": "HOODIE"/.test(blq) && /exactamente 5 elementos/.test(blq), 'el bloque pide el formato y 5 ideas');
+ok(/gospel_hombre/.test(blq) && /BATTLE/.test(blq) && /Grabado \/ Linóleo/.test(blq) && !/Glitter Zone/.test(blq), 'el bloque lista valores exactos y sin técnicas de producción');
+ok(/NO es texto del arte/.test(blq), 'el bloque separa concepto (idea) de mensaje (texto del arte)');
+
+/* Lectura de la respuesta pegada */
+const J = { format: 'taller-pod-ideas', schemaVersion: 1, mercado: 'gospel_es', producto: 'hoodie', serie: 'S', ideas: [
+  { concepto: 'Uno', mensaje: 'HOLA', dominio: 'BATTLE', audiencia: 'Hombre cristiano', estilo: 'grabado / linóleo', motivos: { A: 'a', B: 'b', C: 'c' } },
+  { concepto: 'Dos', dominio: 'NOEXISTE', estilo: 'Inventado' },
+  { concepto: '', mensaje: 'x' },
+  'basura'
+] };
+const txt = 'Texto del chat\n```json\n' + JSON.stringify(J) + '\n```\n¿Otra serie?';
+const r = P.parse(txt);
+ok(r.obj && r.obj.format === 'taller-pod-ideas', 'lee el bloque entre texto del chat');
+const v = P.validar(r.obj);
+ok(v.ok && v.ideas.length === 2 && v.producto === 'HOODIE', 'valida: omite ideas vacías o inválidas y normaliza el producto');
+ok(v.ideas[0].dominio === 'BATTLE' && v.ideas[0].audiencia === 'gospel_hombre' && v.ideas[0].estilo === 'Grabado / Linóleo', 'acepta ids, etiquetas y mayúsculas distintas');
+ok(v.ideas[1].dominio === '' && v.ideas[1].estilo === '' && v.ideas[1].avisos.length === 2, 'valores fuera de las listas se ignoran con aviso');
+ok(P.parse('sin json').obj === null && P.parse('').obj === null, 'sin bloque devuelve error legible');
+ok(!P.validar({ format: 'taller-pod-ideas', mercado: 'marte', ideas: [{ concepto: 'x' }] }).ok, 'mercado inexistente se rechaza');
+ok(P.parse('{"format":"taller-pod-ideas","mercado":"gospel_es","ideas":[{"concepto":"x"}]}').obj !== null, 'lee un JSON suelto sin cercas ```');
+ok(P.parse('```json\n{"format":"taller-pod-ideas",“mercado”:"gospel_es","ideas":[{"concepto":"x"}],}\n```').obj !== null, 'tolera comillas tipográficas y coma final');
+const largo = { format: 'taller-pod-ideas', mercado: 'gospel_es', ideas: Array.from({ length: 30 }, function (_, i) { return { concepto: 'c' + i + 'x'.repeat(400) }; }) };
+const vl = P.validar(largo);
+ok(vl.ideas.length === 12 && vl.ideas[0].concepto.length <= 200, 'límites: 12 ideas y textos acotados');
+
+/* La interfaz usa textContent (nunca innerHTML) para mostrar lo que escribió el chat */
+const ui = fs.readFileSync(path.join(JS, 'puente-taller-ui.js'), 'utf8');
+ok(!/innerHTML/.test(ui), 'la lista de ideas no usa innerHTML');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+ok(html.indexOf('puente-taller.js') !== -1 && html.indexOf('puente-taller-ui.js') > html.indexOf('puente-taller.js'), 'index.html carga el puente');
+const cons = fs.readFileSync(path.join(__dirname, '..', 'constructor-prompt.html'), 'utf8');
+ok(cons.indexOf('js/puente-taller.js') !== -1 && /\$\{bloqueTaller\}/.test(cons), 'el Constructor agrega el bloque técnico al prompt');
+
+if (fallos) { console.error('FALLARON ' + fallos); process.exit(1); }
+console.log('puente-taller OK');

@@ -352,6 +352,18 @@
             <span>La idea</span>
           </div>
 
+          <details class="field" id="puenteIdeas">
+            <summary style="cursor:pointer;font-weight:600">Traer ideas de un chat de IA <span class="hint" style="font-weight:400">(desde el Constructor de Prompt)</span></summary>
+            <div class="hint" style="margin:8px 0">Genera el prompt en el <a href="constructor-prompt.html">Constructor de Prompt</a>, pégalo en tu chat de IA y pega aquí la respuesta completa. El Taller lee el bloque técnico del final y te deja cargar cada idea en los campos.</div>
+            <textarea id="puenteTexto" rows="6" placeholder="Pega aquí la respuesta del chat (con el bloque ```json del final)"></textarea>
+            <div class="actions" style="margin-top: 6px;">
+              <button id="puenteLeer" type="button" class="ghost">Leer ideas</button>
+              <button id="puenteLimpiar" type="button" class="ghost">Limpiar</button>
+            </div>
+            <div class="hint" id="puenteEstado" role="status"></div>
+            <div id="puenteLista"></div>
+          </details>
+
           <div class="field">
             <label for="concept">Concepto central (opcional en Explorar ideas)</label>
             <input id="concept" type="text" placeholder="Vacío: el motor propone ideas" title="Déjalo vacío para descubrir ideas; o escribe una idea concreta" />
@@ -776,6 +788,8 @@
   <script src="js/multiproducto-historial.js" defer></script>
   <script src="js/multiproducto-zip.js" defer></script>
   <script src="js/multiproducto-ui.js" defer></script>
+  <script src="js/puente-taller.js" defer></script>
+  <script src="js/puente-taller-ui.js" defer></script>
   <script src="js/taller-shell.js" defer></script>
   <script src="js/registro-paletas.js" defer></script>
 </body>

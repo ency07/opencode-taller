@@ -1,0 +1,258 @@
+(function () {
+  'use strict';
+
+  /* ============================================================
+     PUENTE TALLER — Constructor de Prompt ⇄ chat de IA ⇄ Taller POD
+     Una sola definición del vocabulario del Taller (mercados, productos,
+     audiencias, dominios, estilos) para que:
+       1) el Constructor le pida al chat de IA un bloque JSON con valores EXACTOS
+          del Taller (bloquePrompt), y
+       2) el Taller lea la respuesta pegada (parse + validar) y rellene sus campos.
+     Las listas salen de los mismos data-*.js que usa el Taller: no hay copias.
+     Nada se ejecuta ni se envía a ningún servidor: todo ocurre en la página.
+     ============================================================ */
+
+  var FORMATO = 'taller-pod-ideas';
+  var VERSION = 1;
+  var MAX_IDEAS = 12;
+
+  /* Tratamientos de producción (no son estilos de arte). Deben coincidir con
+     _styleCandidatesForContext() del motor; hay una prueba que lo vigila. */
+  var ESTILOS_PRODUCCION = [
+    'Indexed Palette / Paleta indizada', 'Vector Flat / Plano vectorial',
+    'Spot Color Simulated / Tintas planas simuladas', 'Halftone Controlled / Tramado controlado',
+    'Knockout / Reserva blanca', 'Choke/Spread Trapping', 'Distress Production / Desgaste de producción',
+    'White Ink Optimized / Tinta blanca optimizada', 'CMYK Safe Gamut / Gamut CMYK seguro',
+    'Metallic Foil Ready / Listo para foil', 'Glitter Zone / Zona glitter', 'Glow Zone / Zona fosforescente'
+  ];
+
+  function g(name) { return (typeof window !== 'undefined') ? window[name] : undefined; }
+  function norm(s) {
+    return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function limpio(s, max) {
+    var t = String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+    return t.length > max ? t.slice(0, max).trim() : t;
+  }
+
+  /* ---------- Vocabulario ---------- */
+  function mercados() {
+    var order = g('POD_MARKET_ORDER') || [];
+    var M = g('POD_MARKETS') || {};
+    return order.filter(function (id) { return M[id]; }).map(function (id) { return { id: id, label: M[id].label || id }; });
+  }
+
+  function productos() {
+    return Object.keys(g('PRODUCT_BIAS') || {});
+  }
+
+  function estilos() {
+    return (g('ESTILOS_LIST') || []).filter(function (s) { return ESTILOS_PRODUCCION.indexOf(s) === -1; });
+  }
+
+  function regionPorDefecto(mercadoId) {
+    var R = g('POD_MARKET_REGIONS') || {};
+    var r = R[mercadoId];
+    return (r && r[0] && r[0].id) || 'global';
+  }
+
+  function audiencias(mercadoId) {
+    var fn = g('getAudiencesForMarketRegion');
+    var lab = g('getAudienceLabel');
+    if (typeof fn !== 'function') return [];
+    var ids = [];
+    try { ids = fn(mercadoId, regionPorDefecto(mercadoId)) || []; } catch (e) { ids = []; }
+    return ids.map(function (id) { return { id: id, label: typeof lab === 'function' ? lab(id) : id }; });
+  }
+
+  function dominios(mercadoId) {
+    var fn = g('getListaDominios');
+    if (typeof fn !== 'function') return [];
+    var lista = [];
+    try { lista = fn(mercadoId, regionPorDefecto(mercadoId)) || []; } catch (e) { lista = []; }
+    return lista.filter(function (d) { return d && d.id && d.id !== 'auto'; }).map(function (d) { return { id: d.id, label: d.label || d.id }; });
+  }
+
+  function vocabulario(mercadoId) {
+    return { mercados: mercados(), productos: productos(), estilos: estilos(), audiencias: audiencias(mercadoId), dominios: dominios(mercadoId) };
+  }
+
+  /* ---------- Constructor: bloque que se agrega al prompt del chat ---------- */
+  function bloquePrompt(opts) {
+    var o = opts || {};
+    var mercado = o.mercado || 'gospel_es';
+    var producto = o.producto || 'CAMISETA SOFT';
+    var n = o.numIdeas || 5;
+    var serie = limpio(o.serie || '', 60);
+    var v = vocabulario(mercado);
+    var lista = function (arr, f) { return arr.length ? arr.map(f).join('\n') : '  (sin lista: deja el campo vacío "")'; };
+    var ejemplo = {
+      format: FORMATO, schemaVersion: VERSION, mercado: mercado, producto: producto, serie: serie || '<nombre corto de la serie>',
+      ideas: [{
+        concepto: '<la idea central en una frase>', mensaje: '<texto que se imprime en la prenda>', apoyo: '',
+        dominio: '<id de la lista o "">', audiencia: '<id de la lista o "">', estilo: '<nombre de la lista o "">',
+        motivos: { A: '<forma visual 1>', B: '<forma visual 2>', C: '<forma visual 3>' }, notas: ''
+      }]
+    };
+    return '================================================================\n' +
+      'BLOQUE TÉCNICO PARA EL TALLER POD (OBLIGATORIO)\n' +
+      '================================================================\n\n' +
+      'Después de las ideas y antes de tu pregunta final, escribe UN SOLO bloque de código ```json con esta estructura. ' +
+      'La persona lo pega en el Taller POD, que lo lee automáticamente. Todo valor fuera de las listas se ignora.\n\n' +
+      '```json\n' + JSON.stringify(ejemplo, null, 2) + '\n```\n\n' +
+      'REGLAS DEL BLOQUE:\n' +
+      '- "ideas": exactamente ' + n + ' elementos, cada uno un concepto distinto de la serie.\n' +
+      '- "mercado": "' + mercado + '" y "producto": "' + producto + '" (déjalos así).\n' +
+      '- "concepto": la IDEA que se traduce a imagen (forma, símbolo, composición). NO es texto del arte.\n' +
+      '- "mensaje": lo ÚNICO que se imprime en el diseño, en el idioma del mercado. Vacío ("") si el diseño no lleva texto.\n' +
+      '- "apoyo": frase secundaria opcional (vacía si no aporta).\n' +
+      '- "motivos" A/B/C: tres formas visuales distintas para el mismo concepto, de 2 a 6 palabras cada una, sin objetos literales ni texto.\n' +
+      '- El Taller crea 3 tratamientos por idea (HEAVY, SOFT, MODERN): no los pidas ni los describas.\n' +
+      '- Usa EXACTAMENTE los ids o nombres de estas listas (o "" si ninguno encaja):\n\n' +
+      'DOMINIO (id):\n' + lista(v.dominios, function (d) { return '  ' + d.id + ' — ' + d.label.replace(/^[^—]*—\s*/, ''); }) + '\n\n' +
+      'AUDIENCIA (id):\n' + lista(v.audiencias, function (a) { return '  ' + a.id + ' — ' + a.label; }) + '\n\n' +
+      'ESTILO (nombre exacto):\n  ' + (v.estilos.length ? v.estilos.join(' | ') : '(sin lista)') + '\n';
+  }
+
+  /* ---------- Taller: leer lo que el chat devolvió ---------- */
+  function _balanceado(texto, desde) {
+    var depth = 0, enStr = false, esc = false;
+    for (var i = desde; i < texto.length; i++) {
+      var c = texto[i];
+      if (enStr) {
+        if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') enStr = false;
+        continue;
+      }
+      if (c === '"') enStr = true;
+      else if (c === '{') depth++;
+      else if (c === '}') { depth--; if (depth === 0) return texto.slice(desde, i + 1); }
+    }
+    return null;
+  }
+
+  function _intentaJSON(s) {
+    try { return JSON.parse(s); } catch (e) { /* se prueba con comillas tipográficas */ }
+    try { return JSON.parse(s.replace(/[“”]/g, '"').replace(/,\s*([}\]])/g, '$1')); } catch (e2) { return null; }
+  }
+
+  function parse(texto) {
+    var t = String(texto == null ? '' : texto);
+    if (!t.trim()) return { obj: null, error: 'Pega primero la respuesta del chat.' };
+    var cand = [];
+    var re = /```(?:json)?\s*([\s\S]*?)```/gi, m;
+    while ((m = re.exec(t))) cand.push(m[1]);
+    var pos = t.indexOf(FORMATO);
+    if (pos !== -1) {
+      var ini = t.lastIndexOf('{', pos);
+      while (ini !== -1) {
+        var b = _balanceado(t, ini);
+        if (b && b.indexOf(FORMATO) !== -1) { cand.push(b); break; }
+        ini = t.lastIndexOf('{', ini - 1);
+      }
+    }
+    for (var i = cand.length - 1; i >= 0; i--) {
+      var o = _intentaJSON(cand[i].trim());
+      if (o && typeof o === 'object' && o.format === FORMATO) return { obj: o, error: '' };
+    }
+    return { obj: null, error: 'No encontré el bloque «' + FORMATO + '» en el texto. Pídele al chat que termine con el bloque JSON del Constructor.' };
+  }
+
+  function _buscar(lista, valor, campos) {
+    var v = norm(valor);
+    if (!v) return null;
+    for (var i = 0; i < lista.length; i++) {
+      for (var j = 0; j < campos.length; j++) {
+        if (norm(lista[i][campos[j]]) === v) return lista[i];
+      }
+    }
+    return null;
+  }
+
+  function validar(obj) {
+    var res = { ok: false, errores: [], avisos: [], mercado: '', producto: '', serie: '', ideas: [] };
+    if (!obj || obj.format !== FORMATO) { res.errores.push('El bloque no es del formato ' + FORMATO + '.'); return res; }
+    if (Number(obj.schemaVersion) !== VERSION) res.avisos.push('Versión del bloque distinta (' + obj.schemaVersion + '); se lee igual.');
+    var M = mercados();
+    var mk = _buscar(M, obj.mercado, ['id', 'label']);
+    if (!mk) { res.errores.push('Mercado «' + limpio(obj.mercado, 40) + '» no existe en el Taller.'); return res; }
+    res.mercado = mk.id;
+    var P = productos().map(function (p) { return { id: p }; });
+    var pr = _buscar(P, obj.producto, ['id']);
+    if (pr) res.producto = pr.id; else if (obj.producto) res.avisos.push('Producto «' + limpio(obj.producto, 40) + '» no existe; se deja el que tengas elegido.');
+    res.serie = limpio(obj.serie, 60);
+    if (!Array.isArray(obj.ideas) || !obj.ideas.length) { res.errores.push('El bloque no trae ideas.'); return res; }
+    var D = dominios(mk.id), A = audiencias(mk.id), S = estilos().map(function (s) { return { id: s }; });
+    obj.ideas.slice(0, MAX_IDEAS).forEach(function (raw, i) {
+      var n = i + 1, av = [];
+      if (!raw || typeof raw !== 'object') { res.avisos.push('Idea ' + n + ': formato inválido, omitida.'); return; }
+      var concepto = limpio(raw.concepto, 200);
+      if (!concepto) { res.avisos.push('Idea ' + n + ': sin concepto, omitida.'); return; }
+      var dom = '', aud = '', est = '';
+      if (raw.dominio) { var d = _buscar(D, raw.dominio, ['id', 'label']); if (d) dom = d.id; else av.push('dominio «' + limpio(raw.dominio, 30) + '» no existe en este mercado'); }
+      if (raw.audiencia) { var a = _buscar(A, raw.audiencia, ['id', 'label']); if (a) aud = a.id; else av.push('audiencia «' + limpio(raw.audiencia, 30) + '» no existe en este mercado'); }
+      if (raw.estilo) { var s = _buscar(S, raw.estilo, ['id']); if (s) est = s.id; else av.push('estilo «' + limpio(raw.estilo, 30) + '» no está en el Taller'); }
+      var mo = (raw.motivos && typeof raw.motivos === 'object') ? raw.motivos : {};
+      res.ideas.push({
+        n: n, concepto: concepto, mensaje: limpio(raw.mensaje, 120), apoyo: limpio(raw.apoyo, 120),
+        dominio: dom, audiencia: aud, estilo: est,
+        motivos: { A: limpio(mo.A, 80), B: limpio(mo.B, 80), C: limpio(mo.C, 80) },
+        notas: limpio(raw.notas, 300), avisos: av
+      });
+    });
+    if (obj.ideas.length > MAX_IDEAS) res.avisos.push('Se leyeron las primeras ' + MAX_IDEAS + ' ideas.');
+    if (!res.ideas.length) res.errores.push('Ninguna idea es válida.');
+    res.ok = res.errores.length === 0;
+    return res;
+  }
+
+  /* ---------- Taller: rellenar los campos con una idea ---------- */
+  function _evento(el, tipo) { try { el.dispatchEvent(new Event(tipo, { bubbles: true })); } catch (e) { /* sin efecto */ } }
+
+  function _poner(id, valor) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    if (el.tagName === 'SELECT') {
+      var ok = Array.prototype.some.call(el.options, function (o) { return o.value === valor; });
+      if (!ok) return false;
+    }
+    el.value = valor;
+    _evento(el, 'input'); _evento(el, 'change');
+    return true;
+  }
+
+  function aplicarIdea(idea, meta) {
+    var m = meta || {};
+    var hecho = [], falta = [];
+    var reg = function (nombre, ok) { (ok ? hecho : falta).push(nombre); };
+    if (m.mercado) reg('mercado', _poner('market', m.mercado));
+    if (m.producto) reg('producto', _poner('product', m.producto));
+    reg('modo', _poner('workflowMode', 'new'));
+    if (m.serie) reg('serie', _poner('serie', m.serie));
+    reg('concepto', _poner('concept', idea.concepto));
+    reg('mensaje', _poner('message', idea.mensaje));
+    reg('apoyo', _poner('support', idea.apoyo));
+    if (idea.dominio) reg('dominio', _poner('dominio', idea.dominio));
+    if (idea.audiencia) reg('audiencia', _poner('audienceSet', idea.audiencia));
+    if (idea.estilo) reg('estilo', _poner('visualIdentity', idea.estilo));
+    ['A', 'B', 'C'].forEach(function (k) {
+      var txt = idea.motivos && idea.motivos[k];
+      if (!txt) return;
+      var okSel = _poner('motivoVisual' + k, 'personalizar');
+      var okTxt = _poner('motivoVisualCustom' + k, txt);
+      reg('motivo ' + k, okSel && okTxt);
+    });
+    return { hecho: hecho, falta: falta };
+  }
+
+  window.PuenteTaller = {
+    FORMATO: FORMATO,
+    VERSION: VERSION,
+    ESTILOS_PRODUCCION: ESTILOS_PRODUCCION,
+    vocabulario: vocabulario,
+    estilos: estilos,
+    bloquePrompt: bloquePrompt,
+    parse: parse,
+    validar: validar,
+    aplicarIdea: aplicarIdea
+  };
+})();

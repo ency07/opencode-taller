@@ -349,6 +349,12 @@
         </div>
 
         <div class="panel">
+          <h2>1b. Mercado del Taller (para importar las ideas)</h2>
+          <h3>El chat devolverá un bloque que el Taller lee; necesita el mercado exacto del Taller.</h3>
+          <select id="mercadoTaller" aria-label="Mercado del Taller"><option value="auto">Auto — según el mercado e idioma de arriba</option></select>
+        </div>
+
+        <div class="panel">
           <h2>2. Formato de salida solicitado</h2>
           <h3>¿Qué tipo de propuestas necesitas?</h3>
           <div class="radio-group" id="outputFormatGroup">
@@ -2311,6 +2317,17 @@
  }
 }
 </script>
+<!-- Listas reales del Taller (mismos archivos que usa index.html) para el puente con el chat de IA -->
+<script src="js/data-mercados.js"></script>
+<script src="js/data-audiencias.js"></script>
+<script src="js/data-bancos.js"></script>
+<script src="js/banco-gospel-es.js"></script>
+<script src="js/banco-gospel-en.js"></script>
+<script src="js/banco-global.js"></script>
+<script src="js/dominios.js"></script>
+<script src="js/data-estilos.js"></script>
+<script src="js/data-productos.js"></script>
+<script src="js/puente-taller.js"></script>
 <script>
 // ===== ESTADO =====
 const state = {
@@ -2949,6 +2966,7 @@ function atBuildEstiloOptions(filter) {
   const groups = [];
   Object.keys(TALLER_CATEGORIAS).forEach(cat => {
     const items = TALLER_CATEGORIAS[cat].filter(name => {
+      if (window.PuenteTaller && window.PuenteTaller.ESTILOS_PRODUCCION.indexOf(name) !== -1) return false;
       if (!q) return true;
       const desc = (TALLER_ESTILOS[name] || '').toLowerCase();
       return name.toLowerCase().includes(q) || desc.includes(q);
@@ -3289,6 +3307,36 @@ que puedas reinterpretar desde el concepto de esta serie.
 `;
 }
 
+// ===== PUENTE CON EL TALLER: mercado y listas =====
+function mercadoTallerActual(d) {
+  const elegido = ($('mercadoTaller') || {}).value;
+  if (elegido && elegido !== 'auto') return elegido;
+  const m = d.market;
+  if (m === 'ES') return d.noGospel ? 'global_es' : 'gospel_es';
+  if (m === 'EN') return d.noGospel ? 'global_en' : 'gospel_en';
+  return 'custom';
+}
+function poblarListasTaller() {
+  const P = window.PuenteTaller;
+  if (!P) return;
+  const v = P.vocabulario('gospel_es');
+  const mk = $('mercadoTaller');
+  if (mk && mk.options.length <= 1) {
+    v.mercados.forEach(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.label + ' (' + m.id + ')'; mk.appendChild(o); });
+  }
+  const pr = $('product');
+  if (pr && v.productos.length) {
+    pr.replaceChildren();
+    v.productos.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; pr.appendChild(o); });
+  }
+  const br = $('brand');
+  if (br && !document.getElementById('brandList')) {
+    const dl = document.createElement('datalist'); dl.id = 'brandList';
+    ['BERESHITH CO.', 'Cross & Lamp Co.', 'TO BE Dept.'].forEach(b => { const o = document.createElement('option'); o.value = b; dl.appendChild(o); });
+    br.setAttribute('list', 'brandList'); br.parentNode.appendChild(dl);
+  }
+}
+
 // ===== CONSTRUIR PROMPT =====
 function construirPrompt(d) {
   const set = d.noGospel ? MARKETS.secular : MARKETS.gospel;
@@ -3346,6 +3394,16 @@ Adapta tono, estética y referencias culturales a ese mercado.`;
 
   // Usar el selector de formato de salida
   const formatoSalida = buildOutputSection(d);
+
+  // Puente con el Taller: bloque JSON con el vocabulario exacto del Taller
+  let bloqueTaller = '';
+  try {
+    if (window.PuenteTaller) {
+      bloqueTaller = window.PuenteTaller.bloquePrompt({
+        mercado: mercadoTallerActual(d), producto: d.product, serie: d.set || '', numIdeas: 5
+      });
+    }
+  } catch (e) { bloqueTaller = ''; }
 
   // Módulo opcional: dirección visual y competencia (AtelieRUTA)
   const seccionAtelieruta = atBuildPromptSection();
@@ -3439,6 +3497,8 @@ FORMATO DE SALIDA OBLIGATORIO
 ================================================================
 
 ${formatoSalida}
+
+${bloqueTaller}
 
 ================================================================
 INSTRUCCIONES FINALES
@@ -3673,6 +3733,7 @@ $('btnDadoEstilo').addEventListener('click', () => atAplicarEstilo(atTirarEstilo
 $('btnDadoDireccion').addEventListener('click', () => atTirarDireccion());
 
 renderMarkets();
+poblarListasTaller();
 renderOutputFormat();
 renderHistorial();
 marketPanel.classList.add('gospel-mode');
