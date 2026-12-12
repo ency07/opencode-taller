@@ -434,9 +434,10 @@
      resultado del generador individual. No duplica datos: reutiliza las mismas
      claves y el mismo módulo MultiproductoHistorial. */
 
-  function guardarIndividualEnHistorial(avisa) {
+  function guardarIndividualEnHistorial(avisa, extra) {
+    extra = extra || {};
     var out = $('out');
-    var prompt = out ? String(out.value || '') : '';
+    var prompt = typeof extra.prompt === 'string' ? extra.prompt : (out ? String(out.value || '') : '');
     if (!prompt) { if (avisa) avisa('No hay resultado individual para guardar.', 'warn'); return false; }
 
     var M = window.MOTOR_STATE || {};
@@ -450,7 +451,9 @@
     if (!H || !H.guardarLote) { if (avisa) avisa('Historial no disponible.', 'bad'); return false; }
 
     var res = H.guardarLote({
-      ctx: { market: market, region: region, brand: brand, serie: serie, product: producto, origen: 'individual' },
+      ctx: { market: market, region: region, brand: brand, serie: serie, product: producto, origen: 'individual',
+             concept: String(extra.concept != null ? extra.concept : texto('concept') || ''), message: String(extra.message != null ? extra.message : texto('message') || ''),
+             elegida: extra.elegida || '' },
       productos: [{
         producto: producto,
         ok: true,
@@ -466,6 +469,8 @@
     } catch (e) { /* el historial se redibujará en la próxima interacción */ }
     return true;
   }
+
+  window._tpGuardarIndividual = guardarIndividualEnHistorial;
 
   function avisar(msg, tipo) {
     var st = $('tpAviso');

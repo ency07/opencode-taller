@@ -78,6 +78,8 @@
   }
 
   /* ---------- Constructor: bloque que se agrega al prompt del chat ---------- */
+  var MARKETPLACES = ['generic', 'etsy', 'amazon', 'redbubble', 'teepublic', 'displate'];
+
   function bloquePrompt(opts) {
     var o = opts || {};
     var mercado = o.mercado || 'gospel_es';
@@ -86,8 +88,9 @@
     var serie = limpio(o.serie || '', 60);
     var v = vocabulario(mercado);
     var lista = function (arr, f) { return arr.length ? arr.map(f).join('\n') : '  (sin lista: deja el campo vacío "")'; };
+    var mp = MARKETPLACES.indexOf(String(o.marketplace || '').toLowerCase()) !== -1 ? String(o.marketplace).toLowerCase() : '';
     var ejemplo = {
-      format: FORMATO, schemaVersion: VERSION, mercado: mercado, producto: producto, serie: serie || '<nombre corto de la serie>',
+      format: FORMATO, schemaVersion: VERSION, mercado: mercado, producto: producto, marketplace: mp || undefined, serie: serie || '<nombre corto de la serie>',
       ideas: [{
         concepto: '<la idea central en una frase>', mensaje: '<texto que se imprime en la prenda>', apoyo: '',
         dominio: '<id de la lista o "">', audiencia: '<id de la lista o "">', estilo: '<nombre de la lista o "">',
@@ -102,7 +105,7 @@
       '```json\n' + JSON.stringify(ejemplo, null, 2) + '\n```\n\n' +
       'REGLAS DEL BLOQUE:\n' +
       '- "ideas": exactamente ' + n + ' elementos, cada uno un concepto distinto de la serie.\n' +
-      '- "mercado": "' + mercado + '" y "producto": "' + producto + '" (déjalos así).\n' +
+      '- "mercado": "' + mercado + '" y "producto": "' + producto + '"' + (mp ? ' y "marketplace": "' + mp + '"' : '') + ' (déjalos así).\n' +
       '- "concepto": la IDEA que se traduce a imagen (forma, símbolo, composición). NO es texto del arte.\n' +
       '- "mensaje": lo ÚNICO que se imprime en el diseño, en el idioma del mercado. Vacío ("") si el diseño no lleva texto.\n' +
       '- "apoyo": frase secundaria opcional (vacía si no aporta).\n' +
@@ -169,7 +172,7 @@
   }
 
   function validar(obj) {
-    var res = { ok: false, errores: [], avisos: [], mercado: '', producto: '', serie: '', ideas: [] };
+    var res = { ok: false, errores: [], avisos: [], mercado: '', producto: '', marketplace: '', serie: '', ideas: [] };
     if (!obj || obj.format !== FORMATO) { res.errores.push('El bloque no es del formato ' + FORMATO + '.'); return res; }
     if (Number(obj.schemaVersion) !== VERSION) res.avisos.push('Versión del bloque distinta (' + obj.schemaVersion + '); se lee igual.');
     var M = mercados();
@@ -180,6 +183,7 @@
     var pr = _buscar(P, obj.producto, ['id']);
     if (pr) res.producto = pr.id; else if (obj.producto) res.avisos.push('Producto «' + limpio(obj.producto, 40) + '» no existe; se deja el que tengas elegido.');
     res.serie = limpio(obj.serie, 60);
+    if (obj.marketplace) { var mpl = String(obj.marketplace).toLowerCase(); if (MARKETPLACES.indexOf(mpl) !== -1) res.marketplace = mpl; else res.avisos.push('Marketplace «' + limpio(obj.marketplace, 30) + '» no existe en el Taller; se deja el que tengas.'); }
     if (!Array.isArray(obj.ideas) || !obj.ideas.length) { res.errores.push('El bloque no trae ideas.'); return res; }
     var D = dominios(mk.id), A = audiencias(mk.id), S = estilos().map(function (s) { return { id: s }; });
     obj.ideas.slice(0, MAX_IDEAS).forEach(function (raw, i) {
@@ -226,6 +230,7 @@
     var reg = function (nombre, ok) { (ok ? hecho : falta).push(nombre); };
     if (m.mercado) reg('mercado', _poner('market', m.mercado));
     if (m.producto) reg('producto', _poner('product', m.producto));
+    if (m.marketplace) reg('marketplace', _poner('marketplace', m.marketplace));
     reg('modo', _poner('workflowMode', 'new'));
     if (m.serie) reg('serie', _poner('serie', m.serie));
     reg('concepto', _poner('concept', idea.concepto));
@@ -248,6 +253,7 @@
     FORMATO: FORMATO,
     VERSION: VERSION,
     ESTILOS_PRODUCCION: ESTILOS_PRODUCCION,
+    MARKETPLACES: MARKETPLACES,
     vocabulario: vocabulario,
     estilos: estilos,
     bloquePrompt: bloquePrompt,

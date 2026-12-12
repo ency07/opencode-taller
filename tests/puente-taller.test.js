@@ -36,6 +36,10 @@ ok(/taller-pod-ideas/.test(blq) && /"producto": "HOODIE"/.test(blq) && /exactame
 ok(/gospel_hombre/.test(blq) && /BATTLE/.test(blq) && /Grabado \/ Linóleo/.test(blq) && !/Glitter Zone/.test(blq), 'el bloque lista valores exactos y sin técnicas de producción');
 ok(/NO es texto del arte/.test(blq), 'el bloque separa concepto (idea) de mensaje (texto del arte)');
 
+const bm = P.bloquePrompt({ mercado: 'gospel_es', producto: 'HOODIE', marketplace: 'Etsy', serie: 'S', numIdeas: 5 });
+ok(/"marketplace": "etsy"/.test(bm) && !/"marketplace"/.test(blq), 'el bloque lleva el marketplace solo si es válido');
+ok(P.validar({ format: 'taller-pod-ideas', mercado: 'gospel_es', marketplace: 'REDBUBBLE', ideas: [{ concepto: 'x' }] }).marketplace === 'redbubble', 'lee el marketplace del chat');
+
 /* Lectura de la respuesta pegada */
 const J = { format: 'taller-pod-ideas', schemaVersion: 1, mercado: 'gospel_es', producto: 'hoodie', serie: 'S', ideas: [
   { concepto: 'Uno', mensaje: 'HOLA', dominio: 'BATTLE', audiencia: 'Hombre cristiano', estilo: 'grabado / linóleo', motivos: { A: 'a', B: 'b', C: 'c' } },
@@ -61,6 +65,11 @@ ok(vl.ideas.length === 12 && vl.ideas[0].concepto.length <= 200, 'límites: 12 i
 /* La interfaz usa textContent (nunca innerHTML) para mostrar lo que escribió el chat */
 const ui = fs.readFileSync(path.join(JS, 'puente-taller-ui.js'), 'utf8');
 ok(!/innerHTML/.test(ui), 'la lista de ideas no usa innerHTML');
+ok(/function generar\(/.test(ui) && /function elegir\(/.test(ui) && /function generarTodas\(/.test(ui) && /function resumenTexto\(/.test(ui), 'la cola de serie tiene generar, generar todas, elegir y resumen');
+ok(/POD2\|puente\|cola/.test(ui), 'la cola se guarda con el prefijo POD2 de la memoria local');
+const shell = fs.readFileSync(path.join(JS, 'taller-shell.js'), 'utf8');
+ok(/window\._tpGuardarIndividual\s*=\s*guardarIndividualEnHistorial/.test(shell), 'el Taller expone el guardado individual para la cola');
+ok(/concept:\s*String\(extra\.concept/.test(shell) && /message:\s*String\(extra\.message/.test(shell), 'el historial individual guarda concepto y mensaje (si no, ideas distintas se tomaban por duplicadas)');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 ok(html.indexOf('puente-taller.js') !== -1 && html.indexOf('puente-taller-ui.js') > html.indexOf('puente-taller.js'), 'index.html carga el puente');
 const cons = fs.readFileSync(path.join(__dirname, '..', 'constructor-prompt.html'), 'utf8');

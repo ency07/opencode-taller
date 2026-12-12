@@ -3316,6 +3316,10 @@ function mercadoTallerActual(d) {
   if (m === 'EN') return d.noGospel ? 'global_en' : 'gospel_en';
   return 'custom';
 }
+function marketplaceTaller(m) {
+  var k = String(m || '').toLowerCase();
+  return ['etsy', 'amazon', 'redbubble', 'teepublic'].indexOf(k) !== -1 ? k : 'generic';
+}
 function poblarListasTaller() {
   const P = window.PuenteTaller;
   if (!P) return;
@@ -3400,7 +3404,7 @@ Adapta tono, estética y referencias culturales a ese mercado.`;
   try {
     if (window.PuenteTaller) {
       bloqueTaller = window.PuenteTaller.bloquePrompt({
-        mercado: mercadoTallerActual(d), producto: d.product, serie: d.set || '', numIdeas: 5
+        mercado: mercadoTallerActual(d), producto: d.product, marketplace: marketplaceTaller(d.marketplace), serie: d.set || '', numIdeas: 5
       });
     }
   } catch (e) { bloqueTaller = ''; }
