@@ -249,10 +249,15 @@ function readStateFromDOM() {
      Es independiente del territorio: define quién controla las decisiones. */
   var _dmDom = String(v('decisionMode', '') || '').trim();
   MOTOR_STATE.decisionMode = _dmDom ? _normalizeDecisionMode(_dmDom) : loadDecisionMode();
+  /* [claude/correcciones-auditoria] El motivo se lee de la ficha si existe y, si
+     todavía no hay fichas, del panel «La idea» (antes el panel no llegaba nunca
+     al prompt). Sin controles en el DOM se conserva el estado actual. */
   ['A','B','C'].forEach(function (k) {
-    var sel = document.querySelector('select[data-motivo="motivoVisual' + k + '"]');
-    var inp = document.querySelector('input[data-motivo="motivoVisualCustom' + k + '"]');
-    MOTOR_STATE.motivoVisual[k] = sel ? String(sel.value || 'auto') : 'auto';
+    var c = _motivoControls(k);
+    var sel = c.cardSel || c.panelSel;
+    var inp = c.cardSel ? c.cardInp : c.panelInp;
+    if (!sel && !inp) return;
+    MOTOR_STATE.motivoVisual[k] = sel ? String(sel.value || 'auto') : MOTOR_STATE.motivoVisual[k];
     MOTOR_STATE.motivoVisualPersonalizado[k] = inp ? String(inp.value || '').trim() : '';
   });
   if (imageFile && imageInput.dataset && imageInput.dataset.analysisSignature === MOTOR_STATE.imageReference.signature) {
@@ -4030,13 +4035,51 @@ function _loadMotivoVisual() {
 function _saveMotivoVisual() {
   try { if (typeof setJSON === 'function') setJSON(_memKey(['motivoVisual', MOTOR_STATE.market, MOTOR_STATE.region, MOTOR_STATE.product]), { value: MOTOR_STATE.motivoVisual, custom: MOTOR_STATE.motivoVisualPersonalizado, updatedAt: new Date().toISOString() }); } catch (e) {}
 }
+/* [claude/correcciones-auditoria] Un solo estado (MOTOR_STATE) y dos vistas del
+   mismo control: el panel «La idea» y la ficha. Cualquier cambio en una vista se
+   guarda, se refleja en la otra y, si ya hay fichas, regenera solo esa ficha
+   (igual que los demás selectores de la ficha). */
+function _motivoControls(k) {
+  var d = (typeof document !== 'undefined') ? document : null;
+  var byId = d && typeof d.getElementById === 'function' ? function (id) { return d.getElementById(id); } : function () { return null; };
+  var q = d && typeof d.querySelector === 'function' ? function (s) { return d.querySelector(s); } : function () { return null; };
+  return {
+    panelSel: byId('motivoVisual' + k),
+    panelInp: byId('motivoVisualCustom' + k),
+    cardSel: q('select[data-motivo="motivoVisual' + k + '"]'),
+    cardInp: q('input[data-motivo="motivoVisualCustom' + k + '"]')
+  };
+}
+function _syncMotivoControls() {
+  var active = (typeof document !== 'undefined') ? document.activeElement : null;
+  K.forEach(function (k) {
+    var c = _motivoControls(k);
+    var modo = _motivoVisualDe(k);
+    var valor = _motivoVisualCustomDe(k);
+    [c.panelSel, c.cardSel].forEach(function (el) { if (el && el !== active) el.value = modo; });
+    [c.panelInp, c.cardInp].forEach(function (el) { if (el && el !== active) el.value = valor; });
+  });
+}
 function _setMotivoVisual(k, modo, valor) {
   var key = String(k || '');
   var m = String(modo || '').toLowerCase();
-  if (m !== 'auto' && m !== 'personalizar') return _motivoVisualDe(key);
+  if (K.indexOf(key) === -1 || (m !== 'auto' && m !== 'personalizar')) return _motivoVisualDe(key);
+  var limpio = String(valor == null ? '' : valor).trim();
+  /* El contexto (mercado|región|producto) puede no estar sincronizado con el
+     formulario antes del primer «Crear» (p. ej. región 'global' vs 'todas'):
+     sin esto el motivo se guardaba bajo otra clave y se perdía al generar. */
+  if (typeof syncContext === 'function' && typeof document !== 'undefined' && typeof document.getElementById === 'function') syncContext();
+  var antes = _motivoUsuarioDe(key);
   MOTOR_STATE.motivoVisual[key] = m;
-  MOTOR_STATE.motivoVisualPersonalizado[key] = String(valor == null ? '' : valor).trim();
+  MOTOR_STATE.motivoVisualPersonalizado[key] = m === 'auto' ? '' : limpio;
   _saveMotivoVisual();
+  _syncMotivoControls();
+  // Regenerar solo si cambió lo que llega al prompt y ya hay un set de este contexto.
+  var ahora = _motivoUsuarioDe(key);
+  if (ahora !== antes && typeof LAST_RESULT !== 'undefined' && LAST_RESULT && LAST_RESULT.set && LAST_RESULT.set[key]
+      && typeof _lastResultMatchesContext === 'function' && _lastResultMatchesContext(LAST_RESULT)) {
+    rerollSingle(key);
+  }
   return MOTOR_STATE.motivoVisual[key];
 }
 
@@ -5020,7 +5063,8 @@ function renderCards(result) {
       + '<option value="auto">Auto</option>'
       + '<option value="personalizar">Personalizar</option>'
       + '</select>'
-      + ' <input data-card="' + k + '" data-motivo="motivoVisualCustom' + k + '" onchange="setCardMotivoVisualInput(this)">'
+      + ' <input data-card="' + k + '" data-motivo="motivoVisualCustom' + k + '" placeholder="Ej: Cruz lineal" aria-label="Motivo visual principal de ' + n + '" onchange="setCardMotivoVisualInput(this)">'
+      + (v.motivoUsuarioOmitido ? '<div class="hint">Esta ficha está bloqueada en SOLO_TEXTO: «' + escHtml(v.motivoUsuarioOmitido) + '» no se dibuja. Cambia la jerarquía para usarlo.</div>' : '')
       + '</span></div>';
 
 
@@ -5069,18 +5113,7 @@ function renderCards(result) {
   /* FIX P0.1/P0.2: Cargar y sincronizar motivos visuales después de renderizar las fichas. */
   if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
     _loadMotivoVisual();
-    const motivoSelectA = document.querySelector('select[data-motivo="motivoVisualA"]');
-    const motivoSelectB = document.querySelector('select[data-motivo="motivoVisualB"]');
-    const motivoSelectC = document.querySelector('select[data-motivo="motivoVisualC"]');
-    const motivoCustomA = document.querySelector('input[data-motivo="motivoVisualCustomA"]');
-    const motivoCustomB = document.querySelector('input[data-motivo="motivoVisualCustomB"]');
-    const motivoCustomC = document.querySelector('input[data-motivo="motivoVisualCustomC"]');
-    if (motivoSelectA) motivoSelectA.value = MOTOR_STATE.motivoVisual.A;
-    if (motivoSelectB) motivoSelectB.value = MOTOR_STATE.motivoVisual.B;
-    if (motivoSelectC) motivoSelectC.value = MOTOR_STATE.motivoVisual.C;
-    if (motivoCustomA) motivoCustomA.value = MOTOR_STATE.motivoVisualPersonalizado.A;
-    if (motivoCustomB) motivoCustomB.value = MOTOR_STATE.motivoVisualPersonalizado.B;
-    if (motivoCustomC) motivoCustomC.value = MOTOR_STATE.motivoVisualPersonalizado.C;
+    _syncMotivoControls();
   }
 }
 
@@ -5147,37 +5180,18 @@ function _avisoLockSinPersistir(r, field, card) {
 
 function setCardMotivoVisual(sel) {
   try {
-    const k = sel.getAttribute('data-card');
-    const modo = sel.value; // 'auto' or 'personalizar'
-    MOTOR_STATE.motivoVisual[k] = modo;
-    if (modo === 'auto') {
-      MOTOR_STATE.motivoVisualPersonalizado[k] = '';
-    } else {
-      const inputEl = sel.parentElement ? sel.parentElement.querySelector('input') : null;
-      if (inputEl) {
-        MOTOR_STATE.motivoVisualPersonalizado[k] = String(inputEl.value || '').trim();
-      } else {
-        MOTOR_STATE.motivoVisualPersonalizado[k] = '';
-      }
-    }
-    // Persistir cambios
-    try { if (typeof setJSON === 'function') setJSON(_memKey(['motivoVisual', MOTOR_STATE.market, MOTOR_STATE.region, MOTOR_STATE.product]), { value: MOTOR_STATE.motivoVisual, custom: MOTOR_STATE.motivoVisualPersonalizado, updatedAt: new Date().toISOString() }); } catch (e) {}
+    const k = sel.getAttribute('data-card') || String(sel.id || '').replace('motivoVisual', '');
+    const c = _motivoControls(k);
+    const inp = sel.getAttribute('data-card') ? c.cardInp : c.panelInp;
+    _setMotivoVisual(k, sel.value, inp ? inp.value : '');
   } catch (e) { console.warn(e); }
 }
 
 function setCardMotivoVisualInput(sel) {
   try {
-    const k = sel.getAttribute('data-card');
-    const valor = sel.value.trim();
-    if (valor) {
-      MOTOR_STATE.motivoVisual[k] = 'personalizar';
-      MOTOR_STATE.motivoVisualPersonalizado[k] = valor;
-    } else {
-      MOTOR_STATE.motivoVisual[k] = 'auto';
-      MOTOR_STATE.motivoVisualPersonalizado[k] = '';
-    }
-    // Persistir cambios
-    try { if (typeof setJSON === 'function') setJSON(_memKey(['motivoVisual', MOTOR_STATE.market, MOTOR_STATE.region, MOTOR_STATE.product]), { value: MOTOR_STATE.motivoVisual, custom: MOTOR_STATE.motivoVisualPersonalizado, updatedAt: new Date().toISOString() }); } catch (e) {}
+    const k = sel.getAttribute('data-card') || String(sel.id || '').replace('motivoVisualCustom', '');
+    const valor = String(sel.value || '').trim();
+    _setMotivoVisual(k, valor ? 'personalizar' : 'auto', valor);
   } catch (e) { console.warn(e); }
 }
 
@@ -6013,18 +6027,7 @@ window.renderColorAudit = renderColorAudit;
         // Cargar motivos del nuevo producto
         if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
           _loadMotivoVisual();
-          const motivoSelectA = document.querySelector('select[data-motivo="motivoVisualA"]');
-          const motivoSelectB = document.querySelector('select[data-motivo="motivoVisualB"]');
-          const motivoSelectC = document.querySelector('select[data-motivo="motivoVisualC"]');
-          const motivoCustomA = document.querySelector('input[data-motivo="motivoVisualCustomA"]');
-          const motivoCustomB = document.querySelector('input[data-motivo="motivoVisualCustomB"]');
-          const motivoCustomC = document.querySelector('input[data-motivo="motivoVisualCustomC"]');
-          if (motivoSelectA) motivoSelectA.value = MOTOR_STATE.motivoVisual.A;
-          if (motivoSelectB) motivoSelectB.value = MOTOR_STATE.motivoVisual.B;
-          if (motivoSelectC) motivoSelectC.value = MOTOR_STATE.motivoVisual.C;
-          if (motivoCustomA) motivoCustomA.value = MOTOR_STATE.motivoVisualPersonalizado.A;
-          if (motivoCustomB) motivoCustomB.value = MOTOR_STATE.motivoVisualPersonalizado.B;
-          if (motivoCustomC) motivoCustomC.value = MOTOR_STATE.motivoVisualPersonalizado.C;
+          _syncMotivoControls();
         }
       }, true);
       product.__podPrintMethodBound = true;
@@ -6056,6 +6059,9 @@ window.renderColorAudit = renderColorAudit;
         // listeners de burbuja (p. ej. cascadeUpdate) actualicen MOTOR_STATE.
         switchVisualIdentityContext(syncContext);
         refreshContextSelectors(true);
+        // [claude/correcciones-auditoria] Motivos del nuevo mercado en panel y fichas.
+        _loadMotivoVisual();
+        _syncMotivoControls();
       }, true);
       market.__podAudienceRefreshBound = true;
     }
@@ -6063,6 +6069,8 @@ window.renderColorAudit = renderColorAudit;
       region.addEventListener('change', function () {
         syncContext();
         refreshContextSelectors(false);
+        _loadMotivoVisual();
+        _syncMotivoControls();
       });
       region.__podAudienceRefreshBound = true;
     }
@@ -6116,21 +6124,27 @@ window.renderColorAudit = renderColorAudit;
     /* FIX P0.1: Cargar motivos visuales persistidos al inicializar. */
     if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
       _loadMotivoVisual();
-      const motivoSelectA = document.querySelector('select[data-motivo="motivoVisualA"]');
-      const motivoSelectB = document.querySelector('select[data-motivo="motivoVisualB"]');
-      const motivoSelectC = document.querySelector('select[data-motivo="motivoVisualC"]');
-      const motivoCustomA = document.querySelector('input[data-motivo="motivoVisualCustomA"]');
-      const motivoCustomB = document.querySelector('input[data-motivo="motivoVisualCustomB"]');
-      const motivoCustomC = document.querySelector('input[data-motivo="motivoVisualCustomC"]');
-      if (motivoSelectA) motivoSelectA.value = MOTOR_STATE.motivoVisual.A;
-      if (motivoSelectB) motivoSelectB.value = MOTOR_STATE.motivoVisual.B;
-      if (motivoSelectC) motivoSelectC.value = MOTOR_STATE.motivoVisual.C;
-      if (motivoCustomA) motivoCustomA.value = MOTOR_STATE.motivoVisualPersonalizado.A;
-      if (motivoCustomB) motivoCustomB.value = MOTOR_STATE.motivoVisualPersonalizado.B;
-      if (motivoCustomC) motivoCustomC.value = MOTOR_STATE.motivoVisualPersonalizado.C;
+      _syncMotivoControls();
+      /* [claude/correcciones-auditoria] Conectar el panel «La idea»: antes estos
+         controles no tenían ningún listener y no llegaban al prompt. */
+      K.forEach(function (k) {
+        const c = _motivoControls(k);
+        if (c.panelSel && !c.panelSel.__podMotivoBound) {
+          c.panelSel.addEventListener('change', function () { setCardMotivoVisual(this); });
+          c.panelSel.__podMotivoBound = true;
+        }
+        if (c.panelInp && !c.panelInp.__podMotivoBound) {
+          c.panelInp.addEventListener('change', function () { setCardMotivoVisualInput(this); });
+          c.panelInp.__podMotivoBound = true;
+        }
+      });
     }
 
     refreshContextSelectors(true);
+    // [claude/correcciones-auditoria] Recargar motivos con el contexto ya repoblado.
+    syncContext();
+    _loadMotivoVisual();
+    _syncMotivoControls();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
   else bind();
