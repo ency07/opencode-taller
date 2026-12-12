@@ -6138,6 +6138,22 @@ window.renderColorAudit = renderColorAudit;
     syncContext();
     _loadMotivoVisual();
     _syncMotivoControls();
+
+    /* [claude/correcciones-auditoria] Tras recargar (F5) el navegador restaura los
+       valores del formulario DESPUÉS de DOMContentLoaded. Hasta entonces el estado
+       interno seguía en el mercado por defecto y el motivo propio se buscaba bajo
+       otra clave (p. ej. colombia/todas en vez de gospel_es/universal_es): la
+       pantalla quedaba en Gospel pero el motivo aparecía en «Auto». Se vuelve a
+       sincronizar cuando el navegador ya terminó de restaurar. */
+    const resyncTrasRestaurar = function () {
+      try { syncContext(); _loadMotivoVisual(); _syncMotivoControls(); } catch (e) { /* sin efecto */ }
+    };
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      const diferir = function (f) { if (typeof setTimeout === 'function') setTimeout(f, 0); else f(); };
+      if (document.readyState === 'complete') diferir(resyncTrasRestaurar);
+      else window.addEventListener('load', function () { diferir(resyncTrasRestaurar); }, { once: true });
+      window.addEventListener('pageshow', function (ev) { if (ev && ev.persisted) resyncTrasRestaurar(); });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
   else bind();
