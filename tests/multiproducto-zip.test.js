@@ -190,7 +190,11 @@ ok(Z.sanearNombre('FUNDA MÓVIL') === 'FUNDA_MOVIL', 'tildes saneadas en nombres
 {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   ok(!/jszip|fflate|pako|archive-js/i.test(html), 'index.html sin librerías ZIP');
-  ok(!fs.existsSync(path.join(root, 'node_modules')), 'sin node_modules');
+  /* [claude/correcciones-auditoria] La CI instala Playwright en node_modules antes
+     de la suite, así que la carpeta existe allí. Lo que importa es que la app
+     y el módulo ZIP no la usen. */
+  const zipSrc = fs.readFileSync(path.join(js, 'multiproducto-zip.js'), 'utf8');
+  ok(!/node_modules/.test(html) && !/node_modules/.test(zipSrc), 'la app y el ZIP no dependen de node_modules');
 }
 
 /* --- 10) La exportación no modifica el historial --- */
