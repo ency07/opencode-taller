@@ -399,11 +399,11 @@
     tellStatus('Aplicado en ' + k + ': ' + (ETIQ[campo] || campo) + '. El prompt se regeneró con el cambio.');
   }
 
-  function tellStatus(msg, malo) {
+  function tellStatus(msg) {
     var st = document.getElementById('status');
     if (st) {
       st.textContent = String(msg == null ? '' : msg);
-      st.className = malo ? 'bad' : 'blue';
+      st.className = (arguments[1] === true) ? 'bad' : 'blue';
     }
   }
 
