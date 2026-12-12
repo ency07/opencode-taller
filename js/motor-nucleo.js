@@ -709,6 +709,13 @@ function resolveTextImageModes(estilos, audsPerKey, profileByKey) {
   auto.forEach(function (k) {
     const profileModes = (profileByKey && PROFILE_VISUAL_MODES[profileByKey[k]]) || null;
     allowedByKey[k] = profileModes ? profileModes.slice() : Object.keys(MODES);
+    /* [claude/correcciones-auditoria] Si el usuario escribió un motivo visual para
+       esta ficha, el motor en Auto no la convierte en SOLO_TEXTO (que no dibuja
+       nada): respetar el motivo pedido. Un lock manual de SOLO_TEXTO sigue mandando. */
+    if (_motivoUsuarioDe(k)) {
+      const sinSoloTexto = allowedByKey[k].filter(function (m) { return m !== 'SOLO_TEXTO'; });
+      if (sinSoloTexto.length) allowedByKey[k] = sinSoloTexto;
+    }
   });
 
   let bestTotal = -Infinity;
@@ -1103,6 +1110,28 @@ function _motivoVisualDe(k) {
 function _motivoVisualCustomDe(k) {
   const m = MOTOR_STATE && MOTOR_STATE.motivoVisualPersonalizado;
   return String((m && m[k]) || '').trim();
+}
+/* [claude/correcciones-auditoria] Motivo escrito por el usuario para la ficha k
+   ('' si está en Auto o el campo está vacío). Fuente única para builder y prompt. */
+function _motivoUsuarioDe(k) {
+  return (_motivoVisualDe(k) === 'personalizar') ? _motivoVisualCustomDe(k) : '';
+}
+/* [claude/correcciones-auditoria] Lista de la RESTRICCIÓN SEMÁNTICA sin los
+   elementos que el propio usuario nombró en su motivo (p. ej. «Cruz lineal»
+   ya no choca con «no añadir cruces»). Sin motivo de usuario: texto original. */
+const _RESTRICCION_SEMANTICA_ITEMS = [
+  ['paisajes', /paisaj/], ['montañas', /montan/], ['soles', /\bsol(es)?\b/],
+  ['horizontes', /horizont/], ['mares', /\bmar(es)?\b/], ['olas', /\bolas?\b/],
+  ['árboles', /arbol/], ['cruces', /\bcruz|\bcruces|crucifij/],
+  ['personas', /persona|\bhombres?\b|\bmujer|\bnin[oa]s?\b|figura humana|silueta humana/],
+  ['calzado', /calzad|zapat|sandalia|\bbotas?\b/], ['huellas', /huella/]
+];
+function _restriccionSemanticaLista(motivoUsuario) {
+  const norm = String(motivoUsuario || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const items = _RESTRICCION_SEMANTICA_ITEMS
+    .filter(function (it) { return !norm || !it[1].test(norm); })
+    .map(function (it) { return it[0]; });
+  return items.join(', ');
 }
 function _motivoVisualDirectoriva(k) {
   const modo = _motivoVisualDe(k);
@@ -2713,6 +2742,16 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
     // Mismo ancla semántica; distinta ruta de representación por ficha.
     v.rutaVisual = (!isVar && !_isPatternModeActive()) ? _visualExpressionRoute(k) : '';
     v.motivoVisual = (!isVar && !_isPatternModeActive()) ? _motivoVisualDirectoriva(k) : '';
+    /* [claude/correcciones-auditoria] El motivo del usuario viaja con la ficha para
+       que el prompt lo use en RECAP / OBJETO / RESTRICCIÓN sin contradecirlo.
+       Con SOLO_TEXTO bloqueado a mano no se puede dibujar: se omite y se avisa. */
+    v.motivoUsuario = (!isVar && !_isPatternModeActive()) ? _motivoUsuarioDe(k) : '';
+    v.motivoUsuarioOmitido = '';
+    if (v.motivoUsuario && v.jerarquiaVisual === 'SOLO_TEXTO') {
+      v.motivoUsuarioOmitido = v.motivoUsuario;
+      v.motivoUsuario = '';
+      v.motivoVisual = _motifExpressionDirective(k, MOTOR_STATE.concept || '');
+    }
 
     // En un contactsheet nuevo, el símbolo se decide una vez para A/B/C.
     // Variación desde imagen conserva su propia lógica y sus selectores.
@@ -4622,7 +4661,11 @@ function formatPrompt(result) {
       && !(isExplore ? sharedExploreCopy : sharedDerivedCopy)
       && v.jerarquiaVisual !== 'SOLO_OBJETO';
     o += '### ' + N[i] + ' · ' + v.estilo + ' · ' + _audienceDisplay(v.audiencia) + '\n';
-    o += 'RECAP ' + N[i] + ': jerarquía=' + v.jerarquiaVisual + ' · estilo=' + v.estilo + ' · ' + semanticLabel + '=«' + semanticValue + '»; respetar exactamente esta asignación, no intercambiar fichas ni reasignar jerarquías entre A/B/C.\n';
+    const motivoU = String(v.motivoUsuario || '').trim();
+    const recapValue = motivoU
+      ? motivoU + '» (motivo escrito por el usuario; identidad de la serie «' + semanticValue + '»)'
+      : semanticValue + '»';
+    o += 'RECAP ' + N[i] + ': jerarquía=' + v.jerarquiaVisual + ' · estilo=' + v.estilo + ' · ' + semanticLabel + '=«' + recapValue + '; respetar exactamente esta asignación, no intercambiar fichas ni reasignar jerarquías entre A/B/C.\n';
     o += 'BLOQUEO DE ESTILO ' + N[i] + ': «' + v.estilo + '» inmutable en esta ficha; prohibido generar en otro estilo, fusionar o mezclar el vocabulario de otro.\n';
     const pesoExigido = missingGospelCopy
       ? 'NO APLICA: falta el copy autorizado; esta ficha no puede producirse como arte definitivo'
@@ -4658,7 +4701,13 @@ function formatPrompt(result) {
     o += 'COMPATIBILIDAD ESTILO × TRATAMIENTO: ' + _styleTreatmentDirective(v.estilo, v.perfilEstructural || _treatmentKey(v.tratamiento), v.audiencia) + '\n';
     o += 'ESQUELETO ESTRUCTURAL (MANDA): perfil ' + (v.perfilEstructural || _treatmentKey(v.tratamiento)) + ' · jerarquía ' + v.jerarquiaVisual + ' · layout ' + String(v.layout || '').split(':')[0] + ' · arquitectura textual ' + v.distribucionTexto + ' · densidad ' + v.densidad + ' · espacio negativo ' + v.negativeSpace + ' · forma del elemento ' + v.formaSimbolo + ' · integración ' + integrationGuidance + ' · tipografía ' + v.tipografia + '\n';
     if (v.rutaVisual) o += 'RUTA VISUAL EXCLUSIVA DE ESTA FICHA (no cambia el concepto ni autoriza objetos nuevos): ' + v.rutaVisual + '\n';
-    if (v.motivoVisual) o += 'MOTIVO / REPRESENTACIÓN EXCLUSIVA (misma identidad conceptual, sin reutilizar motivos de otras fichas): ' + v.motivoVisual + '\n' + 'RESTRICCIÓN SEMÁNTICA: no añadir paisajes, montañas, soles, horizontes, mares, olas, árboles, cruces, personas, calzado, huellas ni objetos de banco que no estén nombrados o sean imprescindibles para representar literalmente el concepto. El estilo artístico no autoriza estos elementos. Fondo del arte liso, plano o transparente; sin escenario ni ambientación.\n';
+    const motivoCompartido = !!motivoU && K.some(function (kk) {
+      return kk !== k && set[kk] && String(set[kk].motivoUsuario || '').trim().toLowerCase() === motivoU.toLowerCase();
+    });
+    const motivoEncabezado = motivoCompartido
+      ? '(misma identidad conceptual; motivo compartido entre fichas por decisión del usuario)'
+      : '(misma identidad conceptual, sin reutilizar motivos de otras fichas)';
+    if (v.motivoVisual) o += 'MOTIVO / REPRESENTACIÓN EXCLUSIVA ' + motivoEncabezado + ': ' + v.motivoVisual + '\n' + 'RESTRICCIÓN SEMÁNTICA: no añadir ' + _restriccionSemanticaLista(motivoU) + ' ni objetos de banco que no estén nombrados' + (motivoU ? ' (el motivo escrito por el usuario sí está nombrado)' : '') + ' o sean imprescindibles para representar literalmente el concepto. El estilo artístico no autoriza estos elementos. Fondo del arte liso, plano o transparente; sin escenario ni ambientación.\n';
     o += 'ACABADO DE ESTILO (SUBORDINADO): «' + v.estilo + '» es solo la técnica de acabado sobre este esqueleto; no cambia jerarquía, layout, proporción ni densidad. Si pide un recurso que lo rompa, reduce el acabado a acento controlado.\n';
     const styleIsLettering = /graffiti|street|lettering|sign paint/i.test(String(v.estilo || ''));
     o += 'TÉCNICA GLOBAL: todo el arte de esta ficha — símbolo, letras, fondo y detalles — se ejecuta con la técnica del estilo «' + v.estilo + '»' + (styleIsLettering ? '; aquí el lettering SÍ es el estilo activo.' : '. Prohibido dibujar el copy como graffiti, lettering streetwear, lettering retro o cualquier lenguaje de letras ajeno al estilo activo: las letras también llevan la técnica del estilo.') + '\n';
@@ -4674,10 +4723,11 @@ function formatPrompt(result) {
         o += 'SIN EXCEPCIONES: aunque el concepto nombre un objeto concreto (fogata, animal, vehículo, paisaje), está prohibido dibujarlo: ni grande ni pequeño, ni como fondo ni integrado entre letras. El objeto solo existe como palabras del copy literal.\n';
       }
     } else {
+      const objetoFicha = motivoU || v.objeto;
       o += semanticAbstracto
-        ? 'ELEMENTO VISUAL AUTORIZADO (representación autorizada del concepto): ' + (v.objeto || semanticValue) + '\n'
-        : 'OBJETO AUTORIZADO: «' + v.objeto + '»\n';
-      if (!_figurasUnicas) o += _figureDirective(v.objeto) + '\n';
+        ? 'ELEMENTO VISUAL AUTORIZADO (representación autorizada del concepto): ' + (motivoU || v.objeto || semanticValue) + '\n'
+        : 'OBJETO AUTORIZADO: «' + objetoFicha + '»\n';
+      if (!_figurasUnicas) o += _figureDirective(objetoFicha) + '\n';
       if (v.jerarquiaVisual === 'SOLO_OBJETO') {
         o += 'CERO TEXTO (SOLO_OBJETO): prohibido cualquier letra, cifra, número, logo tipográfico, microtexto o sellos con rótulos, incluso decorativos. Los recursos del estilo que normalmente portan texto (cintas, cartelas, banderines, sellos, escudos) aparecen SIN rótulo alguno; si un elemento necesita un rótulo para leerse, no lo uses.\n';
         o += 'ELEMENTOS SECUNDARIOS: ninguno por defecto. Solo se admite un recurso no textual cuando el usuario lo haya autorizado expresamente o sea inseparable de la representación literal del objeto; nunca añadir marcos, ornamentos, sellos, cintas, cartelas ni recursos decorativos independientes.\n';
@@ -5482,6 +5532,8 @@ function arbitroSelectores(promptText, result) {
     if (!_arbHas(text, v.jerarquiaVisual)) faltas.push('jerarquía');
     const objetoOk = v.jerarquiaVisual === 'SOLO_TEXTO' ? _arbHas(text, 'recap ' + N[i]) : _arbHas(text, v.objeto);
     if (!objetoOk) faltas.push('objeto');
+    // [claude/correcciones-auditoria] El motivo escrito por el usuario debe llegar literal.
+    if (v.motivoUsuario && !_arbHas(text, v.motivoUsuario)) faltas.push('motivo del usuario');
     if (!layoutOk) faltas.push('layout fuera del catálogo del producto');
     add('Ficha ' + N[i], 'Estilo · audiencia · objeto · jerarquía',
       faltas.length === 0, faltas.join(', '));
