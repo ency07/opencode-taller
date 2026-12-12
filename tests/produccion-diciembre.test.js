@@ -77,6 +77,8 @@ ok(/getElementById\('btnRevisarIA'\)/.test(revisor) && /_btnTop\.onclick = lanza
 ok(/function pintarResultado\(K, N\)/.test(revisor) && /function aplicarSugerencia\(/.test(revisor) && /formatPrompt\(LAST_RESULT\)/.test(revisor), 'la revisión IA muestra problemas y sugerencias, y al aplicar regenera el prompt');
 ok(/No se pudo revisar ninguna ficha/.test(revisor) && !/typeof render === 'function'\) render\(\)/.test(revisor), 'si fallan los 3 proveedores se avisa en vez de decir «completada»');
 
+ok(/v\.textoApoyo = contactSupportText\s*\? 'literal «'/.test(motor) && /if \(isVar && contactSupportText\) v\.textoApoyo/.test(motor), 'en Variación desde imagen la frase de apoyo del usuario llega al prompt');
+
 /* 4) Historial por marca */
 const store = {}; 
 const hctx = { console, Date, Math, JSON, Object, String, Array, window: {}, localStorage: { getItem: function (k) { return k in store ? store[k] : null; }, setItem: function (k, v) { store[k] = String(v); }, removeItem: function (k) { delete store[k]; } } };

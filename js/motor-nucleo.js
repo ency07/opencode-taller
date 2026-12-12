@@ -2863,7 +2863,9 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
 
     if (textosImagen) {
       v.textoPrincipal = typedMessage || 'transcribir literalmente las palabras legibles de la referencia';
-      v.textoApoyo = typedMessage ? '(no añadir texto secundario salvo dato real)' : '(conservar literalmente las palabras secundarias de la imagen)';
+      v.textoApoyo = contactSupportText
+        ? 'literal «' + contactSupportText + '» (frase de apoyo escrita o aceptada por el usuario; no modificar palabras)'
+        : (typedMessage ? '(no añadir texto secundario salvo dato real)' : '(conservar literalmente las palabras secundarias de la imagen)');
       v.textoTerciario = '(conservar referencia legible si existe; no inventar)';
     } else if (textosMensaje) {
       v.textoPrincipal = typedMessage
@@ -2878,6 +2880,8 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
     } else {
       v.textoApoyo = _pick(sp.textoApoyo || _TEXTO_FALLBACK_SECULAR.textoApoyo || ['texto de apoyo con peso']);
       v.textoTerciario = _pick(sp.textoTerciario || _TEXTO_FALLBACK_SECULAR.textoTerciario || ['dato de serie legible']);
+      /* Variación sin imagen de referencia: la frase de apoyo escrita por el usuario se respeta. */
+      if (isVar && contactSupportText) v.textoApoyo = 'literal «' + contactSupportText + '» (frase de apoyo escrita por el usuario; no modificar palabras)';
     }
     if (contactIdentity) {
       if (contactPrimaryText) {
