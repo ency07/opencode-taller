@@ -103,6 +103,8 @@
       'Productos: ' + productos.length,
       'Errores: ' + (lote.errores != null ? lote.errores : productos.filter(function (p) { return !(p || {}).ok; }).length),
       '',
+      'MARCA: ' + ({ BERESHITH_CO: 'BERESHITH CO.', CrossLampCo: 'Cross & Lamp Co.', TOBE_DEPT: 'TO BE Dept.' }[ctx.marca] || (ctx.brand && ctx.brand !== 'auto' ? ctx.brand : 'Sin marca (auto)')) + ' (no aparece dentro de los prompts del arte)',
+      '',
       'CONTEXTO:',
       _lineaContexto(ctx),
       '',

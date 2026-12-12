@@ -180,14 +180,46 @@ let MOTOR_STATE = {
 const K = ['A', 'B', 'C'];
 const N = ['01A', '01B', '01C'];
 
+/* --- Tratamiento por ficha: el usuario decide ---
+   Por defecto (Auto) rige el orden de la serie 01A HEAVY · 01B SOFT · 01C MODERN.
+   Si el usuario fija el tratamiento de una o más fichas, esas se respetan y las
+   demás reciben los tratamientos que quedan libres, de modo que el set conserve
+   los tres. Devuelve null cuando no hay ningún bloqueo válido. */
+function _treatmentOrderFromLocks() {
+  const valid = ['HEAVY', 'SOFT', 'MODERN'];
+  const locks = ((_resolveLocks() || {}).tratamiento) || {};
+  const out = {};
+  const used = [];
+  K.forEach(function (c) {
+    const l = String(locks[c] || '').trim().toUpperCase();
+    if (valid.indexOf(l) !== -1) { out[c] = l; used.push(l); }
+  });
+  if (!used.length) return null;
+  const rest = valid.filter(function (t) { return used.indexOf(t) === -1; });
+  K.forEach(function (c) { if (!out[c]) out[c] = rest.shift() || _CONTACT_TREATMENT_ORDER[c]; });
+  return out;
+}
+
 /* --- Marca activa: selección explícita o asignación segura por mercado --- */
 function _activeBrandId() {
   const selected = String((MOTOR_STATE && MOTOR_STATE.brand) || 'auto').trim();
-  if (selected === 'BERESHITH_CO' || selected === 'CrossLampCo') return selected;
+  if (selected === 'BERESHITH_CO' || selected === 'CrossLampCo' || selected === 'TOBE_DEPT') return selected;
   const market = String((MOTOR_STATE && MOTOR_STATE.market) || '').trim();
   if (['colombia', 'global_es', 'gospel_es', 'latam', 'spain', 'diaspora_col'].indexOf(market) !== -1) return 'BERESHITH_CO';
   if (['global_en', 'gospel_en', 'anglo'].indexOf(market) !== -1) return 'CrossLampCo';
   return 'UNBRANDED';
+}
+
+/* --- Aviso (no bloquea) cuando la marca elegida no encaja con el mercado --- */
+function _actualizarAvisoMarca() {
+  try {
+    const el = document.getElementById('brandWarn');
+    if (!el || typeof brandMarketWarning !== 'function') return;
+    const sel = String((MOTOR_STATE && MOTOR_STATE.brand) || 'auto');
+    const msg = (sel === 'auto') ? '' : brandMarketWarning(sel, MOTOR_STATE.market);
+    el.textContent = msg;
+    el.style.display = msg ? '' : 'none';
+  } catch (e) { /* sin efecto */ }
 }
 
 /* --- Sincronización mínima del contexto de locks --- */
@@ -201,6 +233,7 @@ function syncContext() {
   MOTOR_STATE.region = regionEl ? regionEl.value : 'global';
   MOTOR_STATE.product = productEl ? productEl.value : 'CAMISETA SOFT';
   if (LAST_RESULT && !_lastResultMatchesContext(LAST_RESULT)) _showStaleResultContext();
+  _actualizarAvisoMarca();
   return { market: MOTOR_STATE.market, region: MOTOR_STATE.region, product: MOTOR_STATE.product, brand: _activeBrandId() };
 }
 
@@ -559,6 +592,7 @@ function resolveEstilos(audsPerKey) {
     else if ((aesthetic.styleSecondary || []).indexOf(key) !== -1) weight *= 1.15;
     if (territoryPreferred.indexOf(key) !== -1) weight *= 1.5;
     if (aestheticAvoid.indexOf(key) !== -1) weight *= 0.5;
+    if (typeof brandStyleFactor === 'function') weight *= brandStyleFactor(_activeBrandId(), key);
     if (recentStyles.has(style)) weight *= 0.35;
     return Math.max(0.2, weight);
   };
@@ -2642,9 +2676,12 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
      canónico de una ficha no está permitido, se elimina la clave para que la
      jerarquía no quede ligada a un perfil vetado (la resolución de tratamiento
      elegirá dentro del pool permitido). */
-  const profileModeKeys = (contactIdentity || MOTOR_STATE.workflowMode === 'explore' || MOTOR_STATE.workflowMode === 'variation')
-    ? Object.assign({}, _CONTACT_TREATMENT_ORDER)
-    : {};
+  const _ordenTratLock = _treatmentOrderFromLocks();
+  const profileModeKeys = _ordenTratLock
+    ? Object.assign({}, _ordenTratLock)
+    : ((contactIdentity || MOTOR_STATE.workflowMode === 'explore' || MOTOR_STATE.workflowMode === 'variation')
+      ? Object.assign({}, _CONTACT_TREATMENT_ORDER)
+      : {});
   const _tc = _territoryConstraints();
   if (_tc.treatments && _tc.treatments.length) {
     Object.keys(profileModeKeys).forEach(function (k) {
@@ -2870,9 +2907,13 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
        pool permitido. Los locks de tratamiento del usuario siguen ganando
        (se resuelven antes, en el bloque de locks). */
     const treatmentPool = _territoryTreatmentFilter(_TRATAMIENTOS);
-    const canonicalTreatment = (contactIdentity || MOTOR_STATE.workflowMode === 'explore' || MOTOR_STATE.workflowMode === 'variation') ? _CONTACT_TREATMENT_ORDER[k] : '';
-    const canonicalAllowed = canonicalTreatment && (!_tc.treatments || _tc.treatments.indexOf(canonicalTreatment) !== -1);
-    const fixedTreatmentSpec = canonicalAllowed && treatmentPool.find(function (x) { return _treatmentKey(x) === canonicalTreatment; });
+    /* Referencia (orden canónico): const canonicalTreatment = (contactIdentity || MOTOR_STATE.workflowMode === 'explore' || MOTOR_STATE.workflowMode === 'variation') ? _CONTACT_TREATMENT_ORDER[k] : ''; */
+    const _ordenTrat = _ordenTratLock || _treatmentOrderFromLocks();
+    const canonicalTreatmentBase = (contactIdentity || MOTOR_STATE.workflowMode === 'explore' || MOTOR_STATE.workflowMode === 'variation') ? _CONTACT_TREATMENT_ORDER[k] : '';
+    const canonicalTreatment = _ordenTrat ? _ordenTrat[k] : canonicalTreatmentBase;
+    /* El tratamiento fijado por el usuario gana sobre el territorio (locks > IA). */
+    const canonicalAllowed = canonicalTreatment && (!!_ordenTrat || !_tc.treatments || _tc.treatments.indexOf(canonicalTreatment) !== -1);
+    const fixedTreatmentSpec = canonicalAllowed && (treatmentPool.concat(_ordenTrat ? (_TRATAMIENTOS || []) : [])).find(function (x) { return _treatmentKey(x) === canonicalTreatment; });
     v.tratamiento = fixedTreatmentSpec || _pickFreshTreatment(tratBias, treatmentPool, usedAxes.tratamiento);
     usedAxes.tratamiento.push(v.tratamiento);
     // FIX 3A: perfil efectivo = canónico si aplica, si no el tratamiento elegido.
@@ -2952,14 +2993,19 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
       // logra en 12 intentos, quedarse con la de menos colisiones. Solo la
       // familia elegida entra al dedup intra-set, no las probadas.
       let bestFam = null, bestPal = null, bestModo = null, bestEsq = null, bestScore = -1;
-      for (let cg = 0; cg < 12 && bestScore < 4; cg++) {
+      /* Perfil de marca: si exige colores intensos, un esquema que no lo cumple
+         puntúa 10 menos, así gana uno que sí lo cumple cuando existe. */
+      const _brandPerfil = (typeof getBrandProfile === 'function') ? getBrandProfile(_activeBrandId()) : null;
+      const _brandExige = !!(_brandPerfil && _brandPerfil.minSaturation);
+      const _scoreMeta = _brandExige ? 14 : 4;
+      for (let cg = 0; cg < (_brandExige ? 24 : 12) && bestScore < _scoreMeta; cg++) {
         const f2 = _pickFresh(colorPref, Object.keys(_COLOR_FAMILIES), usedAxes.familiaColor);
         const pl2 = _pick(_COLOR_FAMILIES[f2] || ['#14141A']);
         const md2 = _pick(modePool.length ? modePool : _COLOR_MODES);
         const es2 = _hexScheme(pl2, md2);
         if (!es2) continue;
         const roles = [es2.bg, es2.dom, es2.acc, es2.ink].map(function (h) { return String(h || '').toUpperCase(); });
-        const distinct = new Set(roles).size;
+        const distinct = new Set(roles).size + ((_brandExige && brandAcceptsScheme(_activeBrandId(), es2)) ? 10 : 0);
         if (distinct > bestScore) { bestScore = distinct; bestFam = f2; bestPal = pl2; bestModo = md2; bestEsq = es2; }
       }
       usedAxes.familiaColor.push(bestFam);
@@ -3155,6 +3201,31 @@ function scoreSet(set) {
     fitProductoMin: fitProdMin,
     total: dPct * 2 + (estilos.length === 3 ? 30 : 0) + (symbolRequired ? (symbolStable ? 20 : -50) : 0) + (treatmentsComplete ? 20 : -40) + fitAudMin * 0.5 + fitProdMin * 0.5
   };
+}
+
+/* --- Variedad entre sets ---
+   Antes se elegía siempre el set de máxima puntuación y la composición que más
+   puntúa (p. ej. «Tarjeta interior» en la ficha 01C) salía 12 de 12 veces.
+   Ahora se elige al azar entre los sets VÁLIDOS que están a menos de
+   MARGEN_VARIEDAD puntos del mejor, dando más peso a los que traen
+   composiciones que no salieron en los últimos sets. Todos cumplen los mismos
+   controles (audiencia, producto, tratamientos, diversidad). */
+var MARGEN_VARIEDAD = 18;
+function _elegirSetConVariedad(pool, bestTotal) {
+  const cerca = (pool || []).filter(function (e) { return e.total >= bestTotal - MARGEN_VARIEDAD; });
+  if (cerca.length <= 1) return cerca[0] || null;
+  let recientes = new Set();
+  try {
+    const rkFn = typeof memKey === 'function' ? memKey : _memKey;
+    const rk = rkFn(['layoutRecentSets', MOTOR_STATE.market, MOTOR_STATE.region || 'global', MOTOR_STATE.product]);
+    const stored = (typeof getJSON === 'function' ? getJSON(rk, []) : _memGetJSON(rk, [])) || [];
+    recientes = new Set([].concat.apply([], stored.slice(-3)));
+  } catch (e) { /* sin memoria: todos pesan igual */ }
+  const pesos = cerca.map(function (e) {
+    const frescos = K.filter(function (k) { return e.cand[k] && !recientes.has(e.cand[k].layout); }).length;
+    return 1 + frescos;
+  });
+  return _pickWeighted(cerca, pesos);
 }
 
 /* --- Loop de generación --- */
@@ -3484,6 +3555,7 @@ function generateSet() {
 
   let best = null, bestScore = null, bestTotal = -1e9;          // mejor de todos (fallback)
   let bestOk = null, bestOkScore = null, bestOkTotal = -1e9;    // mejor que pasa TODOS los controles
+  let okPool = [];                                               // sets válidos cercanos al mejor (variedad)
 
   // El nonce estable hace determinista el pick de estilos: sin variarlo, cada
   // pulsación de «Crear los 3 diseños» reproduciría la misma dirección de estilo
@@ -3527,6 +3599,12 @@ _preservation = {
     // bloqueaba a los válidos (passed quedaba false aunque hubiera válidos).
     if (m.total > bestTotal) { bestTotal = m.total; best = cand; bestScore = m; }
     if (ok && m.total > bestOkTotal) { bestOkTotal = m.total; bestOk = cand; bestOkScore = m; }
+    /* Variedad: se guardan los sets válidos que quedan a menos de MARGEN_VARIEDAD
+       puntos del mejor, para no repetir siempre la composición que más puntúa. */
+    if (ok) {
+      okPool.push({ cand: cand, score: m, total: m.total });
+      if (okPool.length > 400) okPool = okPool.filter(function (e) { return e.total >= bestOkTotal - MARGEN_VARIEDAD; });
+    }
   }
   } finally {
     _ACTIVE_GEN_LOCKS = null;  // nunca dejar locks de generación activos
@@ -3536,7 +3614,11 @@ _preservation = {
   MOTOR_STATE._rerollNonce = rerollNonceBase + 1;
 
   let passed = !!bestOk;
-  if (bestOk) { best = bestOk; bestScore = bestOkScore; }
+  if (bestOk) {
+    const elegido = _elegirSetConVariedad(okPool, bestOkTotal);
+    if (elegido) { bestOk = elegido.cand; bestOkScore = elegido.score; }
+    best = bestOk; bestScore = bestOkScore;
+  }
 
   if (!best) {
     const statusEl = document.getElementById('status');
@@ -4381,7 +4463,7 @@ function formatPrompt(result) {
         ? adnSoloTexto
         : 'ADN IGUAL EN A/B/C: ' + semanticLabel + ' «' + (semanticAnchor || 'derivado del concepto') + '» · mensaje literal «' + (contactMainText || 'NINGUNO; no imprimir texto') + '» · ' + supportLiteral + ' · función «' + (contactFunction || 'una misma función') + '»\n';
       if (contactSymbolGuide) o += 'LECTURA CONSTANTE ' + (semanticAbstract ? 'DE LA REPRESENTACIÓN' : 'DEL SÍMBOLO') + ': ' + contactSymbolGuide + '\n';
-      o += 'ORDEN FIJO DE TRATAMIENTOS: 01A HEAVY · 01B SOFT · 01C MODERN. Cada tratamiento gobierna composición, jerarquía, tipografía, contraste, densidad y formas; el estilo artístico lo ejecuta sin contradecirlo.\n\n';
+      o += ('ORDEN FIJO DE TRATAMIENTOS: 01A HEAVY · 01B SOFT · 01C MODERN. Cada tratamiento gobierna composición, jerarquía, tipografía, contraste, densidad y formas; el estilo artístico lo ejecuta sin contradecirlo.\n\n').replace('01A HEAVY · 01B SOFT · 01C MODERN', K.map(function (kk, ii) { return N[ii] + ' ' + _treatmentKey((set[kk] && set[kk].tratamiento) || _CONTACT_TREATMENT_ORDER[kk]); }).join(' · '));
     } else {
       o += 'ADN IGUAL EN A/B/C: concepto · mensaje · dominio · función simbólica · intención emocional\n\n';
     }
@@ -4567,7 +4649,10 @@ function formatPrompt(result) {
     o += '\n';
     if (isPatron && tplActive.imagen) o += 'REFERENCIA DE PLANTILLA: el archivo guardado en el editor no esta incluido en este texto. Adjuntalo manualmente al chat de la IA de imagen para que pueda usarlo.\n';
   }
-  if (isGospelES) {
+  const _marcaLaica = (typeof getBrandProfile === 'function') && (function (bp) { return !!bp && bp.doctrine === false; })(getBrandProfile(_activeBrandId()));
+  if (_marcaLaica) {
+    /* Marca laica (TO BE Dept.): sin bloque doctrinal. */
+  } else if (isGospelES) {
     o += 'DOCTRINA: enfoque cristocéntrico y trinitario (Padre, Hijo y Espíritu Santo), con fidelidad bíblica. Evitar prosperidad mágica, decretos, esoterismo, horóscopo y afirmaciones doctrinales no solicitadas. La identidad Gospel orienta el sentido, no obliga a insertar símbolos, personajes, escenas, lugares, pasajes, cruces, coronas ni citas. Representa el concepto que el usuario escribió; incorpora referencias bíblicas explícitas solo cuando el usuario las solicita o forman parte literal de su mensaje.\n';
   } else if (MOTOR_STATE.market === 'gospel_en') {
     o += 'DOCTRINA: Trinitario (Padre, Hijo, Espiritu Santo) y cristocentrico. La doctrina no obliga a insertar símbolos: la identidad se expresa exclusivamente con el concepto y el mensaje autorizados, o por medios tipográficos y geométricos derivados del concepto. Prohibido prosperidad magica, decretos, angeles como centro, santos mediadores, esoterismo, horoscopo, energia. Sin region: universal; cualquier conflicto doctrinal detiene la compilación en lugar de autorizar símbolos nuevos.\n';
@@ -4637,12 +4722,16 @@ function formatPrompt(result) {
     const _techSurface = _tech.surface || {};
     const _techComp = _tech.composition || {};
     const _techPend = Array.isArray(_tech.pendiente) ? _tech.pendiente : [];
-    const _techFileBlock = (_techFile.widthCm != null) ? ('dimensionesArchivo=' + _techFile.widthCm + 'x' + _techFile.heightCm + 'cm') : 'dimensionesArchivo=PENDIENTE';
-    const _techSurfaceBlock = (_techSurface.widthCm != null) ? ('areaImprimible=' + _techSurface.widthCm + 'x' + _techSurface.heightCm + 'cm') : 'areaImprimible=PENDIENTE';
+    const _techFileBlock = (_techFile.widthCm != null) ? ('dimensionesArchivo=' + _techFile.widthCm + 'x' + _techFile.heightCm + 'cm') : '';
+    const _techSurfaceBlock = (_techSurface.widthCm != null) ? ('areaImprimible=' + _techSurface.widthCm + 'x' + _techSurface.heightCm + 'cm') : '';
     const _techCompBlock = 'jerarquia=' + (((_techComp.hierarchy || []).length > 0) ? (_techComp.hierarchy || []).join('/') : 'PENDIENTE');
     let _techPendBlock = '';
     if (_techPend.length > 0) _techPendBlock = 'pendientes=' + _techPend.join('; ');
-    o += 'CONTRATO TECNICO (' + (_tech.product || MOTOR_STATE.product) + '): ' + _techSurfaceBlock + '; ' + _techFileBlock + '; ' + _techCompBlock + '; ' + (_tech.scale || '') + '; ' + (_tech.safeMargin || '');
+    /* Las medidas sin verificar no se escriben (la IA de imagen leia "PENDIENTE" como dato). */
+    const _techPartes = [_techSurfaceBlock, _techFileBlock, _techCompBlock, (_tech.scale || ''), (_tech.safeMargin || '')].filter(function (x) { return x; });
+    const _techOcup = (typeof getProductOccupancyPhrase === 'function') ? getProductOccupancyPhrase(MOTOR_STATE.product) : '';
+    if (_techOcup) _techPartes.push(_techOcup);
+    o += 'CONTRATO TECNICO (' + (_tech.product || MOTOR_STATE.product) + '): ' + _techPartes.join('; ');
     if (_techPendBlock) o += ' ' + _techPendBlock;
     o += '\n';
   }
@@ -5038,7 +5127,7 @@ function renderCards(result) {
       + stylePool.map(function (e) { return '<option value="' + escHtml(e) + '"' + (styleLocks[k] === e ? ' selected' : '') + '>' + escHtml(e) + '</option>'; }).join('')
       + '</select></span></div>';
 
-    html += '<div class="vrow"><span class="vk">Audiencia</span><span class="vv"><select data-card="' + k + '" data-lock="audiencia" onchange="setCardLock(this)">'
+    html += '<div class="vrow"><span class="vk">Audiencia</span><span class="vv"><select data-card="' + k + '" data-lock="audiencia" onchange="setCardLock(this)"' + (MOTOR_STATE.audienceMulti === 'si' ? '' : ' disabled title="La audiencia por ficha solo se aplica con «Explorar 3 audiencias» = Sí; con No, las tres fichas comparten la audiencia del set."') + '>'
       + (isManual ? '<option value="PRESERVE"' + ((modeLocks.audiencia || {})[k] === 'PRESERVE' ? ' selected' : '') + '>Preservar (' + escHtml(v.audiencia) + ')</option>' : '')
       + '<option value="Auto"' + ((!((modeLocks.audiencia || {})[k]) || (modeLocks.audiencia || {})[k] === 'Auto') ? ' selected' : '') + '>Auto (' + escHtml(v.audiencia) + ')</option>'
       + audPool.map(function (a) { return '<option value="' + escHtml(a) + '"' + ((modeLocks.audiencia || {})[k] === a ? ' selected' : '') + '>' + escHtml(a) + audSuf + '</option>'; }).join('')

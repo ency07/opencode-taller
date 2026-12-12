@@ -63,8 +63,11 @@
     var M = window.MOTOR_STATE || {};
     function g(id) { return val(id); }
     function pick(clave, id, def) {
-      var v = M[clave];
-      if (v === undefined || v === null || String(v) === '') v = g(id);
+      /* El campo visible manda: MOTOR_STATE se sincroniza con retraso (p. ej.
+         tras recargar, el navegador restaura los campos después de iniciar). */
+      var dom = g(id);
+      var v = (dom !== undefined && dom !== null && String(dom) !== '') ? dom : M[clave];
+      if (v === undefined || v === null || String(v) === '') v = dom;
       return String(v === undefined || v === null ? def : v);
     }
     return {
@@ -414,13 +417,17 @@
       + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
+  var MARCAS_ETIQUETA = { BERESHITH_CO: 'BERESHITH CO.', CrossLampCo: 'Cross & Lamp Co.', TOBE_DEPT: 'TO BE Dept.', UNBRANDED: 'Sin marca' };
+
   function pintarHistorial() {
     var wrap = $('mpHistorial');
     if (!wrap) return;
     if (!HIST) { wrap.innerHTML = '<div class="hitem">Historial no disponible.</div>'; return; }
-    var lista = HIST.listarLotes();
+    var filtroEl = $('mpHistMarca');
+    if (filtroEl && !filtroEl.__ligado) { filtroEl.__ligado = true; filtroEl.addEventListener('change', pintarHistorial); }
+    var lista = HIST.listarLotes(filtroEl ? filtroEl.value : 'todas');
     if (!lista.length) {
-      wrap.innerHTML = '<div class="hitem">Sin lotes guardados.</div>';
+      wrap.innerHTML = '<div class="hitem">Sin lotes guardados' + ((filtroEl && filtroEl.value !== 'todas') ? ' para esta marca' : '') + '.</div>';
       return;
     }
     wrap.innerHTML = '';
@@ -429,7 +436,7 @@
       item.className = 'hitem';
 
       var izq = document.createElement('span');
-      izq.textContent = fmtFecha(e.createdAt) + ' · ' + e.total + ' productos · '
+      izq.textContent = fmtFecha(e.createdAt) + ' · ' + (MARCAS_ETIQUETA[e.marca] || 'Sin marca') + ' · ' + e.total + ' productos · '
         + (e.ok ? 'COMPLETO' : ('PARCIAL (' + (e.errores == null ? '?' : e.errores) + ' errores)'));
 
       var der = document.createElement('span');
@@ -702,6 +709,14 @@
     var ctx = ctxFromDom();
     var ctxEl = $('mpCtx');
     if (ctxEl) ctxEl.textContent = ctxLinea(ctx);
+    /* «Contexto compartido» sigue a los campos mientras el usuario los edita. */
+    ['market', 'region', 'brand', 'serie', 'concept', 'message', 'product', 'language'].forEach(function (id) {
+      var el = $(id);
+      if (!el || !el.addEventListener) return;
+      var refrescar = function () { var c = $('mpCtx'); if (c) c.textContent = ctxLinea(ctxFromDom()); };
+      el.addEventListener('change', refrescar);
+      el.addEventListener('input', refrescar);
+    });
     bind();
     actualizarAcciones();
     pintarHistorial();

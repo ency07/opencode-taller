@@ -2446,6 +2446,36 @@ function getProductBias(product) {
   return PRODUCT_BIAS[p] || {};
 }
 
+/* ============================================================
+   OCUPACION DEL ARTE SOBRE EL AREA IMPRIMIBLE (por producto)
+   Espejo de OCCUPANCY_SPECS (scale-lock.js; un test exige que coincidan).
+   Se usa para escribir en el prompt cuanto del area imprimible debe ocupar
+   el arte, de modo que la IA de imagen no lo infle ni deforme la prenda y el
+   vectorizado posterior conserve la proporcion.
+   ============================================================ */
+const PRODUCT_OCCUPANCY = {
+  'CAMISETA SOFT': { hMin: 0.70, hMax: 1.00, vMin: 0.65, vMax: 0.90 },
+  'CAMISETA APPAREL': { hMin: 0.60, hMax: 0.80, vMin: 0.60, vMax: 0.80 },
+  'HOODIE': { hMin: 0.65, hMax: 0.85, vMin: 0.65, vMax: 0.85 },
+  'GORRA': { hMin: 0.75, hMax: 0.95, vMin: 0.75, vMax: 0.95 },
+  'MUG': { hMin: 0.90, hMax: 1.00, vMin: 0.90, vMax: 1.00 },
+  'DISPLATE': { hMin: 0.80, hMax: 0.95, vMin: 0.80, vMax: 0.95 },
+  'STICKER INDIVIDUAL TROQUELADO': { hMin: 0.85, hMax: 0.95, vMin: 0.85, vMax: 0.95 },
+  'STICKER SHEET': { hMin: 0.85, hMax: 0.95, vMin: 0.85, vMax: 0.95 },
+  'ILUSTRACION PREMIUM APPAREL': { hMin: 0.70, hMax: 0.90, vMin: 0.65, vMax: 0.85 },
+  'MOCHILA': { hMin: 0.65, hMax: 0.85, vMin: 0.65, vMax: 0.85 },
+  'TOTE BAG': { hMin: 0.65, hMax: 0.85, vMin: 0.65, vMax: 0.85 },
+  'FUNDA MÓVIL': { hMin: 0.75, hMax: 0.95, vMin: 0.75, vMax: 0.95 }
+};
+
+function getProductOccupancyPhrase(product) {
+  const o = PRODUCT_OCCUPANCY[String(product == null ? '' : product).trim()];
+  if (!o) return '';
+  const pct = function (n) { return Math.round(n * 100); };
+  return 'PROPORCION: el arte ocupa ' + pct(o.hMin) + '-' + pct(o.hMax) + '% del ancho y ' + pct(o.vMin) + '-' + pct(o.vMax)
+    + '% del alto del area imprimible; mantener el producto a escala real, sin agrandar ni deformar el arte ni la prenda; arte plano y frontal, sin distorsion por tela ni perspectiva';
+}
+
 function getProductTechnical(product) {
   const p = String(product === undefined || product === null ? "" : product).trim();
   const entry = PRODUCT_TECHNICAL[p] || {};
@@ -2691,6 +2721,8 @@ window.getProductSurface = getProductSurface;
 window.PRODUCT_SURFACE = PRODUCT_SURFACE;
 window.PRODUCT_TECHNICAL = PRODUCT_TECHNICAL;
 window.getProductTechnical = getProductTechnical;
+window.getProductOccupancyPhrase = getProductOccupancyPhrase;
+window.PRODUCT_OCCUPANCY = PRODUCT_OCCUPANCY;
 window.getPendingProducts = getPendingProducts;
 // getTechnicalSurface es provisto por product-artwork-adapter.js (FASE 1)
 window.getPlacement = getPlacement;

@@ -123,6 +123,14 @@
     <div class="panel-title" style="font-size:14px"><span class="step-num">▤</span><span>Historial local</span>
       <span class="badge-src">máx. 20 lotes · rotación automática</span>
     </div>
+    <div style="margin:6px 0 8px"><label for="mpHistMarca" style="font-size:12px">Marca&nbsp;</label>
+      <select id="mpHistMarca" aria-label="Filtrar historial por marca">
+        <option value="todas">Todas las marcas</option>
+        <option value="BERESHITH_CO">BERESHITH CO.</option>
+        <option value="CrossLampCo">Cross &amp; Lamp Co.</option>
+        <option value="TOBE_DEPT">TO BE Dept.</option>
+        <option value="UNBRANDED">Sin marca</option>
+      </select></div>
     <div id="mpHistorial"></div>
   </div>
 </section>
@@ -178,8 +186,10 @@
                 <option value="auto" selected>Auto — según mercado e idioma</option>
                 <option value="BERESHITH_CO">BERESHITH CO. — español</option>
                 <option value="CrossLampCo">Cross &amp; Lamp Co. — inglés</option>
+                <option value="TOBE_DEPT">TO BE Dept. — laica (sin doctrina)</option>
               </select>
-              <div class="hint">La marca separa memoria creativa, locks, identidad visual, preferencias, territorios e historial. Cambiar de marca no mezcla configuraciones.</div>
+              <div class="hint">La marca separa memoria creativa, locks, identidad visual, preferencias, territorios e historial. Cambiar de marca no mezcla configuraciones. La marca guía paletas, estilos y doctrina por dentro; no se escribe en el prompt del arte.</div>
+              <div class="hint" id="brandWarn" role="status" style="color:#f5b041;display:none"></div>
             </div>
           </div>
 
@@ -345,7 +355,7 @@
           <div class="field">
             <label for="concept">Concepto central (opcional en Explorar ideas)</label>
             <input id="concept" type="text" placeholder="Vacío: el motor propone ideas" title="Déjalo vacío para descubrir ideas; o escribe una idea concreta" />
-            <div class="hint" id="conceptModeHelp">Explorar ideas propone un concepto coherente con el mercado, nicho y producto. Desarrollar un concepto conserva la idea que escribas.</div>
+            <div class="hint" id="conceptModeHelp">Explorar ideas propone un concepto coherente con el mercado, nicho y producto en mercados no religiosos; en mercados Gospel el concepto lo escribes tú (el motor no inventa temas bíblicos). Desarrollar un concepto conserva la idea que escribas.</div>
           </div>
 
           <div class="field">
@@ -751,6 +761,7 @@
   <script src="js/data-productos.js" defer></script>
   <script src="js/validacion-archivo.js" defer></script>
   <script src="js/pod-nav.js" defer></script>
+  <script src="js/perfiles-marca.js" defer></script>
   <script src="js/memoria-local.js" defer></script>
   <script src="js/diversidad-saturacion.js" defer></script>
   <script src="js/inteligencia-mercado.js" defer></script>
