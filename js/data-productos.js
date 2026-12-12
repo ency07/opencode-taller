@@ -442,7 +442,9 @@ function getPrintPrepRule(product, method) {
 const PRODUCT_MOCKUP_BASE = "HOJA COMERCIAL: entrega UNA sola hoja con esta estructura exacta. (1) BANDA SUPERIOR en celdas: SERIE (el nombre de serie del encabezado; si es «—», deja la celda SIN SERIE; prohibido inventar nombre) · CONCEPTO · MENSAJE · DATO (solo si el copy del prompt contiene ese dato; si no, celda vacía; prohibido inventar datos, cifras, versículos ni claims) · PRODUCTO (con su técnica de impresión) · MERCADO · ESTILO GENERAL (los nombres exactos de los estilos de las fichas: los tres distintos separados por « / »; uno solo si comparten estilo; prohibido inventar etiquetas nuevas). (2) TRES COLUMNAS, una por ficha; el encabezado sigue el eje del modo: si explora 3 audiencias, AUDIENCIA en palabras simples; si no, FICHA (01A · 01B · 01C) con su estilo. Bajo cada encabezado: mockup acorde a la AUDIENCIA DE ESA COLUMNA (edad, género y talla: infantil = niño o niña con talla infantil; femenino = mujer con corte femenino; masculino = hombre con corte masculino). (3) COLORES SUGERIDOS POR COLUMNA: 5 frontales planos del producto con el arte, en tonos que admita la paleta, cada uno rotulado con su nombre de color; omite tonos que destruyan contraste o legibilidad. (4) Fila inferior: DETALLES DE IMPRESIÓN · MOCKUPS ADICIONALES · PALETA GENERAL DE LA SERIE (muestras y nombres). Rotulación editorial permitida: serie, encabezados de columna, nombres de color, 'vista frontal' y 'vista espalda'. PROHIBIDO rotular DENTRO del arte y sus mockups: ningún código de ficha, nombre de estilo, jerarquía, tratamiento ni parámetro del prompt pintado en el producto o en los dibujos.";
 
 const PRODUCT_MOCKUP_RULES = {
-  "CAMISETA SOFT": "FICHA SERIE (CAMISETA SOFT): entrega UNA sola hoja comercial con esta estructura exacta. (1) BANDA SUPERIOR en celdas: SERIE (el nombre de serie que aparezca en el encabezado del prompt; si es «—», deja la celda SIN SERIE; prohibido inventar nombre) · CONCEPTO · MENSAJE · DATO (solo si el copy del prompt contiene ese dato; si no, celda vacía; prohibido inventar datos, cifras, versículos ni claims) · PRODUCTO (con su técnica de estampado) · MERCADO · ESTILO GENERAL (los nombres exactos de los estilos de las fichas: los tres distintos separados por « / »; uno solo si las tres fichas comparten estilo; prohibido inventar etiquetas nuevas). (2) TRES COLUMNAS, una por ficha del set; el encabezado sigue el eje del modo: si el modo explora 3 audiencias, la AUDIENCIA en palabras simples del idioma del mercado; si no, la FICHA (01A · 01B · 01C) con su estilo. Bajo cada encabezado: el mockup lifestyle FRONTAL de cuerpo completo de una persona acorde a la AUDIENCIA DE ESA COLUMNA (edad, género y talla de la ficha: infantil = niño o niña con talla infantil; femenino = mujer con corte femenino; masculino = hombre con corte masculino), y el recuadro 'VISTA FRONTAL' con el arte en plano. TODO ES FRONTAL por defecto: dibuja la espalda (lifestyle de espaldas + recuadro 'VISTA ESPALDA') SOLO en la columna cuya ficha indique CARA DEL ESTAMPADO: ESPALDA; prohibido inventar vistas de espalda no pedidas ni mostrar personas de espaldas cuando la ficha es frontal. (3) COLORES SUGERIDOS POR COLUMNA: 5 frontales planos de la misma prenda con el arte, en los tonos de prenda que admita la paleta de ese diseño, cada uno rotulado con su nombre de color; omite cualquier tono que destruya contraste o legibilidad. (4) Fila inferior: DETALLES DE IMPRESIÓN (FRENTE) · MOCKUPS ADICIONALES (FRENTE) · PALETA GENERAL DE LA SERIE (muestras y nombres de color). Rotulación editorial de la HOJA permitida: serie, encabezados de columna (código de ficha 01A/01B/01C, nombre de estilo cuando el... [truncated]",
+  /* [claude/correcciones-auditoria] Texto restaurado completo: f67e140 lo dejó cortado con
+     "... [truncated]", que llegaba literal al prompt y perdía la prohibición de rótulos. */
+  "CAMISETA SOFT": "FICHA SERIE (CAMISETA SOFT): entrega UNA sola hoja comercial con esta estructura exacta. (1) BANDA SUPERIOR en celdas: SERIE (el nombre de serie que aparezca en el encabezado del prompt; si es «—», deja la celda SIN SERIE; prohibido inventar nombre) · CONCEPTO · MENSAJE · DATO (solo si el copy del prompt contiene ese dato; si no, celda vacía; prohibido inventar datos, cifras, versículos ni claims) · PRODUCTO (con su técnica de estampado) · MERCADO · ESTILO GENERAL (los nombres exactos de los estilos de las fichas: los tres distintos separados por « / »; uno solo si las tres fichas comparten estilo; prohibido inventar etiquetas nuevas). (2) TRES COLUMNAS, una por ficha del set; el encabezado sigue el eje del modo: si el modo explora 3 audiencias, la AUDIENCIA en palabras simples del idioma del mercado; si no, la FICHA (01A · 01B · 01C) con su estilo. Bajo cada encabezado: el mockup lifestyle FRONTAL de cuerpo completo de una persona acorde a la AUDIENCIA DE ESA COLUMNA (edad, género y talla de la ficha: infantil = niño o niña con talla infantil; femenino = mujer con corte femenino; masculino = hombre con corte masculino), y el recuadro 'VISTA FRONTAL' con el arte en plano. TODO ES FRONTAL por defecto: dibuja la espalda (lifestyle de espaldas + recuadro 'VISTA ESPALDA') SOLO en la columna cuya ficha indique CARA DEL ESTAMPADO: ESPALDA; prohibido inventar vistas de espalda no pedidas ni mostrar personas de espaldas cuando la ficha es frontal. (3) COLORES SUGERIDOS POR COLUMNA: 5 frontales planos de la misma prenda con el arte, en los tonos de prenda que admita la paleta de ese diseño, cada uno rotulado con su nombre de color; omite cualquier tono que destruya contraste o legibilidad. (4) Fila inferior: DETALLES DE IMPRESIÓN (FRENTE) · MOCKUPS ADICIONALES (FRENTE) · PALETA GENERAL DE LA SERIE (muestras y nombres de color). Rotulación editorial de la HOJA permitida: serie, encabezados de columna (código de ficha 01A/01B/01C, nombre de estilo cuando el eje del modo lo pida, audiencia solo cuando sea el eje del modo), nombres de color, 'vista frontal' y 'vista espalda'. PROHIBIDO rotular DENTRO del arte y sus mockups: ningún código de ficha, nombre de estilo, jerarquía, tratamiento ni parámetro del prompt pintado en las prendas ni en los dibujos. Mantén exactamente el arte asignado a cada diseño en la cara correcta en todas sus vistas; no inventes, redibujes ni cambies el texto del arte en los mockups.",
   "CAMISETA APPAREL": "VISTAS: dos mockups de prenda fashion (plana o modelo); vista frontal y detalle del área impresa. La espalda solo si la ficha la pide; prohibido inventar vistas no pedidas. Respetar costuras y zona de etiqueta.",
   "HOODIE": "VISTAS: dos mockups de hoodie (uno oscuro y otro claro); vista frontal y espalda. Respetar bolsillo canguro, capucha y costuras laterales. Prohibido inventar vistas no pedidas.",
   "GORRA": "VISTAS: dos mockups de gorra (vista frontal y tres cuartos) y acercamiento del panel con el acabado elegido. Respetar costuras del panel, visera y botón superior.",
@@ -2587,6 +2589,37 @@ const PRODUCT_LAYOUT_ALLOW = {
   ]
 };
 
+/* [claude/correcciones-auditoria] Restaurados desde 528dc1a: se perdieron en
+   f67e140 (FASE 0) y el motor los llama protegidos con typeof, así que su
+   ausencia vaciaba en silencio la HOJA COMERCIAL y las reglas de colocación. */
+function getPlacement(product) {
+  return PLACEMENT[product] || PLACEMENT["CAMISETA SOFT"];
+}
+
+function getProductRule(product) {
+  return PRODUCT_RULES[product] || "";
+}
+
+function getMockupRule(product) {
+  const soft = PRODUCT_MOCKUP_RULES["CAMISETA SOFT"];
+  if (product === "CAMISETA SOFT") return soft;
+  const extra = PRODUCT_MOCKUP_RULES[product];
+  if (extra) return PRODUCT_MOCKUP_BASE + " " + extra;
+  return soft;
+}
+
+function isWallArt(product) {
+  return product === "DISPLATE";
+}
+
+function isHeadwear(product) {
+  return product === "GORRA";
+}
+
+function isTextile(product) {
+  return product !== "DISPLATE" && product !== "MUG" && product !== "FUNDA MÓVIL";
+}
+
 function isDrinkware(product) {
   return product === "MUG";
 }
@@ -2660,6 +2693,12 @@ window.PRODUCT_TECHNICAL = PRODUCT_TECHNICAL;
 window.getProductTechnical = getProductTechnical;
 window.getPendingProducts = getPendingProducts;
 // getTechnicalSurface es provisto por product-artwork-adapter.js (FASE 1)
+window.getPlacement = getPlacement;
+window.getProductRule = getProductRule;
+window.getMockupRule = getMockupRule;
+window.isWallArt = isWallArt;
+window.isHeadwear = isHeadwear;
+window.isTextile = isTextile;
 window.isDrinkware = isDrinkware;
 window.isCase = isCase;
 window.isBag = isBag;

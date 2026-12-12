@@ -5457,9 +5457,12 @@ function arbitroSelectores(promptText, result) {
     text.indexOf('producto / ubicacion / escala:') !== -1,
     'el prompt no fija producto, ubicación y escala');
   const mockRule = typeof getMockupRule === 'function' ? getMockupRule(MOTOR_STATE.product) : '';
+  /* [claude/correcciones-auditoria] Una regla vacía ya no aprueba: antes
+     `!mockRule ||` daba verde cuando getMockupRule faltaba o devolvía ''. */
   add('Producto', 'Regla de presentación (mockups)',
-    !mockRule || _arbHas(text, String(mockRule).slice(0, 60)),
-    'la regla de mockups del producto no llegó al prompt');
+    !!mockRule && _arbHas(text, String(mockRule).slice(0, 60)),
+    mockRule ? 'la regla de mockups del producto no llegó al prompt'
+             : 'no hay regla de mockups para este producto (getMockupRule ausente o vacía)');
 
   // Entrada del usuario (solo si la escribió).
   const conceptUsed = String((res.explorationBrief && res.explorationBrief.concept) || MOTOR_STATE.concept || '').trim();
