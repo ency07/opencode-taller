@@ -324,16 +324,13 @@
           </div>
 
           <div class="field-group">
-            <span class="field-group-title">Serie y set</span>
+            <span class="field-group-title">Serie</span>
+            <!-- [claude/correcciones-auditoria] Se quitó «Nombre del set»: nunca se leyó
+                 (desde la migración del 14-oct) y «Serie» ya llega al prompt (SERIE: …). -->
             <div class="field-row" style="margin-top: 12px;">
               <div class="field">
                 <label for="serie">Serie</label>
                 <input id="serie" type="text" placeholder="Ej: CART-001" />
-              </div>
-
-              <div class="field">
-                <label for="set">Nombre del set</label>
-                <input id="set" type="text" placeholder="Opcional" />
               </div>
             </div>
           </div>

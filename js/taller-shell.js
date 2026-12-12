@@ -306,7 +306,7 @@
      con ellos). Si algo no encaja, se conserva donde estaba (degradación segura). */
 
   var GRUPOS_F2 = {
-    contexto: ['market', 'language', 'brand', 'region', 'serie', 'set'],
+    contexto: ['market', 'language', 'brand', 'region', 'serie'],
     producto: ['product', 'marketplace', 'printMethod', 'stampSide', 'capApplication'],
     idea: ['concept', 'message', 'support', 'audienceSet', 'audienceMulti', 'workflowMode', 'decisionMode', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC', 'motivoVisualCustomA', 'motivoVisualCustomB', 'motivoVisualCustomC'],
     avanzado: ['subniche', 'dominio', 'creativeTerritory', 'visualIdentity', 'aestheticPreference']
