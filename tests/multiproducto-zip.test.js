@@ -85,7 +85,16 @@ const Z = window.MultiproductoZip;
 ok(typeof Z.generarZip === 'function' && typeof Z.descargarZip === 'function', 'API ZIP disponible');
 ok(!/require\(|import\s+\w+\s+from/.test(fs.readFileSync(path.join(js, 'multiproducto-zip.js'), 'utf8')),
   'el módulo no usa require/import');
-ok(!fs.existsSync(path.join(root, 'package.json')), 'el proyecto sigue sin package.json ni dependencias');
+/* [claude/correcciones-auditoria] package.json existe desde FASE 4-5 solo para
+   herramientas Node (scripts/mockup-generator.js usa sharp). Lo que este
+   contrato protege es que la APP del navegador siga sin dependencias npm. */
+const _indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+ok(!/node_modules|<script[^>]+src="[^"]*sharp/i.test(_indexHtml), 'la app del navegador no carga dependencias npm');
+if (fs.existsSync(path.join(root, 'package.json'))) {
+  const _pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  ok(Object.keys(_pkg.dependencies || {}).every(function (d) { return d === 'sharp'; }),
+    'package.json solo declara herramientas Node (sharp para mockups), nada que use la app');
+}
 
 /* --- 1) ZIP con un producto --- */
 const z1 = Z.generarZip(loteSintetico(1, { id: 'uno' }));

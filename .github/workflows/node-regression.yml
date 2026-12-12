@@ -10,10 +10,13 @@ on:
       - feat/prompt-creative-quality
       - fix/redteam-production-hardening
       - fix/creative-contract-guard-2026-11
+      - feat/taller-rediseno-2026
+      - 'claude/**'
   pull_request:
     branches:
       - main
       - feat/prompt-creative-quality
+      - feat/taller-rediseno-2026
   workflow_dispatch:
 
 permissions:

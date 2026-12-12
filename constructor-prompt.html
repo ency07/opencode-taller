@@ -273,12 +273,14 @@
   <header class="pod-nav">
     <span class="pod-nav-title">Taller POD ·</span>
     <nav>
-      <a href="../taller-pod/TallerPOD.html">Taller</a>
-      <a href="#editor-bancos">Editor de bancos</a>
-      <a href="#motor-lenguajes">Motor de lenguajes</a>
-      <a href="#sistema-matriz">Sistema matriz</a>
-      <a href="#constructor-prompt" aria-current="page">Constructor de Prompt</a>
-      <a href="#constructor-prompt-ia">Constructor de Prompt IA</a>
+      <!-- [claude/correcciones-auditoria] Enlaces reales: antes "Taller" apuntaba a
+           ../taller-pod/TallerPOD.html (no existe) y el resto eran anclas vacías. -->
+      <a href="index.html">Taller</a>
+      <a href="editor-bancos.html">Editor de bancos</a>
+      <a href="motor-lenguajes-visuales.html">Motor de lenguajes</a>
+      <a href="sistema_matriz.html">Sistema matriz</a>
+      <a href="constructor-prompt.html" aria-current="page">Constructor de Prompt</a>
+      <a href="constructor-prompt-ia.html">Constructor de Prompt IA</a>
     </nav>
     <div class="utilidades">
       <button type="button" id="btnRevisarIA" class="btn btn-ghost small">
@@ -2313,7 +2315,7 @@
 // ===== ESTADO =====
 const state = {
   noGospel: false,
-  historial: JSON.parse(localStorage.getItem('promptHistorial') || '[]')
+  historial: (function () { try { var h = JSON.parse(localStorage.getItem('promptHistorial') || '[]'); return Array.isArray(h) ? h : []; } catch (e) { return []; } })() // [claude/correcciones-auditoria] historial corrupto ya no impide cargar la página
 };
 
 // ===== CONFIGURACIONES DE MERCADO =====

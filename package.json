@@ -4,7 +4,7 @@
   "description": "POD Production Pipeline",
   "main": "js/motor-nucleo.js",
   "scripts": {
-    "test": "node tests/integration/fase2-integration.test.js",
+    "test": "node scripts/run-tests.js",
     "test:phase3": "node tests/integration/phase3-production.test.js",
     "test:phase4": "node tests/integration/phase4-mockup.test.js",
     "test:phase5": "node tests/integration/phase5-final-validation.test.js",

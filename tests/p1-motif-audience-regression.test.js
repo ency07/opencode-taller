@@ -61,6 +61,16 @@ assert.match(motor, /v\.rutaVisual = \(!isVar && !_isPatternModeActive\(\)\)/);
 assert.match(motor, /if \(_isPatternModeActive\(\)\)/);
 assert.match(motor, /MOTIVO \/ REPRESENTACIÓN EXCLUSIVA/);
 assert.match(motor, /no construyas una escena ni añadas objetos físicos por asociación libre/);
-assert.match(motor, /RESTRICCIÓN SEMÁNTICA: no añadir paisajes, montañas, soles, horizontes, mares, olas, árboles, cruces, personas, calzado, huellas/);
+/* [claude/correcciones-auditoria] La lista ahora se arma con
+   _restriccionSemanticaLista(motivoUsuario): sin motivo debe ser idéntica a la
+   original, y con motivo no debe prohibir lo que el usuario nombró. */
+assert.match(motor, /'RESTRICCIÓN SEMÁNTICA: no añadir ' \+ _restriccionSemanticaLista\(motivoU\)/);
+const restrSource = extract('const _RESTRICCION_SEMANTICA_ITEMS', 'function _motivoVisualDirectoriva(k)');
+const restrCtx = {};
+vm.runInNewContext(restrSource + '\nthis.f = _restriccionSemanticaLista;', restrCtx);
+assert.equal(restrCtx.f(''), 'paisajes, montañas, soles, horizontes, mares, olas, árboles, cruces, personas, calzado, huellas');
+assert.ok(!/cruces/.test(restrCtx.f('Cruz lineal')), 'motivo «Cruz lineal» no debe prohibir cruces');
+assert.ok(!/árboles/.test(restrCtx.f('Árbol de la vida')), 'motivo «Árbol de la vida» no debe prohibir árboles');
+assert.ok(/cruces/.test(restrCtx.f('León de Judá')), 'un motivo sin cruz mantiene la prohibición de cruces');
 
 console.log('PASS p1-motif-audience-regression: motif separation, contact-sheet semantic lock and broad Auto audience');
