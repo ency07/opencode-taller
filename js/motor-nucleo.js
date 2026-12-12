@@ -1266,7 +1266,7 @@ const _STRUCTURAL_PROFILES = {
   HEAVY: {
     density: ['Heavy'],
     layout: ['Axial centrado', 'Emblema circular', 'Banda horizontal', 'Sangrado total', 'Arco y cúpula', 'Escalinata'],
-    type: ['Grotesca black condensada', 'Slab pesada de oficio', 'Stencil de plantilla', 'Gótica blackletter', 'Rounded amable'],
+    type: ['Grotesca black condensada', 'Slab pesada de oficio', 'Stencil de plantilla', 'Gótica blackletter', 'Rounded amable', 'Lettering brush gestual', 'Serif moderna alto contraste'],
     negative: ['Campo de tinta con margen vivo', 'Perímetro simétrico controlado', 'Cortes diagonales de aire'],
     form: ['silueta sólida a una tinta', 'tallado en bloque', 'fragmentado en planos'],
     integration: ['la palabra principal es un elemento más del objeto', 'el título abraza y parte el símbolo', 'el título rompe la silueta del símbolo']
@@ -1274,7 +1274,7 @@ const _STRUCTURAL_PROFILES = {
   SOFT: {
     density: ['Minimal', 'Balanced'],
     layout: ['Editorial asimétrica', 'Retícula áurea', 'Sello descentrado', 'Columna apilada', 'Split 2/3-1/3'],
-    type: ['Sans humanista limpia', 'Rounded amable', 'Serif clásica titulada', 'Manuscrita de cuaderno'],
+    type: ['Sans humanista limpia', 'Rounded amable', 'Serif clásica titulada', 'Manuscrita de cuaderno', 'Script de pluma', 'Display caligráfica expresiva', 'Itálica solemne'],
     negative: ['Vacío como protagonista', 'Aire alrededor del motivo principal', 'Bloques de respiración laterales', 'Fragmentos separados por silencio visual'],
     form: ['contorno lineal calibrado', 'orgánico gestual con pincel', 'caligráfico de un solo trazo'],
     integration: ['el texto corre por el contorno del símbolo', 'texto y símbolo comparten una sola línea de dibujo', 'el texto principal cruza un eje de la composición']
@@ -1282,7 +1282,7 @@ const _STRUCTURAL_PROFILES = {
   MODERN: {
     density: ['Minimal', 'Balanced'],
     layout: ['Editorial asimétrica', 'Split 2/3-1/3', 'Retícula áurea', 'Diagonal ascendente', 'Diagonal descendente', 'Tarjeta interior'],
-    type: ['Sans humanista limpia', 'Mono técnica', 'Geométrica deconstructivista', 'Custom modular geométrica'],
+    type: ['Sans humanista limpia', 'Mono técnica', 'Geométrica deconstructivista', 'Custom modular geométrica', 'Serif moderna alto contraste', 'Grotesca black condensada'],
     negative: ['Vacíos verticales que guían la lectura', 'Cortes diagonales de aire', 'Aire alrededor del motivo principal'],
     form: ['geometrizado por módulos', 'construido por retícula visible', 'fragmentado en planos'],
     integration: ['las letras habitan la estructura del objeto', 'el título rompe la silueta del símbolo', 'el texto principal cruza un eje de la composición']
@@ -1639,6 +1639,16 @@ function _applyDerivedPreservation(cand, prevSet, effectiveLocks, targetKey) {
   return conflicts;
 }
 
+/* Tipografías de los últimos sets aceptados (misma cadencia que layouts). */
+function _recentTypeSet() {
+  try {
+    const kf = typeof memKey === 'function' ? memKey : _memKey;
+    const k = kf(['typeRecentSets', MOTOR_STATE.market, MOTOR_STATE.region || 'global', MOTOR_STATE.product]);
+    const stored = (typeof getJSON === 'function' ? getJSON(k, []) : _memGetJSON(k, [])) || [];
+    return new Set([].concat.apply([], stored.slice(-3)));
+  } catch (e) { return new Set(); }
+}
+
 function _applyStructuralProfile(v, profileKey, productBias, audienceProfile, usedAxes, fixedLayout) {
   const used = usedAxes || {};
   const profile = _STRUCTURAL_PROFILES[String(profileKey || '').toUpperCase()];
@@ -1681,7 +1691,21 @@ function _applyStructuralProfile(v, profileKey, productBias, audienceProfile, us
   const audienceTypes = (audience.tipoPref || []).length
     ? types.filter(function (x) { return audience.tipoPref.some(function (h) { return x.indexOf(h) === 0; }); })
     : [];
-  v.tipografia = _pickProfileDistinct([audienceTypes], types.length ? types : _TIPOS, used.tipografia);
+  /* Rotación de tipografías: la preferencia de audiencia manda mientras esa tipografía
+     no haya salido en los últimos sets; si ya salió, se abre al pool del perfil y las
+     usadas recientemente pesan menos (x0.35). Dentro del set no se repite. */
+  const _tiposPool = types.length ? types : (_TIPOS || []);
+  const _tiposLibres = _tiposPool.filter(function (x) { return (used.tipografia || []).indexOf(x) === -1; });
+  const _tiposRecientes = _recentTypeSet();
+  const _prefFrescas = audienceTypes.filter(function (x) { return _tiposLibres.indexOf(x) !== -1 && !_tiposRecientes.has(x); });
+  if (_prefFrescas.length) {
+    v.tipografia = _pick(_prefFrescas);
+  } else {
+    const _tiposCand = _tiposLibres.length ? _tiposLibres : _tiposPool;
+    v.tipografia = _pickWeighted(_tiposCand, _tiposCand.map(function (x) {
+      return _tiposRecientes.has(x) ? 0.35 : 1;
+    }));
+  }
 
   const density = (_POOLS.densidad || []).filter(function (x) { return profile.density.indexOf(x) !== -1; });
   const productDensity = (bias.density || []).length
@@ -3241,6 +3265,13 @@ function _recordLayoutSet(set) {
     if (!layUsed.length) return;
     if (typeof setJSON === 'function') setJSON(layKey, layRecent.concat([layUsed]).slice(-3));
     else _memSetJSON(layKey, layRecent.concat([layUsed]).slice(-3));
+    const tipKey = layKeyFn(['typeRecentSets', MOTOR_STATE.market, MOTOR_STATE.region || 'global', MOTOR_STATE.product]);
+    const tipRecent = (typeof getJSON === 'function' ? getJSON(tipKey, []) : _memGetJSON(tipKey, [])) || [];
+    const tipUsed = K.map(function (k) { return set[k] && set[k].tipografia; }).filter(Boolean);
+    if (tipUsed.length) {
+      if (typeof setJSON === 'function') setJSON(tipKey, tipRecent.concat([tipUsed]).slice(-3));
+      else _memSetJSON(tipKey, tipRecent.concat([tipUsed]).slice(-3));
+    }
   } catch (e) {}
 }
 /* Registra las arquitecturas textuales del set aceptado, misma cadencia que
@@ -4580,6 +4611,11 @@ function formatPrompt(result) {
   if (contactDNA) {
     o += 'CONTRATO DE COPY A/B/C: mensaje principal literal «' + (contactMainText || 'NINGUNO') + '»; apoyo: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : 'NINGUNO; no imprimir texto secundario') + '. No añadir ningún otro texto, versículo, referencia bíblica, lema, cita, firma, sello, subtítulo ni microtexto. Los nombres de estilo, jerarquía, tratamiento, audiencia o ficha no son texto imprimible.\n';
   }
+  /* El concepto es una idea para traducir a imagen; la IA de imagen no debe escribirlo. */
+  const _conceptoTexto = String(MOTOR_STATE.concept || '').trim().replace(/\s+/g, ' ');
+  if (_conceptoTexto) {
+    o += 'EL CONCEPTO NO ES TEXTO DEL ARTE: «' + _conceptoTexto + '» es la idea que se traduce a imagen (forma, símbolo, composición). No lo escribas, no lo parafrasees ni lo uses como rótulo, título o subtítulo dentro del arte ni de los mockups. El único texto que puede aparecer en el arte es el del bloque COPY.\n';
+  }
   o += 'SALIDA: produce solo el arte solicitado y los mockups indicados. No añadas paneles explicativos, objetos decorativos, logotipos, firmas ni texto no solicitado. Los adornos no solicitados cuentan como objetos inventados, aunque sean habituales en el estilo. Prohibido pintar códigos de ficha (01A/01B/01C), nombres de estilo, jerarquía, tratamiento o audiencia DENTRO de los dibujos, estampados y mockups: separa las tres direcciones solo con división limpia, sin cabeceras, banners ni etiquetas pintadas en el arte. Los rótulos de ficha viven solo en este texto y, en la hoja de presentación, únicamente como encabezados editoriales de columna (ver PRESENTACIÓN), nunca dentro de un estampado. FONDO DEL ARTE: liso, plano o transparente; prohibido añadir cielo, suelo, paisaje, rayos, resplandores, degradados ambientales, salpicaduras, viñetas, marcos ni escenas de fondo no solicitadas, aunque el estilo los use habitualmente. Si la hoja completa no cabe en una sola imagen, entrega por prioridad: 1) los tres estampados frontales, 2) los mockups por columna, 3) los colores rotulados, 4) detalles de impresión y paleta; mejor un parcial limpio que columnas incompletas o texto deforme.\n';
   o += 'REGLAS INQUEBRANTABLES:\n';
   if (result.objectConflicts && result.objectConflicts.length) {
@@ -4613,7 +4649,19 @@ function formatPrompt(result) {
       : (surface === 'pared'
         ? 'REGLAS DEL MOCKUP COMERCIAL (la pieza de pared en su ambiente — NO el arte): '
         : 'REGLAS DEL MOCKUP COMERCIAL (el objeto en uso o en escena — NO el arte): ');
-    o += mockupHeader + mockupRule + '\n';
+    /* Marca elegida por el usuario: se rotula SOLO en la banda superior de la hoja,
+       para saber a qué marca pertenece cada hoja. Nunca dentro del arte ni de las prendas. */
+    const _marcaSel = String(MOTOR_STATE.brand || 'auto');
+    const _marcaPerfil = (typeof getBrandProfile === 'function') ? getBrandProfile(_marcaSel) : null;
+    let _reglaHoja = mockupRule;
+    if (_marcaPerfil) {
+      const _celda = 'MARCA («' + _marcaPerfil.label + '», solo como rótulo de la hoja) · SERIE (';
+      if (_reglaHoja.indexOf('BANDA SUPERIOR en celdas: SERIE (') !== -1) {
+        _reglaHoja = _reglaHoja.replace('BANDA SUPERIOR en celdas: SERIE (', 'BANDA SUPERIOR en celdas: ' + _celda);
+        _reglaHoja += ' La MARCA «' + _marcaPerfil.label + '» es rótulo de la banda superior de la hoja; prohibido dibujarla o escribirla dentro del arte, de las prendas o de los mockups.';
+      }
+    }
+    o += mockupHeader + _reglaHoja + '\n';
     if (surface === 'pared') {
       o += 'IMPORTANTE: la prohibición de figuras humanas del bloque de arte (CONTROL DE ELEMENTOS / FIGURAS HUMANAS) NO aplica a la lámina. Excepción de pared: la pieza se presenta en pared, habitación o setup, NUNCA sobre cuerpo humano ni con modelos/personas; el bloque de audiencia orienta el ambiente y la escala de presentación, no un portador.\n';
     } else {

@@ -50,6 +50,10 @@ ok(!/areaImprimible=PENDIENTE|dimensionesArchivo=PENDIENTE/.test(motor), 'el pro
 ok(/_elegirSetConVariedad\(okPool, bestOkTotal\)/.test(motor), 'la generación elige con variedad entre sets válidos');
 ok(/TOBE_DEPT/.test(fs.readFileSync(path.join(JS, 'memoria-local.js'), 'utf8')), 'la memoria separa TO BE Dept.');
 
+ok(/EL CONCEPTO NO ES TEXTO DEL ARTE/.test(motor), 'el prompt aclara que el concepto no es texto del arte');
+ok(/MARCA \(«' \+ _marcaPerfil\.label|_celda = 'MARCA \(«'/.test(motor) && /prohibido dibujarla o escribirla dentro del arte/.test(motor), 'la marca elegida se rotula solo en la banda superior de la hoja');
+ok(/function _recentTypeSet\(\)/.test(motor) && /typeRecentSets/.test(motor), 'la tipografía rota respecto a los últimos sets');
+
 /* 4) Historial por marca */
 const store = {}; 
 const hctx = { console, Date, Math, JSON, Object, String, Array, window: {}, localStorage: { getItem: function (k) { return k in store ? store[k] : null; }, setItem: function (k, v) { store[k] = String(v); }, removeItem: function (k) { delete store[k]; } } };
