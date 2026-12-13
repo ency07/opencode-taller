@@ -1777,8 +1777,7 @@ function _isSymbolConstancyRequired() {
    Si ningún objeto del banco coincide claramente, conserva el concepto como ancla. */
 function _chooseConceptCompatibleObject(objectPool, concept) {
   const normalize = function (value) {
-    return (typeof _normalizeTxt === 'function' ? _normalizeTxt(String(value || '')) : String(value || '').toLowerCase())
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return _normalizarMotivoCache(value);
   };
   const source = normalize(concept);
   if (!source) return '';
@@ -1804,13 +1803,27 @@ function _chooseConceptCompatibleObject(objectPool, concept) {
   return String(concept).trim();
 }
 
+/* Normalización con caché: el generador evalúa ~3000 candidatos y cada uno
+   volvía a normalizar los mismos ~340 motivos (4 s → 24 s con conceptos sin
+   motivo compatible). Misma función pura, resultado idéntico. */
+const _NORM_MOTIVO_CACHE = new Map();
+function _normalizarMotivoCache(value) {
+  const raw = String(value || '');
+  let hit = _NORM_MOTIVO_CACHE.get(raw);
+  if (hit !== undefined) return hit;
+  hit = (typeof _normalizeTxt === 'function' ? _normalizeTxt(raw) : raw.toLowerCase())
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  if (_NORM_MOTIVO_CACHE.size > 5000) _NORM_MOTIVO_CACHE.clear();
+  _NORM_MOTIVO_CACHE.set(raw, hit);
+  return hit;
+}
+
 /* Objeto que el usuario nombró explícitamente en el concepto o el mensaje.
    Solo detecta objetos presentes en el pool autorizado (sin NLP): sirve para
    PRESERVAR lo que el usuario pidió cuando ningún motivo de familia encaja. */
 function _userNamedObject(text, pools) {
   const normalize = function (value) {
-    return (typeof _normalizeTxt === 'function' ? _normalizeTxt(String(value || '')) : String(value || '').toLowerCase())
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return _normalizarMotivoCache(value);
   };
   const hay = ' ' + normalize(text) + ' ';
   if (hay.trim() === '') return '';
@@ -1870,8 +1883,7 @@ const _ABSTRACT_CONCEPT_TERMS = new Set([
 
 function _rankCompatibleMotifs(pools, concept) {
   const normalize = function (value) {
-    return (typeof _normalizeTxt === 'function' ? _normalizeTxt(String(value || '')) : String(value || '').toLowerCase())
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return _normalizarMotivoCache(value);
   };
   const source = normalize(concept);
   if (!source) return [];
