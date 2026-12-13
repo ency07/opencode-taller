@@ -344,7 +344,7 @@
             <label class="block-label" for="otroIdioma">Idioma:</label>
             <input type="text" id="otroIdioma" placeholder="Ej: FR, DE, JA...">
             <label class="block-label" for="otroContexto">Contexto cultural:</label>
-            <input type="text" id="otroContexto" placeholder="Ej: Streetwear urbano parisino, joven">
+            <input type="text" id="otroContexto" placeholder="Ej: Arte popular mexicano, familias jóvenes">
           </div>
         </div>
 
@@ -560,25 +560,11 @@
             <div>
               <label for="audienceSet">Audiencia principal:</label>
               <select id="audienceSet">
-                <option value="">— selecciona —</option>
-                <option value="Men 18-30">Men 18-30</option>
-                <option value="Men 30-50">Men 30-50</option>
-                <option value="Women">Women</option>
-                <option value="Youth">Youth</option>
-                <option value="Families">Families</option>
-                <option value="Streetwear">Streetwear</option>
-              </select>
+                <option value="">— libre (el chat la alterna por idea) —</option></select>
             </div>
             <div>
               <label for="audienceMulti">Audiencias adicionales (múltiple):</label>
-              <select id="audienceMulti" multiple size="3" style="height:auto;">
-                <option value="Men 18-30">Men 18-30</option>
-                <option value="Men 30-50">Men 30-50</option>
-                <option value="Women">Women</option>
-                <option value="Youth">Youth</option>
-                <option value="Families">Families</option>
-                <option value="Streetwear">Streetwear</option>
-              </select>
+              <select id="audienceMulti" multiple size="3" style="height:auto;"></select>
             </div>
           </div>
 
@@ -707,28 +693,18 @@
           <div class="field-row">
             <div>
               <label for="subniche">Subnicho:</label>
-              <input type="text" id="subniche" placeholder="Ej: streetwear cristiano, fitness gospel...">
+              <select id="subniche"><option value="">— libre (que el chat proponga) —</option></select>
             </div>
             <div>
               <label for="dominio">Dominio:</label>
               <select id="dominio">
-                <option value="">— selecciona —</option>
-                <option value="OFICIO">Oficio</option>
-                <option value="METAS">Metas</option>
-                <option value="COMUNIDAD">Comunidad</option>
-                <option value="VIAJE">Viaje</option>
-                <option value="CELEBRACION">Celebración</option>
-                <option value="CALLE">Calle</option>
-                <option value="RESISTENCIA">Resistencia</option>
-                <option value="SONIDO">Sonido</option>
-                <option value="CONCRETO">Concreto</option>
-              </select>
+                <option value="">— libre (que el chat proponga) —</option></select>
             </div>
           </div>
           <div class="field-row">
             <div>
               <label for="creativeTerritory">Territorio creativo:</label>
-              <input type="text" id="creativeTerritory" placeholder="Ej: Neo-gótico, brutalismo sagrado...">
+              <select id="creativeTerritory"><option value="">— libre (uno distinto por idea) —</option></select>
             </div>
             <div>
               <label for="visualIdentity">Identidad visual:</label>
@@ -738,7 +714,7 @@
           <div class="field-row">
             <div>
               <label for="aestheticPreference">Preferencia estética:</label>
-              <input type="text" id="aestheticPreference" placeholder="Ej: Oscuro, luminoso, monocromo...">
+              <select id="aestheticPreference"><option value="">— libre (variada en la serie) —</option></select>
             </div>
             <div>
               <label for="subnicheExtra">Subnicho (extra):</label>
@@ -2349,7 +2325,7 @@ Estética: Tipografías con peso, colores vibrantes o tierra, texturas orgánica
 Frases: Directas pero poéticas, con ritmo narrativo y anclaje bíblico`
     },
     EN: {
-      label: '🇺🇸 EN — Christian Streetwear USA/UK',
+      label: '🇺🇸 EN — Christian USA/UK',
       desc: 'Directo, bold, radical. Minimalista o distressed, alto contraste.',
       config: `Idioma: Inglés
 Tono: Directo, bold, radical
@@ -2370,28 +2346,28 @@ Frases: Con ritmo musical, emocionales, ancladas en la Palabra`
   secular: {
     ES: {
       label: '🇪🇸 ES — Español (Latinoamérica/España)',
-      desc: 'Streetwear, lifestyle, cultura urbana o artística hispana.',
+      desc: 'Lifestyle, arte, cultura, oficios, humor, naturaleza… (streetwear es una opción más).',
       config: `Idioma: Español
 Tono: Según el concepto (urbano, artístico, motivacional, cultural, deportivo, etc.)
-Referencias culturales: Cultura urbana hispana, arte, música, deporte, movimientos sociales, identidad
-Estética: Adaptable al concepto — streetwear, artístico, tipográfico, minimalista
+Referencias culturales: Arte, música, deporte, oficios, naturaleza, humor, tradiciones, movimientos sociales, identidad (cultura urbana solo si encaja)
+Estética: Adaptable al concepto — artística, tipográfica, minimalista, retro, ilustrativa, urbana (solo si el concepto lo pide)
 Frases: Con ritmo, identidad cultural, conexión emocional o conceptual`
     },
     EN: {
-      label: '🇺🇸 EN — English (USA/UK Streetwear & Lifestyle)',
-      desc: 'Streetwear, lifestyle, cultura urbana anglosajona.',
+      label: '🇺🇸 EN — English (USA/UK Lifestyle & Culture)',
+      desc: 'Lifestyle, arte, cultura, hobbies, humor, naturaleza (streetwear es una opción más).',
       config: `Idioma: Inglés
 Tono: Según el concepto (urbano, artístico, motivacional, cultural, deportivo, etc.)
-Referencias culturales: Streetwear culture, hip-hop, skate, arte urbano, deporte, identidad, movimientos culturales
-Estética: Adaptable al concepto — bold, distressed, minimalista, tipográfico
+Referencias culturales: Arte, música, hobbies, deporte, oficios, naturaleza, humor, nostalgia, identidad, movimientos culturales (streetwear/skate solo si el concepto lo pide)
+Estética: Adaptable al concepto — ilustrativa, retro, minimalista, tipográfica, artesanal, bold o distressed
 Frases: Cortas, con punch, culturalmente relevantes, con identidad`
     },
     PT: {
-      label: '🇧🇷 PT — Português (Brasil Streetwear & Cultura)',
-      desc: 'Streetwear, cultura urbana brasileña, lifestyle.',
+      label: '🇧🇷 PT — Português (Brasil Lifestyle & Cultura)',
+      desc: 'Lifestyle, arte, cultura brasileña, música, natureza (streetwear es una opción más).',
       config: `Idioma: Portugués (Brasil)
 Tono: Según el concepto (urbano, artístico, motivacional, cultural, deportivo, etc.)
-Referencias culturales: Cultura urbana brasileña, samba, favela aesthetic, futebol, arte callejero, movimento
+Referencias culturales: Cultura brasileña, samba, natureza, futebol, artesanato, humor, arte, movimento (arte callejero solo si encaja)
 Estética: Adaptable al concepto — vibrante, dinámico, tipográfica, artística
 Frases: Con ritmo, identidad brasileña, conexión emocional o cultural`
     }
@@ -2407,9 +2383,9 @@ const FAMILIAS_BANCOS = {
     PT: ['Salvación', 'Resiliência', 'Comunidade', 'Fé no meio da luta', 'Esperança', 'Identidade em Cristo', 'Graça', 'Tensão bíblica']
   },
   secular: {
-    ES: ['Streetwear', 'Arte urbano', 'Identidad cultural', 'Resiliencia', 'Comunidad', 'Tendencias', 'Motivación', 'Deporte'],
-    EN: ['Streetwear', 'Urban art', 'Cultural identity', 'Resilience', 'Community', 'Trends', 'Motivation', 'Sports'],
-    PT: ['Streetwear', 'Arte urbano', 'Identidade cultural', 'Resiliência', 'Comunidade', 'Tendências', 'Motivação', 'Esportes']
+    ES: ['Identidad cultural', 'Naturaleza y aire libre', 'Oficios y orgullo', 'Humor', 'Retro / Vintage', 'Comunidad', 'Deporte', 'Arte urbano'],
+    EN: ['Cultural identity', 'Nature & outdoors', 'Professions & pride', 'Humor', 'Retro / Vintage', 'Community', 'Sports', 'Urban art'],
+    PT: ['Identidade cultural', 'Natureza e ar livre', 'Ofícios e orgulho', 'Humor', 'Retro / Vintage', 'Comunidade', 'Esportes', 'Arte urbano']
   }
 };
 
@@ -3317,6 +3293,49 @@ function mercadoTallerActual(d) {
   if (m === 'EN') return d.noGospel ? 'global_en' : 'gospel_en';
   return 'custom';
 }
+function idDe(v) { return String(v || '').split(' — ')[0].trim(); }
+function valorTaller(id) {
+  const e = $(id);
+  if (!e || !e.value) return '';
+  const o = e.options[e.selectedIndex];
+  return o && o.textContent && o.textContent.trim() !== e.value ? e.value + ' — ' + o.textContent.trim() : e.value;
+}
+/* Mercado del Taller según lo que hay en pantalla (radios + modo secular + selector manual). */
+function mercadoTallerPantalla() {
+  const r = document.querySelector('input[name="market"]:checked');
+  return mercadoTallerActual({ market: r ? r.value : 'ES', noGospel: !!state.noGospel });
+}
+/* Rellena las listas con los ids reales del Taller para el mercado elegido; conserva lo ya elegido si sigue siendo válido. */
+function refrescarListasTaller() {
+  const P = window.PuenteTaller;
+  if (!P) return;
+  const mercado = mercadoTallerPantalla();
+  const v = P.vocabulario(mercado);
+  const llenar = (id, items, vacio, multi) => {
+    const e = $(id); if (!e) return;
+    const prev = multi ? Array.from(e.selectedOptions).map(o => o.value) : [e.value];
+    e.replaceChildren();
+    if (!multi) { const o0 = document.createElement('option'); o0.value = ''; o0.textContent = vacio; e.appendChild(o0); }
+    items.forEach(it => {
+      const o = document.createElement('option'); o.value = it.id;
+      o.textContent = id === 'dominio' ? ((it.label || it.id).replace(/^[^—]*—\s*/, '') || it.id) : (it.label || it.id);
+      if (prev.indexOf(it.id) !== -1) o.selected = true;
+      e.appendChild(o);
+    });
+    if (!multi && prev[0] && items.some(it => it.id === prev[0])) e.value = prev[0];
+  };
+  llenar('dominio', v.dominios, '— libre (que el chat proponga) —');
+  llenar('audienceSet', v.audiencias, '— libre (el chat la alterna por idea) —');
+  llenar('audienceMulti', v.audiencias, '', true);
+  llenar('creativeTerritory', v.territorios, '— libre (uno distinto por idea) —');
+  llenar('aestheticPreference', v.esteticas, '— libre (variada en la serie) —');
+  const sub = $('subniche');
+  if (sub) {
+    llenar('subniche', v.subnichos, v.subnichos.length ? '— libre (que el chat proponga) —' : '— no aplica en este mercado —');
+    sub.disabled = v.subnichos.length === 0;
+  }
+}
+
 function marketplaceTaller(m) {
   var k = String(m || '').toLowerCase();
   return ['etsy', 'amazon', 'redbubble', 'teepublic'].indexOf(k) !== -1 ? k : 'generic';
@@ -3329,6 +3348,9 @@ function poblarListasTaller() {
   if (mk && mk.options.length <= 1) {
     v.mercados.forEach(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.label + ' (' + m.id + ')'; mk.appendChild(o); });
   }
+  refrescarListasTaller();
+  const mk2 = $('mercadoTaller');
+  if (mk2 && !mk2._ligado) { mk2._ligado = true; mk2.addEventListener('change', refrescarListasTaller); document.addEventListener('change', e => { if (e.target && (e.target.name === 'market' || e.target.id === 'toggleNoGospel')) refrescarListasTaller(); }); }
   const pr = $('product');
   if (pr && v.productos.length) {
     pr.replaceChildren();
@@ -3405,7 +3427,8 @@ Adapta tono, estética y referencias culturales a ese mercado.`;
   try {
     if (window.PuenteTaller) {
       bloqueTaller = window.PuenteTaller.bloquePrompt({
-        mercado: mercadoTallerActual(d), producto: d.product, marketplace: marketplaceTaller(d.marketplace), serie: d.set || '', numIdeas: 5
+        mercado: mercadoTallerActual(d), producto: d.product, marketplace: marketplaceTaller(d.marketplace), serie: d.set || '', numIdeas: 5,
+        fijos: { territorio: idDe(d.creativeTerritory), estetica: idDe(d.aestheticPreference), subnicho: idDe(d.subniche), dominio: idDe(d.dominio), audiencia: idDe(d.audienceSet) }
       });
     }
   } catch (e) { bloqueTaller = ''; }
@@ -3529,8 +3552,8 @@ $('btnGenerar').addEventListener('click', () => {
   const language = $('language').value || 'auto';
   const brand = $('brand').value.trim();
   const set = $('set').value.trim();
-  const audienceSet = $('audienceSet').value;
-  const audienceMulti = Array.from($('audienceMulti').selectedOptions).map(o => o.value).join(', ');
+  const audienceSet = valorTaller('audienceSet');
+  const audienceMulti = Array.from($('audienceMulti').selectedOptions).map(o => o.value + ' — ' + o.textContent).join('; ');
   const workflowMode = $('workflowMode').value;
   const decisionMode = $('decisionMode').value;
   const motivoVisualA = $('motivoVisualA').value.trim();
@@ -3544,11 +3567,11 @@ $('btnGenerar').addEventListener('click', () => {
   const printMethod = $('printMethod').value;
   const stampSide = $('stampSide').value;
   const capApplication = $('capApplication').value;
-  const subniche = $('subniche').value.trim();
-  const dominio = $('dominio').value;
-  const creativeTerritory = $('creativeTerritory').value.trim();
+  const subniche = valorTaller('subniche');
+  const dominio = valorTaller('dominio');
+  const creativeTerritory = valorTaller('creativeTerritory');
   const visualIdentity = $('visualIdentity').value.trim();
-  const aestheticPreference = $('aestheticPreference').value.trim();
+  const aestheticPreference = valorTaller('aestheticPreference');
   const subnicheExtra = $('subnicheExtra').value.trim();
 
   const gospelRules = Array.from(document.querySelectorAll('.gospel-rule:checked')).map(cb => cb.dataset.rule);

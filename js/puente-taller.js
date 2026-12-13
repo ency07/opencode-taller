@@ -134,6 +134,10 @@
     var v = vocabulario(mercado);
     var lista = function (arr, f) { return arr.length ? arr.map(f).join('\n') : '  (sin lista: deja el campo vacío "")'; };
     var mp = MARKETPLACES.indexOf(String(o.marketplace || '').toLowerCase()) !== -1 ? String(o.marketplace).toLowerCase() : '';
+    var fj = o.fijos || {};
+    var fijoDe = function (campo, lista) { var x = String(fj[campo] || '').trim(); return lista.some(function (i) { return i.id === x; }) ? x : ''; };
+    var fTer = fijoDe('territorio', v.territorios), fEst = fijoDe('estetica', v.esteticas), fSub = fijoDe('subnicho', v.subnichos),
+        fDom = fijoDe('dominio', v.dominios), fAud = fijoDe('audiencia', v.audiencias);
     var conSub = v.subnichos.length > 0;
     var ejemplo = {
       format: FORMATO, schemaVersion: VERSION, mercado: mercado, producto: producto, marketplace: mp || undefined, serie: serie || '<nombre corto de la serie>',
@@ -160,7 +164,11 @@
       '- "apoyo": frase secundaria opcional (vacía si no aporta).\n' +
       '- "motivos" A/B/C: tres formas visuales distintas para el mismo concepto, de 2 a 6 palabras cada una, sin objetos literales ni texto.\n' +
       '- El Taller crea 3 tratamientos por idea (HEAVY, SOFT, MODERN): no los pidas ni los describas.\n' +
-      '- VARIEDAD (importante): cada idea usa un "territorio" distinto y la serie mezcla estéticas diferentes. No repitas territorio y usa como máximo 1 idea con territorio URBAN_STREETWEAR o estética urbano_streetwear: no todo debe ser streetwear.\n' +
+      '- VARIEDAD (importante): ' + (fTer ? 'el territorio está fijado (ver abajo)' : 'cada idea usa un "territorio" distinto') + (fEst ? '; la estética está fijada (ver abajo).' : ' y la serie mezcla estéticas diferentes.') +
+        ' Usa como máximo 1 idea con territorio URBAN_STREETWEAR o estética urbano_streetwear: no todo debe ser streetwear.\n' +
+      (fTer || fEst || fSub || fDom || fAud ? '- FIJADO POR LA PERSONA (úsalo igual en todas las ideas, no lo cambies): ' + [
+          fTer ? '"territorio": "' + fTer + '"' : '', fEst ? '"estetica": "' + fEst + '"' : '', fSub ? '"subnicho": "' + fSub + '"' : '',
+          fDom ? '"dominio": "' + fDom + '"' : '', fAud ? '"audiencia": "' + fAud + '"' : ''].filter(Boolean).join(', ') + '.\n' : '') +
       '- Usa EXACTAMENTE los ids o nombres de estas listas (o "" si ninguno encaja):\n\n' +
       'DOMINIO (id):\n' + lista(v.dominios, function (d) { return '  ' + d.id + ' — ' + d.label.replace(/^[^—]*—\s*/, ''); }) + '\n\n' +
       'AUDIENCIA (id):\n' + lista(v.audiencias, function (a) { return '  ' + a.id + ' — ' + a.label; }) + '\n\n' +

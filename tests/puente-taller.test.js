@@ -57,6 +57,10 @@ ok(P.variedad([{ audiencia: '' }, { audiencia: '' }]).some(function (a) { return
 ok(P.variedad([{ audiencia: 'x' }, { audiencia: 'x' }, { audiencia: 'x' }]).some(function (a) { return /misma audiencia/.test(a); }), 'avisa si todas las ideas comparten audiencia');
 ok(!P.variedad([{ audiencia: 'x' }, { audiencia: 'y' }]).some(function (a) { return /audiencia/.test(a); }), 'sin aviso cuando las audiencias varían');
 
+const bf = P.bloquePrompt({ mercado: 'gospel_es', producto: 'HOODIE', numIdeas: 5, fijos: { territorio: 'SACRED_EDITORIAL', estetica: 'editorial_moderno', subnicho: 'x', dominio: 'LIGHT', audiencia: 'gospel_mujer' } });
+ok(/FIJADO POR LA PERSONA/.test(bf) && /"territorio": "SACRED_EDITORIAL"/.test(bf) && /"audiencia": "gospel_mujer"/.test(bf) && !/"subnicho": "x"/.test(bf), 'los valores fijados por la persona se mandan y los inválidos se descartan');
+ok(!/FIJADO POR LA PERSONA/.test(blq), 'sin fijos no hay línea de fijados');
+
 /* Lectura de la respuesta pegada */
 const J = { format: 'taller-pod-ideas', schemaVersion: 1, mercado: 'gospel_es', producto: 'hoodie', serie: 'S', ideas: [
   { concepto: 'Uno', mensaje: 'HOLA', dominio: 'BATTLE', audiencia: 'Hombre cristiano', estilo: 'grabado / linóleo', motivos: { A: 'a', B: 'b', C: 'c' } },
@@ -91,6 +95,10 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 ok(html.indexOf('puente-taller.js') !== -1 && html.indexOf('puente-taller-ui.js') > html.indexOf('puente-taller.js'), 'index.html carga el puente');
 const cons = fs.readFileSync(path.join(__dirname, '..', 'constructor-prompt.html'), 'utf8');
 ok(cons.indexOf('js/puente-taller.js') !== -1 && /\$\{bloqueTaller\}/.test(cons), 'el Constructor agrega el bloque técnico al prompt');
+
+ok(!/Christian Streetwear|streetwear cristiano|Streetwear urbano parisino/.test(cons), 'el Constructor ya no empuja streetwear en sus presets ni placeholders');
+ok(/function refrescarListasTaller\(/.test(cons) && /<select id="creativeTerritory">/.test(cons) && /<select id="aestheticPreference">/.test(cons) && /<select id="subniche">/.test(cons), 'territorio, estética y subnicho del Constructor son listas del Taller');
+ok(!/<option value="Streetwear">Streetwear<\/option>/.test(cons), 'la audiencia «Streetwear» inventada ya no está en el Constructor');
 
 if (fallos) { console.error('FALLARON ' + fallos); process.exit(1); }
 console.log('puente-taller OK');
