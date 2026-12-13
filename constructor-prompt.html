@@ -2644,7 +2644,7 @@ Marketplace: Etsy/Amazon/TeePublic (según preferencia)
 - Cada propuesta debe ser viable para producción POD
 - Todo el texto en el idioma del mercado objetivo (${marketLabel})
 
-[REPETIR para 5-7 propuestas, una por familia/banco]`;
+[REPETIR para 5 propuestas (el bloque técnico del final lleva exactamente 5), cada una de una familia distinta]`;
 }
 
 /**
@@ -2674,7 +2674,16 @@ function getFamiliesForMarket(noGospel, marketKey) {
  */
 function buildOutputSection(d) {
   const marketKey = d.market === 'OTRO' ? d.otroIdioma : d.market;
-  const families = getFamiliesForMarket(d.noGospel, marketKey);
+  let families = getFamiliesForMarket(d.noGospel, marketKey);
+  /* Las "familias" que se piden a la IA son los DOMINIOS reales del Taller (mismos ids que el
+     bloque JSON); con las familias genéricas de arriba la IA escribía nombres que el Taller no
+     reconoce y el dominio de cada idea se perdía. Sin vocabulario del Taller, quedan las genéricas. */
+  try {
+    if (window.PuenteTaller) {
+      const dom = window.PuenteTaller.vocabulario(mercadoTallerActual(d)).dominios || [];
+      if (dom.length) families = dom.map(x => x.id + ' (' + String(x.label || x.id).replace(/^[^—]*—\s*/, '') + ')');
+    }
+  } catch (e) { /* se mantienen las familias genéricas */ }
   const marketLabel = d.market === 'OTRO' 
     ? `OTRO — ${$('otroIdioma').value || 'no especificado'}`
     : ((d.noGospel ? MARKETS.secular : MARKETS.gospel)[d.market] || {}).label;
