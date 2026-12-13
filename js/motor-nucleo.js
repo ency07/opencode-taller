@@ -376,9 +376,29 @@ function _preferredBroadAudience(pool) {
   return broad[0] || available[0];
 }
 
+/* Audiencias que el Auto NUNCA asigna por su cuenta: la etapa infantil solo sale si la persona
+   la elige (fija la audiencia o bloquea una ficha). Antes un Auto abierto llegó a poner un
+   perfil infantil en conceptos que no lo pedían. */
+const _AUDIENCIA_SOLO_MANUAL_RE = /(^|_)infantil|(^|_)kids?(_|$)|(^|_)child/i;
+function _poolParaAuto(pool) {
+  const base = Array.isArray(pool) ? pool : [];
+  const sinInfantil = base.filter(function (id) { return !_AUDIENCIA_SOLO_MANUAL_RE.test(String(id)); });
+  return sinInfantil.length ? sinInfantil : base;
+}
+
+/* ¿Cada ficha lleva su propia audiencia? Sí si la persona pide explorar o deja la audiencia en Auto.
+   Una sola audiencia compartida solo cuando la persona fija una. Un único criterio para el motor
+   (resolveAudiences) y para las reglas de la hoja, para que no se contradigan. */
+function _audienciaPorFicha() {
+  return MOTOR_STATE.audienceMulti === 'si' || MOTOR_STATE.audienceSet === 'Auto';
+}
+
 function resolveAudiences() {
   const base = MOTOR_STATE.audienceSet;
-  const multi = MOTOR_STATE.audienceMulti === 'si';
+  /* Auto = cada ficha (A/B/C) con una audiencia distinta, sin repetirse mientras el pool alcance.
+     Se queda una sola audiencia compartida únicamente si la persona fija una audiencia
+     (y no pide explorar). «Explorar 3 audiencias» = sí sigue forzando una por ficha. */
+  const multi = _audienciaPorFicha();
   const market = MOTOR_STATE.market;
   const region = MOTOR_STATE.region;
   const pool = getCurrentAudiencePool();
@@ -437,8 +457,9 @@ function resolveAudiences() {
   if (!autos.length) return result;
 
   const used = new Set(Object.values(result));
+  const poolAuto = _poolParaAuto(pool);
   autos.forEach(function (k) {
-    const available = pool.filter(function (aud) { return !used.has(aud); });
+    const available = poolAuto.filter(function (aud) { return !used.has(aud); });
     let pick = '';
     if (available.length) {
       const stableContext = [
@@ -451,12 +472,12 @@ function resolveAudiences() {
       }
       pick = available[Math.abs(stableHash) % available.length];
     } else {
-      pick = pool.length ? pool[0] : '';
+      pick = poolAuto.length ? poolAuto[0] : (pool.length ? pool[0] : '');
     }
     result[k] = pick;
     if (pick) used.add(pick);
   });
-  if (pool.length < K.length) MOTOR_STATE._audsShort = { faltantes: K.length - pool.length };
+  if (poolAuto.length < K.length) MOTOR_STATE._audsShort = { faltantes: K.length - poolAuto.length };
   return result;
 }
 
@@ -4641,7 +4662,7 @@ function formatPrompt(result) {
   if (productRule) o += 'PRODUCTO: ' + productRule + '\n';
   if (printPrepRule) o += 'ACABADO / PREPARACION TECNICA (' + printMethodName + '): ' + printPrepRule + '\n';
   if (mockupRule) {
-    const colsByAudience = MOTOR_STATE.audienceMulti === 'si';
+    const colsByAudience = _audienciaPorFicha();
     /* FIX superficie (etapa 1 multiproducto): el lenguaje del mockup debe
        corresponder a la naturaleza del producto. Un texto único imponía "el
        modelo que lleva la prenda" y "camiseta de corte y talla" a DISPLATE,
@@ -4741,7 +4762,7 @@ function formatPrompt(result) {
   } else {
     o += 'TEXTOS: si existe mensaje proporcionado, conservarlo literalmente y usarlo como único copy principal; no exigir tres niveles ni inventar apoyos, sellos, citas, datos o microtexto. Si no existe mensaje, proponer una sola frase principal exacta y omitir texto secundario salvo que el usuario lo solicite.\n';
   }
-  if (MOTOR_STATE.audienceMulti !== 'si') {
+  if (!_audienciaPorFicha()) {
     const sharedAudience = set.A && set.A.audiencia ? _audienceDisplay(set.A.audiencia) : 'audiencia única seleccionada';
     const audienceIds = new Set(K.map(function (k) { return set[k].audiencia; }));
     if (audienceIds.size !== 1) {

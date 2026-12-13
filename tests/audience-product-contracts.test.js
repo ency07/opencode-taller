@@ -128,7 +128,7 @@ ok(/select\.value = allowed \? previous : 'Auto'/.test(motor), 'cambio de contex
 ok(/getAudiencesForSubniche\(subniche, region, market\)/.test(motor), 'motor consulta compatibilidad por mercado y subnicho');
 
 // Regresión: Explorar no debe forzar una audiencia compartida ni ignorar los locks por tarjeta.
-ok(/const multi = MOTOR_STATE\.audienceMulti === 'si';/.test(motor), 'Explorar 3 audiencias debe respetar el selector multi-audiencia');
+ok(/function _audienciaPorFicha\(\)[\s\S]{0,80}MOTOR_STATE\.audienceMulti === 'si'/.test(motor) && /const multi = _audienciaPorFicha\(\);/.test(motor), 'Explorar 3 audiencias debe respetar el selector multi-audiencia (y Auto rota)');
 ok(/const audienceLocks = locks\.audiencia \|\| \{\}/.test(motor), 'resolverAudiences lee los locks individuales de audiencia');
 ok(/if \(locked && locked !== 'Auto' && pool\.indexOf\(locked\) !== -1\)/.test(motor), 'audiencias manuales compatibles prevalecen por tarjeta también en Exploración');
 const audienceResolverStart = motor.indexOf('function resolveAudiences()');

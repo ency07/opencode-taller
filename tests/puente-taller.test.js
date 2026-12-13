@@ -52,8 +52,8 @@ const rv = P.validar({ format: 'taller-pod-ideas', mercado: 'gospel_es', ideas: 
 ok(rv.ideas[0].territorio === 'SACRED_EDITORIAL' && rv.ideas[3].territorio === '' && rv.ideas[3].avisos.length === 1, 'territorio fuera del mercado se ignora con aviso');
 ok(rv.avisos.some(function (a) { return /se repite el territorio/.test(a); }) && rv.avisos.some(function (a) { return /streetwear/.test(a); }), 'avisa si la serie repite territorio o abusa del streetwear');
 
-ok(/alterna perfiles distintos/.test(blq), 'el bloque pide alternar audiencias sin inventar edad ni género');
-ok(P.variedad([{ audiencia: '' }, { audiencia: '' }]).some(function (a) { return /ninguna idea trae audiencia/.test(a); }), 'avisa si ninguna idea trae audiencia');
+ok(/alterna perfiles distintos/.test(blq) && /distinta a cada una de las 3 fichas/.test(blq), 'el bloque pide alternar audiencias y explica que Auto reparte una por ficha');
+ok(!P.variedad([{ audiencia: '' }, { audiencia: '' }]).some(function (a) { return /audiencia/.test(a); }), 'sin audiencia en las ideas no hay aviso: Auto rota por ficha');
 ok(P.variedad([{ audiencia: 'x' }, { audiencia: 'x' }, { audiencia: 'x' }]).some(function (a) { return /misma audiencia/.test(a); }), 'avisa si todas las ideas comparten audiencia');
 ok(!P.variedad([{ audiencia: 'x' }, { audiencia: 'y' }]).some(function (a) { return /audiencia/.test(a); }), 'sin aviso cuando las audiencias varían');
 
