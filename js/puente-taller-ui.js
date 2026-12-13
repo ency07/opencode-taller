@@ -50,6 +50,11 @@
       fila.appendChild(el('div', 'font-size:12px;opacity:.8', 'Texto en el arte: ' + (idea.mensaje ? '«' + idea.mensaje + '»' : '(sin texto)') + (idea.apoyo ? ' · apoyo «' + idea.apoyo + '»' : '')));
       var mo = ['A', 'B', 'C'].filter(function (k) { return idea.motivos[k]; }).map(function (k) { return k + ': ' + idea.motivos[k]; });
       if (mo.length) fila.appendChild(el('div', 'font-size:12px;opacity:.8', 'Motivos → ' + mo.join(' · ')));
+      var dir = [];
+      if (idea.territorio) dir.push('Territorio: ' + idea.territorio);
+      if (idea.estetica) dir.push('Estética: ' + idea.estetica);
+      if (idea.subnicho) dir.push('Subnicho: ' + idea.subnicho);
+      if (dir.length) fila.appendChild(el('div', 'font-size:12px;opacity:.8', dir.join(' · ')));
       if (idea.avisos.length) fila.appendChild(el('div', 'font-size:12px;color:#f2c94c', 'Avisos: ' + idea.avisos.join('; ')));
       var acc = el('div', 'display:flex;gap:6px;flex-wrap:wrap;margin-top:6px');
       var b = el('button', 'font-size:12px;padding:5px 12px', cargada === idea.n ? 'Cargada ✓ — volver a cargar' : 'Cargar en el Taller');
@@ -127,12 +132,23 @@
   function generar(idea, silencioso) {
     var P = window.PuenteTaller, out = $('out'), btn = $('btnDirector');
     if (!P || !lectura || !out || !btn) { estado('El Taller no está listo para generar.', true); return false; }
+    /* Territorio, estética y subnicho se guardan por mercado/producto en el Taller: aquí valen
+       solo para esta generación y se devuelven a como estaban para no dejar un sesgo fijado. */
+    var SESGOS = ['creativeTerritory', 'aestheticPreference', 'subniche'], previos = {};
+    SESGOS.forEach(function (id) { var e = $(id); previos[id] = e ? e.value : null; });
     var r = P.aplicarIdea(idea, { mercado: lectura.mercado, producto: lectura.producto, marketplace: lectura.marketplace, serie: lectura.serie });
     cargada = idea.n;
     out.value = '';
     btn.click();
     var V = window.V || {};
     var prompt = String(out.value || '');
+    SESGOS.forEach(function (id) {
+      var e = $(id);
+      if (!e || previos[id] == null || e.value === previos[id]) return;
+      e.value = previos[id];
+      e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    if (String(out.value || '') !== prompt) out.value = prompt;
     if (!prompt || !V.A) {
       estado('No se pudo generar la idea ' + idea.n + '. Mira el aviso del Taller (' + (($('status') || {}).textContent || 'sin detalle').slice(0, 120) + ').', true);
       return false;

@@ -11,7 +11,7 @@ function ok(c, msg) { if (!c) { fallos++; console.error('  X ' + msg); } }
 const ctx = { console, Math, Date, JSON, Array, Object, String, Number, Set, RegExp, Error };
 ctx.window = ctx; vm.createContext(ctx);
 ['data-mercados.js', 'data-audiencias.js', 'data-bancos.js', 'banco-gospel-es.js', 'banco-gospel-en.js', 'banco-global.js',
-  'dominios.js', 'data-estilos.js', 'data-productos.js', 'puente-taller.js'].forEach(function (f) {
+  'dominios.js', 'data-estilos.js', 'data-territorios.js', 'data-productos.js', 'puente-taller.js'].forEach(function (f) {
   vm.runInContext(fs.readFileSync(path.join(JS, f), 'utf8'), ctx, { filename: f });
 });
 const P = ctx.PuenteTaller;
@@ -39,6 +39,18 @@ ok(/NO es texto del arte/.test(blq), 'el bloque separa concepto (idea) de mensaj
 const bm = P.bloquePrompt({ mercado: 'gospel_es', producto: 'HOODIE', marketplace: 'Etsy', serie: 'S', numIdeas: 5 });
 ok(/"marketplace": "etsy"/.test(bm) && !/"marketplace"/.test(blq), 'el bloque lleva el marketplace solo si es válido');
 ok(P.validar({ format: 'taller-pod-ideas', mercado: 'gospel_es', marketplace: 'REDBUBBLE', ideas: [{ concepto: 'x' }] }).marketplace === 'redbubble', 'lee el marketplace del chat');
+
+/* Variedad: territorios, estéticas y subnichos reales del Taller */
+const tg = P.vocabulario('gospel_es'), ts = P.vocabulario('global_es');
+ok(tg.territorios.length >= 8 && tg.territorios.some(function (t) { return t.id === 'SACRED_EDITORIAL'; }) && !tg.territorios.some(function (t) { return t.id === 'URBAN_STREETWEAR'; }), 'Gospel ofrece sus territorios y ninguno es streetwear');
+ok(ts.territorios.some(function (t) { return t.id === 'URBAN_STREETWEAR'; }) && ts.territorios.some(function (t) { return t.id === 'NATURE_ORGANIC'; }), 'el mercado secular ofrece streetwear entre otros territorios');
+ok(tg.esteticas.length === 12 && tg.esteticas.some(function (e) { return e.id === 'urbano_streetwear'; }), '12 estéticas del Taller');
+ok(tg.subnichos.length === 0 && ts.subnichos.length >= 30, 'subnichos solo donde aportan variedad (no en Gospel)');
+ok(/VARIEDAD/.test(blq) && /territorio" distinto/.test(blq) && /TERRITORIO CREATIVO \(id\)/.test(blq) && !/SUBNICHO \(id\)/.test(blq), 'el bloque Gospel pide variedad y lista territorios, sin subnichos');
+ok(/SUBNICHO \(id\)/.test(P.bloquePrompt({ mercado: 'global_es', producto: 'HOODIE', numIdeas: 5 })), 'el bloque secular sí lista subnichos');
+const rv = P.validar({ format: 'taller-pod-ideas', mercado: 'gospel_es', ideas: [1, 2, 3].map(function (i) { return { concepto: 'c' + i, territorio: 'SACRED_EDITORIAL', estetica: 'urbano_streetwear' }; }).concat([{ concepto: 'd', territorio: 'URBAN_STREETWEAR' }]) });
+ok(rv.ideas[0].territorio === 'SACRED_EDITORIAL' && rv.ideas[3].territorio === '' && rv.ideas[3].avisos.length === 1, 'territorio fuera del mercado se ignora con aviso');
+ok(rv.avisos.some(function (a) { return /se repite el territorio/.test(a); }) && rv.avisos.some(function (a) { return /streetwear/.test(a); }), 'avisa si la serie repite territorio o abusa del streetwear');
 
 /* Lectura de la respuesta pegada */
 const J = { format: 'taller-pod-ideas', schemaVersion: 1, mercado: 'gospel_es', producto: 'hoodie', serie: 'S', ideas: [

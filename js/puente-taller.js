@@ -73,8 +73,50 @@
     return lista.filter(function (d) { return d && d.id && d.id !== 'auto'; }).map(function (d) { return { id: d.id, label: d.label || d.id }; });
   }
 
+  /* Territorios creativos compatibles con el mercado (el motor ignora los que no lo son). */
+  function territorios(mercadoId) {
+    var T;
+    try { T = (typeof POD_CREATIVE_TERRITORIES !== 'undefined') ? POD_CREATIVE_TERRITORIES : null; } catch (e) { T = null; }
+    if (!T) return [];
+    return Object.keys(T).filter(function (id) {
+      var m = T[id] && T[id].compatibleMarkets;
+      return !Array.isArray(m) || !m.length || m.indexOf(mercadoId) !== -1;
+    }).map(function (id) { return { id: id, label: T[id].label || id }; });
+  }
+
+  function esteticas() {
+    var A = g('AESTHETIC_PREFERENCE_PROFILES') || {};
+    return Object.keys(A).map(function (id) { return { id: id, label: (A[id] && A[id].label) || id }; });
+  }
+
+  /* Subnichos: los mercados Gospel tienen uno solo (no aporta variedad), así que se omiten. */
+  function subnichos(mercadoId) {
+    var ids = g('getSubnicheIdsForMarket'), lab = g('getSubnicheLabel');
+    if (typeof ids !== 'function') return [];
+    var lista = [];
+    try { lista = ids(mercadoId) || []; } catch (e) { lista = []; }
+    if (lista.length < 3) return [];
+    return lista.map(function (id) { return { id: id, label: typeof lab === 'function' ? lab(id) : id }; });
+  }
+
   function vocabulario(mercadoId) {
-    return { mercados: mercados(), productos: productos(), estilos: estilos(), audiencias: audiencias(mercadoId), dominios: dominios(mercadoId) };
+    return { mercados: mercados(), productos: productos(), estilos: estilos(), audiencias: audiencias(mercadoId), dominios: dominios(mercadoId),
+      territorios: territorios(mercadoId), esteticas: esteticas(), subnichos: subnichos(mercadoId) };
+  }
+
+  /* Variedad de una serie: cuántos territorios/estéticas distintos y cuántas ideas son «streetwear». */
+  function variedad(ideas) {
+    var av = [], n = ideas.length;
+    if (n < 2) return av;
+    var cuenta = function (campo) { var c = {}; ideas.forEach(function (i) { if (i[campo]) c[i[campo]] = (c[i[campo]] || 0) + 1; }); return c; };
+    var T = cuenta('territorio'), E = cuenta('estetica');
+    var repT = Object.keys(T).filter(function (k) { return T[k] > 1; });
+    if (repT.length) av.push('Variedad: se repite el territorio ' + repT.join(', ') + '. Conviene un territorio distinto por idea.');
+    var calle = ideas.filter(function (i) { return i.territorio === 'URBAN_STREETWEAR' || i.estetica === 'urbano_streetwear'; }).length;
+    if (calle > 1) av.push('Variedad: ' + calle + ' ideas van por streetwear; lo recomendado es 1 como máximo por serie.');
+    var repE = Object.keys(E).filter(function (k) { return E[k] > 2; });
+    if (repE.length) av.push('Variedad: la estética ' + repE.join(', ') + ' se repite en más de 2 ideas.');
+    return av;
   }
 
   /* ---------- Constructor: bloque que se agrega al prompt del chat ---------- */
@@ -89,14 +131,17 @@
     var v = vocabulario(mercado);
     var lista = function (arr, f) { return arr.length ? arr.map(f).join('\n') : '  (sin lista: deja el campo vacío "")'; };
     var mp = MARKETPLACES.indexOf(String(o.marketplace || '').toLowerCase()) !== -1 ? String(o.marketplace).toLowerCase() : '';
+    var conSub = v.subnichos.length > 0;
     var ejemplo = {
       format: FORMATO, schemaVersion: VERSION, mercado: mercado, producto: producto, marketplace: mp || undefined, serie: serie || '<nombre corto de la serie>',
       ideas: [{
         concepto: '<la idea central en una frase>', mensaje: '<texto que se imprime en la prenda>', apoyo: '',
         dominio: '<id de la lista o "">', audiencia: '<id de la lista o "">', estilo: '<nombre de la lista o "">',
+        territorio: '<id de la lista o "">', estetica: '<id de la lista o "">',
         motivos: { A: '<forma visual 1>', B: '<forma visual 2>', C: '<forma visual 3>' }, notas: ''
       }]
     };
+    if (conSub) ejemplo.ideas[0].subnicho = '<id de la lista o "">';
     return '================================================================\n' +
       'BLOQUE TÉCNICO PARA EL TALLER POD (OBLIGATORIO)\n' +
       '================================================================\n\n' +
@@ -111,9 +156,13 @@
       '- "apoyo": frase secundaria opcional (vacía si no aporta).\n' +
       '- "motivos" A/B/C: tres formas visuales distintas para el mismo concepto, de 2 a 6 palabras cada una, sin objetos literales ni texto.\n' +
       '- El Taller crea 3 tratamientos por idea (HEAVY, SOFT, MODERN): no los pidas ni los describas.\n' +
+      '- VARIEDAD (importante): cada idea usa un "territorio" distinto y la serie mezcla estéticas diferentes. No repitas territorio y usa como máximo 1 idea con territorio URBAN_STREETWEAR o estética urbano_streetwear: no todo debe ser streetwear.\n' +
       '- Usa EXACTAMENTE los ids o nombres de estas listas (o "" si ninguno encaja):\n\n' +
       'DOMINIO (id):\n' + lista(v.dominios, function (d) { return '  ' + d.id + ' — ' + d.label.replace(/^[^—]*—\s*/, ''); }) + '\n\n' +
       'AUDIENCIA (id):\n' + lista(v.audiencias, function (a) { return '  ' + a.id + ' — ' + a.label; }) + '\n\n' +
+      'TERRITORIO CREATIVO (id):\n' + lista(v.territorios, function (t) { return '  ' + t.id + ' — ' + t.label; }) + '\n\n' +
+      'ESTÉTICA (id):\n' + lista(v.esteticas, function (e) { return '  ' + e.id + ' — ' + e.label; }) + '\n\n' +
+      (conSub ? 'SUBNICHO (id):\n' + lista(v.subnichos, function (x) { return '  ' + x.id + ' — ' + x.label; }) + '\n\n' : '') +
       'ESTILO (nombre exacto):\n  ' + (v.estilos.length ? v.estilos.join(' | ') : '(sin lista)') + '\n';
   }
 
@@ -186,25 +235,30 @@
     if (obj.marketplace) { var mpl = String(obj.marketplace).toLowerCase(); if (MARKETPLACES.indexOf(mpl) !== -1) res.marketplace = mpl; else res.avisos.push('Marketplace «' + limpio(obj.marketplace, 30) + '» no existe en el Taller; se deja el que tengas.'); }
     if (!Array.isArray(obj.ideas) || !obj.ideas.length) { res.errores.push('El bloque no trae ideas.'); return res; }
     var D = dominios(mk.id), A = audiencias(mk.id), S = estilos().map(function (s) { return { id: s }; });
+    var TE = territorios(mk.id), ES = esteticas(), SU = subnichos(mk.id);
     obj.ideas.slice(0, MAX_IDEAS).forEach(function (raw, i) {
       var n = i + 1, av = [];
       if (!raw || typeof raw !== 'object') { res.avisos.push('Idea ' + n + ': formato inválido, omitida.'); return; }
       var concepto = limpio(raw.concepto, 200);
       if (!concepto) { res.avisos.push('Idea ' + n + ': sin concepto, omitida.'); return; }
-      var dom = '', aud = '', est = '';
+      var dom = '', aud = '', est = '', ter = '', esx = '', sub = '';
       if (raw.dominio) { var d = _buscar(D, raw.dominio, ['id', 'label']); if (d) dom = d.id; else av.push('dominio «' + limpio(raw.dominio, 30) + '» no existe en este mercado'); }
       if (raw.audiencia) { var a = _buscar(A, raw.audiencia, ['id', 'label']); if (a) aud = a.id; else av.push('audiencia «' + limpio(raw.audiencia, 30) + '» no existe en este mercado'); }
       if (raw.estilo) { var s = _buscar(S, raw.estilo, ['id']); if (s) est = s.id; else av.push('estilo «' + limpio(raw.estilo, 30) + '» no está en el Taller'); }
+      if (raw.territorio) { var t = _buscar(TE, raw.territorio, ['id', 'label']); if (t) ter = t.id; else av.push('territorio «' + limpio(raw.territorio, 30) + '» no existe en este mercado'); }
+      if (raw.estetica) { var e2 = _buscar(ES, raw.estetica, ['id', 'label']); if (e2) esx = e2.id; else av.push('estética «' + limpio(raw.estetica, 30) + '» no existe'); }
+      if (raw.subnicho) { var u = _buscar(SU, raw.subnicho, ['id', 'label']); if (u) sub = u.id; else av.push('subnicho «' + limpio(raw.subnicho, 30) + '» no existe en este mercado'); }
       var mo = (raw.motivos && typeof raw.motivos === 'object') ? raw.motivos : {};
       res.ideas.push({
         n: n, concepto: concepto, mensaje: limpio(raw.mensaje, 120), apoyo: limpio(raw.apoyo, 120),
-        dominio: dom, audiencia: aud, estilo: est,
+        dominio: dom, audiencia: aud, estilo: est, territorio: ter, estetica: esx, subnicho: sub,
         motivos: { A: limpio(mo.A, 80), B: limpio(mo.B, 80), C: limpio(mo.C, 80) },
         notas: limpio(raw.notas, 300), avisos: av
       });
     });
     if (obj.ideas.length > MAX_IDEAS) res.avisos.push('Se leyeron las primeras ' + MAX_IDEAS + ' ideas.');
     if (!res.ideas.length) res.errores.push('Ninguna idea es válida.');
+    variedad(res.ideas).forEach(function (a) { res.avisos.push(a); });
     res.ok = res.errores.length === 0;
     return res;
   }
@@ -239,6 +293,9 @@
     if (idea.dominio) reg('dominio', _poner('dominio', idea.dominio));
     if (idea.audiencia) reg('audiencia', _poner('audienceSet', idea.audiencia));
     if (idea.estilo) reg('estilo', _poner('visualIdentity', idea.estilo));
+    if (idea.territorio) reg('territorio', _poner('creativeTerritory', idea.territorio));
+    if (idea.estetica) reg('estética', _poner('aestheticPreference', idea.estetica));
+    if (idea.subnicho) reg('subnicho', _poner('subniche', idea.subnicho));
     ['A', 'B', 'C'].forEach(function (k) {
       var txt = idea.motivos && idea.motivos[k];
       if (!txt) return;
@@ -255,6 +312,7 @@
     ESTILOS_PRODUCCION: ESTILOS_PRODUCCION,
     MARKETPLACES: MARKETPLACES,
     vocabulario: vocabulario,
+    variedad: variedad,
     estilos: estilos,
     bloquePrompt: bloquePrompt,
     parse: parse,
