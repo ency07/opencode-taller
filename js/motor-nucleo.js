@@ -701,11 +701,33 @@ function resolveEstilos(audsPerKey) {
    recibir cada ficha en Auto (los locks manuales siempre ganan). Se asigna por
    permutaciones: se elige la combinación de 3 modos distintos con mayor
    puntaje total, no el mejor modo por ficha (evita callejones del greedy). */
+/* Los 3 tratamientos saben trabajar con las 5 jerarquías. El orden es la
+   PREFERENCIA de identidad del perfil (1.º = lo más suyo, 5.º = lo menos
+   habitual); las dos últimas aparecen por rotación, no siempre. */
 const PROFILE_VISUAL_MODES = {
-  HEAVY: ['TEXTO_DOMINANTE', 'OBJETO_DOMINANTE'],
-  SOFT: ['BALANCEADO', 'TEXTO_DOMINANTE'],
-  MODERN: ['OBJETO_DOMINANTE', 'BALANCEADO', 'TEXTO_DOMINANTE']
+  HEAVY: ['TEXTO_DOMINANTE', 'OBJETO_DOMINANTE', 'SOLO_TEXTO', 'BALANCEADO', 'SOLO_OBJETO'],
+  SOFT: ['BALANCEADO', 'TEXTO_DOMINANTE', 'OBJETO_DOMINANTE', 'SOLO_TEXTO', 'SOLO_OBJETO'],
+  MODERN: ['OBJETO_DOMINANTE', 'BALANCEADO', 'TEXTO_DOMINANTE', 'SOLO_OBJETO', 'SOLO_TEXTO']
 };
+const _PROFILE_MODE_BONUS = [2, 1, 0.6, 0.3, 0];
+
+/* Rotación: lo que cada tratamiento usó en los últimos sets (solo se registra
+   cuando se elige el set final, no en los 3000 candidatos de prueba). */
+const _HIER_RECENT = { HEAVY: [], SOFT: [], MODERN: [] };
+const _HIER_COUNT = { HEAVY: {}, SOFT: {}, MODERN: {} };
+function _recordHierarchySet(set) {
+  try {
+    if (!set) return;
+    K.forEach(function (k) {
+      const v = set[k]; if (!v || !v.jerarquiaVisual) return;
+      const t = String(_CONTACT_TREATMENT_ORDER[k] || '');
+      if (!_HIER_RECENT[t]) return;
+      _HIER_COUNT[t][v.jerarquiaVisual] = (_HIER_COUNT[t][v.jerarquiaVisual] || 0) + 1;
+      _HIER_RECENT[t].push(v.jerarquiaVisual);
+      if (_HIER_RECENT[t].length > 2) _HIER_RECENT[t].shift();
+    });
+  } catch (e) { /* la rotación es una mejora: nunca debe romper la generación */ }
+}
 
 /* Franja descriptiva de jerarquía derivada del modo asignado (revisor/UI).
    El modo manda; el texto es consecuencia, nunca una elección aparte. */
@@ -761,7 +783,14 @@ function resolveTextImageModes(estilos, audsPerKey, profileByKey) {
     });
     // Preferencia del perfil estructural: +2 primera opción, +1 segunda, +0 tercera.
     const profileModes = (profileByKey && PROFILE_VISUAL_MODES[profileByKey[key]]) || null;
-    (profileModes || []).forEach(function (x, i) { score[x] = (score[x] || 0) + (i === 0 ? 2 : (i === 1 ? 1 : 0)); });
+    (profileModes || []).forEach(function (x, i) { score[x] = (score[x] || 0) + (_PROFILE_MODE_BONUS[i] || 0); });
+    // Rotación: un modo que este tratamiento acaba de usar baja; así salen los 5.
+    const recent = (profileByKey && _HIER_RECENT[profileByKey[key]]) || [];
+    recent.forEach(function (x) { score[x] = (score[x] || 0) - 0.8; });
+    // Equilibrio: los modos que este tratamiento ha usado menos suben, para que los 5 aparezcan.
+    const cnt = (profileByKey && _HIER_COUNT[profileByKey[key]]) || {};
+    const total = Object.keys(score).reduce(function (a, m) { return a + (cnt[m] || 0); }, 0);
+    Object.keys(score).forEach(function (m) { score[m] += 0.7 * ((total / 5) - (cnt[m] || 0)); });
     return score;
   }
 
@@ -1293,18 +1322,18 @@ const _STRUCTURAL_PROFILES = {
     integration: ['la palabra principal es un elemento más del objeto', 'el título abraza y parte el símbolo', 'el título rompe la silueta del símbolo']
   },
   SOFT: {
-    density: ['Minimal', 'Balanced'],
-    layout: ['Editorial asimétrica', 'Retícula áurea', 'Sello descentrado', 'Columna apilada', 'Split 2/3-1/3'],
+    density: ['Minimal'],
+    layout: ['Editorial asimétrica', 'Retícula áurea', 'Sello descentrado', 'Columna apilada'],
     type: ['Sans humanista limpia', 'Rounded amable', 'Serif clásica titulada', 'Manuscrita de cuaderno', 'Script de pluma', 'Display caligráfica expresiva', 'Itálica solemne'],
     negative: ['Vacío como protagonista', 'Aire alrededor del motivo principal', 'Bloques de respiración laterales', 'Fragmentos separados por silencio visual'],
     form: ['contorno lineal calibrado', 'orgánico gestual con pincel', 'caligráfico de un solo trazo'],
-    integration: ['el texto corre por el contorno del símbolo', 'texto y símbolo comparten una sola línea de dibujo', 'el texto principal cruza un eje de la composición']
+    integration: ['el texto corre por el contorno del símbolo', 'texto y símbolo comparten una sola línea de dibujo']
   },
   MODERN: {
-    density: ['Minimal', 'Balanced'],
-    layout: ['Editorial asimétrica', 'Split 2/3-1/3', 'Retícula áurea', 'Diagonal ascendente', 'Diagonal descendente', 'Tarjeta interior'],
-    type: ['Sans humanista limpia', 'Mono técnica', 'Geométrica deconstructivista', 'Custom modular geométrica', 'Serif moderna alto contraste', 'Grotesca black condensada'],
-    negative: ['Vacíos verticales que guían la lectura', 'Cortes diagonales de aire', 'Aire alrededor del motivo principal'],
+    density: ['Balanced'],
+    layout: ['Split 2/3-1/3', 'Diagonal ascendente', 'Diagonal descendente', 'Tarjeta interior'],
+    type: ['Mono técnica', 'Geométrica deconstructivista', 'Custom modular geométrica', 'Serif moderna alto contraste', 'Grotesca black condensada'],
+    negative: ['Vacíos verticales que guían la lectura', 'Cortes diagonales de aire'],
     form: ['geometrizado por módulos', 'construido por retícula visible', 'fragmentado en planos'],
     integration: ['las letras habitan la estructura del objeto', 'el título rompe la silueta del símbolo', 'el texto principal cruza un eje de la composición']
   }
@@ -3696,6 +3725,7 @@ _preservation = {
 
   // Anti-repetición por patrón visual
   _recordLayoutSet(best);
+  _recordHierarchySet(best);
   _recordArchitectureSet(best);
   K.forEach(function (k) {
     const pattern = {

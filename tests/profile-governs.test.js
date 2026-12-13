@@ -35,9 +35,9 @@ MOTOR_STATE.region = 'todas';
 
 /* --- 1) Mapa de modos por perfil (decisión aprobada, MODERN con tercera opción) --- */
 ok(typeof PROFILE_VISUAL_MODES === 'object', 'debe existir el mapa PROFILE_VISUAL_MODES');
-ok(JSON.stringify(PROFILE_VISUAL_MODES.HEAVY) === JSON.stringify(['TEXTO_DOMINANTE', 'OBJETO_DOMINANTE']), 'HEAVY: texto o símbolo dominante');
-ok(JSON.stringify(PROFILE_VISUAL_MODES.SOFT) === JSON.stringify(['BALANCEADO', 'TEXTO_DOMINANTE']), 'SOFT: balanceado o texto dominante (nunca símbolo macizo)');
-ok(JSON.stringify(PROFILE_VISUAL_MODES.MODERN) === JSON.stringify(['OBJETO_DOMINANTE', 'BALANCEADO', 'TEXTO_DOMINANTE']), 'MODERN: símbolo/balanceado y TEXTO_DOMINANTE como tercera opción');
+ok(JSON.stringify(PROFILE_VISUAL_MODES.HEAVY) === JSON.stringify(['TEXTO_DOMINANTE', 'OBJETO_DOMINANTE', 'SOLO_TEXTO', 'BALANCEADO', 'SOLO_OBJETO']), 'HEAVY: los 5 modos, texto dominante como preferido');
+ok(JSON.stringify(PROFILE_VISUAL_MODES.SOFT) === JSON.stringify(['BALANCEADO', 'TEXTO_DOMINANTE', 'OBJETO_DOMINANTE', 'SOLO_TEXTO', 'SOLO_OBJETO']), 'SOFT: los 5 modos, balanceado como preferido');
+ok(JSON.stringify(PROFILE_VISUAL_MODES.MODERN) === JSON.stringify(['OBJETO_DOMINANTE', 'BALANCEADO', 'TEXTO_DOMINANTE', 'SOLO_OBJETO', 'SOLO_TEXTO']), 'MODERN: los 5 modos, símbolo dominante como preferido');
 
 /* --- 2) Producción explore, 2 palabras: 3 modos distintos y dentro del perfil --- */
 MOTOR_STATE.workflowMode = 'explore';
