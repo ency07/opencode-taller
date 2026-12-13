@@ -161,7 +161,7 @@
       '- "audiencia": elige según el concepto de cada idea y alterna perfiles distintos a lo largo de la serie cuando tenga sentido; usa "" si ninguno encaja o no quieres fijarla: el Taller en Auto reparte una audiencia distinta a cada una de las 3 fichas de esa idea (nunca infantil por su cuenta).\n' +
       '- "mensaje": lo ÚNICO que se imprime en el diseño, en el idioma del mercado. Vacío ("") si el diseño no lleva texto.\n' +
       '- "apoyo": frase secundaria opcional (vacía si no aporta).\n' +
-      '- "motivos" A/B/C: tres formas visuales distintas para el mismo concepto, de 2 a 6 palabras cada una, sin objetos literales ni texto.\n' +
+      '- "motivos" A/B/C: tres versiones DIBUJABLES del mismo objeto base del concepto (ej.: la misma losa entera, partida, apoyada sobre otra), de 2 a 6 palabras cada una. Cada motivo debe ser una FORMA GEOMÉTRICA CONCRETA que una persona pueda dibujar en un trazo (losa, viga, arco, círculo, línea gruesa, hueco rectangular). Prohibido: frases abstractas ("horizonte de sostén", "vacío cimentado", "presión y descanso"), sol, cielo, paisaje, flores, puentes, ciudades y texto.\n' +
       '- El Taller crea 3 tratamientos por idea (HEAVY, SOFT, MODERN): no los pidas ni los describas.\n' +
       '- VARIEDAD (importante): ' + (fTer ? 'el territorio está fijado (ver abajo)' : 'cada idea usa un "territorio" distinto') + (fEst ? '; la estética está fijada (ver abajo).' : ' y la serie mezcla estéticas diferentes.') +
         ' Usa como máximo 1 idea con territorio URBAN_STREETWEAR o estética urbano_streetwear: no todo debe ser streetwear.\n' +

@@ -1178,9 +1178,9 @@ function _resolveExplorationBrief() {
 /* Rutas visuales exclusivas A/B/C. Conservan el mismo ancla semántica:
    cambian el modo de representación, no el concepto ni los objetos autorizados. */
 const _VISUAL_EXPRESSION_ROUTES = {
-  A: 'SOLID FORM / MASS: express the same authorized concept through one compact silhouette, solid mass or letterform-derived counterform. Keep the concept recognizable; do not add a scene or a new physical object.',
-  B: 'GESTURE / DIRECTION: express the same authorized concept through one open directional stroke, visual rhythm or sequence derived directly from its action or relationship. Use a different outer silhouette from A; do not add a scene or a new physical object.',
-  C: 'GRID / NEGATIVE SPACE: express the same authorized concept through modular geometry, cutouts and a distinct negative-space structure. Do not reuse the dominant motif or outer silhouette of A or B; do not add a scene or a new physical object.'
+  A: 'FORMA SÓLIDA / MASA: expresa el mismo concepto autorizado con una sola silueta compacta, una masa sólida o una contraforma derivada de la letra. Dibújala como un objeto geométrico concreto y reconocible a primera vista; no añadas escena ni objetos físicos nuevos (same authorized concept).',
+  B: 'GESTO / DIRECCIÓN: expresa el mismo concepto autorizado con un trazo direccional abierto o una secuencia simple de formas, hecha con líneas y bloques rectos o curvas gruesas dibujables, nunca con paisaje ni símbolos literales. Usa una silueta exterior distinta a la de A; no añadas escena ni objetos físicos nuevos (same authorized concept).',
+  C: 'RETÍCULA / ESPACIO NEGATIVO: expresa el mismo concepto autorizado con geometría modular, recortes y una estructura de espacio negativo distinta, hecha de formas concretas (bloques, huecos, marcos). No reutilices el motivo dominante ni la silueta exterior de A o B; no añadas escena ni objetos físicos nuevos (same authorized concept).'
 };
 function _visualExpressionRoute(key) {
   return _VISUAL_EXPRESSION_ROUTES[key] || '';
@@ -1222,13 +1222,65 @@ function _restriccionSemanticaLista(motivoUsuario) {
     .map(function (it) { return it[0]; });
   return items.join(', ');
 }
+/* [claude/correcciones-auditoria] TRADUCTOR DE MOTIVO ABSTRACTO → FORMA DIBUJABLE.
+   Motivos como «horizonte de sostén» o «vacío cimentado» son frases, no formas: la IA de
+   imagen los resuelve con soles, puentes, flores o paisajes. Aquí cada motivo conocido se
+   traduce a UNA forma geométrica concreta; los desconocidos reciben una regla general. */
+const _MOTIVOS_CONCRETOS = [
+  [/bloque.*part|losa.*part|bloque roto|piedra.*part/, 'una losa o bloque macizo de bordes rectos que se parte en dos mitades por una grieta nítida en zigzag; las dos mitades se ven claramente separadas'],
+  [/horizonte.*sosten|sosten.*horizonte|horizonte/, 'una viga o barra horizontal recta y gruesa apoyada sobre las dos mitades de la losa partida; el «horizonte» ES esa línea recta (no un sol, cielo, mar, nubes ni paisaje)'],
+  [/vacio.*cimentad|cimiento|vacio.*cimient/, 'el hueco rectangular entre las dos mitades de la losa, dibujado como espacio negativo limpio (forma de umbral) que descansa sobre una base sólida y ancha'],
+  [/curvas? topogr/, 'líneas de nivel concéntricas y paralelas, gruesas y simples, sin paisaje ni montañas dibujadas'],
+  [/grieta vertical/, 'una sola grieta vertical recta que atraviesa una masa sólida y deja pasar un corte de luz del color del fondo'],
+  [/presion y descanso/, 'una masa sólida comprimida a un lado y un bloque de vacío limpio al otro, sin figuras'],
+  [/reticula quebrada/, 'una cuadrícula regular de líneas gruesas con una ruptura clara en una de sus líneas'],
+  [/plano horizontal/, 'un rectángulo horizontal plano y estable en la parte baja de la composición'],
+  [/desborde contenido/, 'una forma que sobresale un poco de su marco rectangular sin romperlo'],
+  [/orbitas? convergente|orbitas?/, 'círculos concéntricos gruesos que se acercan a un punto sólido central sin tocarlo'],
+  [/linea que alcanza/, 'una sola línea recta gruesa que se extiende hasta tocar un punto sólido'],
+  [/sello de pacto/, 'un círculo sólido simple con un solo corte, sin texto ni cruces'],
+  [/umbral continuo/, 'un marco rectangular sin puerta cuyas líneas continúan hacia dentro como un pasillo geométrico'],
+  [/volumen de reposo/, 'un bloque cúbico bajo y ancho, plano y estable'],
+  [/eje principio.?fin/, 'una línea vertical que cruza un rectángulo de punta a punta']
+];
+const _PROHIBIDOS_EXTRA_ITEMS = [
+  ['nubes o cielo', /nube|cielo/], ['rayos o resplandores', /rayo|resplandor|destello/],
+  ['cintas, banners o listones', /cinta|banner|lis[tó]on/], ['flores u hojas ornamentales', /\bflor|\bhoja/],
+  ['puentes o arcos arquitectónicos', /puente|acueducto/], ['ciudades, edificios o skylines', /ciudad|edificio|skyline|rascacielo/]
+];
+function _normMotivo(t) {
+  return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+}
+function _motivoConcreto(valor) {
+  const n = _normMotivo(valor);
+  if (!n) return '';
+  for (let i = 0; i < _MOTIVOS_CONCRETOS.length; i++) {
+    if (_MOTIVOS_CONCRETOS[i][0].test(n)) return _MOTIVOS_CONCRETOS[i][1];
+  }
+  return '';
+}
+function _prohibidosExtra(motivoUsuario) {
+  const n = _normMotivo(motivoUsuario);
+  return _PROHIBIDOS_EXTRA_ITEMS
+    .filter(function (it) { return !n || !it[1].test(n); })
+    .map(function (it) { return it[0]; })
+    .join(', ');
+}
 function _motivoVisualDirectoriva(k) {
   const modo = _motivoVisualDe(k);
   const valor = _motivoVisualCustomDe(k);
   if (modo === 'personalizar' && valor) {
     const route = (typeof _visualExpressionRoute === 'function') ? _visualExpressionRoute(k) : '';
     const routeTxt = route ? ' Ruta de representación: ' + route + '.' : '';
-    return 'MOTIVO VISUAL PRINCIPAL (ESCRITO POR EL USUARIO): «' + valor + '». MOTIVO ÚNICO: desarrolla artísticamente la representación de este motivo dentro del estilo, la ruta y la jerarquía de la ficha, sin sustituir el motivo por otro.' + routeTxt + ' El motivo principal NO puede cambiarse por otro diferente en esta generación.';
+    const concreto = _motivoConcreto(valor);
+    const traduccion = concreto
+      ? ' FORMA CONCRETA A DIBUJAR (prevalece sobre la ruta): ' + concreto + '.'
+      : ' TRADUCCIÓN VISUAL: dibuja este motivo como UNA forma geométrica concreta y reconocible (losa, viga, arco, círculo, bloque o línea gruesa); nunca como escena, paisaje ni objeto cotidiano.';
+    let ancla = '';
+    if (k !== 'A' && _motivoVisualDe('A') === 'personalizar' && _motivoConcreto(_motivoVisualCustomDe('A'))) {
+      ancla = ' ANCLA DE SERIE: el objeto base es el de la ficha A (' + _motivoConcreto(_motivoVisualCustomDe('A')) + '); esta ficha lo muestra en otra composición y estilo, sin inventar otro objeto.';
+    }
+    return 'MOTIVO VISUAL PRINCIPAL (ESCRITO POR EL USUARIO): «' + valor + '». MOTIVO ÚNICO: desarrolla artísticamente la representación de este motivo dentro del estilo, la ruta y la jerarquía de la ficha, sin sustituir el motivo por otro.' + traduccion + ancla + routeTxt + ' El motivo principal NO puede cambiarse por otro diferente en esta generación.';
   }
   return _motifExpressionDirective(k, MOTOR_STATE.concept || '');
 }
@@ -4951,7 +5003,7 @@ function formatPrompt(result) {
     const motivoEncabezado = motivoCompartido
       ? '(misma identidad conceptual; motivo compartido entre fichas por decisión del usuario)'
       : '(misma identidad conceptual, sin reutilizar motivos de otras fichas)';
-    if (v.motivoVisual) o += 'MOTIVO / REPRESENTACIÓN EXCLUSIVA ' + motivoEncabezado + ': ' + v.motivoVisual + '\n' + 'RESTRICCIÓN SEMÁNTICA: no añadir ' + _restriccionSemanticaLista(motivoU) + ' ni objetos de banco que no estén nombrados' + (motivoU ? ' (el motivo escrito por el usuario sí está nombrado)' : '') + ' o sean imprescindibles para representar literalmente el concepto. El estilo artístico no autoriza estos elementos. Fondo del arte liso, plano o transparente; sin escenario ni ambientación.\n';
+    if (v.motivoVisual) o += 'MOTIVO / REPRESENTACIÓN EXCLUSIVA ' + motivoEncabezado + ': ' + v.motivoVisual + '\n' + 'RESTRICCIÓN SEMÁNTICA: no añadir ' + _restriccionSemanticaLista(motivoU) + ' ni objetos de banco que no estén nombrados' + (motivoU ? ' (el motivo escrito por el usuario sí está nombrado)' : '') + ' o sean imprescindibles para representar literalmente el concepto. Prohibido además (aunque el estilo los use): ' + _prohibidosExtra(motivoU) + '. El estilo artístico no autoriza estos elementos. Fondo del arte liso, plano o transparente; sin escenario ni ambientación.\n';
     o += 'ACABADO DE ESTILO (SUBORDINADO): «' + v.estilo + '» es solo la técnica de acabado sobre este esqueleto; no cambia jerarquía, layout, proporción ni densidad. Si pide un recurso que lo rompa, reduce el acabado a acento controlado.\n';
     const styleIsLettering = /graffiti|street|lettering|sign paint/i.test(String(v.estilo || ''));
     o += 'TÉCNICA GLOBAL: todo el arte de esta ficha — símbolo, letras, fondo y detalles — se ejecuta con la técnica del estilo «' + v.estilo + '»' + (styleIsLettering ? '; aquí el lettering SÍ es el estilo activo.' : '. Prohibido dibujar el copy como graffiti, lettering streetwear, lettering retro o cualquier lenguaje de letras ajeno al estilo activo: las letras también llevan la técnica del estilo.') + '\n';

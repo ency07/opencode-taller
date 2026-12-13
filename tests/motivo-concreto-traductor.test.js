@@ -1,0 +1,28 @@
+/* Traductor de motivo abstracto → forma dibujable + prohibidos + stickers/displate. */
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const motor = fs.readFileSync(path.join(__dirname, '..', 'js/motor-nucleo.js'), 'utf8');
+const a = motor.indexOf('const _MOTIVOS_CONCRETOS');
+const b = motor.indexOf('function _motivoVisualDirectoriva(k)');
+assert.ok(a >= 0 && b > a);
+const ctx = {};
+vm.runInNewContext(motor.slice(a, b) + '\nthis.c=_motivoConcreto;this.p=_prohibidosExtra;', ctx);
+assert.match(ctx.c('bloque partido'), /losa|bloque/);
+assert.match(ctx.c('horizonte de sostén'), /viga/);
+assert.match(ctx.c('horizonte de sostén'), /no un sol/);
+assert.match(ctx.c('Vacío cimentado'), /hueco rectangular/);
+assert.equal(ctx.c('algo totalmente distinto'), '');
+assert.match(ctx.p(''), /nubes/);
+assert.match(ctx.p(''), /puentes/);
+assert.ok(!/puentes/.test(ctx.p('puente de piedra')), 'si el usuario nombra puente no se prohíbe');
+assert.match(motor, /ANCLA DE SERIE/);
+const prod = fs.readFileSync(path.join(__dirname, '..', 'js/data-productos.js'), 'utf8');
+assert.match(prod, /"STICKER SHEET": "VISTAS: VISTA FRONTAL/);
+assert.match(prod, /"STICKER INDIVIDUAL TROQUELADO": "VISTAS: VISTA FRONTAL/);
+assert.ok(!/atmósfera, textura rica y fondo completo\./.test(prod), 'displate ya no pide atmósfera libre');
+const puente = fs.readFileSync(path.join(__dirname, '..', 'js/puente-taller.js'), 'utf8');
+assert.match(puente, /FORMA GEOMÉTRICA CONCRETA/);
+console.log('PASS motivo-concreto-traductor');
