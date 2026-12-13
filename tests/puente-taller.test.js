@@ -52,6 +52,11 @@ const rv = P.validar({ format: 'taller-pod-ideas', mercado: 'gospel_es', ideas: 
 ok(rv.ideas[0].territorio === 'SACRED_EDITORIAL' && rv.ideas[3].territorio === '' && rv.ideas[3].avisos.length === 1, 'territorio fuera del mercado se ignora con aviso');
 ok(rv.avisos.some(function (a) { return /se repite el territorio/.test(a); }) && rv.avisos.some(function (a) { return /streetwear/.test(a); }), 'avisa si la serie repite territorio o abusa del streetwear');
 
+ok(/alterna perfiles distintos/.test(blq), 'el bloque pide alternar audiencias sin inventar edad ni género');
+ok(P.variedad([{ audiencia: '' }, { audiencia: '' }]).some(function (a) { return /ninguna idea trae audiencia/.test(a); }), 'avisa si ninguna idea trae audiencia');
+ok(P.variedad([{ audiencia: 'x' }, { audiencia: 'x' }, { audiencia: 'x' }]).some(function (a) { return /misma audiencia/.test(a); }), 'avisa si todas las ideas comparten audiencia');
+ok(!P.variedad([{ audiencia: 'x' }, { audiencia: 'y' }]).some(function (a) { return /audiencia/.test(a); }), 'sin aviso cuando las audiencias varían');
+
 /* Lectura de la respuesta pegada */
 const J = { format: 'taller-pod-ideas', schemaVersion: 1, mercado: 'gospel_es', producto: 'hoodie', serie: 'S', ideas: [
   { concepto: 'Uno', mensaje: 'HOLA', dominio: 'BATTLE', audiencia: 'Hombre cristiano', estilo: 'grabado / linóleo', motivos: { A: 'a', B: 'b', C: 'c' } },

@@ -114,6 +114,9 @@
     if (repT.length) av.push('Variedad: se repite el territorio ' + repT.join(', ') + '. Conviene un territorio distinto por idea.');
     var calle = ideas.filter(function (i) { return i.territorio === 'URBAN_STREETWEAR' || i.estetica === 'urbano_streetwear'; }).length;
     if (calle > 1) av.push('Variedad: ' + calle + ' ideas van por streetwear; lo recomendado es 1 como máximo por serie.');
+    var A = cuenta('audiencia'), conAud = ideas.filter(function (i) { return i.audiencia; }).length;
+    if (!conAud) av.push('Variedad: ninguna idea trae audiencia; todas usarán la audiencia general del Taller.');
+    else if (conAud === n && Object.keys(A).length === 1) av.push('Variedad: todas las ideas usan la misma audiencia (' + Object.keys(A)[0] + ').');
     var repE = Object.keys(E).filter(function (k) { return E[k] > 2; });
     if (repE.length) av.push('Variedad: la estética ' + repE.join(', ') + ' se repite en más de 2 ideas.');
     return av;
@@ -152,6 +155,7 @@
       '- "ideas": exactamente ' + n + ' elementos, cada uno un concepto distinto de la serie.\n' +
       '- "mercado": "' + mercado + '" y "producto": "' + producto + '"' + (mp ? ' y "marketplace": "' + mp + '"' : '') + ' (déjalos así).\n' +
       '- "concepto": la IDEA que se traduce a imagen (forma, símbolo, composición). NO es texto del arte.\n' +
+      '- "audiencia": elige según el concepto de cada idea y alterna perfiles distintos a lo largo de la serie cuando tenga sentido; usa "" si ninguno encaja (el Taller usa entonces la audiencia general, sin inventar edad ni género).\n' +
       '- "mensaje": lo ÚNICO que se imprime en el diseño, en el idioma del mercado. Vacío ("") si el diseño no lleva texto.\n' +
       '- "apoyo": frase secundaria opcional (vacía si no aporta).\n' +
       '- "motivos" A/B/C: tres formas visuales distintas para el mismo concepto, de 2 a 6 palabras cada una, sin objetos literales ni texto.\n' +
