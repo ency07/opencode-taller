@@ -477,8 +477,8 @@
             <label class="check-item">
               <input type="checkbox" class="design-rule" data-rule="antiliteral" checked>
               <div class="label-text">
-                <strong>Anti-literalidad</strong>
-                <small>Prohibido traducir palabras a objetos. Usar metáforas visuales.</small>
+                <strong>Ancla reconocible + apoyo abstracto</strong>
+                <small>Ancla reconocible: un motivo que se entienda a primera vista; lo abstracto solo de apoyo.</small>
               </div>
             </label>
             <label class="check-item">
@@ -650,6 +650,7 @@
                 <option value="Amazon">Amazon</option>
                 <option value="Redbubble">Redbubble</option>
                 <option value="TeePublic">TeePublic</option>
+                <option value="Displate">Displate</option>
                 <option value="Shopify">Shopify</option>
                 <option value="Otro">Otro</option>
               </select>
@@ -2520,7 +2521,7 @@ PROPIEDADES CADA IDEA:
 - MENSAJE VISIBLE: Frase corta que aparecería en el diseño
 - FRASE DE APOYO: Detalle adicional o contexto breve
 - DOMINIO/FAMILIA: ${families ? families.join(', ') : '[usar familias del mercado]'}
-- MOTIVO VISUAL: Sugerencia de motivo principal (sin objetos literales)
+- MOTIVO VISUAL: Sugerencia de motivo principal (un objeto o escena concreta y dibujable; lo abstracto solo de apoyo)
 - AUDIENCIA: Perfil específico
 - ESTILO: Dirección visual (adaptar al estilo general)
 - PRODUCTO: Camiseta (variants: A, B, C)
@@ -2532,7 +2533,7 @@ Para cada idea escribe:
 2. MENSAJE VISIBLE: [frase clave en el idioma del mercado]
 3. FRASE DE APOYO: [dato adicional o contexto]
 4. DOMINIO/FAMILIA: [familia relevante del mercado]
-5. MOTIVO VISUAL: [motivo principal - metáfora visual, no objetos literales]
+5. MOTIVO VISUAL: [motivo principal - ancla reconocible: objeto o escena concreta y dibujable; lo abstracto solo de apoyo]
 6. AUDIENCIA: [perfil específico]
 7. ESTILO: [dirección visual]
 8. NOTAS: [cualquier ajuste técnico]
@@ -2559,7 +2560,7 @@ Título: [nombre interno]
 Frase principal: [texto en camiseta — EN EL IDIOMA DEL MERCADO]
 Frase de apoyo: [subtexto opcional]
 Concepto abstracto: [qué idea representa]
-Metáfora visual: [qué se dibuja y POR QUÉ no es literal]
+Ancla visual: [qué objeto o escena concreta se dibuja y qué la hace reconocible; apoyo abstracto opcional]
 Tensión que comunica: [qué paradoja, emoción o conflicto]
 Contextos de uso: [dónde sirve]
 Audiencia específica: [a quién le habla]
@@ -2585,7 +2586,7 @@ Concepto central: [usar ${d.tema}]
 Mensaje visible: [frase principal por arte]
 Frase de apoyo: [subtexto]
 Dominio/Familia: [${families ? families.join(' / ') : 'usar familias del mercado'}]
-Motivo visual: [motivo por arte - metáforas visuales]
+Motivo visual: [ancla reconocible por arte; apoyo abstracto opcional]
 Audiencia: [perfil específico]
 Producto: Camiseta SOFT (variants: A, B, C)
 Preparación: Impresión (DTF/Sublimación según preferencia)
@@ -2619,7 +2620,7 @@ ${families ? families.map(f => `- ${f}`).join('\n') : '[usar familias dinámicas
 2. MENSAJE VISIBLE: [frase corta que aparecería en el diseño]
 3. FRASE DE APOYO: [dato adicional o contexto]
 4. DOMINIO/FAMILIA: [una de las familias del mercado]
-5. MOTIVO VISUAL: [motivo principal - metáfora visual, no objetos literales]
+5. MOTIVO VISUAL: [motivo principal - ancla reconocible: objeto o escena concreta y dibujable; lo abstracto solo de apoyo]
 6. AUDIENCIA: [perfil específico coherente con el mercado]
 7. RELACIÓN CON BANCO: [cómo se alinea con la familia elegida]
 8. ESTILO VISUAL: [dirección visual]
@@ -2631,7 +2632,7 @@ Concepto central: ${d.tema}
 Mensaje visible: [frase que el usuario quiere transmitir]
 Frase de apoyo: [dato extra, referencia cultural]
 Dominio/Familia: [${families ? families.join(' / ') : 'seleccionar según familia del mercado'}]
-Motivo visual: [motivo principal - evitar objetos literales, usar metáforas]
+Motivo visual: [motivo principal - ancla reconocible y dibujable; apoyo abstracto opcional]
 Audiencia: [demografía específica]
 Producto: Camiseta (variants: A, B, C)
 Preparación de impresión: DTF/Sublimación/Bordado (según preferencia)
@@ -2639,8 +2640,8 @@ Cara del estampado: Frente (por defecto)
 Marketplace: Etsy/Amazon/TeePublic (según preferencia)
 
 --- INSTRUCCIONES FINALES ---
-- NO usar objetos literales: cruz, paloma, corazón, etc.
-- Usar metáforas visuales que transmitan el concepto
+- Evitar el cliché obvio (cruz genérica, paloma, corazón) como único motivo: usar objetos concretos y dibujables de la Biblia o del tema, con un giro propio
+- Lo abstracto o metafórico solo acompaña al motivo reconocible, nunca lo reemplaza
 - Cada propuesta debe ser viable para producción POD
 - Todo el texto en el idioma del mercado objetivo (${marketLabel})
 
@@ -3348,7 +3349,7 @@ function refrescarListasTaller() {
 
 function marketplaceTaller(m) {
   var k = String(m || '').toLowerCase();
-  return ['etsy', 'amazon', 'redbubble', 'teepublic'].indexOf(k) !== -1 ? k : 'generic';
+  return ['etsy', 'amazon', 'redbubble', 'teepublic', 'displate'].indexOf(k) !== -1 ? k : 'generic';
 }
 function poblarListasTaller() {
   const P = window.PuenteTaller;
@@ -3419,7 +3420,7 @@ Adapta tono, estética y referencias culturales a ese mercado.`;
   }
 
   const ruleTextsDesign = {
-    antiliteral: 'Anti-literalidad: prohibido traducir palabras a objetos literales. Usar metáforas visuales.',
+    antiliteral: 'Ancla reconocible: cada diseño lleva UN motivo principal que se entienda a primera vista (objeto, figura o escena dibujable); la metáfora o lo abstracto solo acompaña, nunca reemplaza al ancla. No traducir la palabra al objeto más gastado ni a una forma geométrica sin significado.',
     'coherencia-serie': 'Coherencia de serie: los 5 artes deben tener hilo conductor conceptual y visual.',
     antirepeticion: 'Anti-repetición: revisar REGISTRO DE MEMORIA antes de generar. No repetir conceptos previos.',
     validacion: 'Validación semántica: justificar cada motivo visual (qué idea comunica y qué tensión representa).'
@@ -3437,7 +3438,7 @@ Adapta tono, estética y referencias culturales a ese mercado.`;
   try {
     if (window.PuenteTaller) {
       bloqueTaller = window.PuenteTaller.bloquePrompt({
-        mercado: mercadoTallerActual(d), producto: d.product, marketplace: marketplaceTaller(d.marketplace), serie: d.set || '', numIdeas: 5,
+        mercado: mercadoTallerActual(d), producto: d.product, marketplace: marketplaceTaller(d.product === 'DISPLATE' ? 'displate' : d.marketplace), serie: d.set || '', numIdeas: 5,
         fijos: { territorio: idDe(d.creativeTerritory), estetica: idDe(d.aestheticPreference), subnicho: idDe(d.subniche), dominio: idDe(d.dominio), audiencia: idDe(d.audienceSet) }
       });
     }
@@ -3467,7 +3468,7 @@ ${d.noGospel ? 'REGLAS DE CONTENIDO SECULAR (activas):' : 'REGLAS DE CONTENIDO G
 ${reglasEspecificas}
 
 REGLAS DE DISEÑO (activas):
-- Anti-literalidad: prohibido traducir palabras a objetos literales. Usar metáforas visuales.
+- Ancla reconocible: cada diseño lleva UN motivo principal que se entienda a primera vista (objeto, figura o escena dibujable); la metáfora o lo abstracto solo acompaña, nunca reemplaza al ancla. No traducir la palabra al objeto más gastado ni a una forma geométrica sin significado.
 - Coherencia de serie: los 5 artes deben tener hilo conductor conceptual y visual.
 - Anti-repetición: revisar REGISTRO DE MEMORIA antes de generar. No repetir conceptos previos.
 - Validación semántica: justificar cada motivo visual (qué idea comunica y qué tensión representa).
@@ -3486,6 +3487,10 @@ Set/Colección: ${d.set || '—'}
 === PRODUCTO E IMPRESIÓN ===
 Producto: ${d.product || 'Camiseta'}
 Marketplace: ${d.marketplace || 'Etsy'}
+${(d.product === 'DISPLATE' && typeof DISPLATE_GENEROS !== 'undefined') ? `
+GÉNEROS DE LÁMINA DISPLATE (es una lámina de pared, no una prenda; propón cada idea en el género que mejor la sirva y varía de género entre ideas):
+${DISPLATE_GENEROS.map(g => '- ' + g.id + ' — ' + g.label + ': ' + g.comp).join('\n')}
+Nada de marcas, personajes, equipos ni celebridades existentes.` : ''}
 Método de impresión: ${d.printMethod || 'DTF'}
 Cara del estampado: ${d.stampSide || 'Frente'}
 Aplicación en gorra: ${d.capApplication || 'Frontal'}

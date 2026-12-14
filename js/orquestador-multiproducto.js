@@ -26,7 +26,7 @@
   function _snapshotDom() {
     var ids = ['language','marketplace','subniche','serie','concept','message','support',
       'audienceSet','audienceMulti','aestheticPreference','dominio','domImagen','workflowMode',
-      'repeatType','simboloVar','textosVar','paletaVar','essence','capApplication','stampSide',
+      'repeatType','simboloVar','textosVar','paletaVar','essence','capApplication','displateGenre','stampSide',
       'printMethod','creativeTerritory','visualIdentity','decisionMode','market','region','product','brand'];
     var out = {};
     ids.forEach(function (id) {

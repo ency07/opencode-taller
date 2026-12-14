@@ -164,6 +164,7 @@ let MOTOR_STATE = {
     esencia: ''
   },
   capApplication: 'auto',
+  displateGenre: 'auto',
   stampSide: 'auto',
   printMethod: 'auto',
   imageReference: null,
@@ -263,6 +264,7 @@ function readStateFromDOM() {
   MOTOR_STATE.variationOptions.paleta = v('paletaVar', 'renovar');
   MOTOR_STATE.variationOptions.esencia = (g('essence') ? g('essence').value : '').trim();
   MOTOR_STATE.capApplication = v('capApplication', 'auto');
+  MOTOR_STATE.displateGenre = v('displateGenre', 'auto');
   MOTOR_STATE.stampSide = v('stampSide', 'auto');
   MOTOR_STATE.printMethod = v('printMethod', 'auto');
   const imageInput = g('imageUpload');
@@ -5106,6 +5108,9 @@ function formatPrompt(result) {
 
     }
     o += 'PALETA: ' + v.paleta + '\n';
+    if (MOTOR_STATE.product === 'DISPLATE' && typeof getDisplateGenero === 'function') {
+      o += getDisplateGeneroLinea(getDisplateGenero({ manual: MOTOR_STATE.displateGenre, market: MOTOR_STATE.market, index: i, seed: String(MOTOR_STATE.concept || '') + '|' + String(MOTOR_STATE.serie || '') })) + '\n';
+    }
     if (MOTOR_STATE.product !== 'DISPLATE' && !/acuarela|watercolor|airbrush|óleo|oleo|oil|degradad|gradient|vaporwave|glow|ne[oó]n/i.test(String(v.estilo || ''))) {
       o += 'REGLA DE TINTAS: usa únicamente los colores de la PALETA; no añadas ningún gris ni color extra (ni en pezuñas, sombras, bordes o detalles); sin degradados, sombras suaves ni brillos; el desgaste y la textura van en manchas planas del mismo color. El arte debe poder vectorizarse.\n';
     }
@@ -6259,6 +6264,12 @@ window.renderColorAudit = renderColorAudit;
     const product = productEl.value;
     if (capField) capField.style.display = product === 'GORRA' ? '' : 'none';
     if (stampField) stampField.style.display = product === 'DISPLATE' ? 'none' : '';
+    const dgField = document.getElementById('displateGenreField');
+    const dgSel = document.getElementById('displateGenre');
+    if (dgField) dgField.style.display = product === 'DISPLATE' ? '' : 'none';
+    if (dgSel && dgSel.options.length <= 1 && typeof DISPLATE_GENEROS !== 'undefined') {
+      DISPLATE_GENEROS.forEach(function (g) { const o = document.createElement('option'); o.value = g.id; o.textContent = g.label; dgSel.appendChild(o); });
+    }
     if (!methodEl || typeof getPrintMethods !== 'function') return;
 
     const labels = typeof PRINT_METHOD_LABELS !== 'undefined' ? PRINT_METHOD_LABELS : {};
