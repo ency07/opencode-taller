@@ -1519,16 +1519,73 @@ const AUD_VISUAL_DIALS = {
       SOFT: 'CONTRASTE SOFT INFANTIL: el objeto es pequeño o mediano y queda rodeado de espacio vacío, el título es de tamaño medio, un solo elemento de apoyo; mucho aire.',
       MODERN: 'CONTRASTE MODERN INFANTIL: formas redondeadas construidas con círculos y módulos simples, título alineado a un eje, composición ordenada y asimétrica.'
     }
+  },
+  /* Por edad (cuando la audiencia no define género) */
+  joven: {
+    forma: 'dinámica, con diagonales, cortes y gesto; el título y el objeto con empuje',
+    color: 'contraste alto con 3 tintas y un acento saturado',
+    ornamento: 'mínimo y gráfico: líneas de movimiento, puntos y tramas sólidas; sin ornamento clásico',
+    tipografia: 'firme y expresiva, de lectura inmediata',
+    secundarios: 'símbolos gráficos simples, de calle o de actualidad'
+  },
+  adulto: {
+    forma: 'serena y estable, con simetría o equilibrio; siluetas claras',
+    color: 'paleta contenida de 2 o 3 tintas, terrosa o sobria, con un solo acento',
+    ornamento: 'contenido y de oficio: filetes finos, marco discreto y mucho aire',
+    tipografia: 'serif o humanista de peso medio, ceremonial y muy legible',
+    secundarios: 'pocos y con significado (hoja, piedra, camino)'
+  },
+  joven_adulto: {
+    forma: 'equilibrio entre impacto y sobriedad; siluetas claras con un gesto marcado',
+    color: '3 tintas con un acento; contraste alto sin estridencia',
+    ornamento: 'moderado: un filete o marco y un detalle de oficio',
+    tipografia: 'firme y legible, de peso medio a alto',
+    secundarios: 'uno o dos elementos de apoyo con significado'
+  },
+  /* Por rol (cuando la audiencia es un grupo y no una persona) */
+  familia: {
+    forma: 'amable y abierta; contornos suaves, nada agresivo, composición compartida y centrada',
+    color: 'cálido y luminoso, 3 o 4 tintas, con buena lectura para todas las edades',
+    ornamento: 'sencillo y acogedor: ramas, estrellas y marcos suaves',
+    tipografia: 'redondeada o humanista, muy legible para todas las edades',
+    secundarios: 'elementos de hogar y mesa compartida (pan, olivo, luz, casa) en tamaño claro'
+  },
+  pareja: {
+    forma: 'dos elementos que se complementan o se enlazan; simetría o espejo (solo si el concepto lo admite)',
+    color: 'dos tintas complementarias más una neutra',
+    ornamento: 'enlaces y líneas que unen ambos lados; nada recargado',
+    tipografia: 'elegante, con contraste, dos pesos que dialogan',
+    secundarios: 'pares (dos ramas, dos llamas, dos aves, dos manos) si el concepto lo admite'
+  },
+  comunidad: {
+    forma: 'sólida y colectiva: emblema, círculo o escudo que reúne',
+    color: 'neutro con un acento de grupo, 2 o 3 tintas, legible a distancia',
+    ornamento: 'repetición ordenada (anillos, estrellas, marco circular) que da sentido de pertenencia',
+    tipografia: 'firme y muy legible a distancia, en mayúsculas',
+    secundarios: 'símbolos de unión (círculo, ramas, manos, mesa)'
   }
 };
 
 function getAudienceVisualDials(audId) {
   const p = (typeof AUD_PROFILES !== 'undefined' && AUD_PROFILES[audId]) || null;
   if (!p) return null;
-  if (p.edad === 'infantil' || p.genero === 'infantil') return AUD_VISUAL_DIALS.infantil;
-  if (p.genero === 'masculino') return AUD_VISUAL_DIALS.masculino;
-  if (p.genero === 'femenino') return AUD_VISUAL_DIALS.femenino;
-  return null; // unisex / familia / pareja: sin controles, queda neutra
+  const D = AUD_VISUAL_DIALS;
+  // 1) infantil y género: lo más específico
+  if (p.edad === 'infantil' || p.genero === 'infantil') return D.infantil;
+  if (p.genero === 'masculino') return D.masculino;
+  if (p.genero === 'femenino') return D.femenino;
+  // 2) rol de grupo
+  if (p.genero === 'familia' || /famil/i.test(audId)) return D.familia;
+  if (p.genero === 'pareja' || /pareja/i.test(audId)) return D.pareja;
+  if (/comunidad/i.test(audId)) return D.comunidad;
+  // 3) raíces territoriales: el color y los motivos los marca el territorio, no la edad
+  if (['pacifica', 'llanos', 'amazonia'].indexOf(p.region) !== -1) return null;
+  // 4) banda de edad cuando el perfil es unisex
+  const e = String(p.edad || '').toLowerCase();
+  if (e === '16-55') return D.joven_adulto;
+  if (e === 'joven' || e === '18-34' || e === '16-28') return D.joven;
+  if (e === 'adulto' || e === '35-55' || e === '29-55') return D.adulto;
+  return null; // raíces territoriales y público amplio: los marca el territorio, no un control de audiencia
 }
 
 window.AUD_PROFILES = AUD_PROFILES;

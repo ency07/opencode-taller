@@ -38,7 +38,12 @@ ok(/ángul|filo/i.test(h.forma) && /curv|fluid/i.test(m.forma), 'hombre angulosa
 ok(/nunca rosa/i.test(m.color), 'mujer: la paleta prohíbe el rosa por defecto');
 ok(i.porTratamiento && i.porTratamiento.HEAVY && i.porTratamiento.SOFT && i.porTratamiento.MODERN, 'infantil define contraste por tratamiento');
 ok(i.porTratamiento.HEAVY !== i.porTratamiento.SOFT, 'infantil: HEAVY y SOFT se contrastan de verdad');
-ok(getAudienceVisualDials('gospel_familia') === null && getAudienceVisualDials('gospel_pareja') === null, 'unisex/familia/pareja quedan neutras');
+ok(getAudienceVisualDials('gospel_familia') && getAudienceVisualDials('gospel_pareja') && getAudienceVisualDials('gospel_comunidad'), 'familia, pareja y comunidad tienen controles propios');
+ok(getAudienceVisualDials('gospel_familia') !== getAudienceVisualDials('gospel_pareja') && getAudienceVisualDials('gospel_pareja') !== getAudienceVisualDials('gospel_comunidad'), 'familia, pareja y comunidad no comparten controles');
+ok(getAudienceVisualDials('global_young_en') === getAudienceVisualDials('global_joven_es') && getAudienceVisualDials('global_adult_en') === getAudienceVisualDials('global_adulto_es'), 'joven y adulto salen igual en inglés y en español');
+ok(getAudienceVisualDials('global_young_en') !== getAudienceVisualDials('global_adult_en'), 'joven y adulto se diferencian');
+ok(getAudienceVisualDials('gospel_joven_adulto') && getAudienceVisualDials('gospel_joven_adulto') !== getAudienceVisualDials('gospel_adulto_fe'), 'joven-adulto tiene su propio equilibrio');
+ok(getAudienceVisualDials('pacifico_raiz') === null && getAudienceVisualDials('unisex_nacional') === null, 'raíces territoriales y público amplio dependen del territorio, no de un control de audiencia');
 ok(getAudienceVisualDials('coste_joven_f') === m && getAudienceVisualDials('coste_adulto_m') === h, 'vale para otros mercados por género');
 ok(getAudienceVisualDials('no_existe') === null, 'audiencia desconocida no rompe');
 ok(!/no imponer/i.test(AUD_PROFILES.gospel_hombre.directiva + AUD_PROFILES.gospel_mujer.directiva), 'las directivas gospel ya no piden neutralidad total');
@@ -58,7 +63,7 @@ const pI = promptPara('gospel_infantil');
 const pF = promptPara('gospel_familia');
 function lineas(p) { return p.split('\n').filter(function (l) { return l.indexOf('CONTROLES POR AUDIENCIA (') === 0; }); }
 ok(lineas(pH).length === 3 && lineas(pM).length === 3 && lineas(pI).length === 3, 'cada ficha A/B/C lleva su línea de controles');
-ok(lineas(pF).length === 0, 'una audiencia neutra no recibe controles');
+ok(lineas(pF).length === 3 && lineas(pF)[0] !== lineas(pH)[0], 'familia recibe sus propios controles');
 ok(lineas(pH)[0] !== lineas(pM)[0], 'el prompt de hombre y el de mujer son distintos en los controles');
 ok(/angul/.test(lineas(pH)[0]) && /curv/.test(lineas(pM)[0]) && /redondead/.test(lineas(pI)[0]), 'cada audiencia lleva su forma');
 ok(/CONTRASTE HEAVY INFANTIL/.test(pI) && /CONTRASTE SOFT INFANTIL/.test(pI) && /CONTRASTE MODERN INFANTIL/.test(pI), 'infantil refuerza el contraste por tratamiento');
