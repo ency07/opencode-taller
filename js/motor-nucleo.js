@@ -4989,6 +4989,16 @@ function formatPrompt(result) {
       infantil: 'infantil → simple y redondeada: formas suaves, pocos elementos, colores claros; sin textura agresiva ni letras amenazantes.'
     }[{ adulto: 'adulto', '35-55': 'adulto', '29-55': 'adulto', joven: 'joven', '18-34': 'joven', '16-28': 'joven', infantil: 'infantil' }[audPerfil.edad]];
     if (cargaEdad) o += 'CARGA POR EDAD: ' + cargaEdad + ' La audiencia adapta el esqueleto a su perfil: para infantil, HEAVY se vuelve masas suaves y redondeadas (no agresivas), SOFT conserva su aire con colores claros, MODERN mantiene geometría con formas amables. La audiencia no sustituye el tratamiento; lo adapta sin romperlo.\n';
+    const _dials = (typeof getAudienceVisualDials === 'function') ? getAudienceVisualDials(v.audiencia) : null;
+    if (_dials) {
+      const _tk = String(v.perfilEstructural || _treatmentKey(v.tratamiento) || '').toUpperCase();
+      o += 'CONTROLES POR AUDIENCIA (cambian CÓMO se dibuja, no el concepto ni el mensaje): forma — ' + _dials.forma
+        + '; color — ' + _dials.color
+        + '; ornamento — ' + _dials.ornamento
+        + '; tipografía — ' + _dials.tipografia
+        + '; elementos de apoyo — ' + _dials.secundarios + ' (solo si el contrato de elementos los permite; nunca como motivo principal). Sin clichés: la diferencia está en cómo se dibuja, no en un color estereotipado.\n';
+      if (_dials.porTratamiento && _dials.porTratamiento[_tk]) o += _dials.porTratamiento[_tk] + '\n';
+    }
     if (v.cara) {
       o += 'CARA DEL ESTAMPADO: ' + (v.cara === 'espalda' ? 'ESPALDA' : 'FRENTE') + ' — ubica el arte en esa cara; en la hoja de presentación muestra esa vista y no inventes la cara contraria.\n';
     }
@@ -5094,6 +5104,12 @@ function formatPrompt(result) {
 
     }
     o += 'PALETA: ' + v.paleta + '\n';
+    if (!/acuarela|watercolor|airbrush|óleo|oleo|oil|degradad|gradient|vaporwave|glow|ne[oó]n/i.test(String(v.estilo || ''))) {
+      o += 'REGLA DE TINTAS: usa únicamente los colores de la PALETA; no añadas ningún gris ni color extra (ni en pezuñas, sombras, bordes o detalles); sin degradados, sombras suaves ni brillos; el desgaste y la textura van en manchas planas del mismo color. El arte debe poder vectorizarse.\n';
+    }
+    if (v.jerarquiaVisual !== 'SOLO_OBJETO') {
+      o += 'TEXTO EXACTO: revisa letra por letra cada texto literal; sin letras ni acentos de más o de menos, y con un espacio claro entre palabras (p. ej. «NADA ME», nunca «NADAME»).\n';
+    }
     o += 'COINCIDENCIA DE REGLAS DEL PROMPT (no evalua la imagen final): audiencia ' + (v.fitAudiencia || 0) + '/100; producto ' + (v.fitProducto || 0) + '/100\n';
     if (isPatron) {
       o += 'TILE: motivo (' + v.objeto + ') en estilo ' + v.estilo + ' (' + v.tecnica + ') sobre fondo ' + (v.familiaColor || 'del producto') + '\n';

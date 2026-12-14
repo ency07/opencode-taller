@@ -1,0 +1,76 @@
+/* CONTROLES POR AUDIENCIA: hombre / mujer / infantil cambian CÓMO se dibuja
+   (forma, color, ornamento, tipografía, apoyo) sin cambiar concepto ni mensaje;
+   infantil refuerza el contraste HEAVY/SOFT; regla de tintas y texto exacto.
+   Ejecutar: node tests/audiencia-controles.test.js */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.join(__dirname, '..');
+let checks = 0;
+const failures = [];
+function ok(cond, msg) { checks++; if (!cond) failures.push(msg); }
+
+global.window = global;
+global.document = {
+  getElementById: function () { return null; },
+  querySelectorAll: function () { return []; },
+  createElement: function () { return { className: '', innerHTML: '', appendChild: function () {}, addEventListener: function () {} }; }
+};
+const JS = path.join(ROOT, 'js');
+['data-mercados.js', 'data-audiencias.js', 'data-bancos.js', 'data-estilos.js',
+ 'dominios.js', 'data-productos.js', 'memoria-local.js', 'motor-nucleo.js'
+].forEach(function (f) {
+  vm.runInThisContext(fs.readFileSync(path.join(JS, f), 'utf8'), { filename: f });
+});
+
+/* --- 1) Datos: resolución por género/edad --- */
+const h = getAudienceVisualDials('gospel_hombre');
+const m = getAudienceVisualDials('gospel_mujer');
+const i = getAudienceVisualDials('gospel_infantil');
+ok(h && m && i, 'hombre, mujer e infantil tienen controles');
+['forma', 'color', 'ornamento', 'tipografia', 'secundarios'].forEach(function (k) {
+  ok(h[k] && m[k] && i[k], 'los 3 perfiles definen «' + k + '»');
+  ok(h[k] !== m[k], 'hombre y mujer difieren en «' + k + '»');
+});
+ok(/ángul|filo/i.test(h.forma) && /curv|fluid/i.test(m.forma), 'hombre angulosa y mujer curva');
+ok(/nunca rosa/i.test(m.color), 'mujer: la paleta prohíbe el rosa por defecto');
+ok(i.porTratamiento && i.porTratamiento.HEAVY && i.porTratamiento.SOFT && i.porTratamiento.MODERN, 'infantil define contraste por tratamiento');
+ok(i.porTratamiento.HEAVY !== i.porTratamiento.SOFT, 'infantil: HEAVY y SOFT se contrastan de verdad');
+ok(getAudienceVisualDials('gospel_familia') === null && getAudienceVisualDials('gospel_pareja') === null, 'unisex/familia/pareja quedan neutras');
+ok(getAudienceVisualDials('coste_joven_f') === m && getAudienceVisualDials('coste_adulto_m') === h, 'vale para otros mercados por género');
+ok(getAudienceVisualDials('no_existe') === null, 'audiencia desconocida no rompe');
+ok(!/no imponer/i.test(AUD_PROFILES.gospel_hombre.directiva + AUD_PROFILES.gospel_mujer.directiva), 'las directivas gospel ya no piden neutralidad total');
+
+/* --- 2) Prompt real --- */
+function promptPara(aud) {
+  MOTOR_STATE.market = 'gospel_es'; MOTOR_STATE.region = 'global'; MOTOR_STATE.product = 'CAMISETA SOFT';
+  MOTOR_STATE.subniche = 'gospel_es'; MOTOR_STATE.audienceSet = aud; MOTOR_STATE.audienceMulti = 'no';
+  MOTOR_STATE.groupMode = 'distintos'; MOTOR_STATE.designMode = 'contacto'; MOTOR_STATE.support = '';
+  MOTOR_STATE.explorationBrief = null; MOTOR_STATE.stampSide = 'auto'; MOTOR_STATE.workflowMode = 'new';
+  MOTOR_STATE.concept = 'cordero con pastor'; MOTOR_STATE.message = 'Nada me faltará'; MOTOR_STATE._rerollNonce = 0;
+  return formatPrompt({ set: buildCandidate(resolveAudiences(), null) });
+}
+const pH = promptPara('gospel_hombre');
+const pM = promptPara('gospel_mujer');
+const pI = promptPara('gospel_infantil');
+const pF = promptPara('gospel_familia');
+function lineas(p) { return p.split('\n').filter(function (l) { return l.indexOf('CONTROLES POR AUDIENCIA (') === 0; }); }
+ok(lineas(pH).length === 3 && lineas(pM).length === 3 && lineas(pI).length === 3, 'cada ficha A/B/C lleva su línea de controles');
+ok(lineas(pF).length === 0, 'una audiencia neutra no recibe controles');
+ok(lineas(pH)[0] !== lineas(pM)[0], 'el prompt de hombre y el de mujer son distintos en los controles');
+ok(/angul/.test(lineas(pH)[0]) && /curv/.test(lineas(pM)[0]) && /redondead/.test(lineas(pI)[0]), 'cada audiencia lleva su forma');
+ok(/CONTRASTE HEAVY INFANTIL/.test(pI) && /CONTRASTE SOFT INFANTIL/.test(pI) && /CONTRASTE MODERN INFANTIL/.test(pI), 'infantil refuerza el contraste por tratamiento');
+ok(!/CONTRASTE (HEAVY|SOFT|MODERN) INFANTIL/.test(pH + pM), 'el contraste infantil no se filtra a adultos');
+ok(/TEXTO EXACTO/.test(pH) && /NADAME/.test(pH), 'regla de texto exacto y espacio entre palabras');
+ok(/REGLA DE TINTAS/.test(pH + pM + pI) && /ningún gris/.test(pH + pM + pI), 'regla de tintas declaradas sin grises extra');
+ok(!/hombre.{0,40}negro agresivo/i.test(pH) && !/rosa por defecto.{0,5}sí/i.test(pM), 'sin clichés de color en el texto');
+
+/* --- Resultado --- */
+if (failures.length) {
+  console.error('FALLAN ' + failures.length + ' de ' + checks + ':');
+  failures.forEach(function (f) { console.error(' - ' + f); });
+  process.exit(1);
+}
+console.log('OK ' + checks + ' comprobaciones');
