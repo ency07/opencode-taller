@@ -1,6 +1,6 @@
 'use strict';
 /* Dirección de arte avanzada: selectores que afinan cada ficha sin tocar la lógica base.
-   Todos tienen "Auto": en Auto la opción ROTA por ficha (01A/01B/01C) para que no salgan iguales.
+   "Auto" no inyecta nada; "Rotar" da una opción distinta por ficha (01A/01B/01C); un valor fijo se repite en las tres.
    Cada función devuelve una línea de texto para el prompt. Sin dependencias del DOM. */
 (function () {
   /* ---- 1. Mano del artista: quién "dibujó" la pieza (cambia trazo, ritmo y acabado) ---- */
