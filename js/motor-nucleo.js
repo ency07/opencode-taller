@@ -165,6 +165,7 @@ let MOTOR_STATE = {
   },
   capApplication: 'auto',
   displateGenre: 'auto',
+  artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', microTextMode: 'auto',
   stampSide: 'auto',
   printMethod: 'auto',
   imageReference: null,
@@ -265,6 +266,7 @@ function readStateFromDOM() {
   MOTOR_STATE.variationOptions.esencia = (g('essence') ? g('essence').value : '').trim();
   MOTOR_STATE.capApplication = v('capApplication', 'auto');
   MOTOR_STATE.displateGenre = v('displateGenre', 'auto');
+  ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode'].forEach(function (k) { MOTOR_STATE[k] = v(k, 'auto'); });
   MOTOR_STATE.stampSide = v('stampSide', 'auto');
   MOTOR_STATE.printMethod = v('printMethod', 'auto');
   const imageInput = g('imageUpload');
@@ -5111,8 +5113,16 @@ function formatPrompt(result) {
     if (MOTOR_STATE.product === 'DISPLATE' && typeof getDisplateGenero === 'function') {
       o += getDisplateGeneroLinea(getDisplateGenero({ manual: MOTOR_STATE.displateGenre, market: MOTOR_STATE.market, index: i, seed: String(MOTOR_STATE.concept || '') + '|' + String(MOTOR_STATE.serie || '') })) + '\n';
     }
+    if (typeof window !== 'undefined' && window.DIRECCION_ARTE) {
+      const _daLinea = window.DIRECCION_ARTE.lineaFicha(MOTOR_STATE, i);
+      if (_daLinea) o += _daLinea + '\n';
+    }
     if (MOTOR_STATE.product !== 'DISPLATE' && !/acuarela|watercolor|airbrush|óleo|oleo|oil|degradad|gradient|vaporwave|glow|ne[oó]n/i.test(String(v.estilo || ''))) {
       o += 'REGLA DE TINTAS: usa únicamente los colores de la PALETA; no añadas ningún gris ni color extra (ni en pezuñas, sombras, bordes o detalles); sin degradados, sombras suaves ni brillos; el desgaste y la textura van en manchas planas del mismo color. El arte debe poder vectorizarse.\n';
+    }
+    if (v.jerarquiaVisual !== 'SOLO_OBJETO' && typeof window !== 'undefined' && window.DIRECCION_ARTE) {
+      if (!/SIN COPY AUTORIZADO/.test(String(textLine))) { const _tp = window.DIRECCION_ARTE.lineaParafrasis(MOTOR_STATE); if (_tp && !String(MOTOR_STATE.message || '').trim()) o += _tp + '\n'; }
+      o += window.DIRECCION_ARTE.microTexto({ mode: MOTOR_STATE.microTextMode, product: MOTOR_STATE.product, capApp: MOTOR_STATE.capApplication, printMethod: MOTOR_STATE.printMethod }) + '\n';
     }
     if (v.jerarquiaVisual !== 'SOLO_OBJETO') {
       o += 'TEXTO EXACTO: revisa letra por letra cada texto literal; sin letras ni acentos de más o de menos, y con un espacio claro entre palabras (p. ej. «NADA ME», nunca «NADAME»).\n';

@@ -251,6 +251,91 @@
                 <div class="hint">Cada género trae su propia receta de composición, paleta, detalle y texto. En Auto rota para que las tres fichas no se parezcan.</div>
               </div>
 
+              <details class="field" id="direccionArteAvanzada" style="margin-top: 10px;">
+                <summary>Dirección de arte avanzada (opcional)</summary>
+                <div class="field">
+                  <label for="artistHand">Mano del artista</label>
+                  <select id="artistHand">
+                    <option value="auto" selected>Auto — sin directiva</option>
+                    <option value="rotar">Rotar — una distinta en cada ficha</option>
+                    <option value="grabador">Grabador / xilógrafo</option>
+                    <option value="ilustrador_libro">Ilustrador de libro antiguo</option>
+                    <option value="tatuador">Tatuador tradicional</option>
+                    <option value="cartelista">Cartelista retro</option>
+                    <option value="pintor">Pintor al óleo / gouache</option>
+                    <option value="tinta">Tinta y pincel (sumi-e)</option>
+                    <option value="linoleo">Linograbado / serigrafía</option>
+                  </select>
+                  <div class="hint">Define quién "dibujó" la pieza: trazo, ritmo y acabado. Con Rotar, las tres fichas salen con manos distintas.</div>
+                </div>
+                <div class="field">
+                  <label for="richness">Riqueza de detalle</label>
+                  <select id="richness">
+                    <option value="auto" selected>Auto — sin directiva</option>
+                    <option value="rotar">Rotar — una distinta en cada ficha</option>
+                    <option value="sobria">Sobria (pocas formas grandes)</option>
+                    <option value="media">Media</option>
+                    <option value="densa">Densa (ornamento y textura)</option>
+                  </select>
+                  <div class="hint">Sobria, media o densa. Con Rotar: HEAVY denso, SOFT sobrio, MODERN medio.</div>
+                </div>
+                <div class="field">
+                  <label for="container">Contenedor</label>
+                  <select id="container">
+                    <option value="auto" selected>Auto — sin directiva</option>
+                    <option value="rotar">Rotar — una distinta en cada ficha</option>
+                    <option value="libre">Libre (sin contorno)</option>
+                    <option value="circulo">Círculo / medallón</option>
+                    <option value="escudo">Escudo / blasón</option>
+                    <option value="rectangulo">Rectángulo / sello</option>
+                    <option value="arco">Arco / ventana</option>
+                  </select>
+                  <div class="hint">Forma que encierra el arte (medallón, escudo, sello, arco) o ninguna.</div>
+                </div>
+                <div class="field">
+                  <label for="typoIntegration">Integración de tipografía</label>
+                  <select id="typoIntegration">
+                    <option value="auto" selected>Auto — sin directiva</option>
+                    <option value="rotar">Rotar — una distinta en cada ficha</option>
+                    <option value="dibujo">Letras como parte del dibujo</option>
+                    <option value="bloque">Bloque tipográfico aparte</option>
+                    <option value="mixta">Mixta (palabra clave integrada + apoyo aparte)</option>
+                  </select>
+                  <div class="hint">Si las letras forman parte del dibujo, van en un bloque aparte o mixto.</div>
+                </div>
+                <div class="field">
+                  <label for="vectorMode">Modo vectorizable</label>
+                  <select id="vectorMode">
+                    <option value="auto" selected>Auto — sin restricción de tintas</option>
+                    <option value="2">2 tintas</option>
+                    <option value="3">3 tintas</option>
+                    <option value="4">4 tintas</option>
+                    <option value="5">5 tintas</option>
+                  </select>
+                  <div class="hint">Pide al arte 2 a 5 tintas planas sin degradados, para venderlo luego como pack vectorizado (la vectorización se hace en VectorPOD).</div>
+                </div>
+                <div class="field">
+                  <label for="paraphraseTone">Tono de paráfrasis</label>
+                  <select id="paraphraseTone">
+                    <option value="auto" selected>Auto — sin directiva (usa el texto que escribas)</option>
+                    <option value="presente_libre">Presente y no literal (5–9 palabras + cita)</option>
+                    <option value="literal_corto">Versículo literal corto + cita</option>
+                    <option value="declaracion">Declaración afirmativa</option>
+                    <option value="pregunta">Pregunta que invita</option>
+                  </select>
+                  <div class="hint">Solo afecta cuando el motor propone el copy. Con tu propio mensaje escrito, se respeta tal cual.</div>
+                </div>
+                <div class="field">
+                  <label for="microTextMode">Tamaño mínimo del micro-texto</label>
+                  <select id="microTextMode">
+                    <option value="auto" selected>Auto — según producto y técnica (Printful, bordado, Displate…)</option>
+                    <option value="estricto">Estricto — 30% más grande</option>
+                    <option value="ninguno">Sin micro-texto</option>
+                  </select>
+                  <div class="hint">Impone un tamaño mínimo de letra real en milímetros para que no se pierda al imprimir o bordar.</div>
+                </div>
+              </details>
+
               <div class="field">
                 <label for="marketplace">Marketplace / Uso</label>
                 <select id="marketplace">
@@ -790,6 +875,7 @@
   <script src="js/memoria-local.js" defer></script>
   <script src="js/diversidad-saturacion.js" defer></script>
   <script src="js/inteligencia-mercado.js" defer></script>
+  <script src="js/direccion-arte.js" defer></script>
   <script src="js/motor-nucleo.js" defer></script>
   <script src="js/ia-client.js" defer></script>
   <script src="js/ia-analisis.js" defer></script>
