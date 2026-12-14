@@ -1588,6 +1588,23 @@ function getAudienceVisualDials(audId) {
   return null; // raíces territoriales y público amplio: los marca el territorio, no un control de audiencia
 }
 
+
+/* Audiencias Gospel antiguas: ningún mercado las muestra, pero pueden venir en memorias,
+   bloqueos o datos sincronizados. Se leen como su equivalente canónica; el perfil viejo
+   se conserva intacto por compatibilidad. */
+const AUD_LEGACY_ALIASES = {
+  gospel_joven_fe: 'gospel_joven_adulto',
+  gospel_adulto_fe: 'gospel_joven_adulto',
+  gospel_familia_fe: 'gospel_familia',
+  gospel_youth_faith: 'gospel_joven_adulto',
+  gospel_adult_faith: 'gospel_joven_adulto',
+  gospel_family_faith: 'gospel_familia'
+};
+function normalizeAudienceId(id) {
+  const v = String(id == null ? '' : id);
+  return Object.prototype.hasOwnProperty.call(AUD_LEGACY_ALIASES, v) ? AUD_LEGACY_ALIASES[v] : id;
+}
+
 window.AUD_PROFILES = AUD_PROFILES;
 window.getAudiencesForRegion = getAudiencesForRegion;
 window.getAudiencesForMarketRegion = getAudiencesForMarketRegion;
@@ -1602,3 +1619,5 @@ window.AUD_STYLE_PREF = AUD_STYLE_PREF;
 window.AUD_LAYOUT_PREF = AUD_LAYOUT_PREF;
 window.AUD_VISUAL_DIALS = AUD_VISUAL_DIALS;
 window.getAudienceVisualDials = getAudienceVisualDials;
+window.AUD_LEGACY_ALIASES = AUD_LEGACY_ALIASES;
+window.normalizeAudienceId = normalizeAudienceId;

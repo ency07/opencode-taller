@@ -148,17 +148,21 @@
               <div class="field">
                 <label for="market">1. Dónde se vende — Mercado</label>
                 <select id="market">
-                  <optgroup label="Prioritarios">
+                  <optgroup label="Español">
                     <option value="colombia" selected>Colombia — español regional</option>
-                    <option value="global_en">Global English — USA/EU</option>
-                    <option value="global_es">Global Español — neutro</option>
+                    <option value="global_es">Global Español — neutro (con regiones)</option>
+                  </optgroup>
+                  <optgroup label="English">
+                    <option value="global_en">Global English — USA/EU (con regiones)</option>
+                  </optgroup>
+                  <optgroup label="Gospel">
                     <option value="gospel_es">Gospel ES — universal</option>
                     <option value="gospel_en">Gospel EN — universal</option>
                   </optgroup>
                   <optgroup label="Otros (legacy)">
-                    <option value="anglo">Anglo US/UK/CA/AU</option>
-                    <option value="latam">LATAM Español</option>
-                    <option value="spain">España</option>
+                    <option value="anglo">Anglo US/UK/CA/AU (igual a Global English)</option>
+                    <option value="latam">LATAM Español (igual a Global Español)</option>
+                    <option value="spain">España (igual a Global Español)</option>
                     <option value="diaspora_col">Diáspora Colombia</option>
                     <option value="custom">Personalizado</option>
                   </optgroup>

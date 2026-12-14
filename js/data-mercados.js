@@ -6,18 +6,30 @@
    Colombia y diáspora sin limitar la herramienta a un país.
    ============================================================ */
 
+/* Orden por idioma: español → english → bilingüe → nicho Gospel → libre.
+   Los mercados anglo, latam y spain se conservan (hay datos guardados con esos id)
+   pero son variantes de Global English / Global Español: ver POD_MARKET_ALIASES. */
 const POD_MARKET_ORDER = [
   "colombia",
-  "global_en",
   "global_es",
-  "gospel_es",
-  "gospel_en",
-  "anglo",
   "latam",
   "spain",
+  "global_en",
+  "anglo",
   "diaspora_col",
+  "gospel_es",
+  "gospel_en",
   "custom"
 ];
+
+/* Mercados que hoy se comportan igual que otro (mismo idioma, mismas audiencias,
+   mismos subnichos y mismos objetos de banco). Sirve de guía para la interfaz y para
+   una futura migración; no cambia ningún dato guardado. */
+const POD_MARKET_ALIASES = {
+  anglo:  { usarEn: "global_en", region: "global" },
+  latam:  { usarEn: "global_es", region: "latam" },
+  spain:  { usarEn: "global_es", region: "spain" }
+};
 
 const POD_MARKETS = {
 
@@ -25,8 +37,6 @@ const POD_MARKETS = {
     label: "Global / English",
     language: "en",
     culture: "global",
-    audiencePack: "global",
-    bankPacks: ["universal", "anglo"],
     legal: "strict",
     description: "Mercado internacional en inglés para Etsy, Amazon Merch, Redbubble, TeePublic, Displate y similares."
   },
@@ -35,8 +45,6 @@ const POD_MARKETS = {
     label: "Anglo US/UK/CA/AU",
     language: "en",
     culture: "anglo",
-    audiencePack: "global",
-    bankPacks: ["universal", "anglo"],
     legal: "strict",
     description: "Mercado anglosajón con códigos culturales propios de Estados Unidos, Reino Unido, Canadá y Australia."
   },
@@ -45,8 +53,6 @@ const POD_MARKETS = {
     label: "Colombia",
     language: "es",
     culture: "colombia",
-    audiencePack: "colombia",
-    bankPacks: ["universal", "colombia"],
     legal: "standard",
     description: "Mercado colombiano con regiones, humor local, temporadas y audiencias culturales propias."
   },
@@ -55,8 +61,6 @@ const POD_MARKETS = {
     label: "LATAM Español",
     language: "es",
     culture: "latam",
-    audiencePack: "latam",
-    bankPacks: ["universal", "latam"],
     legal: "standard",
     description: "Mercado hispanohablante amplio para México, Centroamérica, Caribe hispano, Andina y Cono Sur."
   },
@@ -65,8 +69,6 @@ const POD_MARKETS = {
     label: "España",
     language: "es",
     culture: "spain",
-    audiencePack: "global_es",
-    bankPacks: ["universal", "spain"],
     legal: "standard",
     description: "Mercado español con español europeo y referencias culturales propias."
   },
@@ -75,8 +77,6 @@ const POD_MARKETS = {
     label: "Diáspora Colombia",
     language: "spanglish",
     culture: "diaspora_col",
-    audiencePack: "diaspora",
-    bankPacks: ["universal", "colombia", "anglo"],
     legal: "strict",
     description: "Colombianos y latinos en USA, UK, Canadá o España. Identidad cultural con inglés, español o spanglish."
   },
@@ -85,8 +85,6 @@ const POD_MARKETS = {
     label: "Personalizado",
     language: "auto",
     culture: "custom",
-    audiencePack: "global",
-    bankPacks: ["universal"],
     legal: "standard",
     description: "Mercado manual para futuras expansiones o pruebas."
   },
@@ -95,8 +93,6 @@ const POD_MARKETS = {
     label: "Global / Español",
     language: "es",
     culture: "global",
-    audiencePack: "global_es",
-    bankPacks: ["universal", "global_es"],
     legal: "standard",
     description: "Mercado global en español neutro, sin regionalismos. Para LATAM amplio y USA hispano."
   },
@@ -105,8 +101,6 @@ const POD_MARKETS = {
     label: "Gospel / Español — Universal",
     language: "es",
     culture: "gospel",
-    audiencePack: "gospel",
-    bankPacks: ["gospel_es"],
     legal: "standard",
     doctrine: "trinitario_cristocentrico",
     description: "Gospel universal en español. Trinitario y cristocéntrico. Sin región, Dios es el mismo en todo lugar. Regla anti-herejía activa."
@@ -116,8 +110,6 @@ const POD_MARKETS = {
     label: "Gospel / English — Universal",
     language: "en",
     culture: "gospel",
-    audiencePack: "gospel",
-    bankPacks: ["gospel_en"],
     legal: "strict",
     doctrine: "trinitario_cristocentrico",
     description: "Gospel universal in English. Trinitarian, Christ-centered. No region. Anti-heresy rule on."
@@ -134,7 +126,11 @@ const POD_LANGUAGES = {
 const POD_MARKET_REGIONS = {
 
   global_en: [
-    { id: "global", label: "Global" }
+    { id: "global", label: "Global" },
+    { id: "us", label: "United States" },
+    { id: "uk", label: "United Kingdom" },
+    { id: "ca", label: "Canada" },
+    { id: "au", label: "Australia" }
   ],
 
   anglo: [
@@ -182,7 +178,11 @@ const POD_MARKET_REGIONS = {
   ],
 
   global_es: [
-    { id: "global_es", label: "Global hispano — sin región" }
+    { id: "global_es", label: "Global hispano — sin región" },
+    { id: "es", label: "España" },
+    { id: "mexico", label: "México" },
+    { id: "caribe", label: "Caribe hispano" },
+    { id: "cono_sur", label: "Cono Sur" }
   ],
 
   gospel_es: [
@@ -1034,6 +1034,7 @@ function getLegalDirective(marketId, marketplaceId) {
    ============================================================ */
 
 window.POD_MARKET_ORDER = POD_MARKET_ORDER;
+window.POD_MARKET_ALIASES = POD_MARKET_ALIASES;
 window.POD_MARKETS = POD_MARKETS;
 window.POD_LANGUAGES = POD_LANGUAGES;
 window.POD_MARKET_REGIONS = POD_MARKET_REGIONS;

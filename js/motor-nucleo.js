@@ -393,8 +393,10 @@ function _audienciaPorFicha() {
   return MOTOR_STATE.audienceMulti === 'si' || MOTOR_STATE.audienceSet === 'Auto';
 }
 
+function _normAud(id) { return typeof normalizeAudienceId === 'function' ? normalizeAudienceId(id) : id; }
+
 function resolveAudiences() {
-  const base = MOTOR_STATE.audienceSet;
+  const base = _normAud(MOTOR_STATE.audienceSet);
   /* Auto = cada ficha (A/B/C) con una audiencia distinta, sin repetirse mientras el pool alcance.
      Se queda una sola audiencia compartida únicamente si la persona fija una audiencia
      (y no pide explorar). «Explorar 3 audiencias» = sí sigue forzando una por ficha. */
@@ -446,7 +448,7 @@ function resolveAudiences() {
 
   // Solo en exploración explícita se asignan audiencias distintas.
   K.forEach(function (k) {
-    const locked = audienceLocks[k];
+    const locked = _normAud(audienceLocks[k]);
     if (locked && locked !== 'Auto' && pool.indexOf(locked) !== -1) {
       result[k] = locked;
     } else {
