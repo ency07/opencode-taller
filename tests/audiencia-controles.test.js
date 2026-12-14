@@ -79,3 +79,13 @@ if (failures.length) {
   process.exit(1);
 }
 console.log('OK ' + checks + ' comprobaciones');
+
+// Displate: lámina de pared, sin regla de tintas planas ni prohibición de paisaje
+(function(){
+  const assert=require('assert');const fs=require('fs');
+  const prod=fs.readFileSync(require('path').join(__dirname,'..','js','data-productos.js'),'utf8');
+  const nuc=fs.readFileSync(require('path').join(__dirname,'..','js','motor-nucleo.js'),'utf8');
+  assert.ok(!/NUNCA con sol, nubes, cielo, rayos ni paisaje/.test(prod),'Displate ya no prohíbe paisaje/cielo');
+  assert.ok(/MOTOR_STATE\.product !== 'DISPLATE'[^\n]*acuarela/.test(nuc),'REGLA DE TINTAS no aplica a DISPLATE');
+  console.log('OK Displate: sin prohibición de paisaje ni regla de tintas');
+})();
