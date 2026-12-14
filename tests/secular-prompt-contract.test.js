@@ -104,12 +104,12 @@ const gospelEnEmptyPrompt=formatPrompt({set:gospelEnEmptySet});
 ok(gospelEnEmptyPrompt.includes('SIN COPY AUTORIZADO: no generar texto'),'Gospel EN sin concepto no pide copy nuevo a la IA');
 ok(gospelEnEmptyPrompt.includes('CONCEPTO NO PROPORCIONADO'),'Gospel EN no inventa concepto');
 ok(!gospelEnEmptyPrompt.includes('propón copy breve'),'Gospel EN no cae al fallback comercial');
-/* Integridad estructural del banco Gospel EN: 13 dominios, 30 objetos y sin duplicados. */
+/* Integridad estructural del banco Gospel EN: 13 dominios, 20-50 objetos y sin duplicados. */
 const gospelEnBankDomains=window.GOSPEL_DOMINIOS_EN || {};
 ok(Object.keys(gospelEnBankDomains).length===13,'Gospel EN expone 13 dominios');
 Object.keys(gospelEnBankDomains).forEach(function(id){
  const items=gospelEnBankDomains[id].objetos || [];
- ok(items.length===30,id+' contiene exactamente 30 objetos');
+ ok(items.length>=20 && items.length<=50,id+' contiene entre 20 y 50 objetos (banco depurado, sin paradojas ni repetidos entre dominios)');
  ok(new Set(items.map(function(x){return String(x).trim().toLowerCase();})).size===items.length,id+' no contiene objetos duplicados');
 });
 /* Coherencia visual del dominio LIGHT: evitar contradicciones y metáforas no representables. */
