@@ -119,5 +119,6 @@ const sin = P.validar({ format: 'taller-pod-ideas', schemaVersion: 1, mercado: '
 ok(sin.ok && Object.keys(sin.ideas[0].ajustes).length === 0, 'un JSON sin ajustes sigue funcionando');
 
 ok(['ajArtistHand', 'ajRichness', 'ajContainer', 'ajTypoIntegration', 'ajVectorMode', 'ajParaphraseTone'].every(function (id) { return cons.indexOf('id="' + id + '"') !== -1; }) && /ajustes: d\.ajustes/.test(cons), 'el Constructor tiene los 6 ajustes de dirección de arte y los pasa al bloque');
+ok(/LÍMITES \(REGLA MÁS IMPORTANTE/.test(bq) && /es CERRADO/.test(bq) && /Prohibido inventar|prohibido inventar/i.test(bq) && /revisa tu bloque campo por campo/.test(bq), 'el bloque le pone límites explícitos a la IA: listas cerradas, sin inventar, con autorevisión');
 if (fallos) { console.error('FALLARON ' + fallos); process.exit(1); }
 console.log('puente-taller OK');

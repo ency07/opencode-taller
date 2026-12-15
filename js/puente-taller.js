@@ -168,6 +168,12 @@
       'Después de las ideas y antes de tu pregunta final, escribe UN SOLO bloque de código ```json con esta estructura. ' +
       'La persona lo pega en el Taller POD, que lo lee automáticamente. Todo valor fuera de las listas se ignora.\n\n' +
       '```json\n' + JSON.stringify(ejemplo, null, 2) + '\n```\n\n' +
+      'LÍMITES (REGLA MÁS IMPORTANTE DEL BLOQUE):\n' +
+      '- Cada campo con lista (dominio, audiencia, estilo, territorio, estetica, subnicho y TODOS los de "ajustes") es CERRADO: solo puedes escribir un id o valor que aparezca TAL CUAL en su lista de abajo. Está prohibido inventar, traducir, abreviar, combinar o proponer valores nuevos, aunque te parezcan mejores.\n' +
+      '- Si ninguna opción encaja, escribe "" (o "auto" en los ajustes). Nunca pongas una opción "parecida" que no esté en la lista.\n' +
+      '- Sí tienes libertad creativa solo en: concepto, mensaje, apoyo, motivos A/B/C y notas.\n' +
+      '- El Taller descarta todo valor fuera de las listas y avisa a la persona, así que un valor inventado solo rompe el flujo.\n' +
+      '- Antes de responder, revisa tu bloque campo por campo contra las listas y corrige cualquier valor que no esté.\n\n' +
       'REGLAS DEL BLOQUE:\n' +
       '- "ideas": exactamente ' + n + ' elementos, cada uno un concepto distinto de la serie.\n' +
       '- "mercado": "' + mercado + '" y "producto": "' + producto + '"' + (mp ? ' y "marketplace": "' + mp + '"' : '') + ' (déjalos así).\n' +
@@ -182,7 +188,7 @@
       (fTer || fEst || fSub || fDom || fAud ? '- FIJADO POR LA PERSONA (úsalo igual en todas las ideas, no lo cambies): ' + [
           fTer ? '"territorio": "' + fTer + '"' : '', fEst ? '"estetica": "' + fEst + '"' : '', fSub ? '"subnicho": "' + fSub + '"' : '',
           fDom ? '"dominio": "' + fDom + '"' : '', fAud ? '"audiencia": "' + fAud + '"' : ''].filter(Boolean).join(', ') + '.\n' : '') +
-      '- "ajustes" (dirección de arte, por idea): elige UN valor de cada lista de AJUSTES según el concepto; usa "rotar" cuando quieras que el Taller varíe ese ajuste entre las 3 fichas, y "auto" si no quieres dar directiva. Alterna manos del artista y contenedores distintos a lo largo de la serie.\n' +
+      '- "ajustes" (dirección de arte, por idea): elige UN valor de cada lista de AJUSTES (solo de esa lista) según el concepto; usa "rotar" cuando quieras que el Taller varíe ese ajuste entre las 3 fichas, y "auto" si no quieres dar directiva. Alterna manos del artista y contenedores distintos a lo largo de la serie.\n' +
       (ajFijos.length ? '- AJUSTES FIJADOS POR LA PERSONA (úsalos igual en todas las ideas): ' + ajFijos.map(function (k) { return '"' + k + '": "' + aj[k] + '"'; }).join(', ') + '.\n' : '') +
       '- Usa EXACTAMENTE los ids o nombres de estas listas (o "" si ninguno encaja):\n\n' +
       'DOMINIO (id):\n' + lista(v.dominios, function (d) { return '  ' + d.id + ' — ' + d.label.replace(/^[^—]*—\s*/, ''); }) + '\n\n' +
