@@ -28,7 +28,7 @@
   ];
   /* ---- 4. Riqueza de detalle ---- */
   const RIQUEZA = [
-    { id: 'sobria', label: 'Sobria (pocas formas grandes)', line: 'RIQUEZA: sobria; un motivo grande, máximo 3 formas secundarias, mucho aire; se lee en 1 segundo' },
+    { id: 'sobria', label: 'Sobria (pocas formas grandes)', line: 'RIQUEZA: sobria; pocos elementos y mucho aire alrededor (máximo 3 formas secundarias); la sobriedad es de la composición, NO del dibujo: el objeto principal va trabajado a fondo, con detalle y oficio; se lee en 1 segundo' },
     { id: 'media', label: 'Media', line: 'RIQUEZA: media; un motivo principal con 4 a 6 detalles de apoyo bien distribuidos y una zona de descanso' },
     { id: 'densa', label: 'Densa (ornamento y textura)', line: 'RIQUEZA: densa; motivo principal rodeado de ornamento, textura y detalle fino, pero con UN foco claro y un camino de lectura (no ruido)' }
   ];

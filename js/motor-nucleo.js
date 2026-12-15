@@ -5104,6 +5104,7 @@ function formatPrompt(result) {
       o += 'TEXTO: ' + textLine + '\n';
     } else {
       o += 'ARTE: ' + v.formaSimbolo + '; ' + v.tecnica + '; ' + v.tratamiento + ' · estilo «' + v.estilo + '» (acabado). Ejecuta el estilo dentro de la jerarquía y el esqueleto estructural indicados; si el estilo contradice el esqueleto, reduce el acabado, no la estructura. No inventes una estructura textual distinta.\n';
+      o += 'OBJETO PRINCIPAL = OBRA, NO ICONO: dibuja el objeto o figura principal como una ilustración trabajada a fondo, nunca como pictograma, clip-art ni símbolo básico. Construcción reconocible y creíble (partes, proporciones, volumen, perspectiva), materiales resueltos con el lenguaje de la técnica indicada (trama, hachurado, manchas planas, pincel), ornamento y detalle propios del objeto, luz y sombra en tintas planas, contorno con carácter (grosor variable, no línea uniforme) y un punto de interés trabajado. El detalle vive DENTRO del objeto autorizado: no añadas objetos nuevos para enriquecerlo. La riqueza sobria o baja limita fondo y elementos secundarios, nunca el trabajo del objeto principal.\n';
       o += v.jerarquiaVisual === 'SOLO_OBJETO'
         ? 'TEXTO: NINGUNO (jerarquía SOLO_OBJETO): solo arte visual; si el boceto salió con letras, entrega la versión sin letras.\n'
         : 'TEXTO: ' + textLine + '\n';

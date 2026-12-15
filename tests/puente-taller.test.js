@@ -122,3 +122,15 @@ ok(['ajArtistHand', 'ajRichness', 'ajContainer', 'ajTypoIntegration', 'ajVectorM
 ok(/LÍMITES \(REGLA MÁS IMPORTANTE/.test(bq) && /es CERRADO/.test(bq) && /Prohibido inventar|prohibido inventar/i.test(bq) && /revisa tu bloque campo por campo/.test(bq), 'el bloque le pone límites explícitos a la IA: listas cerradas, sin inventar, con autorevisión');
 if (fallos) { console.error('FALLARON ' + fallos); process.exit(1); }
 console.log('puente-taller OK');
+
+// ---- Objeto principal = obra, no icono ----
+(function () {
+  const fs = require('fs'), path = require('path');
+  const motor = fs.readFileSync(path.join(__dirname, '..', 'js', 'motor-nucleo.js'), 'utf8');
+  const da = fs.readFileSync(path.join(__dirname, '..', 'js', 'direccion-arte.js'), 'utf8');
+  const con = fs.readFileSync(path.join(__dirname, '..', 'constructor-prompt.html'), 'utf8');
+  ok(/OBJETO PRINCIPAL = OBRA, NO ICONO/.test(motor), 'motor: directiva de objeto principal trabajado');
+  ok(/la sobriedad es de la composición, NO del dibujo/.test(da), 'riqueza sobria no simplifica el objeto');
+  ok(/Nunca un objeto básico o genérico/.test(con), 'Constructor exige motivo con carácter');
+})();
+if (fallos) { console.error('FALLARON ' + fallos); process.exit(1); }
