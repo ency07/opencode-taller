@@ -26,6 +26,17 @@
     'Metallic Foil Ready / Listo para foil', 'Glitter Zone / Zona glitter', 'Glow Zone / Zona fosforescente'
   ];
 
+  /* Ajustes de dirección de arte que el JSON puede traer (mismos valores que los selectores del Taller).
+     Hay una prueba que vigila que coincidan con index.html. */
+  var AJUSTES = {
+    artistHand: { label: 'Mano del artista', valores: ['auto', 'rotar', 'grabador', 'ilustrador_libro', 'tatuador', 'cartelista', 'pintor', 'tinta', 'linoleo'] },
+    richness: { label: 'Riqueza de detalle', valores: ['auto', 'rotar', 'sobria', 'media', 'densa'] },
+    container: { label: 'Contenedor', valores: ['auto', 'rotar', 'libre', 'circulo', 'escudo', 'rectangulo', 'arco'] },
+    typoIntegration: { label: 'Integración de tipografía', valores: ['auto', 'rotar', 'dibujo', 'bloque', 'mixta'] },
+    vectorMode: { label: 'Modo vectorizable (tintas)', valores: ['auto', '2', '3', '4', '5'] },
+    paraphraseTone: { label: 'Tono de paráfrasis', valores: ['auto', 'presente_libre', 'literal_corto', 'declaracion', 'pregunta'] }
+  };
+
   function g(name) { return (typeof window !== 'undefined') ? window[name] : undefined; }
   function norm(s) {
     return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -148,6 +159,9 @@
       }]
     };
     if (conSub) ejemplo.ideas[0].subnicho = '<id de la lista o "">';
+    ejemplo.ideas[0].ajustes = { artistHand: '<valor de la lista>', richness: '<valor>', container: '<valor>', typoIntegration: '<valor>', vectorMode: '<valor>', paraphraseTone: '<valor>' };
+    var aj = o.ajustes || {};
+    var ajFijos = Object.keys(AJUSTES).filter(function (k) { return aj[k] && AJUSTES[k].valores.indexOf(String(aj[k])) !== -1 && String(aj[k]) !== 'auto'; });
     return '================================================================\n' +
       'BLOQUE TÉCNICO PARA EL TALLER POD (OBLIGATORIO)\n' +
       '================================================================\n\n' +
@@ -168,13 +182,16 @@
       (fTer || fEst || fSub || fDom || fAud ? '- FIJADO POR LA PERSONA (úsalo igual en todas las ideas, no lo cambies): ' + [
           fTer ? '"territorio": "' + fTer + '"' : '', fEst ? '"estetica": "' + fEst + '"' : '', fSub ? '"subnicho": "' + fSub + '"' : '',
           fDom ? '"dominio": "' + fDom + '"' : '', fAud ? '"audiencia": "' + fAud + '"' : ''].filter(Boolean).join(', ') + '.\n' : '') +
+      '- "ajustes" (dirección de arte, por idea): elige UN valor de cada lista de AJUSTES según el concepto; usa "rotar" cuando quieras que el Taller varíe ese ajuste entre las 3 fichas, y "auto" si no quieres dar directiva. Alterna manos del artista y contenedores distintos a lo largo de la serie.\n' +
+      (ajFijos.length ? '- AJUSTES FIJADOS POR LA PERSONA (úsalos igual en todas las ideas): ' + ajFijos.map(function (k) { return '"' + k + '": "' + aj[k] + '"'; }).join(', ') + '.\n' : '') +
       '- Usa EXACTAMENTE los ids o nombres de estas listas (o "" si ninguno encaja):\n\n' +
       'DOMINIO (id):\n' + lista(v.dominios, function (d) { return '  ' + d.id + ' — ' + d.label.replace(/^[^—]*—\s*/, ''); }) + '\n\n' +
       'AUDIENCIA (id):\n' + lista(v.audiencias, function (a) { return '  ' + a.id + ' — ' + a.label; }) + '\n\n' +
       'TERRITORIO CREATIVO (id):\n' + lista(v.territorios, function (t) { return '  ' + t.id + ' — ' + t.label; }) + '\n\n' +
       'ESTÉTICA (id):\n' + lista(v.esteticas, function (e) { return '  ' + e.id + ' — ' + e.label; }) + '\n\n' +
       (conSub ? 'SUBNICHO (id):\n' + lista(v.subnichos, function (x) { return '  ' + x.id + ' — ' + x.label; }) + '\n\n' : '') +
-      'ESTILO (nombre exacto):\n  ' + (v.estilos.length ? v.estilos.join(' | ') : '(sin lista)') + '\n';
+      'ESTILO (nombre exacto):\n  ' + (v.estilos.length ? v.estilos.join(' | ') : '(sin lista)') + '\n\n' +
+      'AJUSTES (clave: valores permitidos):\n' + Object.keys(AJUSTES).map(function (k) { return '  ' + k + ' (' + AJUSTES[k].label + '): ' + AJUSTES[k].valores.join(' | '); }).join('\n') + '\n';
   }
 
   /* ---------- Taller: leer lo que el chat devolvió ---------- */
@@ -259,11 +276,22 @@
       if (raw.territorio) { var t = _buscar(TE, raw.territorio, ['id', 'label']); if (t) ter = t.id; else av.push('territorio «' + limpio(raw.territorio, 30) + '» no existe en este mercado'); }
       if (raw.estetica) { var e2 = _buscar(ES, raw.estetica, ['id', 'label']); if (e2) esx = e2.id; else av.push('estética «' + limpio(raw.estetica, 30) + '» no existe'); }
       if (raw.subnicho) { var u = _buscar(SU, raw.subnicho, ['id', 'label']); if (u) sub = u.id; else av.push('subnicho «' + limpio(raw.subnicho, 30) + '» no existe en este mercado'); }
+      var aju = {};
+      [obj.ajustes, raw.ajustes].forEach(function (src) {
+        if (!src || typeof src !== 'object') return;
+        Object.keys(src).forEach(function (k) {
+          if (!AJUSTES[k]) { av.push('ajuste «' + limpio(k, 30) + '» no existe'); return; }
+          var val = String(src[k] == null ? '' : src[k]).trim();
+          if (!val) return;
+          if (AJUSTES[k].valores.indexOf(val) !== -1) aju[k] = val;
+          else av.push('ajuste ' + k + ' «' + limpio(val, 30) + '» no es un valor permitido');
+        });
+      });
       var mo = (raw.motivos && typeof raw.motivos === 'object') ? raw.motivos : {};
       res.ideas.push({
         n: n, concepto: concepto, mensaje: limpio(raw.mensaje, 120), apoyo: limpio(raw.apoyo, 120),
         dominio: dom, audiencia: aud, estilo: est, territorio: ter, estetica: esx, subnicho: sub,
-        motivos: { A: limpio(mo.A, 80), B: limpio(mo.B, 80), C: limpio(mo.C, 80) },
+        motivos: { A: limpio(mo.A, 80), B: limpio(mo.B, 80), C: limpio(mo.C, 80) }, ajustes: aju,
         notas: limpio(raw.notas, 300), avisos: av
       });
     });
@@ -307,6 +335,7 @@
     if (idea.territorio) reg('territorio', _poner('creativeTerritory', idea.territorio));
     if (idea.estetica) reg('estética', _poner('aestheticPreference', idea.estetica));
     if (idea.subnicho) reg('subnicho', _poner('subniche', idea.subnicho));
+    if (idea.ajustes) Object.keys(idea.ajustes).forEach(function (k) { reg(AJUSTES[k] ? AJUSTES[k].label : k, _poner(k, idea.ajustes[k])); });
     ['A', 'B', 'C'].forEach(function (k) {
       var txt = idea.motivos && idea.motivos[k];
       if (!txt) return;
@@ -321,6 +350,7 @@
     FORMATO: FORMATO,
     VERSION: VERSION,
     ESTILOS_PRODUCCION: ESTILOS_PRODUCCION,
+    AJUSTES: AJUSTES,
     MARKETPLACES: MARKETPLACES,
     vocabulario: vocabulario,
     variedad: variedad,

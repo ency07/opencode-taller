@@ -100,5 +100,23 @@ ok(!/Christian Streetwear|streetwear cristiano|Streetwear urbano parisino/.test(
 ok(/function refrescarListasTaller\(/.test(cons) && /<select id="creativeTerritory">/.test(cons) && /<select id="aestheticPreference">/.test(cons) && /<select id="subniche">/.test(cons), 'territorio, estética y subnicho del Constructor son listas del Taller');
 ok(!/<option value="Streetwear">Streetwear<\/option>/.test(cons), 'la audiencia «Streetwear» inventada ya no está en el Constructor');
 
+/* Ajustes de dirección de arte (Mano del artista, riqueza, contenedor, tipografía, tintas, paráfrasis) */
+Object.keys(P.AJUSTES).forEach(function (k) {
+  const m = html.match(new RegExp('<select id="' + k + '">([\\s\\S]*?)</select>'));
+  const vals = m ? (m[1].match(/value="([^"]*)"/g) || []).map(function (x) { return x.slice(7, -1); }) : [];
+  ok(vals.length === P.AJUSTES[k].valores.length && P.AJUSTES[k].valores.every(function (v) { return vals.indexOf(v) !== -1; }), 'los valores de «' + k + '» coinciden con el selector del Taller');
+});
+const bq = P.bloquePrompt({ mercado: 'gospel_es', producto: 'HOODIE', serie: 'S', numIdeas: 5, ajustes: { artistHand: 'grabador', vectorMode: '3', richness: 'inventado' } });
+ok(/artistHand \(Mano del artista\): auto \| rotar \| grabador/.test(bq) && /"ajustes"/.test(bq), 'el bloque lista los ajustes permitidos');
+ok(/AJUSTES FIJADOS POR LA PERSONA[^\n]*"artistHand": "grabador"[^\n]*"vectorMode": "3"/.test(bq) && !/"richness": "inventado"/.test(bq), 'el bloque fija solo ajustes válidos');
+ok(!/AJUSTES FIJADOS/.test(blq), 'sin ajustes fijados no se agrega la línea');
+const rj = P.validar({ format: 'taller-pod-ideas', schemaVersion: 1, mercado: 'gospel_es', producto: 'HOODIE', serie: 'S',
+  ajustes: { artistHand: 'rotar', richness: 'media', container: 'xx' },
+  ideas: [{ concepto: 'Llave', mensaje: 'A', ajustes: { artistHand: 'grabador', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'zzz', otro: 'x' } }] });
+ok(rj.ok && rj.ideas[0].ajustes.artistHand === 'grabador' && rj.ideas[0].ajustes.richness === 'media' && rj.ideas[0].ajustes.typoIntegration === 'mixta' && rj.ideas[0].ajustes.vectorMode === '3', 'los ajustes por idea mandan sobre los de la serie');
+ok(!rj.ideas[0].ajustes.container && !rj.ideas[0].ajustes.paraphraseTone && rj.ideas[0].avisos.length === 3, 'valores o claves inválidas se ignoran con aviso');
+const sin = P.validar({ format: 'taller-pod-ideas', schemaVersion: 1, mercado: 'gospel_es', ideas: [{ concepto: 'Llave' }] });
+ok(sin.ok && Object.keys(sin.ideas[0].ajustes).length === 0, 'un JSON sin ajustes sigue funcionando');
+
 if (fallos) { console.error('FALLARON ' + fallos); process.exit(1); }
 console.log('puente-taller OK');
