@@ -118,5 +118,6 @@ ok(!rj.ideas[0].ajustes.container && !rj.ideas[0].ajustes.paraphraseTone && rj.i
 const sin = P.validar({ format: 'taller-pod-ideas', schemaVersion: 1, mercado: 'gospel_es', ideas: [{ concepto: 'Llave' }] });
 ok(sin.ok && Object.keys(sin.ideas[0].ajustes).length === 0, 'un JSON sin ajustes sigue funcionando');
 
+ok(['ajArtistHand', 'ajRichness', 'ajContainer', 'ajTypoIntegration', 'ajVectorMode', 'ajParaphraseTone'].every(function (id) { return cons.indexOf('id="' + id + '"') !== -1; }) && /ajustes: d\.ajustes/.test(cons), 'el Constructor tiene los 6 ajustes de dirección de arte y los pasa al bloque');
 if (fallos) { console.error('FALLARON ' + fallos); process.exit(1); }
 console.log('puente-taller OK');
