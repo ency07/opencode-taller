@@ -35,7 +35,8 @@
     typoIntegration: { label: 'Integración de tipografía', valores: ['auto', 'rotar', 'dibujo', 'bloque', 'mixta'] },
     vectorMode: { label: 'Modo vectorizable (tintas)', valores: ['auto', '2', '3', '4', '5'] },
     paraphraseTone: { label: 'Tono de paráfrasis', valores: ['auto', 'presente_libre', 'literal_corto', 'declaracion', 'pregunta'] },
-    capas: { label: 'Composición y texto en capas', valores: ['auto', 'completa', 'media', 'minima', 'ninguna'] }
+    capas: { label: 'Composición y texto en capas', valores: ['auto', 'completa', 'media', 'minima', 'ninguna'] },
+    tonoPublico: { label: 'Tono del público (laico)', valores: ['auto', 'conservador'] }
   };
 
   function g(name) { return (typeof window !== 'undefined') ? window[name] : undefined; }

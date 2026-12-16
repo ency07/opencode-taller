@@ -267,7 +267,7 @@ function readStateFromDOM() {
   MOTOR_STATE.variationOptions.esencia = (g('essence') ? g('essence').value : '').trim();
   MOTOR_STATE.capApplication = v('capApplication', 'auto');
   MOTOR_STATE.displateGenre = v('displateGenre', 'auto');
-  ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas'].forEach(function (k) { MOTOR_STATE[k] = v(k, 'auto'); });
+  ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas', 'tonoPublico'].forEach(function (k) { MOTOR_STATE[k] = v(k, 'auto'); });
   MOTOR_STATE.stampSide = v('stampSide', 'auto');
   MOTOR_STATE.printMethod = v('printMethod', 'auto');
   const imageInput = g('imageUpload');
@@ -916,9 +916,8 @@ function _dobleLecturaDirectiva() {
 /* LÍMITES DEL MERCADO LAICO (afinado): se prohíbe lo doctrinal explícito y se admiten mitos y leyendas de cultura
    universal con una guarda de «misterio, no terror». */
 function _tonoLatam() {
-  const m = String((MOTOR_STATE && MOTOR_STATE.market) || '');
-  return (m === 'colombia' || m === 'global_es')
-    ? ' TONO PARA PÚBLICO LATINOAMERICANO (más conservador): prefiere criaturas y objetos majestuosos o amables (caravela, faro, ciervo, zorro, fénix, búho, grifo); serpientes, calaveras, dragones o cuervos solo si el concepto los pide y siempre con aire de misterio, sin amenaza, sin dientes ni garras agresivas.'
+  return (String((MOTOR_STATE && MOTOR_STATE.tonoPublico) || 'auto') === 'conservador')
+    ? ' TONO CONSERVADOR DEL PÚBLICO: prefiere criaturas y objetos majestuosos o amables (caravela, faro, ciervo, zorro, fénix, búho, grifo); serpientes, calaveras, dragones o cuervos solo si el concepto los pide y siempre con aire de misterio, sin amenaza, sin dientes ni garras agresivas.'
     : '';
 }
 function _guardaLaica() {
@@ -4157,7 +4156,7 @@ function _promptSignature() {
     const fi = document.getElementById('imageUpload');
     if (fi && fi.files && fi.files[0]) { const f = fi.files[0]; img = [f.name, f.size, f.lastModified].join('|'); }
   } catch (e) {}
-  return [g('workflowMode'), g('market'), g('brand'), g('product'), g('subniche'), g('concept'), g('message'), g('support'), g('serie'), g('audienceSet'), g('capas'), img].join('§');
+  return [g('workflowMode'), g('market'), g('brand'), g('product'), g('subniche'), g('concept'), g('message'), g('support'), g('serie'), g('audienceSet'), g('capas'), g('tonoPublico'), img].join('§');
 }
 
 /* Resolución del territorio creativo activo (Arquitectura Creativa — Fase 1).
