@@ -860,6 +860,23 @@ function dominioEfectivo() {
   return MOTOR_STATE.dominioDetectado && MOTOR_STATE.dominioDetectado !== 'auto' ? MOTOR_STATE.dominioDetectado : null;
 }
 
+/* Prioridad de tintas (auditoría GPT D6): si el usuario eligió MODO VECTORIZABLE con N tintas, la paleta sugerida
+   (fondo/dominante/acento/tinta) no puede imprimir más de N tintas; lo dice el propio prompt. */
+function _limiteTintasPaleta() {
+  const n = parseInt(MOTOR_STATE.vectorMode, 10);
+  if (!(n >= 2 && n <= 5)) return '';
+  return ' · LÍMITE DE TINTAS: manda el MODO VECTORIZABLE (' + n + ' tintas planas más el fondo). De estos colores usa solo ' + n + ' como tintas y descarta o fusiona el resto con el más cercano; no imprimas más tintas que esas.';
+}
+
+/* Fondo del arte según producto (auditoría GPT D1): en prendas/accesorios el arte va sobre fondo liso;
+   en DISPLATE la lámina es una obra mural a lienzo completo y el fondo es parte de la obra. */
+function _fondoArteDirectiva() {
+  if (MOTOR_STATE.product === 'DISPLATE') {
+    return 'FONDO DEL ARTE (lámina): la obra ocupa TODO el lienzo; el fondo es parte de la obra y se resuelve con profundidad, luz y atmósfera coherentes con el motivo y el género (sin escena genérica ni elementos no relacionados con el motivo); prohibido añadir marcos, viñetas decorativas, logotipos, firmas, marcas de agua o texto no solicitado.';
+  }
+  return 'FONDO DEL ARTE: liso, plano o transparente; prohibido añadir cielo, suelo, paisaje, rayos, resplandores, degradados ambientales, salpicaduras, viñetas, marcos ni escenas de fondo no solicitadas, aunque el estilo los use habitualmente.';
+}
+
 /* Enrutamiento explícito de motores.
    La clasificación conserva los mercados que ya operaban como Secular y protege
    Gospel ES/EN. "custom" (Personalizado) es una opción real del selector y se
@@ -4744,7 +4761,7 @@ function formatPrompt(result) {
   if (_conceptoTexto) {
     o += 'EL CONCEPTO NO ES TEXTO DEL ARTE: «' + _conceptoTexto + '» es la idea que se traduce a imagen (forma, símbolo, composición). No lo escribas, no lo parafrasees ni lo uses como rótulo, título o subtítulo dentro del arte ni de los mockups. El único texto que puede aparecer en el arte es el del bloque COPY.\n';
   }
-  o += 'SALIDA: produce solo el arte solicitado y los mockups indicados. No añadas paneles explicativos, objetos decorativos, logotipos, firmas ni texto no solicitado. Los adornos no solicitados cuentan como objetos inventados, aunque sean habituales en el estilo. Prohibido pintar códigos de ficha (01A/01B/01C), nombres de estilo, jerarquía, tratamiento o audiencia DENTRO de los dibujos, estampados y mockups: separa las tres direcciones solo con división limpia, sin cabeceras, banners ni etiquetas pintadas en el arte. Los rótulos de ficha viven solo en este texto y, en la hoja de presentación, únicamente como encabezados editoriales de columna (ver PRESENTACIÓN), nunca dentro de un estampado. FONDO DEL ARTE: liso, plano o transparente; prohibido añadir cielo, suelo, paisaje, rayos, resplandores, degradados ambientales, salpicaduras, viñetas, marcos ni escenas de fondo no solicitadas, aunque el estilo los use habitualmente. Si la hoja completa no cabe en una sola imagen, entrega por prioridad: 1) los tres estampados frontales, 2) los mockups por columna, 3) los colores rotulados, 4) detalles de impresión y paleta; mejor un parcial limpio que columnas incompletas o texto deforme.\n';
+  o += 'SALIDA: produce solo el arte solicitado y los mockups indicados. No añadas paneles explicativos, objetos decorativos, logotipos, firmas ni texto no solicitado. Los adornos no solicitados cuentan como objetos inventados, aunque sean habituales en el estilo. Prohibido pintar códigos de ficha (01A/01B/01C), nombres de estilo, jerarquía, tratamiento o audiencia DENTRO de los dibujos, estampados y mockups: separa las tres direcciones solo con división limpia, sin cabeceras, banners ni etiquetas pintadas en el arte. Los rótulos de ficha viven solo en este texto y, en la hoja de presentación, únicamente como encabezados editoriales de columna (ver PRESENTACIÓN), nunca dentro de un estampado. ' + _fondoArteDirectiva() + ' Si la hoja completa no cabe en una sola imagen, entrega por prioridad: 1) los tres estampados frontales, 2) los mockups por columna, 3) los colores rotulados, 4) detalles de impresión y paleta; mejor un parcial limpio que columnas incompletas o texto deforme.\n';
   o += 'REGLAS INQUEBRANTABLES:\n';
   if (result.objectConflicts && result.objectConflicts.length) {
     const missingConcept = result.objectConflicts.some(function (message) {
@@ -5022,7 +5039,7 @@ function formatPrompt(result) {
     const motivoEncabezado = motivoCompartido
       ? '(misma identidad conceptual; motivo compartido entre fichas por decisión del usuario)'
       : '(misma identidad conceptual, sin reutilizar motivos de otras fichas)';
-    if (v.motivoVisual) o += 'MOTIVO / REPRESENTACIÓN EXCLUSIVA ' + motivoEncabezado + ': ' + v.motivoVisual + '\n' + 'RESTRICCIÓN SEMÁNTICA: no añadir ' + _restriccionSemanticaLista(motivoU) + ' ni objetos de banco que no estén nombrados' + (motivoU ? ' (el motivo escrito por el usuario sí está nombrado)' : '') + ' o sean imprescindibles para representar literalmente el concepto. Prohibido además (aunque el estilo los use): ' + _prohibidosExtra(motivoU) + '. El estilo artístico no autoriza estos elementos. Fondo del arte liso, plano o transparente; sin escenario ni ambientación.\n';
+    if (v.motivoVisual) o += 'MOTIVO / REPRESENTACIÓN EXCLUSIVA ' + motivoEncabezado + ': ' + v.motivoVisual + '\n' + 'RESTRICCIÓN SEMÁNTICA: no añadir ' + _restriccionSemanticaLista(motivoU) + ' ni objetos de banco que no estén nombrados' + (motivoU ? ' (el motivo escrito por el usuario sí está nombrado)' : '') + ' o sean imprescindibles para representar literalmente el concepto. Prohibido además (aunque el estilo los use): ' + _prohibidosExtra(motivoU) + '. El estilo artístico no autoriza estos elementos. ' + (MOTOR_STATE.product === 'DISPLATE' ? 'El fondo es parte de la obra (lienzo completo), sin escenas ajenas al motivo.' : 'Fondo del arte liso, plano o transparente; sin escenario ni ambientación.') + '\n';
     o += 'ACABADO DE ESTILO (SUBORDINADO): «' + v.estilo + '» es solo la técnica de acabado sobre este esqueleto; no cambia jerarquía, layout, proporción ni densidad. Si pide un recurso que lo rompa, reduce el acabado a acento controlado.\n';
     const styleIsLettering = /graffiti|street|lettering|sign paint/i.test(String(v.estilo || ''));
     o += 'TÉCNICA GLOBAL: todo el arte de esta ficha — símbolo, letras, fondo y detalles — se ejecuta con la técnica del estilo «' + v.estilo + '»' + (styleIsLettering ? '; aquí el lettering SÍ es el estilo activo.' : '. Prohibido dibujar el copy como graffiti, lettering streetwear, lettering retro o cualquier lenguaje de letras ajeno al estilo activo: las letras también llevan la técnica del estilo.') + '\n';
@@ -5113,12 +5130,12 @@ function formatPrompt(result) {
         : 'TEXTO: ' + textLine + '\n';
 
     }
-    o += 'PALETA: ' + v.paleta + '\n';
+    o += 'PALETA: ' + v.paleta + _limiteTintasPaleta() + '\n';
     if (MOTOR_STATE.product === 'DISPLATE' && typeof getDisplateGenero === 'function') {
       o += getDisplateGeneroLinea(getDisplateGenero({ manual: MOTOR_STATE.displateGenre, market: MOTOR_STATE.market, index: i, seed: String(MOTOR_STATE.concept || '') + '|' + String(MOTOR_STATE.serie || '') })) + '\n';
     }
     if (typeof window !== 'undefined' && window.DIRECCION_ARTE) {
-      const _daLinea = window.DIRECCION_ARTE.lineaFicha(MOTOR_STATE, i);
+      const _daLinea = window.DIRECCION_ARTE.lineaFicha(MOTOR_STATE, i, { treatment: _treatmentKey(v.tratamiento) });
       if (_daLinea) o += _daLinea + '\n';
     }
     if (MOTOR_STATE.product !== 'DISPLATE' && !/acuarela|watercolor|airbrush|óleo|oleo|oil|degradad|gradient|vaporwave|glow|ne[oó]n/i.test(String(v.estilo || ''))) {

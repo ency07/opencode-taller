@@ -97,15 +97,25 @@
     return elegir(RIQUEZA, valor, idx, '', 1);
   }
   /* Línea compuesta para una ficha. s = estado del motor. Solo emite lo que el usuario eligió. */
-  function lineaFicha(s, idx) {
+  function lineaFicha(s, idx, extra) {
     s = s || {}; const seed = String(s.concept || '') + '|' + String(s.serie || '');
     const out = [];
     const mano = elegir(MANOS, s.artistHand, idx, seed, 2);
-    if (mano) out.push('MANO DEL ARTISTA «' + mano.label + '»: ' + mano.line + '.');
+    const v = VECTORIZABLE.filter(function (x) { return x.id === s.vectorMode; })[0];
+    if (mano) {
+      let linea = mano.line;
+      /* Ajustes de compatibilidad (auditoría GPT D3/D4): la mano se adapta al tratamiento y al modo de tintas, no los contradice. */
+      if (mano.id === 'pintor' && v && v.line) {
+        linea = 'mano de pintor traducida a tintas planas: masas de color con borde suelto e irregular que sugieren la pincelada, sin textura de lienzo, sin degradados y sin luz modelada';
+      }
+      if (mano.id === 'ilustrador_libro' && extra && String(extra.treatment || '').toUpperCase() === 'SOFT') {
+        linea = linea.replace('rayado cruzado', 'rayado fino y espaciado en una sola dirección, sin trama cruzada');
+      }
+      out.push('MANO DEL ARTISTA «' + mano.label + '»: ' + linea + '.');
+    }
     const ri = riquezaAuto(s.richness, idx); if (ri) out.push(ri.line + '.');
     const co = elegir(CONTENEDOR, s.container, idx, seed, 3); if (co) out.push(co.line + '.');
     const ti = elegir(TIPO_INTEGRACION, s.typoIntegration, idx, seed, 1); if (ti) out.push(ti.line + '.');
-    const v = VECTORIZABLE.filter(function (x) { return x.id === s.vectorMode; })[0];
     if (v && v.line) out.push(v.line + '.');
     return out.join(' ');
   }
