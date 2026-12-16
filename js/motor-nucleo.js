@@ -862,8 +862,10 @@ function dominioEfectivo() {
 
 /* Enrutamiento explícito de motores.
    La clasificación conserva los mercados que ya operaban como Secular y protege
-   Gospel ES/EN. Los mercados personalizados/desconocidos quedan bloqueados:
-   nunca se interpretan como Secular por simple descarte. */
+   Gospel ES/EN. "custom" (Personalizado) es una opción real del selector y se
+   enruta de forma EXPLÍCITA al motor secular, igual que el resto. Los mercados
+   desconocidos o vacíos siguen bloqueados: nunca se interpretan como Secular
+   por simple descarte. */
 const _MARKET_ENGINE_ROUTING = Object.freeze({
   gospel_es: 'gospel',
   gospel_en: 'gospel',
@@ -874,6 +876,7 @@ const _MARKET_ENGINE_ROUTING = Object.freeze({
   latam: 'secular',
   spain: 'secular',
   diaspora_col: 'secular',
+  custom: 'secular',
   // Alias histórico usado por integraciones/pruebas anteriores; no es opción del selector UI.
   christian: 'secular'
 });

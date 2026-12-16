@@ -25,14 +25,15 @@ secularMarkets.forEach(function (market) {
   ok(route.status === 'resolved' && route.engine === 'gospel', market + ' debe tener ruta Gospel explícita');
   ok(isGospelMarket() && !isSecularMarket(), market + ' debe conservar exclusivamente el motor Gospel');
 });
-['custom','unknown_market',''].forEach(function (market) {
+ok(resolveEngineForMarket('custom').engine === 'secular', 'custom (Personalizado) debe enrutarse de forma explícita al motor secular');
+['unknown_market',''].forEach(function (market) {
   const route = resolveEngineForMarket(market);
   ok(route.status === 'unclassified', String(market) + ' debe quedar sin clasificar');
 });
-MOTOR_STATE.market = 'custom';
+MOTOR_STATE.market = 'unknown_market';
 ok(!isGospelMarket() && !isSecularMarket(), 'un mercado sin clasificar no debe activar reglas Gospel ni Secular');
 const originalReadStateFromDOM = readStateFromDOM;
-readStateFromDOM = function () { MOTOR_STATE.market = 'custom'; };
+readStateFromDOM = function () { MOTOR_STATE.market = 'unknown_market'; };
 ok(generateSet() === null, 'la generación debe bloquearse para mercados sin clasificar');
 readStateFromDOM = originalReadStateFromDOM;
 MOTOR_STATE.market='global_en'; MOTOR_STATE.region='global'; MOTOR_STATE.product='CAMISETA SOFT';
