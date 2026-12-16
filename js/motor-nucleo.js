@@ -1383,7 +1383,7 @@ function _motivoConcreto(valor) {
 function _prohibidosExtra(motivoUsuario) {
   const n = _normMotivo(motivoUsuario);
   return _PROHIBIDOS_EXTRA_ITEMS
-    .filter(function (it) { if (it[0] === 'cintas, banners o listones' && _excepcionCinta()) return false; return !n || !it[1].test(n); })
+    .filter(function (it) { if (it[0] === 'cintas, banners o listones' && typeof _excepcionCinta === 'function' && _excepcionCinta()) return false; return !n || !it[1].test(n); })
     .map(function (it) { return it[0]; })
     .join(', ');
 }
