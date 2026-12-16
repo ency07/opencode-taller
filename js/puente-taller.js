@@ -190,7 +190,7 @@
     var ejemplo = {
       format: FORMATO, schemaVersion: VERSION, mercado: mercado, producto: producto, marketplace: mp || undefined, serie: serie || '<nombre corto de la serie>',
       ideas: [{
-        concepto: '<la idea central en una frase>', mensaje: '<texto que se imprime en la prenda>', apoyo: '',
+        concepto: '<la idea central en una frase>', mensaje: '<texto que se imprime en la prenda>', apoyo: '<frase de apoyo breve>', microtextos: ['<remate 1>', '<remate 2>'],
         dominio: '<id de la lista o "">', audiencia: '<id de la lista o "">', estilo: '<nombre de la lista o "">',
         territorio: '<id de la lista o "">', estetica: '<id de la lista o "">',
         motivos: { A: '<forma visual 1>', B: '<forma visual 2>', C: '<forma visual 3>' }, notas: ''
@@ -210,7 +210,7 @@
       'LÍMITES (REGLA MÁS IMPORTANTE DEL BLOQUE):\n' +
       '- Cada campo con lista (dominio, audiencia, estilo, territorio, estetica, subnicho y TODOS los de "ajustes") es CERRADO: solo puedes escribir un id o valor que aparezca TAL CUAL en su lista de abajo. Está prohibido inventar, traducir, abreviar, combinar o proponer valores nuevos, aunque te parezcan mejores.\n' +
       '- Si ninguna opción encaja, escribe "" (o "auto" en los ajustes). Nunca pongas una opción "parecida" que no esté en la lista.\n' +
-      '- Sí tienes libertad creativa solo en: concepto, mensaje, apoyo, motivos A/B/C y notas.\n' +
+      '- Sí tienes libertad creativa solo en: concepto, mensaje, apoyo, microtextos, motivos A/B/C y notas.\n' +
       '- El Taller descarta todo valor fuera de las listas y avisa a la persona, así que un valor inventado solo rompe el flujo.\n' +
       '- Antes de responder, revisa tu bloque campo por campo contra las listas y corrige cualquier valor que no esté.\n\n' +
       'REGLAS DEL BLOQUE:\n' +
@@ -219,7 +219,8 @@
       '- "concepto": la IDEA que se traduce a imagen (forma, símbolo, composición). NO es texto del arte.\n' +
       '- "audiencia": elige según el concepto de cada idea y alterna perfiles distintos a lo largo de la serie cuando tenga sentido; usa "" si ninguno encaja o no quieres fijarla: el Taller en Auto reparte una audiencia distinta a cada una de las 3 fichas de esa idea (nunca infantil por su cuenta).\n' +
       '- "mensaje": lo ÚNICO que se imprime en el diseño, en el idioma del mercado. Vacío ("") si el diseño no lleva texto.\n' +
-      '- "apoyo": frase secundaria opcional (vacía si no aporta).\n' +
+      '- "apoyo": frase secundaria de 3 a 8 palabras que amplía el mensaje sin repetirlo ni añadir datos. Propónla SIEMPRE (déjala vacía solo si el diseño no lleva texto).\n' +
+      '- "microtextos": 0 a 2 remates muy cortos (2 a 5 palabras: nombre de la serie, referencia o firma corta), legibles al tamaño mínimo de impresión; sin cifras, fechas, URLs ni datos inventados; [] si no suman.\n' +
       '- "motivos" A/B/C: tres versiones DIBUJABLES del mismo objeto base del concepto (ej.: la misma losa entera, partida, apoyada sobre otra), de 2 a 6 palabras cada una. Cada motivo debe ser una FORMA GEOMÉTRICA CONCRETA que una persona pueda dibujar en un trazo (losa, viga, arco, círculo, línea gruesa, hueco rectangular). Prohibido: frases abstractas ("horizonte de sostén", "vacío cimentado", "presión y descanso"), sol, cielo, paisaje, flores, puentes, ciudades y texto.\n' +
       '- El Taller crea 3 tratamientos por idea (HEAVY, SOFT, MODERN): no los pidas ni los describas.\n' +
       '- VARIEDAD (importante): ' + (fTer ? 'el territorio está fijado (ver abajo)' : 'cada idea usa un "territorio" distinto') + (fEst ? '; la estética está fijada (ver abajo).' : ' y la serie mezcla estéticas diferentes.') +
@@ -335,6 +336,7 @@
       var mo = (raw.motivos && typeof raw.motivos === 'object') ? raw.motivos : {};
       res.ideas.push({
         n: n, concepto: concepto, mensaje: limpio(raw.mensaje, 120), apoyo: limpio(raw.apoyo, 120),
+        microtextos: (Array.isArray(raw.microtextos) ? raw.microtextos : []).map(function (x) { return limpio(x, 40); }).filter(Boolean).slice(0, 2).join(' | '),
         dominio: dom, audiencia: aud, estilo: est, territorio: ter, estetica: esx, subnicho: sub,
         motivos: { A: limpio(mo.A, 80), B: limpio(mo.B, 80), C: limpio(mo.C, 80) }, ajustes: aju,
         notas: limpio(raw.notas, 300), avisos: av
@@ -374,6 +376,7 @@
     reg('concepto', _poner('concept', idea.concepto));
     reg('mensaje', _poner('message', idea.mensaje));
     reg('apoyo', _poner('support', idea.apoyo));
+    if (idea.microtextos) reg('microtextos', _poner('microtextos', idea.microtextos));
     if (idea.dominio) reg('dominio', _poner('dominio', idea.dominio));
     if (idea.audiencia) reg('audiencia', _poner('audienceSet', idea.audiencia));
     if (idea.estilo) reg('estilo', _poner('visualIdentity', idea.estilo));

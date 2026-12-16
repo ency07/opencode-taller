@@ -2562,7 +2562,8 @@ FORMATO DE SALIDA: LISTA DE IDEAS VARIADAS (${count} propuestas independientes)
 PROPIEDADES CADA IDEA:
 - CONCEPTO: Idea central con su tensión o temática
 - MENSAJE VISIBLE: Frase corta que aparecería en el diseño
-- FRASE DE APOYO: Detalle adicional o contexto breve
+- FRASE DE APOYO: frase breve de 3 a 8 palabras que amplía el mensaje (propónla siempre que el diseño lleve texto)
+- MICROTEXTOS: 0 a 2 remates muy cortos y legibles (serie, referencia o firma corta), separados por |
 - DOMINIO/FAMILIA: ${families ? families.join(', ') : '[usar familias del mercado]'}
 - MOTIVO VISUAL: Sugerencia de motivo principal (un objeto o escena concreta y dibujable; lo abstracto solo de apoyo). Nunca un objeto básico o genérico: descríbelo con carácter propio (época, materiales, ornamento, estado: desgastado, forjado, tallado...) para que se dibuje como una obra, no como un icono
 - AUDIENCIA: Perfil específico
@@ -2574,7 +2575,7 @@ PROPIEDADES CADA IDEA:
 Para cada idea escribe:
 1. CONCEPTO: [tema central con tensión o paradoja]
 2. MENSAJE VISIBLE: [frase clave en el idioma del mercado]
-3. FRASE DE APOYO: [dato adicional o contexto]
+3. FRASE DE APOYO: [frase breve de 3 a 8 palabras] + MICROTEXTOS: [0 a 2 remates cortos separados por |]
 4. DOMINIO/FAMILIA: [familia relevante del mercado]
 5. MOTIVO VISUAL: [motivo principal - ancla reconocible: objeto o escena concreta y dibujable; lo abstracto solo de apoyo]
 6. AUDIENCIA: [perfil específico]
@@ -2601,7 +2602,8 @@ ESTILO VISUAL GENERAL: [${d.estilo}]
 --- ARTE 1 de 5 ---
 Título: [nombre interno]
 Frase principal: [texto en camiseta — EN EL IDIOMA DEL MERCADO]
-Frase de apoyo: [subtexto opcional]
+Frase de apoyo: [frase breve de 3 a 8 palabras]
+Microtextos: [0 a 2 remates cortos separados por |]
 Concepto abstracto: [qué idea representa]
 Ancla visual: [qué objeto o escena concreta se dibuja y qué la hace reconocible; apoyo abstracto opcional]
 Tensión que comunica: [qué paradoja, emoción o conflicto]
@@ -2627,7 +2629,8 @@ Producto: [Camiseta + variantes]
 --- DATOS DEL TALLER ---
 Concepto central: [usar ${d.tema}]
 Mensaje visible: [frase principal por arte]
-Frase de apoyo: [subtexto]
+Frase de apoyo: [frase breve de 3 a 8 palabras]
+Microtextos: [0 a 2 remates cortos separados por |]
 Dominio/Familia: [${families ? families.join(' / ') : 'usar familias del mercado'}]
 Motivo visual: [ancla reconocible por arte; apoyo abstracto opcional]
 Audiencia: [perfil específico]
@@ -2661,7 +2664,7 @@ ${families ? families.map(f => `- ${f}`).join('\n') : '[usar familias dinámicas
 
 1. CONCEPTO CENTRAL: [idea con tensión o temática]
 2. MENSAJE VISIBLE: [frase corta que aparecería en el diseño]
-3. FRASE DE APOYO: [dato adicional o contexto]
+3. FRASE DE APOYO: [frase breve de 3 a 8 palabras] + MICROTEXTOS: [0 a 2 remates cortos separados por |]
 4. DOMINIO/FAMILIA: [una de las familias del mercado]
 5. MOTIVO VISUAL: [motivo principal - ancla reconocible: objeto o escena concreta y dibujable; lo abstracto solo de apoyo]
 6. AUDIENCIA: [perfil específico coherente con el mercado]
@@ -2673,7 +2676,8 @@ ${families ? families.map(f => `- ${f}`).join('\n') : '[usar familias dinámicas
 
 Concepto central: ${d.tema}
 Mensaje visible: [frase que el usuario quiere transmitir]
-Frase de apoyo: [dato extra, referencia cultural]
+Frase de apoyo: [frase breve de 3 a 8 palabras o referencia cultural]
+Microtextos: [0 a 2 remates cortos separados por |]
 Dominio/Familia: [${families ? families.join(' / ') : 'seleccionar según familia del mercado'}]
 Motivo visual: [motivo principal - ancla reconocible y dibujable; apoyo abstracto opcional]
 Audiencia: [demografía específica]

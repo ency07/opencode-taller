@@ -517,7 +517,13 @@
           <div class="field">
             <label for="support">Frase de apoyo / dato extra</label>
             <input id="support" type="text" placeholder="Ej: Cartagena · Barrio San Diego" />
-            <div class="hint">Visión puede sugerir una frase aquí al analizar una imagen. Si ya escribiste una, no la reemplaza.</div>
+            <div class="hint">Visión puede sugerir una frase aquí al analizar una imagen. Si ya escribiste una, no la reemplaza. Si la dejas vacía, el prompt le ordena a la IA de imagen proponer una.</div>
+          </div>
+
+          <div class="field">
+            <label for="microtextos">Microtextos (líneas pequeñas, separadas por | )</label>
+            <input id="microtextos" type="text" placeholder="Ej: Worship Department | Salmo 91" />
+            <div class="hint">Remates pequeños y legibles (serie, referencia, firma corta). Si los dejas vacíos, el prompt le ordena a la IA proponer hasta 2 (salvo que elijas «Sin micro-texto»).</div>
           </div>
 
           <div class="field">

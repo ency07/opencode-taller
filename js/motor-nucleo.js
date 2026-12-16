@@ -252,6 +252,7 @@ function readStateFromDOM() {
   MOTOR_STATE.concept = v('concept', '');
   MOTOR_STATE.message = v('message', '');
   MOTOR_STATE.support = v('support', '');
+  MOTOR_STATE.microtextos = v('microtextos', '');
   MOTOR_STATE.audienceSet = v('audienceSet', 'Auto');
   MOTOR_STATE.audienceMulti = v('audienceMulti', 'no');
   MOTOR_STATE.aestheticPreference = v('aestheticPreference', 'auto');
@@ -875,6 +876,27 @@ function _fondoArteDirectiva() {
     return 'FONDO DEL ARTE (lámina): la obra ocupa TODO el lienzo; el fondo es parte de la obra y se resuelve con profundidad, luz y atmósfera coherentes con el motivo y el género (sin escena genérica ni elementos no relacionados con el motivo); prohibido añadir marcos, viñetas decorativas, logotipos, firmas, marcas de agua o texto no solicitado.';
   }
   return 'FONDO DEL ARTE: liso, plano o transparente; prohibido añadir cielo, suelo, paisaje, rayos, resplandores, degradados ambientales, salpicaduras, viñetas, marcos ni escenas de fondo no solicitadas, aunque el estilo los use habitualmente.';
+}
+
+/* Textos que propone la IA de imagen (pedido del usuario): si el usuario NO escribió mensaje, apoyo o microtexto,
+   el prompt le ORDENA a la IA proponerlos a partir del concepto, con reglas claras de qué sí y qué no. */
+function _microPermitido() { return String(MOTOR_STATE.microTextMode || 'auto') !== 'ninguno'; }
+const _PROPONER_FRASE = 'NO ESCRITO POR EL USUARIO: PROPÓN TÚ UNA SOLA FRASE principal corta (2 a 6 palabras), original, concreta y nativa en el idioma del mercado, derivada del concepto (no copies el concepto ni describas la imagen); decídela una vez y escribe el texto final exacto, idéntico en A/B/C donde la jerarquía admita texto';
+const _PROPONER_APOYO = 'NO ESCRITO POR EL USUARIO: propón TÚ una frase de apoyo breve (3 a 8 palabras) que amplíe el mensaje sin repetirlo ni añadir datos; solo donde la jerarquía admita texto y si aporta valor';
+function _reglaBiblica() {
+  return isGospelMarket() ? ' Sin citas ni versículos transcritos y sin referencias bíblicas que el concepto no nombre; si el concepto es un pasaje, deriva una frase propia breve de su idea, sin transcribirlo.' : '';
+}
+function _directivaTextosIA(hayMensaje, hayApoyo) {
+  const partes = [];
+  if (!hayMensaje) partes.push('FRASE PRINCIPAL: ' + _PROPONER_FRASE + '.' + _reglaBiblica());
+  if (!hayApoyo) partes.push('APOYO: ' + _PROPONER_APOYO + '.');
+  const _microUsuario = String(MOTOR_STATE.microtextos || '').trim();
+  if (_microUsuario && _microPermitido()) {
+    partes.push('MICROTEXTO ESCRITO POR EL USUARIO (literal, legible al tamaño mínimo, sin añadir otros): «' + _microUsuario.split('|').map(function (x) { return x.trim(); }).filter(Boolean).join('» · «') + '».');
+  } else partes.push(_microPermitido()
+    ? 'MICROTEXTO: puedes añadir hasta 2 líneas pequeñas de apoyo (nombre de la serie, referencia, remate corto) solo si suman al diseño, respetando el tamaño mínimo indicado; sin cifras, fechas, URLs ni datos inventados; si no suman, omítelas. Esto prevalece sobre cualquier "cero microtexto" del producto, que se refiere a letra ilegible: estas líneas deben leerse bien al tamaño mínimo.'
+    : 'MICROTEXTO: ninguno (el usuario eligió "Sin micro-texto").');
+  return 'TEXTOS QUE PROPONE LA IA: ' + partes.join(' ') + '\n';
 }
 
 /* Enrutamiento explícito de motores.
@@ -3961,6 +3983,8 @@ const _COPY_CANONICAL_MAX_CHARS = 90;
 function _canonicalExploreCopy(conceptText) {
   const text = String(conceptText || '').trim().replace(/\s+/g, ' ');
   if (!text || text === '—') return '';
+  /* Una referencia bíblica (p. ej. «Salmo 91», «Juan 4:24») es una cita, no una frase: la IA propone la frase y la referencia puede ir como apoyo. */
+  if (/^(\d\s*)?[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+\.?\s+\d{1,3}(\s*[:.]\s*\d{1,3}(\s*[-–]\s*\d{1,3})?)?$/.test(text)) return '';
   const words = text.split(' ').filter(Boolean);
   const isPhraseLike = text.length <= _COPY_CANONICAL_MAX_CHARS && words.length <= 12;
   if (!isPhraseLike) return '';
@@ -4522,13 +4546,14 @@ function formatPrompt(result) {
   /* Copy compartido. Gospel ES no recurre a frases de banco cuando falta
      concepto: solo deriva una frase del concepto explícito y la fija una vez. */
   const gospelESCopy = isGospelES
-    ? _resolveGospelESCopy(MOTOR_STATE.message, promptConcept, MOTOR_STATE.allowAutoCopy !== false)
+    ? _resolveGospelESCopy(MOTOR_STATE.message, String(MOTOR_STATE.concept || '').trim() || '—', MOTOR_STATE.allowAutoCopy !== false)
     : null;
   const gospelENCopy = isGospelEN
-    ? _resolveGospelENCopy(MOTOR_STATE.message, promptConcept, MOTOR_STATE.allowAutoCopy !== false)
+    ? _resolveGospelENCopy(MOTOR_STATE.message, String(MOTOR_STATE.concept || '').trim() || '—', MOTOR_STATE.allowAutoCopy !== false)
     : null;
+  const _conceptoUsuario = String(MOTOR_STATE.concept || '').trim() || '—';
   const sharedDerivedCopy = !typedMessage
-    ? (isGospelES ? gospelESCopy.text : (isGospelEN ? gospelENCopy.text : (isSecular ? _resolveSecularCopy('', promptConcept) : _resolveSharedCopy(promptConcept, MOTOR_STATE.market))))
+    ? (isGospelES ? gospelESCopy.text : (isGospelEN ? gospelENCopy.text : (isSecular ? _resolveSecularCopy('', _conceptoUsuario) : _resolveSharedCopy(_conceptoUsuario, MOTOR_STATE.market))))
     : '';
   /* En explore sin mensaje, el motor fija UNA frase literal compartida para
      A/B/C (no delega inventarla a la IA de imagen, que no puede coordinarla). */
@@ -4598,8 +4623,8 @@ function formatPrompt(result) {
     o += '/EXPLORACIÓN — 3 DIRECCIONES DEL MISMO CONCEPTO\n';
     o += 'MERCADO: ' + MOTOR_STATE.market + ' | PRODUCTO: ' + MOTOR_STATE.product + '\n';
     const exploreMessage = String(MOTOR_STATE.message || '').trim();
-    const exploreCopy = exploreMessage || sharedExploreCopy || ((isGospel || isSecular) ? 'SIN COPY AUTORIZADO: no generar texto' : 'propón copy breve');
-    o += 'CONCEPTO: ' + (conceptAnchor || ((isGospel || isSecular) ? 'CONCEPTO NO PROPORCIONADO: no inventar concepto ni motivo' : 'propón una idea concreta dentro de la familia seleccionada')) + ' | MENSAJE EXACTO: ' + exploreCopy + '\n';
+    const exploreCopy = exploreMessage || sharedExploreCopy || ((isGospel || isSecular) ? _PROPONER_FRASE : 'propón copy breve');
+    o += 'CONCEPTO: ' + (conceptAnchor || 'CONCEPTO NO PROPORCIONADO: es modo explorar; propón tú una idea concreta y original dentro de la familia, audiencia y producto seleccionados (composición, motivo y mensaje)') + ' | MENSAJE EXACTO: ' + exploreCopy + '\n';
     o += 'FAMILIA: ' + familyLabel + '. Si es orientativa, no la conviertas en tema; manda el concepto.\n';
     o += 'CONTRATO CREATIVO: conserva concepto, familia, función y mensaje. La relación del motivo con la idea debe poder explicarse; usa metáforas visuales, no una traducción palabra por palabra. Si el banco no ofrece un motivo compatible, deriva una propuesta desde concepto y mensaje y señala la incertidumbre. ';
     o += 'Elementos autorizados: solo los nombrados en el concepto y los imprescindibles para representarlos; no añadas sol, flores, aves, montañas, marcos ornamentales ni motivos secundarios si no se solicitan. HEAVY: masas/contraste; SOFT: aire/formas abiertas; MODERN: geometría/síntesis. A/B/C deben cambiar de verdad encuadre, silueta global, distribución de masas, estructura tipográfica y relación texto-imagen; no basta recolorear ni cambiar técnica. Respeta el estilo seleccionado.\n\n';
@@ -4717,33 +4742,35 @@ function formatPrompt(result) {
       o += sharedExploreCopy
         ? 'COPY CANÓNICO: «' + sharedExploreCopy + '». Repetirlo literalmente en A/B/C cuando la jerarquía admita texto; SOLO_OBJETO permanece sin letras.\n'
         : (typedMessage
-          ? 'COPY: conserva literalmente el mensaje del usuario: «' + typedMessage + '». Es el único copy autorizado; repítelo igual en A/B/C donde la jerarquía admita texto; SOLO_OBJETO permanece sin letras.\n'
-          : 'COPY: no hay texto autorizado. No generar letras, frases, citas, versículos ni microtexto.\n');
+          ? 'COPY: conserva literalmente el mensaje del usuario: «' + typedMessage + '». Es el copy principal autorizado; repítelo igual en A/B/C donde la jerarquía admita texto; SOLO_OBJETO permanece sin letras.\n'
+          : 'COPY: ' + _PROPONER_FRASE + '.' + _reglaBiblica() + '\n');
     } else if (contactDNA) {
       o += contactMainText
-        ? 'COPY: conservar literalmente «' + contactMainText + '»; apoyo: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : 'NINGUNO; no imprimir texto secundario') + '; no añadir ningún otro mensaje.\n'
+        ? 'COPY: conservar literalmente «' + contactMainText + '»; apoyo: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : _PROPONER_APOYO) + '; no añadir ningún otro mensaje.\n'
         : (sharedDerivedCopy
           ? 'COPY CANÓNICO: «' + sharedDerivedCopy + '». Es la única frase automática y debe ser idéntica en A/B/C donde la jerarquía admita texto.\n'
-          : 'COPY: no autorizado. No generar texto ni placeholders.\n');
+          : 'COPY: ' + _PROPONER_FRASE + '.' + _reglaBiblica() + '\n');
     }
+    if (!isVar && !isPatron) o += _directivaTextosIA(!!(typedMessage || sharedDerivedCopy), !!contactSupportText);
     o += 'La frase no autoriza por sí sola a introducir objetos ni a alterar el concepto.\n';
   } else if (isSecular) {
     o += sharedDerivedCopy
       ? 'COPY CANÓNICO SECULAR: «' + sharedDerivedCopy + '». Usar exactamente esta frase en A/B/C; no inventar versiones, apoyos, sellos, citas, cifras ni microtexto.\n'
       : (isExplore && typedMessage
         ? 'COPY: conserva literalmente el mensaje del usuario: «' + typedMessage + '». Único copy autorizado; idéntico en A/B/C; sin añadir apoyos, citas, cifras ni microtexto.\n'
-        : 'COPY: no hay mensaje ni concepto autorizado para derivarlo. No generar letras, frases, cifras, sellos ni microtexto.\n');
+        : 'COPY: ' + _PROPONER_FRASE + '.\n');
+    o += _directivaTextosIA(!!(typedMessage || sharedDerivedCopy), !!contactSupportText);
     o += 'La frase no autoriza por sí sola a introducir objetos ni a alterar el concepto.\n';
   } else {
     o += 'COPY: conserva literalmente el texto proporcionado. Si no hay texto fijado y se permite copy, escribe el texto final exacto en el idioma del mercado; sin placeholders ni microtexto. La frase no autoriza por sí sola a introducir objetos ni a alterar el concepto.\n';
   }
   if (contactDNA) {
-    o += 'CONTRATO DE COPY A/B/C: mensaje principal literal «' + (contactMainText || 'NINGUNO') + '»; apoyo: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : 'NINGUNO; no imprimir texto secundario') + '. No añadir ningún otro texto, versículo, referencia bíblica, lema, cita, firma, sello, subtítulo ni microtexto. Los nombres de estilo, jerarquía, tratamiento, audiencia o ficha no son texto imprimible.\n';
+    o += 'CONTRATO DE COPY A/B/C: mensaje principal literal «' + (contactMainText || 'NINGUNO') + '»; apoyo: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : _PROPONER_APOYO) + '. No añadir ningún otro texto, versículo, referencia bíblica, lema, cita, firma, sello ni subtítulo fuera de lo que este prompt pide proponer (apoyo y microtexto, ver TEXTOS QUE PROPONE LA IA). Los nombres de estilo, jerarquía, tratamiento, audiencia o ficha no son texto imprimible.\n';
   }
   /* El concepto es una idea para traducir a imagen; la IA de imagen no debe escribirlo. */
   const _conceptoTexto = String(MOTOR_STATE.concept || '').trim().replace(/\s+/g, ' ');
   if (_conceptoTexto) {
-    o += 'EL CONCEPTO NO ES TEXTO DEL ARTE: «' + _conceptoTexto + '» es la idea que se traduce a imagen (forma, símbolo, composición). No lo escribas, no lo parafrasees ni lo uses como rótulo, título o subtítulo dentro del arte ni de los mockups. El único texto que puede aparecer en el arte es el del bloque COPY.\n';
+    o += 'EL CONCEPTO NO ES TEXTO DEL ARTE: «' + _conceptoTexto + '» es la idea que se traduce a imagen (forma, símbolo, composición). No lo escribas, no lo parafrasees ni lo uses como rótulo, título o subtítulo dentro del arte ni de los mockups. El texto que puede aparecer en el arte es el del bloque COPY y, cuando el bloque TEXTOS lo indique, lo que propone la IA (frase, apoyo y microtexto).\n';
   }
   o += 'SALIDA: produce solo el arte solicitado y los mockups indicados. No añadas paneles explicativos, objetos decorativos, logotipos, firmas ni texto no solicitado. Los adornos no solicitados cuentan como objetos inventados, aunque sean habituales en el estilo. Prohibido pintar códigos de ficha (01A/01B/01C), nombres de estilo, jerarquía, tratamiento o audiencia DENTRO de los dibujos, estampados y mockups: separa las tres direcciones solo con división limpia, sin cabeceras, banners ni etiquetas pintadas en el arte. Los rótulos de ficha viven solo en este texto y, en la hoja de presentación, únicamente como encabezados editoriales de columna (ver PRESENTACIÓN), nunca dentro de un estampado. ' + _fondoArteDirectiva() + ' Si la hoja completa no cabe en una sola imagen, entrega por prioridad: 1) los tres estampados frontales, 2) los mockups por columna, 3) los colores rotulados, 4) detalles de impresión y paleta; mejor un parcial limpio que columnas incompletas o texto deforme.\n';
   o += 'REGLAS INQUEBRANTABLES:\n';
@@ -4854,17 +4881,17 @@ function formatPrompt(result) {
     } else if (isGospel) {
       o += sharedDerivedCopy
         ? 'TEXTOS: COPY CANÓNICO ÚNICO «' + sharedDerivedCopy + '». Usar exactamente esta misma frase en A/B/C, sin reescribir, traducir ni añadir apoyos. SOLO_TEXTO usa el copy como arte tipográfico; SOLO_OBJETO no imprime ninguna letra.\n'
-        : 'TEXTOS: no hay mensaje ni copy automático autorizado (o falta concepto). No generar letras, cifras, citas, versículos, apoyos, sellos ni microtexto. Si una ficha exige texto, dejarla sin texto y señalarla como incompleta; nunca inventar una frase.\n';
+        : _directivaTextosIA(false, !!contactSupportText);
     } else if (isSecular) {
       o += sharedDerivedCopy
         ? 'TEXTOS: COPY CANÓNICO ÚNICO «' + sharedDerivedCopy + '». Usar literalmente la misma frase en A/B/C donde la jerarquía admita texto. No reescribir, traducir ni añadir apoyos. SOLO_OBJETO no imprime letras.\n'
-        : 'TEXTOS: no hay mensaje ni concepto para derivar copy. No generar letras, cifras, sellos ni microtexto. Las fichas que requieran texto quedan incompletas.\n';
+        : _directivaTextosIA(false, !!contactSupportText);
     } else {
       o += 'TEXTOS: no se proporcionó mensaje, pero NO se ha prohibido el copy. Propón para cada dirección una frase comercial original, concreta y nativa en el idioma del mercado; escribe el texto exacto final, no instrucciones ni placeholders. La jerarquía visual manda: TEXTO_DOMINANTE = frase protagonista; BALANCEADO = texto y símbolo equilibrados; OBJETO_DOMINANTE = símbolo protagonista y frase breve secundaria; SOLO_OBJETO = cero letras (sin copy). No inventes fechas, cifras, nombres propios ni afirmaciones factuales. Omite texto de apoyo si no aporta valor.\n';
     }
     o += 'COLOR: separa tinta, fondo del arte y color de la prenda; no uses el mismo color para fondo y tinta. Mantén contraste claro sobre el producto y no presentes el mockup como validación de producción.\n';
   } else {
-    o += 'TEXTOS: si existe mensaje proporcionado, conservarlo literalmente y usarlo como único copy principal; no exigir tres niveles ni inventar apoyos, sellos, citas, datos o microtexto. Si no existe mensaje, proponer una sola frase principal exacta y omitir texto secundario salvo que el usuario lo solicite.\n';
+    o += 'TEXTOS: si existe mensaje proporcionado, conservarlo literalmente y usarlo como único copy principal; no exigir tres niveles ni inventar sellos, citas ni datos; el apoyo y el microtexto siguen el bloque TEXTOS QUE PROPONE LA IA. Si no existe mensaje, proponer una sola frase principal exacta.\n';
   }
   if (!_audienciaPorFicha()) {
     const sharedAudience = set.A && set.A.audiencia ? _audienceDisplay(set.A.audiencia) : 'audiencia única seleccionada';
@@ -4963,9 +4990,7 @@ function formatPrompt(result) {
         .replace(/\bobjeto\b/gi, 'elemento autorizado')
         .replace(/\bsímbolo\b/gi, 'elemento autorizado');
     }
-    const missingGospelCopy = (isGospel || isSecular) && !isVar && !isPatron && !typedMessage
-      && !(isExplore ? sharedExploreCopy : sharedDerivedCopy)
-      && v.jerarquiaVisual !== 'SOLO_OBJETO';
+    const missingGospelCopy = false; /* la IA de imagen propone el copy cuando falta: la jerarquía no se degrada */
     o += '### ' + N[i] + ' · ' + v.estilo + ' · ' + _audienceDisplay(v.audiencia) + '\n';
     const motivoU = String(v.motivoUsuario || '').trim();
     const recapValue = motivoU
@@ -5052,16 +5077,16 @@ function formatPrompt(result) {
     if (contactDNA && v.jerarquiaVisual !== 'SOLO_TEXTO') o += 'FUNCIÓN CONSTANTE: ' + v.funcionSimbolica + ' · intención ' + v.intencionEmocional + '\n';
     const textLine = contactDNA
       ? (contactMainText
-        ? 'MENSAJE PRINCIPAL literal: «' + contactMainText + '» · APOYO: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : 'NINGUNO; no imprimir texto secundario') + ' · sin texto terciario · ' + v.tipografia
+        ? 'MENSAJE PRINCIPAL literal: «' + contactMainText + '» · APOYO: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : _PROPONER_APOYO) + ' · sin texto terciario · ' + v.tipografia
         : ((isGospel || isSecular) && !sharedDerivedCopy
-          ? 'SIN COPY AUTORIZADO: no generar letras, cifras, palabras ni microtexto; no inventar una frase · ' + v.tipografia
-          : 'COPY LITERAL (derivado del concepto): «' + sharedDerivedCopy + '»; usarlo exacto en las tres direcciones; apoyo opcional solo si aporta; no inventar datos ni usar microtexto · ' + v.tipografia))
+          ? 'COPY A PROPONER: ' + _PROPONER_FRASE + ' · ' + v.tipografia
+          : 'COPY LITERAL (derivado del concepto): «' + sharedDerivedCopy + '»; usarlo exacto en las tres direcciones; apoyo: ' + _PROPONER_APOYO + '; microtexto: ' + (_microPermitido() ? 'hasta 2 líneas legibles si suman' : 'ninguno') + '; no inventar datos · ' + v.tipografia))
       : (isExplore
         ? (String(MOTOR_STATE.message || '').trim()
-          ? 'COPY PRINCIPAL LITERAL: «' + String(MOTOR_STATE.message).trim() + '»; no modificar palabras. APOYO: ' + (String(MOTOR_STATE.support || '').trim() ? '«' + String(MOTOR_STATE.support).trim() + '»' : 'NINGUNO; no imprimir texto secundario') + '; tercer nivel solo con dato real; tipografía ' + v.tipografia
+          ? 'COPY PRINCIPAL LITERAL: «' + String(MOTOR_STATE.message).trim() + '»; no modificar palabras. APOYO: ' + (String(MOTOR_STATE.support || '').trim() ? '«' + String(MOTOR_STATE.support).trim() + '»' : _PROPONER_APOYO) + '; tercer nivel solo con dato real; tipografía ' + v.tipografia
           : ((isGospel || isSecular) && !sharedExploreCopy
-            ? 'SIN COPY AUTORIZADO: no generar letras, cifras, palabras ni microtexto; no inventar una frase. Tipografía: ' + v.tipografia
-            : 'COPY LITERAL COMPARTIDO A/B/C (propuesto por el motor): «' + sharedExploreCopy + '»; usar exactamente este texto en las tres direcciones, sin modificar palabras, traducirlo ni sustituirlo. Apoyo: omitir salvo que el usuario lo solicite; tercer nivel solo con dato real o se omite. Prohibidos placeholders y microtexto. Tipografía: ' + v.tipografia))
+            ? 'COPY A PROPONER: ' + _PROPONER_FRASE + '. Tipografía: ' + v.tipografia
+            : 'COPY LITERAL COMPARTIDO A/B/C (propuesto por el motor): «' + sharedExploreCopy + '»; usar exactamente este texto en las tres direcciones, sin modificar palabras, traducirlo ni sustituirlo. Apoyo: ' + _PROPONER_APOYO + '. Microtexto: ' + (_microPermitido() ? 'hasta 2 líneas legibles si suman' : 'ninguno') + '. Prohibidos placeholders; tercer nivel solo con dato real. Tipografía: ' + v.tipografia))
         : v.textoPrincipal + ' / ' + v.textoApoyo + ' / ' + v.textoTerciario + ' · ' + v.tipografia);
     const namedHierarchy = {
       SOLO_TEXTO: 'SOLO_TEXTO: solo copy literal; 100% tipografía y cero imágenes, objetos o adornos independientes. ÚNICOS elementos permitidos: letras del copy literal. SOLO_TEXTO NO SIGNIFICA SIMPLE: crea un arte tipográfico impactante y con identidad artística. Usa las letras como forma visual principal mediante escala, ritmo, composición, cortes, contraformas, densidad, espacio negativo y textura integrada; elige una estrategia coherente y mantén legible el copy literal. No añadas objetos, ilustraciones, iconos, marcos ni adornos independientes.',
@@ -5126,7 +5151,7 @@ function formatPrompt(result) {
       o += 'REGLA DE TINTAS: usa únicamente los colores de la PALETA; no añadas ningún gris ni color extra (ni en pezuñas, sombras, bordes o detalles); sin degradados, sombras suaves ni brillos; el desgaste y la textura van en manchas planas del mismo color. El arte debe poder vectorizarse.\n';
     }
     if (v.jerarquiaVisual !== 'SOLO_OBJETO' && typeof window !== 'undefined' && window.DIRECCION_ARTE) {
-      if (!/SIN COPY AUTORIZADO/.test(String(textLine))) { const _tp = window.DIRECCION_ARTE.lineaParafrasis(MOTOR_STATE); if (_tp && !String(MOTOR_STATE.message || '').trim()) o += _tp + '\n'; }
+      if (!/COPY A PROPONER/.test(String(textLine))) { const _tp = window.DIRECCION_ARTE.lineaParafrasis(MOTOR_STATE); if (_tp && !String(MOTOR_STATE.message || '').trim()) o += _tp + '\n'; }
       o += window.DIRECCION_ARTE.microTexto({ mode: MOTOR_STATE.microTextMode, product: MOTOR_STATE.product, capApp: MOTOR_STATE.capApplication, printMethod: MOTOR_STATE.printMethod }) + '\n';
     }
     if (v.jerarquiaVisual !== 'SOLO_OBJETO') {

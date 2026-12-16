@@ -61,7 +61,7 @@ ok(arb.checks.some(c=>c.etiqueta==='Paleta compatible con identidad visual'&&!c.
 MOTOR_STATE.concept=''; MOTOR_STATE.message='';
 const emptySet=buildCandidate(resolveAudiences(),null);
 const emptyPrompt=formatPrompt({set:emptySet});
-ok(emptyPrompt.includes('no hay mensaje ni concepto para derivar copy')||emptyPrompt.includes('no hay mensaje ni concepto autorizado'),'sin concepto ni mensaje no inventa copy');
+ok(emptyPrompt.includes('PROPÓN TÚ UNA SOLA FRASE'),'sin concepto ni mensaje: el Taller no inventa copy, ordena a la IA proponerlo');
 const autoPrint=getPrintPrepRule('CAMISETA SOFT','auto');
 ok(autoPrint.includes('AUTO: conserva el estilo')&&!/convierte a vector|simplifica por defecto/i.test(autoPrint),'auto no impone vectorización ni simplificación');
 MOTOR_STATE.market='gospel_es'; MOTOR_STATE.visualIdentity='Neon black cyan visual identity';
@@ -102,7 +102,8 @@ const gospelEnEmptyBrief=_resolveExplorationBrief();
 ok(gospelEnEmptyBrief.concept==='','Gospel EN no toma conceptos automáticos del banco sin autorización');
 const gospelEnEmptySet=buildCandidate(resolveAudiences(),null);
 const gospelEnEmptyPrompt=formatPrompt({set:gospelEnEmptySet});
-ok(gospelEnEmptyPrompt.includes('SIN COPY AUTORIZADO: no generar texto'),'Gospel EN sin concepto no pide copy nuevo a la IA');
+ok(gospelEnEmptyPrompt.includes('PROPÓN TÚ UNA SOLA FRASE'),'Gospel EN sin concepto: ordena a la IA proponer la frase (sin citas ni versículos transcritos)');
+ok(/Sin citas ni versículos transcritos/.test(gospelEnEmptyPrompt),'Gospel: la propuesta no puede transcribir versículos');
 ok(gospelEnEmptyPrompt.includes('CONCEPTO NO PROPORCIONADO'),'Gospel EN no inventa concepto');
 ok(!gospelEnEmptyPrompt.includes('propón copy breve'),'Gospel EN no cae al fallback comercial');
 /* Integridad estructural del banco Gospel EN: 13 dominios, 20-50 objetos y sin duplicados. */
