@@ -920,6 +920,18 @@ function _guardaLaica() {
   return 'LÍMITES DEL MERCADO LAICO: prohibido lo doctrinal explícito (cruz, halo o nimbo, texto bíblico, figura de Jesús, santos o ángeles con aureola). Admitidos como protagonista cuando el concepto o el motivo los nombran: caravelas, duendes, serpientes, sirenas, dragones, fénix y otras criaturas de cultura universal, tratadas con misterio y no con terror; la serpiente se lee como prudencia o sabiduría. MISTERIO, NO TERROR: sin pentagramas, cuernos demoníacos ni figuras satánicas, 666, rituales, invocaciones, sangre ni gore; calaveras, dragones y criaturas son fantasía o misterio, nunca culto ni ocultismo.\n';
 }
 
+/* Ajustes que dejan convivir la prohibición de cintas y el detalle fino con la COMPOSICIÓN EN CAPAS. */
+function _excepcionCinta() {
+  const n = _nivelCapas();
+  return (n === 'completa' || n === 'media') ? ' EXCEPCIÓN (texto en capas): la cinta o placa pequeña del microtexto o del apoyo sí se admite, integrada al dibujo.' : '';
+}
+function _detalleHeavyCapas(txt) {
+  if (_nivelCapas() !== 'completa') return txt;
+  return String(txt)
+    .replace('Evita que líneas finas, textura o detalles delicados debiliten la silueta.', 'La silueta se arma con masas y contornos gruesos; el detalle interior (plumas, pelaje, grietas, rayado) sí se trabaja, con rayado en áreas amplias.')
+    .replace('Prohibido: líneas finas, microdetalle, tramas uniformes que cierren el aire.', 'Prohibido: microdetalle ilegible a tamaño real y tramas uniformes que cierren el aire.');
+}
+
 function _capasDirectiva(opts) {
   const nivel = _nivelCapas();
   if (nivel === 'ninguna') return '';
@@ -1371,7 +1383,7 @@ function _motivoConcreto(valor) {
 function _prohibidosExtra(motivoUsuario) {
   const n = _normMotivo(motivoUsuario);
   return _PROHIBIDOS_EXTRA_ITEMS
-    .filter(function (it) { return !n || !it[1].test(n); })
+    .filter(function (it) { if (it[0] === 'cintas, banners o listones' && _excepcionCinta()) return false; return !n || !it[1].test(n); })
     .map(function (it) { return it[0]; })
     .join(', ');
 }
@@ -2342,8 +2354,8 @@ function _compatibleCompositionDirective(hierarchy, architecture) {
     return 'DISTRIBUCIÓN ADAPTADA: ' + placement + '; convierte ubicación y módulos en una sola silueta tipográfica-simbólica integrada. El texto conserva 70–80% del área y es la primera lectura; el símbolo queda integrado y subordinado. La arquitectura cambia ubicación, nunca proporción ni jerarquía.';
   }
   if (hierarchy === 'OBJETO_DOMINANTE') {
-    if (semanticAbstract) return 'DISTRIBUCIÓN ADAPTADA: ' + placement + '; el elemento visual autorizado conserva 70–80% del área y el copy queda subordinado dentro del 20–30% restante. No añadas cintas, marcos, bandas, emblemas ni objetos para ejecutar la distribución.';
-    return 'DISTRIBUCIÓN ADAPTADA: ' + placement + '; el símbolo autorizado conserva 70–80% del área y el copy queda subordinado dentro del 20–30% restante. No añadas cintas, marcos, bandas, emblemas ni objetos para ejecutar la distribución.';
+    if (semanticAbstract) return 'DISTRIBUCIÓN ADAPTADA: ' + placement + '; el elemento visual autorizado conserva 70–80% del área y el copy queda subordinado dentro del 20–30% restante. No añadas cintas, marcos, bandas, emblemas ni objetos para ejecutar la distribución.' + _excepcionCinta() + '';
+    return 'DISTRIBUCIÓN ADAPTADA: ' + placement + '; el símbolo autorizado conserva 70–80% del área y el copy queda subordinado dentro del 20–30% restante. No añadas cintas, marcos, bandas, emblemas ni objetos para ejecutar la distribución.' + _excepcionCinta() + '';
   }
   return '';
 }
@@ -5107,7 +5119,7 @@ function formatPrompt(result) {
     }
     o += 'JERARQUÍA: ' + v.jerarquiaVisual + '\n';
     o += 'PERFIL ESTRUCTURAL: ' + (v.perfilEstructural || _treatmentKey(v.tratamiento)) + ' · densidad ' + v.densidad + ' · espacio negativo ' + v.negativeSpace + '\n';
-    o += 'COMPATIBILIDAD ESTILO × TRATAMIENTO: ' + _styleTreatmentDirective(v.estilo, v.perfilEstructural || _treatmentKey(v.tratamiento), v.audiencia) + '\n';
+    o += 'COMPATIBILIDAD ESTILO × TRATAMIENTO: ' + _detalleHeavyCapas(_styleTreatmentDirective(v.estilo, v.perfilEstructural || _treatmentKey(v.tratamiento), v.audiencia)) + '\n';
     o += 'ESQUELETO ESTRUCTURAL (MANDA): perfil ' + (v.perfilEstructural || _treatmentKey(v.tratamiento)) + ' · jerarquía ' + v.jerarquiaVisual + ' · layout ' + String(v.layout || '').split(':')[0] + ' · arquitectura textual ' + v.distribucionTexto + ' · densidad ' + v.densidad + ' · espacio negativo ' + v.negativeSpace + ' · forma del elemento ' + v.formaSimbolo + ' · integración ' + integrationGuidance + ' · tipografía ' + v.tipografia + '\n';
     if (v.rutaVisual) o += 'RUTA VISUAL EXCLUSIVA DE ESTA FICHA (no cambia el concepto ni autoriza objetos nuevos): ' + v.rutaVisual + '\n';
     const motivoCompartido = !!motivoU && K.some(function (kk) {
@@ -5177,7 +5189,7 @@ function formatPrompt(result) {
       : (semanticAbstracto ? abstractHierarchy : namedHierarchy)[v.jerarquiaVisual] || '';
     o += 'JERARQUÍA: ' + hierarchyDirective + '\n';
     o += 'LAYOUT (ubicación): ' + v.layout + '. El layout rige dónde se ubica cada elemento y dónde respira el vacío; no cambia tamaño, área ni jerarquía.\n';
-    o += 'RESOLUCIÓN DE CONTRADICCIONES: el LAYOUT fija la ubicación y la separación. Si la arquitectura textual o el nombre del layout sugiere texto detrás, superposición, marco, tarjeta, firma, sello o cinta, se ignora esa sugerencia cuando contradice la separación indicada por el LAYOUT. No se autorizan firmas, sellos, marcos, tarjetas, cintas ni rótulos decorativos salvo que el mensaje los contenga literalmente. Los degradados solo son permitidos como técnica del estilo cuando no afectan la legibilidad ni el fondo; nunca degradados ambientales, de fondo ni decorativos.\n';
+    o += 'RESOLUCIÓN DE CONTRADICCIONES: el LAYOUT fija la ubicación y la separación. Si la arquitectura textual o el nombre del layout sugiere texto detrás, superposición, marco, tarjeta, firma, sello o cinta, se ignora esa sugerencia cuando contradice la separación indicada por el LAYOUT. No se autorizan firmas, sellos, marcos, tarjetas, cintas ni rótulos decorativos salvo que el mensaje los contenga literalmente.' + _excepcionCinta() + ' Los degradados solo son permitidos como técnica del estilo cuando no afectan la legibilidad ni el fondo; nunca degradados ambientales, de fondo ni decorativos.\n';
     if (!missingGospelCopy && v.jerarquiaVisual === 'BALANCEADO') {
       // COMPOSICIÓN: el layout manda la ubicación; la arquitectura textual se adapta
       o += 'COMPOSICIÓN BALANCEADA: arquitectura dominante = LAYOUT (' + v.layout + '). El bloque tipográfico (' + v.distribucionTexto + ') se ejecuta DENTRO de esa ubicación; si sugiere una posición distinta, prevalece el LAYOUT. La arquitectura nunca cambia la proporción.\n';

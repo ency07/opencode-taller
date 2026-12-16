@@ -12,3 +12,8 @@ assert.ok(/_excepcionCapas\(\)/.test(m), 'las prohibiciones de elementos admiten
 assert.ok(/id="capas"/.test(h) && /'capas'/.test(sh) && /capas: 'auto'/.test(m), 'selector Composición en capas conectado');
 assert.strictEqual((h.match(/type="checkbox"/g) || []).length, 1, 'index.html conserva un solo checkbox');
 console.log('PASS composicion-capas');
+/* Convivencia con prohibiciones previas */
+assert.ok(/function _excepcionCinta/.test(m) && /function _detalleHeavyCapas/.test(m), 'ajustes de cinta y HEAVY');
+assert.ok(/it\[0\] === 'cintas, banners o listones' && _excepcionCinta\(\)/.test(m), 'la cinta del microtexto no se veta cuando hay texto en capas');
+assert.ok(/_detalleHeavyCapas\(_styleTreatmentDirective/.test(m), 'HEAVY admite detalle interior en nivel completa');
+console.log('PASS composicion-capas (convivencia)');
