@@ -34,7 +34,8 @@
     container: { label: 'Contenedor', valores: ['auto', 'rotar', 'libre', 'circulo', 'escudo', 'rectangulo', 'arco'] },
     typoIntegration: { label: 'Integración de tipografía', valores: ['auto', 'rotar', 'dibujo', 'bloque', 'mixta'] },
     vectorMode: { label: 'Modo vectorizable (tintas)', valores: ['auto', '2', '3', '4', '5'] },
-    paraphraseTone: { label: 'Tono de paráfrasis', valores: ['auto', 'presente_libre', 'literal_corto', 'declaracion', 'pregunta'] }
+    paraphraseTone: { label: 'Tono de paráfrasis', valores: ['auto', 'presente_libre', 'literal_corto', 'declaracion', 'pregunta'] },
+    capas: { label: 'Composición y texto en capas', valores: ['auto', 'completa', 'media', 'minima', 'ninguna'] }
   };
 
   function g(name) { return (typeof window !== 'undefined') ? window[name] : undefined; }
@@ -197,7 +198,7 @@
       }]
     };
     if (conSub) ejemplo.ideas[0].subnicho = '<id de la lista o "">';
-    ejemplo.ideas[0].ajustes = { artistHand: '<valor de la lista>', richness: '<valor>', container: '<valor>', typoIntegration: '<valor>', vectorMode: '<valor>', paraphraseTone: '<valor>' };
+    ejemplo.ideas[0].ajustes = { artistHand: '<valor de la lista>', capas: '<valor>', richness: '<valor>', container: '<valor>', typoIntegration: '<valor>', vectorMode: '<valor>', paraphraseTone: '<valor>' };
     var ejemplosTxt = bloqueEjemplos(o.ejemplos === false ? '' : (o.ejemplos || ejemplosBanco({ producto: producto, mercado: mercado, serie: serie })));
     var aj = o.ajustes || {};
     var ajFijos = Object.keys(AJUSTES).filter(function (k) { return aj[k] && AJUSTES[k].valores.indexOf(String(aj[k])) !== -1 && String(aj[k]) !== 'auto'; });
@@ -229,6 +230,7 @@
           fTer ? '"territorio": "' + fTer + '"' : '', fEst ? '"estetica": "' + fEst + '"' : '', fSub ? '"subnicho": "' + fSub + '"' : '',
           fDom ? '"dominio": "' + fDom + '"' : '', fAud ? '"audiencia": "' + fAud + '"' : ''].filter(Boolean).join(', ') + '.\n' : '') +
       '- "ajustes" (dirección de arte, por idea): elige UN valor de cada lista de AJUSTES (solo de esa lista) según el concepto; usa "rotar" cuando quieras que el Taller varíe ese ajuste entre las 3 fichas, y "auto" si no quieres dar directiva. Alterna manos del artista y contenedores distintos a lo largo de la serie.\n' +
+      '- NIVEL DE IMPACTO: si la serie es brutal, de mucho detalle (estilo grabado, tatuaje oscuro, láminas), usa artistHand "grabador" y richness "densa" y capas "completa". Si la pieza es sencilla (gorra, bordado, funda, taza) usa richness "sobria" y capas "minima" o "ninguna". Si dudas, deja "auto": el Taller ya decide por producto.\n' +
       (ajFijos.length ? '- AJUSTES FIJADOS POR LA PERSONA (úsalos igual en todas las ideas): ' + ajFijos.map(function (k) { return '"' + k + '": "' + aj[k] + '"'; }).join(', ') + '.\n' : '') +
       '- Usa EXACTAMENTE los ids o nombres de estas listas (o "" si ninguno encaja):\n\n' +
       'DOMINIO (id):\n' + lista(v.dominios, function (d) { return '  ' + d.id + ' — ' + d.label.replace(/^[^—]*—\s*/, ''); }) + '\n\n' +

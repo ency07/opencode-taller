@@ -746,6 +746,8 @@
                 <select id="ajTypoIntegration"><option value="">— que decida la IA —</option><option value="rotar">Rotar</option><option value="dibujo">Letras como parte del dibujo</option><option value="bloque">Bloque tipográfico aparte</option><option value="mixta">Mixta</option></select></div>
             </div>
             <div class="field-row">
+              <div><label for="ajCapas">Composición y texto en capas:</label>
+                <select id="ajCapas"><option value="">— que decida la IA —</option><option value="completa">Completa (protagonista + 3–5 elementos, texto en 3 capas)</option><option value="media">Media</option><option value="minima">Mínima</option><option value="ninguna">Ninguna</option></select></div>
               <div><label for="ajVectorMode">Modo vectorizable (tintas):</label>
                 <select id="ajVectorMode"><option value="">— que decida la IA —</option><option value="2">2 tintas</option><option value="3">3 tintas</option><option value="4">4 tintas</option><option value="5">5 tintas</option></select></div>
               <div><label for="ajParaphraseTone">Tono de paráfrasis:</label>
@@ -3705,7 +3707,7 @@ $('btnGenerar').addEventListener('click', () => {
   const visualIdentity = $('visualIdentity').value.trim();
   const aestheticPreference = valorTaller('aestheticPreference');
   const subnicheExtra = $('subnicheExtra').value.trim();
-  const ajustes = { artistHand: $('ajArtistHand').value, richness: $('ajRichness').value, container: $('ajContainer').value, typoIntegration: $('ajTypoIntegration').value, vectorMode: $('ajVectorMode').value, paraphraseTone: $('ajParaphraseTone').value };
+  const ajustes = { artistHand: $('ajArtistHand').value, richness: $('ajRichness').value, container: $('ajContainer').value, typoIntegration: $('ajTypoIntegration').value, vectorMode: $('ajVectorMode').value, paraphraseTone: $('ajParaphraseTone').value, capas: $('ajCapas').value };
 
   const gospelRules = Array.from(document.querySelectorAll('.gospel-rule:checked')).map(cb => cb.dataset.rule);
   const secularRules = Array.from(document.querySelectorAll('.secular-rule:checked')).map(cb => cb.dataset.rule);
