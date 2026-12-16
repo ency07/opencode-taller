@@ -941,15 +941,8 @@ function _resolveSecularCopy(message, concept) {
   if (explicit) return explicit;
   const anchor = String(concept || '').trim().replace(/\s+/g, ' ');
   if (!anchor || anchor === '—') return '';
-  const canonical = _canonicalExploreCopy(anchor);
-  if (canonical) return canonical;
-  const bank = /_en$/.test(String(MOTOR_STATE.market || '')) ? SHARED_EXPLORE_COPY.en : SHARED_EXPLORE_COPY.es;
-  if (bank && bank.length) {
-    const idx = _stableHash(String(anchor) + '|' + String(MOTOR_STATE.market || '')) % bank.length;
-    const phrase = String(bank[idx] || '').trim();
-    if (phrase) return phrase;
-  }
-  return anchor.charAt(0).toLocaleUpperCase() + anchor.slice(1);
+  /* Solo un concepto corto se usa como frase; uno largo no se imprime ni se cambia por una frase genérica. */
+  return _canonicalExploreCopy(anchor) || '';
 }
 
 function isColombiaMarket() { return MOTOR_STATE.market === 'colombia'; }
@@ -3960,18 +3953,9 @@ function _resolveSharedCopy(conceptText, market) {
   const text = String(conceptText || '').trim().replace(/\s+/g, ' ');
   if (text && text !== '—') {
     const canonical = _canonicalExploreCopy(text);
-    if (canonical) return canonical;
-    const capitalizada = text.charAt(0).toUpperCase() + text.slice(1);
-    const isGospel = /gospel/.test(String(market || ''));
-    if (!isGospel) {
-      const bank = /_en$/.test(String(market || '')) ? SHARED_EXPLORE_COPY.en : SHARED_EXPLORE_COPY.es;
-      if (bank && bank.length) {
-        const idx = _stableHash(String(text) + '|' + String(market || '')) % bank.length;
-        const phrase = String(bank[idx] || '').trim();
-        if (phrase) return phrase;
-      }
-    }
-    return isGospel ? capitalizada : '';
+    /* Concepto largo = descripción de una imagen, no una frase: NO se imprime completo ni se sustituye por una
+       frase genérica del banco (rompía la identidad del concepto). Sin copy autorizado => el arte sale sin letras. */
+    return canonical || '';
   }
   return _pickSharedExploreCopy(text, market);
 }
