@@ -135,6 +135,44 @@
   /* ---------- Constructor: bloque que se agrega al prompt del chat ---------- */
   var MARKETPLACES = ['generic', 'etsy', 'amazon', 'redbubble', 'teepublic', 'displate'];
 
+
+  /* ---------- Bancos como ejemplos (solo inspiración; los bancos reales del Taller) ---------- */
+  var MERCADOS_COSTENOS = ['colombia', 'diaspora_col'];
+
+  /* Familias de banco REALES para un producto/mercado: géneros de lámina en Displate, familias costeñas en Colombia. */
+  function familiasBanco(producto, mercado) {
+    if (String(producto) === 'DISPLATE' && g('DISPLATE_BANCO')) {
+      var gen = g('DISPLATE_GENEROS') || [];
+      return gen.filter(function (x) { return (g('DISPLATE_BANCO')[x.id] || []).length; }).map(function (x) { return { id: x.id, label: x.label }; });
+    }
+    if (MERCADOS_COSTENOS.indexOf(String(mercado)) !== -1 && g('BANCO_COSTENO_FAMILIAS')) {
+      var f = g('BANCO_COSTENO_FAMILIAS');
+      return Object.keys(f).map(function (k) { return { id: k, label: f[k] }; });
+    }
+    return [];
+  }
+
+  /* Devuelve [{ familia, items:[texto] }] con porFamilia ejemplos de cada familia. */
+  function ejemplosBanco(o) {
+    o = o || {};
+    var porFamilia = o.porFamilia || 2;
+    var seed = String(o.serie || '') + '|' + String(o.mercado || '');
+    var out = [];
+    familiasBanco(o.producto, o.mercado).forEach(function (f) {
+      var items = [];
+      if (String(o.producto) === 'DISPLATE' && typeof g('getDisplateMotivos') === 'function') items = g('getDisplateMotivos')(f.id, porFamilia, seed + f.id, 'es');
+      else if (typeof g('getCostenoMotivos') === 'function') items = g('getCostenoMotivos')(f.id, porFamilia, seed + f.id).map(function (x) { return x.es + ' — ' + x.dibujable; });
+      if (items.length) out.push({ familia: f.label, items: items });
+    });
+    return out;
+  }
+
+  function bloqueEjemplos(lista) {
+    if (!Array.isArray(lista) || !lista.length) return '';
+    return '\nEJEMPLOS DEL BANCO DEL TALLER (solo para que veas el TIPO DE ESCENA y el nivel de detalle que funciona; NO los copies literal, NO los repitas y NO sustituyen el concepto que decidas tú; cada motivo final sigue siendo una obra trabajada, nunca un icono):\n' +
+      lista.map(function (x) { return '  ' + x.familia + ':\n' + x.items.map(function (t) { return '    - ' + t; }).join('\n'); }).join('\n') + '\n';
+  }
+
   function bloquePrompt(opts) {
     var o = opts || {};
     var mercado = o.mercado || 'gospel_es';
@@ -160,6 +198,7 @@
     };
     if (conSub) ejemplo.ideas[0].subnicho = '<id de la lista o "">';
     ejemplo.ideas[0].ajustes = { artistHand: '<valor de la lista>', richness: '<valor>', container: '<valor>', typoIntegration: '<valor>', vectorMode: '<valor>', paraphraseTone: '<valor>' };
+    var ejemplosTxt = bloqueEjemplos(o.ejemplos === false ? '' : (o.ejemplos || ejemplosBanco({ producto: producto, mercado: mercado, serie: serie })));
     var aj = o.ajustes || {};
     var ajFijos = Object.keys(AJUSTES).filter(function (k) { return aj[k] && AJUSTES[k].valores.indexOf(String(aj[k])) !== -1 && String(aj[k]) !== 'auto'; });
     return '================================================================\n' +
@@ -197,7 +236,7 @@
       'ESTÉTICA (id):\n' + lista(v.esteticas, function (e) { return '  ' + e.id + ' — ' + e.label; }) + '\n\n' +
       (conSub ? 'SUBNICHO (id):\n' + lista(v.subnichos, function (x) { return '  ' + x.id + ' — ' + x.label; }) + '\n\n' : '') +
       'ESTILO (nombre exacto):\n  ' + (v.estilos.length ? v.estilos.join(' | ') : '(sin lista)') + '\n\n' +
-      'AJUSTES (clave: valores permitidos):\n' + Object.keys(AJUSTES).map(function (k) { return '  ' + k + ' (' + AJUSTES[k].label + '): ' + AJUSTES[k].valores.join(' | '); }).join('\n') + '\n';
+      'AJUSTES (clave: valores permitidos):\n' + Object.keys(AJUSTES).map(function (k) { return '  ' + k + ' (' + AJUSTES[k].label + '): ' + AJUSTES[k].valores.join(' | '); }).join('\n') + '\n' + ejemplosTxt;
   }
 
   /* ---------- Taller: leer lo que el chat devolvió ---------- */
@@ -362,6 +401,8 @@
     variedad: variedad,
     estilos: estilos,
     bloquePrompt: bloquePrompt,
+    familiasBanco: familiasBanco,
+    ejemplosBanco: ejemplosBanco,
     parse: parse,
     validar: validar,
     aplicarIdea: aplicarIdea

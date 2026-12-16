@@ -2328,6 +2328,8 @@
 <script src="js/data-estilos.js"></script>
 <script src="js/data-territorios.js"></script>
 <script src="js/data-productos.js"></script>
+<script src="js/banco-displate.js"></script>
+<script src="js/banco-costeno.js"></script>
 <script src="js/puente-taller.js"></script>
 <script>
 // ===== ESTADO =====
@@ -2399,12 +2401,17 @@ Frases: Con ritmo, identidad brasileña, conexión emocional o cultural`
 };
 
 
-// ===== FAMILIAS/BANCOS POR MERCADO (referencias simples) =====
+// ===== FAMILIAS/BANCOS POR MERCADO =====
+// Antes eran listas genéricas inventadas. Ahora salen de los bancos REALES del Taller:
+//  - Displate: los géneros de lámina con banco (banco-displate.js).
+//  - Colombia: las familias del banco costeño (banco-costeno.js) + los subnichos evergreen del Taller.
+//  - Resto: los dominios del Taller (ver buildOutputSection). Las listas de abajo son solo el último
+//    recurso si los módulos de datos no cargaron.
 const FAMILIAS_BANCOS = {
   gospel: {
     ES: ['Salvación', 'Resiliencia', 'Comunidad', 'Fe en medio de la lucha', 'Esperanza', 'Identidad en Cristo', 'Gracia', 'Tensión bíblica'],
     EN: ['Salvation', 'Resilience', 'Community', 'Faith in the struggle', 'Hope', 'Identity in Christ', 'Grace', 'Biblical tension'],
-    PT: ['Salvación', 'Resiliência', 'Comunidade', 'Fé no meio da luta', 'Esperança', 'Identidade em Cristo', 'Graça', 'Tensão bíblica']
+    PT: ['Salvação', 'Resiliência', 'Comunidade', 'Fé no meio da luta', 'Esperança', 'Identidade em Cristo', 'Graça', 'Tensão bíblica']
   },
   secular: {
     ES: ['Identidad cultural', 'Naturaleza y aire libre', 'Oficios y orgullo', 'Humor', 'Retro / Vintage', 'Comunidad', 'Deporte', 'Arte urbano'],
@@ -2412,6 +2419,20 @@ const FAMILIAS_BANCOS = {
     PT: ['Identidade cultural', 'Natureza e ar livre', 'Ofícios e orgulho', 'Humor', 'Retro / Vintage', 'Comunidade', 'Esportes', 'Arte urbano']
   }
 };
+
+/* Familias reales según producto y mercado del Taller; null si no hay banco real para ese caso. */
+function familiasRealesBanco(producto, mercadoTaller) {
+  try {
+    if (!window.PuenteTaller || !window.PuenteTaller.familiasBanco) return null;
+    const f = window.PuenteTaller.familiasBanco(producto, mercadoTaller) || [];
+    if (!f.length) return null;
+    const out = f.map(x => x.id + ' (' + x.label + ')');
+    if (mercadoTaller === 'colombia' && window.POD_SUBNICHE_GROUPS && window.POD_SUBNICHES) {
+      (window.POD_SUBNICHE_GROUPS.evergreen || []).forEach(id => { const x = window.POD_SUBNICHES[id]; if (x && x.nombre) out.push(id + ' (' + x.nombre + ')'); });
+    }
+    return out;
+  } catch (e) { return null; }
+}
 
 
 // ===== ELEMENTOS =====
@@ -2707,6 +2728,9 @@ function buildOutputSection(d) {
       if (dom.length) families = dom.map(x => x.id + ' (' + String(x.label || x.id).replace(/^[^—]*—\s*/, '') + ')');
     }
   } catch (e) { /* se mantienen las familias genéricas */ }
+  /* Los bancos reales (Displate / costeño) mandan sobre los dominios cuando existen para ese producto o mercado. */
+  const reales = familiasRealesBanco(d.product, mercadoTallerActual(d));
+  if (reales) families = reales;
   const marketLabel = d.market === 'OTRO' 
     ? `OTRO — ${$('otroIdioma').value || 'no especificado'}`
     : ((d.noGospel ? MARKETS.secular : MARKETS.gospel)[d.market] || {}).label;
