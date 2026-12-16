@@ -165,7 +165,7 @@ let MOTOR_STATE = {
   },
   capApplication: 'auto',
   displateGenre: 'auto',
-  artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', microTextMode: 'auto',
+  artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', microTextMode: 'auto', capas: 'auto',
   stampSide: 'auto',
   printMethod: 'auto',
   imageReference: null,
@@ -267,7 +267,7 @@ function readStateFromDOM() {
   MOTOR_STATE.variationOptions.esencia = (g('essence') ? g('essence').value : '').trim();
   MOTOR_STATE.capApplication = v('capApplication', 'auto');
   MOTOR_STATE.displateGenre = v('displateGenre', 'auto');
-  ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode'].forEach(function (k) { MOTOR_STATE[k] = v(k, 'auto'); });
+  ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas'].forEach(function (k) { MOTOR_STATE[k] = v(k, 'auto'); });
   MOTOR_STATE.stampSide = v('stampSide', 'auto');
   MOTOR_STATE.printMethod = v('printMethod', 'auto');
   const imageInput = g('imageUpload');
@@ -876,6 +876,52 @@ function _fondoArteDirectiva() {
     return 'FONDO DEL ARTE (lámina): la obra ocupa TODO el lienzo; el fondo es parte de la obra y se resuelve con profundidad, luz y atmósfera coherentes con el motivo y el género (sin escena genérica ni elementos no relacionados con el motivo); prohibido añadir marcos, viñetas decorativas, logotipos, firmas, marcas de agua o texto no solicitado.';
   }
   return 'FONDO DEL ARTE: liso, plano o transparente; prohibido añadir cielo, suelo, paisaje, rayos, resplandores, degradados ambientales, salpicaduras, viñetas, marcos ni escenas de fondo no solicitadas, aunque el estilo los use habitualmente.';
+}
+
+/* COMPOSICIÓN EN CAPAS (pedido del usuario, rama GPT): el arte se trabaja como lo haría un ilustrador en Photoshop o
+   en tableta: protagonista completo + elementos de apoyo ligados por un verbo, en planos, y el texto también en capas.
+   El nivel depende del producto: completa (prenda grande, lámina), media (accesorios, taza, sticker) y mínima (gorra,
+   funda, bordado: poco detalle). capas = auto | completa | media | minima | ninguna. */
+function _nivelCapas() {
+  const m = String(MOTOR_STATE.capas || 'auto');
+  if (m === 'ninguna' || m === 'completa' || m === 'media' || m === 'minima') return m;
+  const p = String(MOTOR_STATE.product || '');
+  if (/bordado/i.test(String(MOTOR_STATE.printMethod || '') + ' ' + String(MOTOR_STATE.capApplication || ''))) return 'minima';
+  if (/GORRA|FUNDA/.test(p)) return 'minima';
+  if (/HOODIE|ILUSTRACION PREMIUM|DISPLATE|CAMISETA SOFT/.test(p)) return 'completa';
+  return 'media';
+}
+function _excepcionCapas() {
+  return _nivelCapas() === 'ninguna' ? '' : ' EXCEPCIÓN: los elementos de apoyo de la COMPOSICIÓN EN CAPAS (del mismo campo del concepto, cada uno ligado por un verbo) sí están autorizados; el resto de las prohibiciones sigue vigente.';
+}
+function _colorCapasDirectiva() {
+  const n = parseInt(MOTOR_STATE.vectorMode, 10);
+  if (n >= 2 && n <= 5) return 'COLOR EN CAPAS: manda el MODO VECTORIZABLE (' + n + ' tintas planas más el fondo); reparte esas tintas por capas (la tinta de acento sobre el protagonista y 1 o 2 elementos de apoyo), sin degradados ni transparencias.';
+  if (MOTOR_STATE.product === 'DISPLATE' || /sublim/i.test(String(MOTOR_STATE.printMethod || ''))) return 'COLOR EN CAPAS: un color de acento propio del concepto sobre el protagonista y 1 o 2 elementos de apoyo; bordes definidos, el resto en la gama base de la paleta.';
+  return 'COLOR EN CAPAS: tintas planas con borde duro para poder vectorizar; la paleta se aplica por zonas (el acento sobre el protagonista y 1 o 2 elementos de apoyo; el resto en tinta base); máximo 5 tintas más el fondo; sin degradados, brillos ni transparencias; el volumen se da con línea y trama, no con manchas de color.';
+}
+function _capasDirectiva(opts) {
+  const nivel = _nivelCapas();
+  if (nivel === 'ninguna') return '';
+  const conObjeto = !opts || opts.objeto !== false;
+  const conTexto = !opts || opts.texto !== false;
+  const conApoyos = !opts || opts.apoyos !== false;
+  const partes = [];
+  if (conObjeto) {
+    const entero = 'PROTAGONISTA COMPLETO: si es un ser vivo o una figura, se ve entero y reconocible (cabeza, rostro, melena u orejas, extremidades visibles); ningún elemento lo atraviesa, lo parte ni lo oculta a trozos; casco, corona o armadura lo visten sin tapar sus rasgos y las armas o herramientas pasan por detrás, por los lados o por debajo, nunca por la cara.';
+    if (!conApoyos) partes.push('PROFUNDIDAD LITERAL: un solo objeto protagonista, grande y detallado, con la textura propia de cada material, nunca un icono simple. ' + entero);
+    else if (nivel === 'completa') partes.push('COMPOSICIÓN EN CAPAS: trabaja el arte como un ilustrador en Photoshop, no como un objeto suelto. (1) UN protagonista grande y detallado. (2) De 3 a 5 elementos de apoyo del mismo campo del concepto (su material, su acción o su símbolo), cada uno ligado al protagonista por un verbo (lo envuelve, lo atraviesa, nace de él, cae de él, lo sostiene); ninguno suelto, y nada decorativo ajeno al concepto. (3) Tres planos: lo de delante cruza por delante del protagonista, el protagonista en el medio y lo del fondo apenas asoma. (4) Las siluetas se cruzan y forman UNA masa compacta. (5) Profundidad literal: la textura propia de cada material, detalle alto, nunca simplificado ni tipo icono. ' + entero);
+    else if (nivel === 'media') partes.push('COMPOSICIÓN EN CAPAS (media): un protagonista grande y de 2 a 3 elementos de apoyo del mismo campo del concepto, cada uno ligado por un verbo, en dos planos (delante y detrás) y una sola masa compacta; detalle medio, siluetas legibles a tamaño reducido. ' + entero);
+    else partes.push('COMPOSICIÓN EN CAPAS (mínima): un protagonista claro y como mucho 1 elemento de apoyo ligado por un verbo; trazo grueso y silueta simple que se lea a tamaño pequeño; sin planos múltiples. ' + entero);
+  }
+  if (conTexto) {
+    const reglas = ' REGLAS DEL TEXTO: máximo 3 estilos de lettering y ninguno es una sans gruesa genérica; una palabra domina (tamaño 1), la segunda mide un tercio y el microtexto una décima parte; cada letra de la frase principal se ve al menos en sus dos tercios y lo que la tapa son objetos del dibujo, nunca cuadros ni sombras artificiales; el texto se integra con el objeto (se cruza, se envuelve, se tapa en parte), no se pega encima.';
+    if (nivel === 'completa') partes.push('TEXTO EN CAPAS (de atrás hacia delante): capa 1, si hay apoyo o referencia, en grande y solo contorno fino sin relleno al fondo, tapada en parte por el protagonista y sin leerse primero; capa 2, la frase principal en dos tamaños con lettering distinto (la palabra clave enorme y tallada o forjada según el material del concepto, la otra pequeña y de otro carácter, p. ej. pincel seco o serif alargada); capa 3, el microtexto sobre una cinta o placa al frente.' + reglas);
+    else if (nivel === 'media') partes.push('TEXTO EN CAPAS (medio): la frase principal en dos tamaños con lettering distinto y un objeto del dibujo que la cruza; el apoyo o el microtexto en cinta pequeña; sin capa fantasma de fondo.' + reglas);
+    else partes.push('TEXTO (mínimo): una sola frase corta en un solo lettering, grande y legible, sin capas ni microtexto.');
+  }
+  partes.push(_colorCapasDirectiva());
+  return partes.join(' ') + '\n';
 }
 
 /* Textos que propone la IA de imagen (pedido del usuario): si el usuario NO escribió mensaje, apoyo o microtexto,
@@ -4068,7 +4114,7 @@ function _promptSignature() {
     const fi = document.getElementById('imageUpload');
     if (fi && fi.files && fi.files[0]) { const f = fi.files[0]; img = [f.name, f.size, f.lastModified].join('|'); }
   } catch (e) {}
-  return [g('workflowMode'), g('market'), g('brand'), g('product'), g('subniche'), g('concept'), g('message'), g('support'), g('serie'), g('audienceSet'), img].join('§');
+  return [g('workflowMode'), g('market'), g('brand'), g('product'), g('subniche'), g('concept'), g('message'), g('support'), g('serie'), g('audienceSet'), g('capas'), img].join('§');
 }
 
 /* Resolución del territorio creativo activo (Arquitectura Creativa — Fase 1).
@@ -4627,7 +4673,7 @@ function formatPrompt(result) {
     o += 'CONCEPTO: ' + (conceptAnchor || 'CONCEPTO NO PROPORCIONADO: es modo explorar; propón tú una idea concreta y original dentro de la familia, audiencia y producto seleccionados (composición, motivo y mensaje)') + ' | MENSAJE EXACTO: ' + exploreCopy + '\n';
     o += 'FAMILIA: ' + familyLabel + '. Si es orientativa, no la conviertas en tema; manda el concepto.\n';
     o += 'CONTRATO CREATIVO: conserva concepto, familia, función y mensaje. La relación del motivo con la idea debe poder explicarse; usa metáforas visuales, no una traducción palabra por palabra. Si el banco no ofrece un motivo compatible, deriva una propuesta desde concepto y mensaje y señala la incertidumbre. ';
-    o += 'Elementos autorizados: solo los nombrados en el concepto y los imprescindibles para representarlos; no añadas sol, flores, aves, montañas, marcos ornamentales ni motivos secundarios si no se solicitan. HEAVY: masas/contraste; SOFT: aire/formas abiertas; MODERN: geometría/síntesis. A/B/C deben cambiar de verdad encuadre, silueta global, distribución de masas, estructura tipográfica y relación texto-imagen; no basta recolorear ni cambiar técnica. Respeta el estilo seleccionado.\n\n';
+    o += 'Elementos autorizados: solo los nombrados en el concepto y los imprescindibles para representarlos; no añadas sol, flores, aves, montañas, marcos ornamentales ni motivos secundarios si no se solicitan.' + _excepcionCapas() + ' HEAVY: masas/contraste; SOFT: aire/formas abiertas; MODERN: geometría/síntesis. A/B/C deben cambiar de verdad encuadre, silueta global, distribución de masas, estructura tipográfica y relación texto-imagen; no basta recolorear ni cambiar técnica. Respeta el estilo seleccionado.\n\n';
   } else {
     o += '/CONTACTSHEET — 3 DIRECCIONES · MISMO CONCEPTO · NADA CLONADO\n';
     o += 'MERCADO: ' + MOTOR_STATE.market + ' | PRODUCTO: ' + MOTOR_STATE.product + ' | SERIE: ' + (MOTOR_STATE.serie || '—') + '\n';
@@ -4965,7 +5011,7 @@ function formatPrompt(result) {
     o += 'FIDELIDAD DEL CONCEPTO: representa el concepto indicado sin convertir una idea abstracta en una escena literal. No añadas personajes, objetos, lugares, narrativas ni símbolos no solicitados. Si el concepto es abstracto, exprésalo con tipografía, geometría, ritmo, contraste o metáfora derivada directamente de sus palabras.\n';
   }
   o += 'REGLAS DEL ARTE ESTAMPADO (solo el diseño impreso en la prenda; NO aplica al mockup comercial): ';
-  o += 'CONTROL DE ELEMENTOS: no añadir elementos narrativos o decorativos fuera de este objeto/concepto; si un detalle no está nombrado ni es imprescindible para mostrar la acción, omitirlo. Prohibido añadir manos, brazos, personas, portadores o soportes humanos salvo que el concepto los nombre explícitamente; un verbo como «sostener» no autoriza dibujar manos. Esta prohibición se refiere exclusivamente al ARTE ESTAMPADO, no al modelo del mockup comercial. ';
+  o += 'CONTROL DE ELEMENTOS: no añadir elementos narrativos o decorativos fuera de este objeto/concepto; si un detalle no está nombrado ni es imprescindible para mostrar la acción, omitirlo. Prohibido añadir manos, brazos, personas, portadores o soportes humanos salvo que el concepto los nombre explícitamente; un verbo como «sostener» no autoriza dibujar manos. Esta prohibición se refiere exclusivamente al ARTE ESTAMPADO, no al modelo del mockup comercial.' + _excepcionCapas() + ' ';
   o += 'INTERPRETACIÓN DEL CONCEPTO: si el concepto es ambiguo o metafórico, elige la lectura más literal de sus palabras; una parte del cuerpo nombrada se dibuja solo si es imprescindible y de forma parcial/estilizada; no inventes personas, rostros ni escenas no narradas. ';
   if (isGospelES) o += 'FIDELIDAD GOSPEL ES: no conviertas una idea general o abstracta en un relato bíblico específico. No infieras personajes, pasajes, lugares, milagros, escenas ni objetos narrativos que el usuario no haya pedido. Para conceptos abstractos, usa una solución tipográfica o una metáfora visual abstracta derivada directamente del concepto; conserva el texto original como ancla. ';
   const _figurasPorFicha = K.map(function (k) {
@@ -5074,6 +5120,7 @@ function formatPrompt(result) {
         o += 'ELEMENTOS SECUNDARIOS: ninguno por defecto. Solo se admite un recurso no textual cuando el usuario lo haya autorizado expresamente o sea inseparable de la representación literal del objeto; nunca añadir marcos, ornamentos, sellos, cintas, cartelas ni recursos decorativos independientes.\n';
       }
     }
+    o += _capasDirectiva({ objeto: true, texto: v.jerarquiaVisual !== 'SOLO_OBJETO', apoyos: v.jerarquiaVisual !== 'SOLO_OBJETO' });
     if (contactDNA && v.jerarquiaVisual !== 'SOLO_TEXTO') o += 'FUNCIÓN CONSTANTE: ' + v.funcionSimbolica + ' · intención ' + v.intencionEmocional + '\n';
     const textLine = contactDNA
       ? (contactMainText
