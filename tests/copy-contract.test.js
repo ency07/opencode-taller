@@ -60,7 +60,7 @@ const king = promptFor({
 ok(king.includes('THE KING REIGNS FOREVER'), 'A: el mensaje principal debe aparecer literalmente');
 ok(!king.includes('EVERY KNEE SHALL BOW'), 'A: no debe aparecer el mensaje secundario no autorizado');
 ok(!king.includes('no indicado; no se imprime'), 'A: no debe quedar un placeholder interpretable como texto');
-ok(king.includes('apoyo: NINGUNO; no imprimir texto secundario'), 'A: el apoyo vacío debe declararse como ninguno');
+ok(king.includes('apoyo: NO ESCRITO POR EL USUARIO: propón TÚ una frase de apoyo breve'), 'A: el apoyo vacío se le ordena proponer a la IA de imagen');
 ok(king.includes('CONTRATO DE COPY A/B/C'), 'A: las tres fichas deben recibir el contrato de copy');
 ok(king.includes('RESOLUCIÓN DE CONTRADICCIONES'), 'A: debe resolver contradicciones de layout/firma/marco');
 ok(!king.includes('EVERY KNEE'), 'A: no debe haber referencias bíblicas inventadas');

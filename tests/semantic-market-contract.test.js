@@ -112,7 +112,7 @@ cases.forEach(function (options) {
   assert.ok(unauthorizedPhysicalResult.errors.some(function (error) { return /\[UNAUTHORIZED_PHYSICAL_OBJECT\]/.test(error); }));
 });
 
-MOTOR_STATE.market = 'custom';
+MOTOR_STATE.market = 'unknown_market';
 MOTOR_STATE.region = 'global';
 const custom = makeFixture(cases[0]);
 const customResult = _validateCreativeContract(custom, {});

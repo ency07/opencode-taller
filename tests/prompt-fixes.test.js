@@ -151,7 +151,7 @@ MOTOR_STATE.explorationBrief = { concept: '', familyId: null, familyLabel: 'x' }
 const outVacio = formatPrompt({ set: { A: ficha('BALANCEADO'), B: ficha('TEXTO_DOMINANTE'), C: ficha('OBJETO_DOMINANTE') } });
 const litsVacio = outVacio.match(/COPY LITERAL COMPARTIDO A\/B\/C \(propuesto por el motor\): «([^»]+)»/g) || [];
 ok(litsVacio.length === 0, 'vacío total secular: no debe inventar un literal de banco');
-ok(outVacio.indexOf('SIN COPY AUTORIZADO') !== -1, 'vacío total secular: el prompt debe bloquear texto no autorizado');
+ok(outVacio.indexOf('PROPÓN TÚ UNA SOLA FRASE') !== -1, 'vacío total secular: el prompt ordena a la IA proponer la frase (modo explorar)');
 
 const passed = failures.length === 0;
 console.log((passed ? 'PASS' : 'FAIL') + '  prompt-fixes  (' + checks + ' aserciones, ' + failures.length + ' fallos)');

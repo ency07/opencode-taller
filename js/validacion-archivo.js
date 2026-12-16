@@ -145,3 +145,33 @@ async function validarArchivoConSpec(pngBuffer, spec) {
 
 // Exportar nueva función junto a las legacy
 window.ValidacionArchivo.validarArchivo = validarArchivoConSpec;
+
+/* ============================================================
+   Requisitos de archivo de DISPLATE (verificados en la ayuda oficial, dic 2026):
+   lado corto >= 2900 px, proporcion 1.4:1 (4060x2900), 300 DPI o mas, sRGB,
+   JPG/PNG/WEBP/AVIF, hasta 30 MB, contenido a >= 200 px del borde, sin marcos/logos/marcas de agua,
+   sin aumentar los pixeles a mano. Solo mide lo medible: lo demas queda como "revisar a ojo".
+   ============================================================ */
+const DISPLATE_REQ = { ladoCortoMin: 2900, ladoLargoMin: 4060, proporcion: 1.4, tolerancia: 0.02, dpiMin: 300, maxMB: 30, formatos: ['JPG', 'JPEG', 'PNG', 'WEBP', 'AVIF'], margenPx: 200 };
+
+function validarDisplate(meta) {
+  const m = meta || {};
+  const w = Number(m.widthPx), h = Number(m.heightPx);
+  const faltantes = [], avisos = [];
+  const revisar = ['Sin marcos, logos ni marcas de agua', 'Texto y elementos clave a >= ' + DISPLATE_REQ.margenPx + ' px del borde (en 2900x4060)', 'Sin ampliar los pixeles ni filtros de mejora', 'Perfil sRGB embebido'];
+  if (!(w > 0) || !(h > 0)) return { estado: VALIDACION_ESTADOS.PENDIENTE, faltantes: [], avisos: [], revisar: revisar, motivo: 'faltan las dimensiones en pixeles' };
+  const corto = Math.min(w, h), largo = Math.max(w, h);
+  if (corto < DISPLATE_REQ.ladoCortoMin) faltantes.push('lado corto ' + corto + ' px < ' + DISPLATE_REQ.ladoCortoMin);
+  if (largo < DISPLATE_REQ.ladoLargoMin) faltantes.push('lado largo ' + largo + ' px < ' + DISPLATE_REQ.ladoLargoMin);
+  const prop = largo / corto;
+  if (Math.abs(prop - DISPLATE_REQ.proporcion) / DISPLATE_REQ.proporcion > DISPLATE_REQ.tolerancia) faltantes.push('proporcion ' + prop.toFixed(3) + ' != 1.4');
+  if (w > h) avisos.push('esta en horizontal; Displate acepta ambas orientaciones (4060x2900)');
+  const fmt = String(m.formato || '').trim().toUpperCase();
+  if (fmt && DISPLATE_REQ.formatos.indexOf(fmt) === -1) faltantes.push('formato ' + fmt + ' no aceptado');
+  if (typeof m.dpi === 'number' && m.dpi < DISPLATE_REQ.dpiMin) faltantes.push('dpi ' + m.dpi + ' < ' + DISPLATE_REQ.dpiMin);
+  if (typeof m.dpi !== 'number') avisos.push('no se pudo leer el DPI; confirmalo en tu editor (300 o mas)');
+  if (typeof m.bytes === 'number' && m.bytes > DISPLATE_REQ.maxMB * 1024 * 1024) faltantes.push('pesa ' + (m.bytes / 1048576).toFixed(1) + ' MB > ' + DISPLATE_REQ.maxMB);
+  return { estado: faltantes.length ? VALIDACION_ESTADOS.INVALIDO : VALIDACION_ESTADOS.VALIDO, faltantes: faltantes, avisos: avisos, revisar: revisar, medido: { corto: corto, largo: largo, proporcion: prop } };
+}
+window.ValidacionArchivo.DISPLATE_REQ = DISPLATE_REQ;
+window.ValidacionArchivo.validarDisplate = validarDisplate;

@@ -63,8 +63,11 @@
     var M = window.MOTOR_STATE || {};
     function g(id) { return val(id); }
     function pick(clave, id, def) {
-      var v = M[clave];
-      if (v === undefined || v === null || String(v) === '') v = g(id);
+      /* El campo visible manda: MOTOR_STATE se sincroniza con retraso (p. ej.
+         tras recargar, el navegador restaura los campos después de iniciar). */
+      var dom = g(id);
+      var v = (dom !== undefined && dom !== null && String(dom) !== '') ? dom : M[clave];
+      if (v === undefined || v === null || String(v) === '') v = dom;
       return String(v === undefined || v === null ? def : v);
     }
     return {
@@ -75,6 +78,7 @@
       marketplace: pick('marketplace', 'marketplace', 'generic'),
       subniche: pick('subniche', 'subniche', 'auto'),
       serie: pick('serie', 'serie', ''),
+      coleccion: pick('coleccion', 'coleccion', ''),
       concept: pick('concept', 'concept', ''),
       mensaje: pick('message', 'message', ''),
       apoyo: pick('support', 'support', ''),
@@ -348,16 +352,39 @@
 
   var ultimoMecanismoCopiado = '';
 
-  async function pulsarCopiar(parte) {
+  /* Copiar por partes (igual que en «Un producto»): parte 1 = hasta «### 01B»
+     (sin incluirla), parte 2 = el resto. Cada pulsación alterna 1/2 → 2/2 y,
+     si cambia el texto del visor, vuelve a empezar. Nunca corta a media frase. */
+  var parteActual = 1;
+  var parteTextoBase = null;
+
+  function pulsarCopiar(parte) {
     var ta = $('mpPrompt');
     var txt = ta ? ta.value : '';
-    var texto = parte ? parteDelPrompt(txt, 1, 2) : txt;
+    if (!parte) return copiarTexto(txt, 'Prompt copiado');
+    if (parteTextoBase !== txt) { parteActual = 1; parteTextoBase = txt; }
+    var partes = (typeof window._splitPrompt === 'function') ? window._splitPrompt(txt) : [txt, ''];
+    var n = parteActual === 2 ? 2 : 1;
+    var trozo = partes[n - 1] || '';
+    return copiarTexto(trozo, 'Parte ' + n + '/2 copiada (' + trozo.length + ' caracteres)', function (ok) {
+      if (!ok) return;
+      parteActual = n === 1 ? 2 : 1;
+      var b = $('mpCopyPart');
+      if (b) b.textContent = 'Copiar parte ' + parteActual + '/2';
+      setStatus('Parte ' + n + '/2 copiada (' + trozo.length + ' caracteres, ' + ultimoMecanismoCopiado + '). ' +
+        (n === 1 ? 'Pégala en el chat y pulsa otra vez para copiar la parte 2/2.'
+                 : 'Pega la parte 1 antes: parte 1 + parte 2 = prompt íntegro.'), 'good');
+    });
+  }
+
+  async function copiarTexto(texto, etiqueta, alTerminar) {
     var ok = await copiarAlPortapapeles(texto);
     if (ok) {
-      setStatus((parte ? 'Primera mitad copiada' : 'Prompt copiado') + ' (' + ultimoMecanismoCopiado + ').', 'good');
+      if (!alTerminar) setStatus(etiqueta + ' (' + ultimoMecanismoCopiado + ').', 'good');
     } else {
       setStatus('No se pudo copiar automáticamente: el texto sigue en el visor; selecciónalo y usa Ctrl+C.', 'warn');
     }
+    if (alTerminar) alTerminar(ok);
     return ok;
   }
 
@@ -396,14 +423,6 @@
     } catch (e) { return false; }
   }
 
-  function parteDelPrompt(texto, parte, total) {
-    var s = String(texto || '');
-    if (total <= 1) return s;
-    var n = Math.ceil(s.length / total);
-    var desde = (parte - 1) * n;
-    return s.slice(desde, desde + n);
-  }
-
   /* ---------- historial ---------- */
 
   function fmtFecha(iso) {
@@ -414,13 +433,17 @@
       + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
+  var MARCAS_ETIQUETA = { BERESHITH_CO: 'BERESHITH CO.', CrossLampCo: 'Cross & Lamp Co.', TOBE_DEPT: 'TO BE Dept.', UNBRANDED: 'Sin marca' };
+
   function pintarHistorial() {
     var wrap = $('mpHistorial');
     if (!wrap) return;
     if (!HIST) { wrap.innerHTML = '<div class="hitem">Historial no disponible.</div>'; return; }
-    var lista = HIST.listarLotes();
+    var filtroEl = $('mpHistMarca');
+    if (filtroEl && !filtroEl.__ligado) { filtroEl.__ligado = true; filtroEl.addEventListener('change', pintarHistorial); }
+    var lista = HIST.listarLotes(filtroEl ? filtroEl.value : 'todas');
     if (!lista.length) {
-      wrap.innerHTML = '<div class="hitem">Sin lotes guardados.</div>';
+      wrap.innerHTML = '<div class="hitem">Sin lotes guardados' + ((filtroEl && filtroEl.value !== 'todas') ? ' para esta marca' : '') + '.</div>';
       return;
     }
     wrap.innerHTML = '';
@@ -429,7 +452,7 @@
       item.className = 'hitem';
 
       var izq = document.createElement('span');
-      izq.textContent = fmtFecha(e.createdAt) + ' · ' + e.total + ' productos · '
+      izq.textContent = fmtFecha(e.createdAt) + ' · ' + (MARCAS_ETIQUETA[e.marca] || 'Sin marca') + ' · ' + e.total + ' productos · '
         + (e.ok ? 'COMPLETO' : ('PARCIAL (' + (e.errores == null ? '?' : e.errores) + ' errores)'));
 
       var der = document.createElement('span');
@@ -702,6 +725,14 @@
     var ctx = ctxFromDom();
     var ctxEl = $('mpCtx');
     if (ctxEl) ctxEl.textContent = ctxLinea(ctx);
+    /* «Contexto compartido» sigue a los campos mientras el usuario los edita. */
+    ['market', 'region', 'brand', 'serie', 'concept', 'message', 'product', 'language'].forEach(function (id) {
+      var el = $(id);
+      if (!el || !el.addEventListener) return;
+      var refrescar = function () { var c = $('mpCtx'); if (c) c.textContent = ctxLinea(ctxFromDom()); };
+      el.addEventListener('change', refrescar);
+      el.addEventListener('input', refrescar);
+    });
     bind();
     actualizarAcciones();
     pintarHistorial();

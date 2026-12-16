@@ -250,7 +250,7 @@ const PRODUCT_BIAS = {
       "OBJETO_DOMINANTE",
       "BALANCEADO"
     ],
-    "scale": "composición de póster a lienzo completo rectangular; full-bleed permitido; margen de seguridad obligatorio para marco/montaje; detalle alto permitido; atmósfera y textura ricas; lectura fuerte a distancia variable; fondo completo si la obra lo pide; NO usar lógica de camiseta, pecho ni estampado textil",
+    "scale": "composición de póster a lienzo completo rectangular; full-bleed permitido; margen de seguridad obligatorio para marco/montaje; detalle alto permitido; textura y color ricos (sin sol, nubes ni cielo); lectura fuerte a distancia variable; fondo completo si la obra lo pide; NO usar lógica de camiseta, pecho ni estampado textil",
     "mockup": "lámina metálica en pared (ambiente real) + vista frontal plana",
     "safeMargin": "mínimo 5% del lienzo libre en los cuatro bordes para montaje seguro"
   },
@@ -322,6 +322,150 @@ const PLACEMENT = {
   "STICKER SHEET": "rejilla de corte de hojas de stickers; tiles con zona de recorte y margen entre diseños"
 };
 
+/* ============================================================
+   DISPLATE — 12 géneros de lámina (receta propia por género).
+   Fuente: pruebas con imágenes (G1–G12) y temas en tendencia de Displate.
+   'afin' = 'gospel' se usa de entrada en mercados Gospel; 'universal' en el resto.
+   ============================================================ */
+const DISPLATE_GENEROS = [
+  {
+    "id": "fantasia_oscura",
+    "label": "Fantasía oscura épica",
+    "afin": "universal",
+    "comp": "Escala monumental: una figura diminuta frente a una criatura o ruina enorme. Horizonte bajo, tres planos (primer plano oscuro, plano medio con el sujeto, fondo con niebla). Punto focal en el tercio superior.",
+    "pal": "Negro azulado, gris ceniza y UN acento fuerte (ámbar, carmesí o verde ácido).",
+    "det": "Alto. Pintura digital con niebla, textura de piedra, escamas, partículas. Contraste marcado para que se lea de lejos.",
+    "tipo": "Sin texto, o una sola palabra pequeña y discreta al pie."
+  },
+  {
+    "id": "cosmico",
+    "label": "Espacio y cósmico",
+    "afin": "universal",
+    "comp": "Simetría o sujeto central grande; un planeta o portal como ancla. Profundidad con estrellas de tamaños distintos.",
+    "pal": "Índigo profundo, magenta, turquesa y un punto de luz casi blanco.",
+    "det": "Medio-alto. Degradados suaves permitidos, grano fino de estrellas, anillos y cráteres definidos.",
+    "tipo": "Opcional: una frase corta en tipografía fina y espaciada."
+  },
+  {
+    "id": "humor_surreal",
+    "label": "Humor surreal y gótico tierno",
+    "afin": "universal",
+    "comp": "Un solo chiste visual, sujeto grande y centrado, fondo simple de color. El humor está en la expresión seria. Composición de lámina, no de pegatina: escena con fondo y profundidad (sala, escritorio, paisaje) y el texto dentro de la zona segura, con espacio claro entre palabras.",
+    "pal": "3 o 4 colores planos y saturados, con contraste alto.",
+    "det": "Bajo-medio. Formas limpias, contornos gruesos, sombras planas.",
+    "tipo": "Frase corta y original, grande, legible. Nunca citas de películas ni memes con derechos."
+  },
+  {
+    "id": "animales_naturaleza",
+    "label": "Animales y naturaleza",
+    "afin": "universal",
+    "comp": "Retrato frontal o de tres cuartos, ojos como punto focal; o criatura pequeña en un entorno amplio.",
+    "pal": "Tierra (ocre, verde bosque, marrón) con un acento complementario.",
+    "det": "Alto en pelaje, plumas, hojas. Puede ser realista, acuarela o geométrico.",
+    "tipo": "Sin texto o con el nombre del animal en letra pequeña."
+  },
+  {
+    "id": "retro_vintage",
+    "label": "Retro y vintage",
+    "afin": "universal",
+    "comp": "Escena plana y ordenada: sol o forma geométrica grande, horizonte, bloque de texto sólido.",
+    "pal": "4 a 5 colores limitados y cálidos (crema, naranja quemado, azul petróleo, rojo), con grano.",
+    "det": "Medio. Capas planas con textura de impresión antigua.",
+    "tipo": "Importante: título grande de época, tipografía con carácter."
+  },
+  {
+    "id": "musica",
+    "label": "Música",
+    "afin": "universal",
+    "comp": "Instrumento o disco como forma grande; las ondas de sonido como motivo repetido.",
+    "pal": "Neón sobre negro, o dos tintas tipo grabado.",
+    "det": "Medio. Líneas de energía, resplandor, simetría.",
+    "tipo": "Géneros o palabras sueltas («BLUES», «SOUL»), nunca nombres de bandas ni letras de canciones."
+  },
+  {
+    "id": "japones",
+    "label": "Estética japonesa",
+    "afin": "universal",
+    "comp": "Formas fluidas y asimétricas, el sujeto ocupa una diagonal; zonas vacías respiran.",
+    "pal": "Índigo, rojo, crema y negro, con acento dorado.",
+    "det": "Medio-alto. Contornos finos, patrones repetidos en olas y escamas.",
+    "tipo": "Sin texto, o pocos caracteres a modo de sello (solo si se conoce el significado real)."
+  },
+  {
+    "id": "motivacional",
+    "label": "Motivacional con frase",
+    "afin": "universal",
+    "comp": "Tipografía a gran escala, jerarquía clara de 2 niveles: palabra clave enorme + frase corta de apoyo. Un símbolo pequeño ayuda. Con profundidad de lámina: textura de papel o piedra, sombra suave bajo las letras y un símbolo ilustrado (no un logotipo plano) detrás o junto a la palabra.",
+    "pal": "2 o 3 colores con mucho contraste.",
+    "det": "Bajo-medio. Mucho espacio libre alrededor.",
+    "tipo": "Es lo central. Frase original, corta (máximo 7 palabras), revisada letra por letra."
+  },
+  {
+    "id": "cristiano_epico",
+    "label": "Arte cristiano épico",
+    "afin": "gospel",
+    "comp": "Escena monumental con un solo foco de luz. Sin rostro de Jesús ni de Dios: usar símbolos (león, cordero, tumba vacía, manos, silueta de espaldas).",
+    "pal": "Negro, oro viejo y un rojo ceniza; luz cálida como único foco.",
+    "det": "Alto. Textura de piedra, tela, polvo; atmósfera solemne.",
+    "tipo": "Cita bíblica parafraseada y su referencia en letra pequeña y elegante al pie, bien separada de los bordes."
+  },
+  {
+    "id": "ciudad_nocturna",
+    "label": "Ciudad nocturna",
+    "afin": "universal",
+    "comp": "Calle en perspectiva profunda con un punto de fuga; una figura pequeña con paraguas como escala.",
+    "pal": "Verde azulado, magenta y un acento de luz cálida.",
+    "det": "Alto. Reflejos en el suelo mojado, luces con resplandor.",
+    "tipo": "Letreros de neón con palabras genéricas inventadas, nunca marcas reales."
+  },
+  {
+    "id": "anime_gotico",
+    "label": "Anime gótico vaporwave",
+    "afin": "universal",
+    "comp": "Personaje original de espaldas en el tercio inferior, un astro o luna enorme como ancla, líneas verticales de agujas o torres que llevan la mirada hacia arriba.",
+    "pal": "Violeta dominante, magenta, azul medianoche y un acento cian.",
+    "det": "Alto. Línea limpia de anime, luz de neón suave, vitrales, pétalos o partículas; atmósfera onírica.",
+    "tipo": "Sin texto, o una palabra mínima. Personajes siempre originales, nunca de anime, juegos o series existentes."
+  },
+  {
+    "id": "samurai_yokai",
+    "label": "Samurái y yōkai",
+    "afin": "universal",
+    "comp": "Figura pequeña de espaldas en el tercio inferior, criatura enorme en el centro, portal torii o puerta como marco natural, horizonte bajo.",
+    "pal": "Negro, rojo bermellón, blanco hueso y un acento azul fantasma.",
+    "det": "Alto. Grabado japonés tradicional con pintura digital moderna, contornos de tinta, textura de papel sutil.",
+    "tipo": "Sin texto ni sellos con caracteres. Original: no copiar obras, personajes ni videojuegos existentes."
+  }
+];
+
+const DISPLATE_AUTO_GOSPEL = ['cristiano_epico', 'fantasia_oscura', 'cosmico'];
+
+function _displateHash(s) {
+  let h = 5381; s = String(s || '');
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
+
+/* Devuelve el género de la ficha (index 0,1,2). manual = id elegido por el usuario (o 'auto'/vacío).
+   Auto: en mercados Gospel rota épico cristiano / fantasía oscura / cósmico;
+   en los demás, rota los géneros universales saltando de 3 en 3 para que A/B/C sean distintos. */
+function getDisplateGenero(opts) {
+  opts = opts || {};
+  const manual = String(opts.manual || 'auto');
+  const byId = id => DISPLATE_GENEROS.filter(g => g.id === id)[0] || null;
+  if (manual && manual !== 'auto' && byId(manual)) return byId(manual);
+  const i = Math.max(0, parseInt(opts.index, 10) || 0);
+  if (/^gospel/.test(String(opts.market || ''))) return byId(DISPLATE_AUTO_GOSPEL[i % DISPLATE_AUTO_GOSPEL.length]);
+  const pool = DISPLATE_GENEROS.filter(g => g.afin === 'universal');
+  const off = _displateHash(String(opts.seed || ''));
+  return pool[(off + i * 3) % pool.length];
+}
+
+function getDisplateGeneroLinea(g) {
+  if (!g) return '';
+  return 'GÉNERO DE LÁMINA «' + g.label + '» (guía de género; el concepto, el mensaje y la PALETA de esta ficha mandan si chocan): composición — ' + g.comp + ' · paleta orientativa — ' + g.pal + ' · detalle — ' + g.det + ' · texto — ' + g.tipo + ' Es una lámina de pared, no una prenda: sin marco ni borde dibujado, sin firma ni marca de agua.';
+}
+
 const PRODUCT_RULES = {
   "CAMISETA SOFT": "CAMISETA SOFT: pecho centrado medio por defecto; la espalda solo si la ficha la pide. Respeta costuras laterales, cuello y dobladillo. Lectura clara a distancia social; cero microtexto. No uses lógica de póster, mural ni composición de prendas oversize.",
   "CAMISETA APPAREL": "CAMISETA APPAREL: pecho izquierdo pequeño o espalda media editorial. Estética de marca, aire negativo y menos masa pesada. Respeta costuras y zona de etiqueta. No uses composiciones oversized de hoodie ni lógica de póster.",
@@ -332,7 +476,7 @@ const PRODUCT_RULES = {
   "MOCHILA": "MOCHILA: diseña para panel frontal o bolsillo delantero, no lienzo libre. Un solo foco reconocible; no extiendas el arte sobre cierres, costuras, correas ni herrajes. Detalle medio viable en lona o poliéster. La plantilla exacta varía según proveedor y modelo.",
   "TOTE BAG": "TOTE BAG: diseña para cara frontal plana y amplia. Respeta asas, costuras laterales y dobladillo. En modelos de sublimación se permite patrón repetido en toda la superficie; en algodón estándar, composición centrada. No afirmes medidas; varían por proveedor.",
   "FUNDA MÓVIL": "FUNDA MÓVIL: diseña para trasera pequeña con recorte de cámara. Trazo grueso, motivo compacto, texto mínimo o nulo; prohibido microtexto y detalle fino. Nada indispensable bajo el recorte de cámara ni sobre bordes curvos o botones. La plantilla varía por modelo de teléfono.",
-  "DISPLATE": "DISPLATE: esto NO es una camiseta ni un estampado textil. Diseña una obra mural premium para impresión sobre metal. Usa composición rectangular completa (full-bleed permitido). Respeta margen de seguridad mínimo del 5% en los cuatro bordes para montaje. Permite detalle alto, atmósfera, textura rica y fondo completo. La lectura debe funcionar tanto de cerca como de lejos. No uses lógica de pecho, espalda, panel frontal ni placement textil. El mockup debe mostrar la lámina en pared o ambiente real, nunca sobre cuerpo humano. Evita texto pegado a los bordes. La paleta debe ser sólida y limpia para impresión metálica.",
+  "DISPLATE": "DISPLATE: esto NO es una camiseta ni un estampado textil. Diseña una obra mural premium para impresión sobre metal. Usa composición rectangular completa (full-bleed permitido). Respeta margen de seguridad mínimo del 5% en los cuatro bordes para montaje. Permite detalle alto, textura rica y fondo completo de color plano o textura; la atmósfera se logra con color, textura, luz y contraste; paisaje, cielo, nubes y escenas completas están permitidos cuando el concepto lo pide (fantasía, espacio, naturaleza, gótico, retro, humor, etc.). Nada de degradados que se vean como banding ni ruido que ensucie el metal. La lectura debe funcionar tanto de cerca como de lejos. No uses lógica de pecho, espalda, panel frontal ni placement textil. El mockup debe mostrar la lámina en pared o ambiente real, nunca sobre cuerpo humano. Evita texto pegado a los bordes. Sin marco ni borde dibujado dentro del arte (Displate recorta los bordes). La paleta debe ser sólida y limpia para impresión metálica.",
   "STICKER INDIVIDUAL TROQUELADO": "STICKER INDIVIDUAL TROQUELADO: diseña un solo sticker con recorte definido (kiss o die-cut) sobre la superficie objetivo; un solo foco reconocible; texto breve o nulo; cero microtexto; la medida final del sticker depende del recorte y debe confirmarse con el proveedor. No uses composición repetida ni rejilla de varios diseños.",
   "STICKER SHEET": "STICKER SHEET: diseña la hoja de stickers como rejilla con varios diseños; cada tile respeta su zona de recorte; cero texto que se corte entre tiles; margen entre tiles; la medida final de la hoja depende del layout de corte y debe confirmarse con el proveedor. No uses un solo sticker individual."
 };
@@ -442,7 +586,9 @@ function getPrintPrepRule(product, method) {
 const PRODUCT_MOCKUP_BASE = "HOJA COMERCIAL: entrega UNA sola hoja con esta estructura exacta. (1) BANDA SUPERIOR en celdas: SERIE (el nombre de serie del encabezado; si es «—», deja la celda SIN SERIE; prohibido inventar nombre) · CONCEPTO · MENSAJE · DATO (solo si el copy del prompt contiene ese dato; si no, celda vacía; prohibido inventar datos, cifras, versículos ni claims) · PRODUCTO (con su técnica de impresión) · MERCADO · ESTILO GENERAL (los nombres exactos de los estilos de las fichas: los tres distintos separados por « / »; uno solo si comparten estilo; prohibido inventar etiquetas nuevas). (2) TRES COLUMNAS, una por ficha; el encabezado sigue el eje del modo: si explora 3 audiencias, AUDIENCIA en palabras simples; si no, FICHA (01A · 01B · 01C) con su estilo. Bajo cada encabezado: mockup acorde a la AUDIENCIA DE ESA COLUMNA (edad, género y talla: infantil = niño o niña con talla infantil; femenino = mujer con corte femenino; masculino = hombre con corte masculino). (3) COLORES SUGERIDOS POR COLUMNA: 5 frontales planos del producto con el arte, en tonos que admita la paleta, cada uno rotulado con su nombre de color; omite tonos que destruyan contraste o legibilidad. (4) Fila inferior: DETALLES DE IMPRESIÓN · MOCKUPS ADICIONALES · PALETA GENERAL DE LA SERIE (muestras y nombres). Rotulación editorial permitida: serie, encabezados de columna, nombres de color, 'vista frontal' y 'vista espalda'. PROHIBIDO rotular DENTRO del arte y sus mockups: ningún código de ficha, nombre de estilo, jerarquía, tratamiento ni parámetro del prompt pintado en el producto o en los dibujos.";
 
 const PRODUCT_MOCKUP_RULES = {
-  "CAMISETA SOFT": "FICHA SERIE (CAMISETA SOFT): entrega UNA sola hoja comercial con esta estructura exacta. (1) BANDA SUPERIOR en celdas: SERIE (el nombre de serie que aparezca en el encabezado del prompt; si es «—», deja la celda SIN SERIE; prohibido inventar nombre) · CONCEPTO · MENSAJE · DATO (solo si el copy del prompt contiene ese dato; si no, celda vacía; prohibido inventar datos, cifras, versículos ni claims) · PRODUCTO (con su técnica de estampado) · MERCADO · ESTILO GENERAL (los nombres exactos de los estilos de las fichas: los tres distintos separados por « / »; uno solo si las tres fichas comparten estilo; prohibido inventar etiquetas nuevas). (2) TRES COLUMNAS, una por ficha del set; el encabezado sigue el eje del modo: si el modo explora 3 audiencias, la AUDIENCIA en palabras simples del idioma del mercado; si no, la FICHA (01A · 01B · 01C) con su estilo. Bajo cada encabezado: el mockup lifestyle FRONTAL de cuerpo completo de una persona acorde a la AUDIENCIA DE ESA COLUMNA (edad, género y talla de la ficha: infantil = niño o niña con talla infantil; femenino = mujer con corte femenino; masculino = hombre con corte masculino), y el recuadro 'VISTA FRONTAL' con el arte en plano. TODO ES FRONTAL por defecto: dibuja la espalda (lifestyle de espaldas + recuadro 'VISTA ESPALDA') SOLO en la columna cuya ficha indique CARA DEL ESTAMPADO: ESPALDA; prohibido inventar vistas de espalda no pedidas ni mostrar personas de espaldas cuando la ficha es frontal. (3) COLORES SUGERIDOS POR COLUMNA: 5 frontales planos de la misma prenda con el arte, en los tonos de prenda que admita la paleta de ese diseño, cada uno rotulado con su nombre de color; omite cualquier tono que destruya contraste o legibilidad. (4) Fila inferior: DETALLES DE IMPRESIÓN (FRENTE) · MOCKUPS ADICIONALES (FRENTE) · PALETA GENERAL DE LA SERIE (muestras y nombres de color). Rotulación editorial de la HOJA permitida: serie, encabezados de columna (código de ficha 01A/01B/01C, nombre de estilo cuando el... [truncated]",
+  /* [claude/correcciones-auditoria] Texto restaurado completo: f67e140 lo dejó cortado con
+     "... [truncated]", que llegaba literal al prompt y perdía la prohibición de rótulos. */
+  "CAMISETA SOFT": "FICHA SERIE (CAMISETA SOFT): entrega UNA sola hoja comercial con esta estructura exacta. (1) BANDA SUPERIOR en celdas: SERIE (el nombre de serie que aparezca en el encabezado del prompt; si es «—», deja la celda SIN SERIE; prohibido inventar nombre) · CONCEPTO · MENSAJE · DATO (solo si el copy del prompt contiene ese dato; si no, celda vacía; prohibido inventar datos, cifras, versículos ni claims) · PRODUCTO (con su técnica de estampado) · MERCADO · ESTILO GENERAL (los nombres exactos de los estilos de las fichas: los tres distintos separados por « / »; uno solo si las tres fichas comparten estilo; prohibido inventar etiquetas nuevas). (2) TRES COLUMNAS, una por ficha del set; el encabezado sigue el eje del modo: si el modo explora 3 audiencias, la AUDIENCIA en palabras simples del idioma del mercado; si no, la FICHA (01A · 01B · 01C) con su estilo. Bajo cada encabezado: el mockup lifestyle FRONTAL de cuerpo completo de una persona acorde a la AUDIENCIA DE ESA COLUMNA (edad, género y talla de la ficha: infantil = niño o niña con talla infantil; femenino = mujer con corte femenino; masculino = hombre con corte masculino), y el recuadro 'VISTA FRONTAL' con el arte en plano. TODO ES FRONTAL por defecto: dibuja la espalda (lifestyle de espaldas + recuadro 'VISTA ESPALDA') SOLO en la columna cuya ficha indique CARA DEL ESTAMPADO: ESPALDA; prohibido inventar vistas de espalda no pedidas ni mostrar personas de espaldas cuando la ficha es frontal. (3) COLORES SUGERIDOS POR COLUMNA: 5 frontales planos de la misma prenda con el arte, en los tonos de prenda que admita la paleta de ese diseño, cada uno rotulado con su nombre de color; omite cualquier tono que destruya contraste o legibilidad. (4) Fila inferior: DETALLES DE IMPRESIÓN (FRENTE) · MOCKUPS ADICIONALES (FRENTE) · PALETA GENERAL DE LA SERIE (muestras y nombres de color). Rotulación editorial de la HOJA permitida: serie, encabezados de columna (código de ficha 01A/01B/01C, nombre de estilo cuando el eje del modo lo pida, audiencia solo cuando sea el eje del modo), nombres de color, 'vista frontal' y 'vista espalda'. PROHIBIDO rotular DENTRO del arte y sus mockups: ningún código de ficha, nombre de estilo, jerarquía, tratamiento ni parámetro del prompt pintado en las prendas ni en los dibujos. Mantén exactamente el arte asignado a cada diseño en la cara correcta en todas sus vistas; no inventes, redibujes ni cambies el texto del arte en los mockups.",
   "CAMISETA APPAREL": "VISTAS: dos mockups de prenda fashion (plana o modelo); vista frontal y detalle del área impresa. La espalda solo si la ficha la pide; prohibido inventar vistas no pedidas. Respetar costuras y zona de etiqueta.",
   "HOODIE": "VISTAS: dos mockups de hoodie (uno oscuro y otro claro); vista frontal y espalda. Respetar bolsillo canguro, capucha y costuras laterales. Prohibido inventar vistas no pedidas.",
   "GORRA": "VISTAS: dos mockups de gorra (vista frontal y tres cuartos) y acercamiento del panel con el acabado elegido. Respetar costuras del panel, visera y botón superior.",
@@ -451,6 +597,8 @@ const PRODUCT_MOCKUP_RULES = {
   "TOTE BAG": "VISTAS: dos mockups de bolso (frente plano y tres cuartos con asas visibles). Respetar asas, costuras laterales y dobladillo inferior.",
   "FUNDA MÓVIL": "VISTAS: dos mockups de funda (trasera plana y tres cuartos sobre teléfono). Respetar recorte de cámara, bordes curvos y botones laterales.",
   "ILUSTRACION PREMIUM APPAREL": "VISTAS: dos mockups de prenda premium o presentación textil enmarcada; vista frontal y detalle del área impresa. Respetar márgenes de impresión textil amplia.",
+  "STICKER INDIVIDUAL TROQUELADO": "VISTAS: VISTA FRONTAL del sticker troquelado con su borde blanco de corte visible, mostrado (1) plano sobre fondo claro neutro y (2) pegado en una superficie real (laptop, botella o libreta). Sin modelo con prenda; no uses reglas de camiseta. Borde de corte limpio y contraste suficiente entre el arte y su borde; sin degradados metálicos ni efectos 3D que impidan imprimir en vinilo. Prohibido inventar vistas no pedidas.",
+  "STICKER SHEET": "VISTAS: VISTA FRONTAL de la hoja completa plana sobre fondo blanco o transparente (sin panel de color de fondo), con línea de corte y margen entre stickers visibles, y un mockup de uno o dos stickers pegados en una superficie real. Sin modelo con prenda; no uses reglas de camiseta. Cada tile distinto o con variación real; no repitas el mismo diseño más de dos veces. Prohibido inventar vistas no pedidas.",
   "DISPLATE": "VISTAS: dos mockups de placa mural metálica: uno frontal plano y otro en ambiente real (pared, habitación, setup). Nunca sobre cuerpo humano. Respetar el margen de montaje."
 };
 
@@ -2444,6 +2592,36 @@ function getProductBias(product) {
   return PRODUCT_BIAS[p] || {};
 }
 
+/* ============================================================
+   OCUPACION DEL ARTE SOBRE EL AREA IMPRIMIBLE (por producto)
+   Espejo de OCCUPANCY_SPECS (scale-lock.js; un test exige que coincidan).
+   Se usa para escribir en el prompt cuanto del area imprimible debe ocupar
+   el arte, de modo que la IA de imagen no lo infle ni deforme la prenda y el
+   vectorizado posterior conserve la proporcion.
+   ============================================================ */
+const PRODUCT_OCCUPANCY = {
+  'CAMISETA SOFT': { hMin: 0.70, hMax: 1.00, vMin: 0.65, vMax: 0.90 },
+  'CAMISETA APPAREL': { hMin: 0.60, hMax: 0.80, vMin: 0.60, vMax: 0.80 },
+  'HOODIE': { hMin: 0.65, hMax: 0.85, vMin: 0.65, vMax: 0.85 },
+  'GORRA': { hMin: 0.75, hMax: 0.95, vMin: 0.75, vMax: 0.95 },
+  'MUG': { hMin: 0.90, hMax: 1.00, vMin: 0.90, vMax: 1.00 },
+  'DISPLATE': { hMin: 0.80, hMax: 0.95, vMin: 0.80, vMax: 0.95 },
+  'STICKER INDIVIDUAL TROQUELADO': { hMin: 0.85, hMax: 0.95, vMin: 0.85, vMax: 0.95 },
+  'STICKER SHEET': { hMin: 0.85, hMax: 0.95, vMin: 0.85, vMax: 0.95 },
+  'ILUSTRACION PREMIUM APPAREL': { hMin: 0.70, hMax: 0.90, vMin: 0.65, vMax: 0.85 },
+  'MOCHILA': { hMin: 0.65, hMax: 0.85, vMin: 0.65, vMax: 0.85 },
+  'TOTE BAG': { hMin: 0.65, hMax: 0.85, vMin: 0.65, vMax: 0.85 },
+  'FUNDA MÓVIL': { hMin: 0.75, hMax: 0.95, vMin: 0.75, vMax: 0.95 }
+};
+
+function getProductOccupancyPhrase(product) {
+  const o = PRODUCT_OCCUPANCY[String(product == null ? '' : product).trim()];
+  if (!o) return '';
+  const pct = function (n) { return Math.round(n * 100); };
+  return 'PROPORCION: el arte ocupa ' + pct(o.hMin) + '-' + pct(o.hMax) + '% del ancho y ' + pct(o.vMin) + '-' + pct(o.vMax)
+    + '% del alto del area imprimible; mantener el producto a escala real, sin agrandar ni deformar el arte ni la prenda; arte plano y frontal, sin distorsion por tela ni perspectiva';
+}
+
 function getProductTechnical(product) {
   const p = String(product === undefined || product === null ? "" : product).trim();
   const entry = PRODUCT_TECHNICAL[p] || {};
@@ -2587,6 +2765,37 @@ const PRODUCT_LAYOUT_ALLOW = {
   ]
 };
 
+/* [claude/correcciones-auditoria] Restaurados desde 528dc1a: se perdieron en
+   f67e140 (FASE 0) y el motor los llama protegidos con typeof, así que su
+   ausencia vaciaba en silencio la HOJA COMERCIAL y las reglas de colocación. */
+function getPlacement(product) {
+  return PLACEMENT[product] || PLACEMENT["CAMISETA SOFT"];
+}
+
+function getProductRule(product) {
+  return PRODUCT_RULES[product] || "";
+}
+
+function getMockupRule(product) {
+  const soft = PRODUCT_MOCKUP_RULES["CAMISETA SOFT"];
+  if (product === "CAMISETA SOFT") return soft;
+  const extra = PRODUCT_MOCKUP_RULES[product];
+  if (extra) return PRODUCT_MOCKUP_BASE + " " + extra;
+  return soft;
+}
+
+function isWallArt(product) {
+  return product === "DISPLATE";
+}
+
+function isHeadwear(product) {
+  return product === "GORRA";
+}
+
+function isTextile(product) {
+  return product !== "DISPLATE" && product !== "MUG" && product !== "FUNDA MÓVIL";
+}
+
 function isDrinkware(product) {
   return product === "MUG";
 }
@@ -2647,6 +2856,9 @@ const getTechnicalSurfaceSimple = function(product) {
 window.PRODUCT_BIAS = PRODUCT_BIAS;
 window.PLACEMENT = PLACEMENT;
 window.PRODUCT_RULES = PRODUCT_RULES;
+window.DISPLATE_GENEROS = DISPLATE_GENEROS;
+window.getDisplateGenero = getDisplateGenero;
+window.getDisplateGeneroLinea = getDisplateGeneroLinea;
 window.PRODUCT_MOCKUP_RULES = PRODUCT_MOCKUP_RULES;
 window.PRODUCT_LAYOUT_ALLOW = PRODUCT_LAYOUT_ALLOW;
 window.PRINT_METHODS_BY_PRODUCT = PRINT_METHODS_BY_PRODUCT;
@@ -2658,8 +2870,16 @@ window.getProductSurface = getProductSurface;
 window.PRODUCT_SURFACE = PRODUCT_SURFACE;
 window.PRODUCT_TECHNICAL = PRODUCT_TECHNICAL;
 window.getProductTechnical = getProductTechnical;
+window.getProductOccupancyPhrase = getProductOccupancyPhrase;
+window.PRODUCT_OCCUPANCY = PRODUCT_OCCUPANCY;
 window.getPendingProducts = getPendingProducts;
 // getTechnicalSurface es provisto por product-artwork-adapter.js (FASE 1)
+window.getPlacement = getPlacement;
+window.getProductRule = getProductRule;
+window.getMockupRule = getMockupRule;
+window.isWallArt = isWallArt;
+window.isHeadwear = isHeadwear;
+window.isTextile = isTextile;
 window.isDrinkware = isDrinkware;
 window.isCase = isCase;
 window.isBag = isBag;

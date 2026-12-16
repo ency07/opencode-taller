@@ -59,10 +59,16 @@
 
     libPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0';
+      /* [claude/correcciones-auditoria] Copia local de @supabase/supabase-js@2.119.0
+         (dist/umd/supabase.js, el mismo archivo que servía jsDelivr; tarball
+         verificado contra la integridad sha512 del registro npm). Antes se
+         descargaba del CDN sin comprobación: un archivo alterado se habría
+         ejecutado con la sesión abierta. Ver js/vendor/README.md. */
+      s.src = 'js/vendor/supabase-js-2.119.0.umd.js';
       s.onload = resolve;
       s.onerror = function () {
-        reject(new Error('No se pudo cargar Supabase JS. Comprueba tu conexión.'));
+        libPromise = null; // permitir reintentar en la siguiente sincronización
+        reject(new Error('No se pudo cargar Supabase JS (js/vendor). Recarga la página.'));
       };
       document.head.appendChild(s);
     });

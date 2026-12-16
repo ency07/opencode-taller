@@ -17,11 +17,11 @@ const context = {};
 vm.runInNewContext(routeSource, context);
 const routes = ['A', 'B', 'C'].map(key => context._visualExpressionRoute(key));
 assert.equal(new Set(routes).size, 3, 'A/B/C deben recibir rutas distintas');
-assert.match(routes[0], /SOLID FORM \/ MASS/);
-assert.match(routes[1], /GESTURE \/ DIRECTION/);
-assert.match(routes[2], /GRID \/ NEGATIVE SPACE/);
+assert.match(routes[0], /FORMA SÓLIDA \/ MASA/);
+assert.match(routes[1], /GESTO \/ DIRECCIÓN/);
+assert.match(routes[2], /RETÍCULA \/ ESPACIO NEGATIVO/);
 assert.ok(routes.every(route => /same authorized concept/.test(route)), 'las tres rutas deben conservar el mismo concepto');
-assert.ok(routes.every(route => /do not add a scene or a new physical object/.test(route)), 'las rutas no deben autorizar objetos o escenas nuevos');
+assert.ok(routes.every(route => /no añadas escena ni objetos físicos nuevos/.test(route)), 'las rutas no deben autorizar objetos o escenas nuevos');
 
 const patternStart = motor.indexOf('function _isPatternModeActive() {');
 const patternEnd = motor.indexOf('function _isLockedContactSet()', patternStart);

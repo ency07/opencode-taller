@@ -125,7 +125,7 @@
   function _brandScopeForMarket(market) {
     let selected = 'auto';
     try { selected = String((typeof MOTOR_STATE !== 'undefined' && MOTOR_STATE.brand) || 'auto').trim(); } catch (e) {}
-    if (selected === 'BERESHITH_CO' || selected === 'CrossLampCo') return selected;
+    if (selected === 'BERESHITH_CO' || selected === 'CrossLampCo' || selected === 'TOBE_DEPT') return selected;
     return _defaultBrandScopeForMarket(market);
   }
 

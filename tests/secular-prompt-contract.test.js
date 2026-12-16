@@ -25,14 +25,15 @@ secularMarkets.forEach(function (market) {
   ok(route.status === 'resolved' && route.engine === 'gospel', market + ' debe tener ruta Gospel explícita');
   ok(isGospelMarket() && !isSecularMarket(), market + ' debe conservar exclusivamente el motor Gospel');
 });
-['custom','unknown_market',''].forEach(function (market) {
+ok(resolveEngineForMarket('custom').engine === 'secular', 'custom (Personalizado) debe enrutarse de forma explícita al motor secular');
+['unknown_market',''].forEach(function (market) {
   const route = resolveEngineForMarket(market);
   ok(route.status === 'unclassified', String(market) + ' debe quedar sin clasificar');
 });
-MOTOR_STATE.market = 'custom';
+MOTOR_STATE.market = 'unknown_market';
 ok(!isGospelMarket() && !isSecularMarket(), 'un mercado sin clasificar no debe activar reglas Gospel ni Secular');
 const originalReadStateFromDOM = readStateFromDOM;
-readStateFromDOM = function () { MOTOR_STATE.market = 'custom'; };
+readStateFromDOM = function () { MOTOR_STATE.market = 'unknown_market'; };
 ok(generateSet() === null, 'la generación debe bloquearse para mercados sin clasificar');
 readStateFromDOM = originalReadStateFromDOM;
 MOTOR_STATE.market='global_en'; MOTOR_STATE.region='global'; MOTOR_STATE.product='CAMISETA SOFT';
@@ -60,7 +61,7 @@ ok(arb.checks.some(c=>c.etiqueta==='Paleta compatible con identidad visual'&&!c.
 MOTOR_STATE.concept=''; MOTOR_STATE.message='';
 const emptySet=buildCandidate(resolveAudiences(),null);
 const emptyPrompt=formatPrompt({set:emptySet});
-ok(emptyPrompt.includes('no hay mensaje ni concepto para derivar copy')||emptyPrompt.includes('no hay mensaje ni concepto autorizado'),'sin concepto ni mensaje no inventa copy');
+ok(emptyPrompt.includes('PROPÓN TÚ UNA SOLA FRASE'),'sin concepto ni mensaje: el Taller no inventa copy, ordena a la IA proponerlo');
 const autoPrint=getPrintPrepRule('CAMISETA SOFT','auto');
 ok(autoPrint.includes('AUTO: conserva el estilo')&&!/convierte a vector|simplifica por defecto/i.test(autoPrint),'auto no impone vectorización ni simplificación');
 MOTOR_STATE.market='gospel_es'; MOTOR_STATE.visualIdentity='Neon black cyan visual identity';
@@ -101,15 +102,16 @@ const gospelEnEmptyBrief=_resolveExplorationBrief();
 ok(gospelEnEmptyBrief.concept==='','Gospel EN no toma conceptos automáticos del banco sin autorización');
 const gospelEnEmptySet=buildCandidate(resolveAudiences(),null);
 const gospelEnEmptyPrompt=formatPrompt({set:gospelEnEmptySet});
-ok(gospelEnEmptyPrompt.includes('SIN COPY AUTORIZADO: no generar texto'),'Gospel EN sin concepto no pide copy nuevo a la IA');
+ok(gospelEnEmptyPrompt.includes('PROPÓN TÚ UNA SOLA FRASE'),'Gospel EN sin concepto: ordena a la IA proponer la frase (sin citas ni versículos transcritos)');
+ok(/Sin citas ni versículos transcritos/.test(gospelEnEmptyPrompt),'Gospel: la propuesta no puede transcribir versículos');
 ok(gospelEnEmptyPrompt.includes('CONCEPTO NO PROPORCIONADO'),'Gospel EN no inventa concepto');
 ok(!gospelEnEmptyPrompt.includes('propón copy breve'),'Gospel EN no cae al fallback comercial');
-/* Integridad estructural del banco Gospel EN: 13 dominios, 30 objetos y sin duplicados. */
+/* Integridad estructural del banco Gospel EN: 13 dominios, 20-50 objetos y sin duplicados. */
 const gospelEnBankDomains=window.GOSPEL_DOMINIOS_EN || {};
 ok(Object.keys(gospelEnBankDomains).length===13,'Gospel EN expone 13 dominios');
 Object.keys(gospelEnBankDomains).forEach(function(id){
  const items=gospelEnBankDomains[id].objetos || [];
- ok(items.length===30,id+' contiene exactamente 30 objetos');
+ ok(items.length>=20 && items.length<=50,id+' contiene entre 20 y 50 objetos (banco depurado, sin paradojas ni repetidos entre dominios)');
  ok(new Set(items.map(function(x){return String(x).trim().toLowerCase();})).size===items.length,id+' no contiene objetos duplicados');
 });
 /* Coherencia visual del dominio LIGHT: evitar contradicciones y metáforas no representables. */

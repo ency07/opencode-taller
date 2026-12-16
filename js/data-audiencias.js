@@ -614,7 +614,7 @@ Object.assign(AUD_PROFILES, {
     codigos: "fe, identidad, comunidad, vida cotidiana, discipulado",
     rechaza: "estereotipos de masculinidad, promesas mágicas, confusión doctrinal",
     contexto: "uso personal, comunidad, evento o regalo",
-    directiva: "Diseñar para público masculino solo cuando sea relevante al concepto; no imponer estética agresiva.",
+    directiva: "Diseñar para público masculino diferenciando la ejecución (forma, color, ornamento, tipografía) según los CONTROLES POR AUDIENCIA; el concepto y el mensaje no cambian, y sin caer en clichés de agresividad.",
     tipoPref: ["Sans humanista limpia", "Serif clásica titulada", "Grotesca black condensada"],
     modoCol: ["Contraste duro", "Claro editorial", "Bicolor monocromo"],
     tratPref: ["MODERN", "HEAVY", "SOFT"],
@@ -629,7 +629,7 @@ Object.assign(AUD_PROFILES, {
     codigos: "fe, identidad, comunidad, vida cotidiana, discipulado",
     rechaza: "estereotipos de feminidad, paleta rosa automática, confusión doctrinal",
     contexto: "uso personal, comunidad, evento o regalo",
-    directiva: "Diseñar para público femenino solo cuando sea relevante; no imponer delicadeza ni paletas estereotipadas.",
+    directiva: "Diseñar para público femenino diferenciando la ejecución (forma, color, ornamento, tipografía) según los CONTROLES POR AUDIENCIA; el concepto y el mensaje no cambian, y sin caer en clichés de delicadeza ni rosa por defecto.",
     tipoPref: ["Serif moderna alto contraste", "Sans humanista limpia", "Hand-Drawn"],
     modoCol: ["Claro editorial", "Medio con acento", "Bicolor monocromo"],
     tratPref: ["MODERN", "SOFT", "HEAVY"],
@@ -1485,6 +1485,126 @@ function getAestheticPreferenceOptions() {
 window.AESTHETIC_PREFERENCE_PROFILES = AESTHETIC_PREFERENCE_PROFILES;
 window.getAestheticPreferenceProfile = getAestheticPreferenceProfile;
 window.getAestheticPreferenceOptions = getAestheticPreferenceOptions;
+
+/* ============================================================
+   CONTROLES VISUALES POR AUDIENCIA
+   La audiencia cambia CÓMO se dibuja (forma, color, ornamento, tipografía,
+   elementos de apoyo), nunca el concepto ni el mensaje. Se resuelve por
+   género/edad del perfil, así vale para todos los mercados. Sin estereotipos
+   de color: nada de rosa automático para ellas ni negro agresivo para ellos.
+   ============================================================ */
+const AUD_VISUAL_DIALS = {
+  masculino: {
+    forma: 'angulosa, en bloques con filo; siluetas firmes, cortes rectos, nada blando',
+    color: 'contraste duro con 2 o 3 tintas (negro, hueso y un acento fuerte); poca variedad de matices',
+    ornamento: 'seco y estructural: filetes, remates rectos, marco recto, remaches; sin florituras',
+    tipografia: 'de masa y peso, recta y condensada, mayúsculas firmes',
+    secundarios: 'objetos de uso y materia (cayado, piedra, cuerda, herramienta, hierro)'
+  },
+  femenino: {
+    forma: 'curva y fluida; remates en espiral, contornos que se enlazan',
+    color: 'paleta cálida de 3 o 4 tonos con matiz (oro, oliva, terracota, marfil); nunca rosa por defecto',
+    ornamento: 'orgánico con ritmo y repetición: ramas, espigas, hojas que enlazan las letras',
+    tipografia: 'con contraste y remates curvos, de trazo o caligráfica, sin perder legibilidad',
+    secundarios: 'elementos vivos y delicados (olivo, espigas, paloma, hojas)'
+  },
+  infantil: {
+    forma: 'muy redondeada, simple y amigable; sin ángulos agresivos',
+    color: '2 o 3 colores claros y vivos, planos; sin texturas ni grises',
+    ornamento: 'casi nada: 2 o 3 estrellas, puntos o hierba simple',
+    tipografia: 'redondeada, muy gruesa y amable; sin esquinas agresivas',
+    secundarios: 'nube, estrella, hierba, formas simples',
+    porTratamiento: {
+      HEAVY: 'CONTRASTE HEAVY INFANTIL: el objeto es grande y ocupa más de la mitad del arte, el título es enorme y relleno, pocos elementos pero de gran tamaño; casi sin espacio vacío.',
+      SOFT: 'CONTRASTE SOFT INFANTIL: el objeto es pequeño o mediano y queda rodeado de espacio vacío, el título es de tamaño medio, un solo elemento de apoyo; mucho aire.',
+      MODERN: 'CONTRASTE MODERN INFANTIL: formas redondeadas construidas con círculos y módulos simples, título alineado a un eje, composición ordenada y asimétrica.'
+    }
+  },
+  /* Por edad (cuando la audiencia no define género) */
+  joven: {
+    forma: 'dinámica, con diagonales, cortes y gesto; el título y el objeto con empuje',
+    color: 'contraste alto con 3 tintas y un acento saturado',
+    ornamento: 'mínimo y gráfico: líneas de movimiento, puntos y tramas sólidas; sin ornamento clásico',
+    tipografia: 'firme y expresiva, de lectura inmediata',
+    secundarios: 'símbolos gráficos simples, de calle o de actualidad'
+  },
+  adulto: {
+    forma: 'serena y estable, con simetría o equilibrio; siluetas claras',
+    color: 'paleta contenida de 2 o 3 tintas, terrosa o sobria, con un solo acento',
+    ornamento: 'contenido y de oficio: filetes finos, marco discreto y mucho aire',
+    tipografia: 'serif o humanista de peso medio, ceremonial y muy legible',
+    secundarios: 'pocos y con significado (hoja, piedra, camino)'
+  },
+  joven_adulto: {
+    forma: 'equilibrio entre impacto y sobriedad; siluetas claras con un gesto marcado',
+    color: '3 tintas con un acento; contraste alto sin estridencia',
+    ornamento: 'moderado: un filete o marco y un detalle de oficio',
+    tipografia: 'firme y legible, de peso medio a alto',
+    secundarios: 'uno o dos elementos de apoyo con significado'
+  },
+  /* Por rol (cuando la audiencia es un grupo y no una persona) */
+  familia: {
+    forma: 'amable y abierta; contornos suaves, nada agresivo, composición compartida y centrada',
+    color: 'cálido y luminoso, 3 o 4 tintas, con buena lectura para todas las edades',
+    ornamento: 'sencillo y acogedor: ramas, estrellas y marcos suaves',
+    tipografia: 'redondeada o humanista, muy legible para todas las edades',
+    secundarios: 'elementos de hogar y mesa compartida (pan, olivo, luz, casa) en tamaño claro'
+  },
+  pareja: {
+    forma: 'dos elementos que se complementan o se enlazan; simetría o espejo (solo si el concepto lo admite)',
+    color: 'dos tintas complementarias más una neutra',
+    ornamento: 'enlaces y líneas que unen ambos lados; nada recargado',
+    tipografia: 'elegante, con contraste, dos pesos que dialogan',
+    secundarios: 'pares (dos ramas, dos llamas, dos aves, dos manos) si el concepto lo admite'
+  },
+  comunidad: {
+    forma: 'sólida y colectiva: emblema, círculo o escudo que reúne',
+    color: 'neutro con un acento de grupo, 2 o 3 tintas, legible a distancia',
+    ornamento: 'repetición ordenada (anillos, estrellas, marco circular) que da sentido de pertenencia',
+    tipografia: 'firme y muy legible a distancia, en mayúsculas',
+    secundarios: 'símbolos de unión (círculo, ramas, manos, mesa)'
+  }
+};
+
+function getAudienceVisualDials(audId) {
+  const p = (typeof AUD_PROFILES !== 'undefined' && AUD_PROFILES[audId]) || null;
+  if (!p) return null;
+  const D = AUD_VISUAL_DIALS;
+  // 1) infantil y género: lo más específico
+  if (p.edad === 'infantil' || p.genero === 'infantil') return D.infantil;
+  if (p.genero === 'masculino') return D.masculino;
+  if (p.genero === 'femenino') return D.femenino;
+  // 2) rol de grupo
+  if (p.genero === 'familia' || /famil/i.test(audId)) return D.familia;
+  if (p.genero === 'pareja' || /pareja/i.test(audId)) return D.pareja;
+  if (/comunidad/i.test(audId)) return D.comunidad;
+  // 3) raíces territoriales: el color y los motivos los marca el territorio, no la edad
+  if (['pacifica', 'llanos', 'amazonia'].indexOf(p.region) !== -1) return null;
+  // 4) banda de edad cuando el perfil es unisex
+  const e = String(p.edad || '').toLowerCase();
+  if (e === '16-55') return D.joven_adulto;
+  if (e === 'joven' || e === '18-34' || e === '16-28') return D.joven;
+  if (e === 'adulto' || e === '35-55' || e === '29-55') return D.adulto;
+  return null; // raíces territoriales y público amplio: los marca el territorio, no un control de audiencia
+}
+
+
+/* Audiencias Gospel antiguas: ningún mercado las muestra, pero pueden venir en memorias,
+   bloqueos o datos sincronizados. Se leen como su equivalente canónica; el perfil viejo
+   se conserva intacto por compatibilidad. */
+const AUD_LEGACY_ALIASES = {
+  gospel_joven_fe: 'gospel_joven_adulto',
+  gospel_adulto_fe: 'gospel_joven_adulto',
+  gospel_familia_fe: 'gospel_familia',
+  gospel_youth_faith: 'gospel_joven_adulto',
+  gospel_adult_faith: 'gospel_joven_adulto',
+  gospel_family_faith: 'gospel_familia'
+};
+function normalizeAudienceId(id) {
+  const v = String(id == null ? '' : id);
+  return Object.prototype.hasOwnProperty.call(AUD_LEGACY_ALIASES, v) ? AUD_LEGACY_ALIASES[v] : id;
+}
+
 window.AUD_PROFILES = AUD_PROFILES;
 window.getAudiencesForRegion = getAudiencesForRegion;
 window.getAudiencesForMarketRegion = getAudiencesForMarketRegion;
@@ -1497,3 +1617,7 @@ window.AUD_HIERARCHY_PREF = AUD_HIERARCHY_PREF;
 window.AUD_DENSITY_PREF = AUD_DENSITY_PREF;
 window.AUD_STYLE_PREF = AUD_STYLE_PREF;
 window.AUD_LAYOUT_PREF = AUD_LAYOUT_PREF;
+window.AUD_VISUAL_DIALS = AUD_VISUAL_DIALS;
+window.getAudienceVisualDials = getAudienceVisualDials;
+window.AUD_LEGACY_ALIASES = AUD_LEGACY_ALIASES;
+window.normalizeAudienceId = normalizeAudienceId;

@@ -2117,3 +2117,34 @@ summary::-webkit-details-marker { display: none; }
   border: 1px solid var(--line);
   display: inline-block;
 }
+
+/* =====================================================================
+   [claude/correcciones-auditoria] Ajustes de diseño (auditoría, Fase 6).
+   Solo añadidos al final; no se modifica ninguna regla anterior.
+   ===================================================================== */
+
+/* Fichas A/B/C: la franja «Contexto de la serie» ocupa 1 / -1 y con auto-fit
+   creaba una 4.ª columna vacía; las fichas quedaban estrechas y los
+   selectores truncados. Columnas explícitas por ancho. */
+@media (min-width: 901px) {
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Stepper: ancho natural para que «4 Exportar» no quede cortado (en móvil
+   conserva su desplazamiento horizontal). */
+@media (min-width: 641px) {
+  .tp-stepper-inline { flex: 0 0 auto; min-width: 0; }
+}
+
+/* Móvil: la barra de módulos en una fila deslizable (antes apilaba 6 enlaces,
+   ~210 px) y el pie fijo más bajo (antes ~220 px tapando las pestañas). */
+@media (max-width: 640px) {
+  .topbar-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .topbar-nav::-webkit-scrollbar { display: none; }
+  .rail-footer { padding: 10px; gap: 8px; }
+  .rail-footer .actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .rail-footer .actions .btn { padding: 6px 4px; font-size: 12px; line-height: 1.2; white-space: normal; }
+}

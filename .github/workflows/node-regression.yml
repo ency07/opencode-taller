@@ -10,10 +10,13 @@ on:
       - feat/prompt-creative-quality
       - fix/redteam-production-hardening
       - fix/creative-contract-guard-2026-11
+      - feat/taller-rediseno-2026
+      - 'claude/**'
   pull_request:
     branches:
       - main
       - feat/prompt-creative-quality
+      - feat/taller-rediseno-2026
   workflow_dispatch:
 
 permissions:
@@ -24,11 +27,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Check JavaScript syntax
         run: |
           node --check js/motor-nucleo.js
@@ -60,11 +63,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Run Gospel ES prompt regression
         run: node tests/test_gospel_es_prompt_fix.js
       - name: Run semantic identity regression
@@ -77,11 +80,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Run audience and product contracts
         run: node tests/audience-product-contracts.test.js
       - name: Run audience auto-selection regressions
@@ -94,11 +97,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Run product fit and layout regressions
         run: |
           node tests/product-fit-soft-tee.test.js
@@ -111,11 +114,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Check motor syntax
         run: node --check js/motor-nucleo.js
       - name: Run validation and visual QA regressions
@@ -126,10 +129,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Run approved directions tombstone regression
         run: node tests/approved-directions-sync-tombstone.test.js

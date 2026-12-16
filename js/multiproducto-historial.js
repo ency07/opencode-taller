@@ -123,10 +123,23 @@
     return rotados;
   }
 
+  /* Marca a la que pertenece un lote: la elegida o, con «auto», la natural del
+     mercado. Así cada marca tiene su propio historial y no se mezclan. */
+  var MARCAS_VALIDAS = ['BERESHITH_CO', 'CrossLampCo', 'TOBE_DEPT'];
+  function _marcaDe(ctx) {
+    ctx = ctx || {};
+    var b = String(ctx.brand || '').trim();
+    if (MARCAS_VALIDAS.indexOf(b) !== -1) return b;
+    var m = String(ctx.market || '').split('|')[0].trim();
+    if (['colombia', 'global_es', 'gospel_es', 'latam', 'spain', 'diaspora_col'].indexOf(m) !== -1) return 'BERESHITH_CO';
+    if (['global_en', 'gospel_en', 'anglo'].indexOf(m) !== -1) return 'CrossLampCo';
+    return 'UNBRANDED';
+  }
+
   function _firma(lote) {
     var ctx = lote.ctx || {};
     return JSON.stringify([
-      ctx.market || '', ctx.region || '', ctx.concept || '', ctx.message || '',
+      _marcaDe(ctx), ctx.market || '', ctx.region || '', ctx.concept || '', ctx.message || '',
       ctx.serie || '', (lote.productos || []).map(function (p) { return p.producto; }).join('|')
     ]);
   }
@@ -134,7 +147,8 @@
   function _normalizar(lote) {
     lote = lote || {};
     if (!Array.isArray(lote.productos)) return { error: 'el lote debe traer un array "productos"' };
-    var ctx = lote.ctx && typeof lote.ctx === 'object' ? lote.ctx : {};
+    var ctx = lote.ctx && typeof lote.ctx === 'object' ? Object.assign({}, lote.ctx) : {};
+    ctx.marca = _marcaDe(ctx);
     var productos = lote.productos.map(function (p) {
       p = p || {};
       return {
@@ -196,7 +210,7 @@
       }
     }
 
-    indice.push({ id: id, createdAt: registro.createdAt, total: registro.total, ok: registro.ok, firma: firma });
+    indice.push({ id: id, createdAt: registro.createdAt, total: registro.total, ok: registro.ok, firma: firma, marca: registro.ctx.marca });
     rotados = rotados.concat(_rotar(indice));
 
     if (!_escribirIndice(indice)) {
@@ -220,11 +234,12 @@
   }
 
   /* Resúmenes ordenados del más reciente al más antiguo. */
-  function listarLotes() {
+  function listarLotes(marca) {
     return _leerIndice()
+      .filter(function (e) { return !marca || marca === 'todas' || (e.marca || 'UNBRANDED') === marca; })
       .sort(function (a, b) { return Date.parse(b.createdAt) - Date.parse(a.createdAt); })
       .map(function (e) {
-        return { id: e.id, createdAt: e.createdAt, total: e.total, ok: e.ok, errores: e.errores == null ? null : e.errores };
+        return { id: e.id, createdAt: e.createdAt, total: e.total, ok: e.ok, errores: e.errores == null ? null : e.errores, marca: e.marca || 'UNBRANDED' };
       });
   }
 

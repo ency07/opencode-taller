@@ -164,6 +164,8 @@ let MOTOR_STATE = {
     esencia: ''
   },
   capApplication: 'auto',
+  displateGenre: 'auto',
+  artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', microTextMode: 'auto',
   stampSide: 'auto',
   printMethod: 'auto',
   imageReference: null,
@@ -180,14 +182,46 @@ let MOTOR_STATE = {
 const K = ['A', 'B', 'C'];
 const N = ['01A', '01B', '01C'];
 
+/* --- Tratamiento por ficha: el usuario decide ---
+   Por defecto (Auto) rige el orden de la serie 01A HEAVY · 01B SOFT · 01C MODERN.
+   Si el usuario fija el tratamiento de una o más fichas, esas se respetan y las
+   demás reciben los tratamientos que quedan libres, de modo que el set conserve
+   los tres. Devuelve null cuando no hay ningún bloqueo válido. */
+function _treatmentOrderFromLocks() {
+  const valid = ['HEAVY', 'SOFT', 'MODERN'];
+  const locks = ((_resolveLocks() || {}).tratamiento) || {};
+  const out = {};
+  const used = [];
+  K.forEach(function (c) {
+    const l = String(locks[c] || '').trim().toUpperCase();
+    if (valid.indexOf(l) !== -1) { out[c] = l; used.push(l); }
+  });
+  if (!used.length) return null;
+  const rest = valid.filter(function (t) { return used.indexOf(t) === -1; });
+  K.forEach(function (c) { if (!out[c]) out[c] = rest.shift() || _CONTACT_TREATMENT_ORDER[c]; });
+  return out;
+}
+
 /* --- Marca activa: selección explícita o asignación segura por mercado --- */
 function _activeBrandId() {
   const selected = String((MOTOR_STATE && MOTOR_STATE.brand) || 'auto').trim();
-  if (selected === 'BERESHITH_CO' || selected === 'CrossLampCo') return selected;
+  if (selected === 'BERESHITH_CO' || selected === 'CrossLampCo' || selected === 'TOBE_DEPT') return selected;
   const market = String((MOTOR_STATE && MOTOR_STATE.market) || '').trim();
   if (['colombia', 'global_es', 'gospel_es', 'latam', 'spain', 'diaspora_col'].indexOf(market) !== -1) return 'BERESHITH_CO';
   if (['global_en', 'gospel_en', 'anglo'].indexOf(market) !== -1) return 'CrossLampCo';
   return 'UNBRANDED';
+}
+
+/* --- Aviso (no bloquea) cuando la marca elegida no encaja con el mercado --- */
+function _actualizarAvisoMarca() {
+  try {
+    const el = document.getElementById('brandWarn');
+    if (!el || typeof brandMarketWarning !== 'function') return;
+    const sel = String((MOTOR_STATE && MOTOR_STATE.brand) || 'auto');
+    const msg = (sel === 'auto') ? '' : brandMarketWarning(sel, MOTOR_STATE.market);
+    el.textContent = msg;
+    el.style.display = msg ? '' : 'none';
+  } catch (e) { /* sin efecto */ }
 }
 
 /* --- Sincronización mínima del contexto de locks --- */
@@ -201,6 +235,7 @@ function syncContext() {
   MOTOR_STATE.region = regionEl ? regionEl.value : 'global';
   MOTOR_STATE.product = productEl ? productEl.value : 'CAMISETA SOFT';
   if (LAST_RESULT && !_lastResultMatchesContext(LAST_RESULT)) _showStaleResultContext();
+  _actualizarAvisoMarca();
   return { market: MOTOR_STATE.market, region: MOTOR_STATE.region, product: MOTOR_STATE.product, brand: _activeBrandId() };
 }
 
@@ -217,6 +252,7 @@ function readStateFromDOM() {
   MOTOR_STATE.concept = v('concept', '');
   MOTOR_STATE.message = v('message', '');
   MOTOR_STATE.support = v('support', '');
+  MOTOR_STATE.microtextos = v('microtextos', '');
   MOTOR_STATE.audienceSet = v('audienceSet', 'Auto');
   MOTOR_STATE.audienceMulti = v('audienceMulti', 'no');
   MOTOR_STATE.aestheticPreference = v('aestheticPreference', 'auto');
@@ -230,6 +266,8 @@ function readStateFromDOM() {
   MOTOR_STATE.variationOptions.paleta = v('paletaVar', 'renovar');
   MOTOR_STATE.variationOptions.esencia = (g('essence') ? g('essence').value : '').trim();
   MOTOR_STATE.capApplication = v('capApplication', 'auto');
+  MOTOR_STATE.displateGenre = v('displateGenre', 'auto');
+  ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode'].forEach(function (k) { MOTOR_STATE[k] = v(k, 'auto'); });
   MOTOR_STATE.stampSide = v('stampSide', 'auto');
   MOTOR_STATE.printMethod = v('printMethod', 'auto');
   const imageInput = g('imageUpload');
@@ -249,10 +287,15 @@ function readStateFromDOM() {
      Es independiente del territorio: define quién controla las decisiones. */
   var _dmDom = String(v('decisionMode', '') || '').trim();
   MOTOR_STATE.decisionMode = _dmDom ? _normalizeDecisionMode(_dmDom) : loadDecisionMode();
+  /* [claude/correcciones-auditoria] El motivo se lee de la ficha si existe y, si
+     todavía no hay fichas, del panel «La idea» (antes el panel no llegaba nunca
+     al prompt). Sin controles en el DOM se conserva el estado actual. */
   ['A','B','C'].forEach(function (k) {
-    var sel = document.querySelector('select[data-motivo="motivoVisual' + k + '"]');
-    var inp = document.querySelector('input[data-motivo="motivoVisualCustom' + k + '"]');
-    MOTOR_STATE.motivoVisual[k] = sel ? String(sel.value || 'auto') : 'auto';
+    var c = _motivoControls(k);
+    var sel = c.cardSel || c.panelSel;
+    var inp = c.cardSel ? c.cardInp : c.panelInp;
+    if (!sel && !inp) return;
+    MOTOR_STATE.motivoVisual[k] = sel ? String(sel.value || 'auto') : MOTOR_STATE.motivoVisual[k];
     MOTOR_STATE.motivoVisualPersonalizado[k] = inp ? String(inp.value || '').trim() : '';
   });
   if (imageFile && imageInput.dataset && imageInput.dataset.analysisSignature === MOTOR_STATE.imageReference.signature) {
@@ -338,9 +381,31 @@ function _preferredBroadAudience(pool) {
   return broad[0] || available[0];
 }
 
+/* Audiencias que el Auto NUNCA asigna por su cuenta: la etapa infantil solo sale si la persona
+   la elige (fija la audiencia o bloquea una ficha). Antes un Auto abierto llegó a poner un
+   perfil infantil en conceptos que no lo pedían. */
+const _AUDIENCIA_SOLO_MANUAL_RE = /(^|_)infantil|(^|_)kids?(_|$)|(^|_)child/i;
+function _poolParaAuto(pool) {
+  const base = Array.isArray(pool) ? pool : [];
+  const sinInfantil = base.filter(function (id) { return !_AUDIENCIA_SOLO_MANUAL_RE.test(String(id)); });
+  return sinInfantil.length ? sinInfantil : base;
+}
+
+/* ¿Cada ficha lleva su propia audiencia? Sí si la persona pide explorar o deja la audiencia en Auto.
+   Una sola audiencia compartida solo cuando la persona fija una. Un único criterio para el motor
+   (resolveAudiences) y para las reglas de la hoja, para que no se contradigan. */
+function _audienciaPorFicha() {
+  return MOTOR_STATE.audienceMulti === 'si' || MOTOR_STATE.audienceSet === 'Auto';
+}
+
+function _normAud(id) { return typeof normalizeAudienceId === 'function' ? normalizeAudienceId(id) : id; }
+
 function resolveAudiences() {
-  const base = MOTOR_STATE.audienceSet;
-  const multi = MOTOR_STATE.audienceMulti === 'si';
+  const base = _normAud(MOTOR_STATE.audienceSet);
+  /* Auto = cada ficha (A/B/C) con una audiencia distinta, sin repetirse mientras el pool alcance.
+     Se queda una sola audiencia compartida únicamente si la persona fija una audiencia
+     (y no pide explorar). «Explorar 3 audiencias» = sí sigue forzando una por ficha. */
+  const multi = _audienciaPorFicha();
   const market = MOTOR_STATE.market;
   const region = MOTOR_STATE.region;
   const pool = getCurrentAudiencePool();
@@ -388,7 +453,7 @@ function resolveAudiences() {
 
   // Solo en exploración explícita se asignan audiencias distintas.
   K.forEach(function (k) {
-    const locked = audienceLocks[k];
+    const locked = _normAud(audienceLocks[k]);
     if (locked && locked !== 'Auto' && pool.indexOf(locked) !== -1) {
       result[k] = locked;
     } else {
@@ -399,8 +464,9 @@ function resolveAudiences() {
   if (!autos.length) return result;
 
   const used = new Set(Object.values(result));
+  const poolAuto = _poolParaAuto(pool);
   autos.forEach(function (k) {
-    const available = pool.filter(function (aud) { return !used.has(aud); });
+    const available = poolAuto.filter(function (aud) { return !used.has(aud); });
     let pick = '';
     if (available.length) {
       const stableContext = [
@@ -413,12 +479,12 @@ function resolveAudiences() {
       }
       pick = available[Math.abs(stableHash) % available.length];
     } else {
-      pick = pool.length ? pool[0] : '';
+      pick = poolAuto.length ? poolAuto[0] : (pool.length ? pool[0] : '');
     }
     result[k] = pick;
     if (pick) used.add(pick);
   });
-  if (pool.length < K.length) MOTOR_STATE._audsShort = { faltantes: K.length - pool.length };
+  if (poolAuto.length < K.length) MOTOR_STATE._audsShort = { faltantes: K.length - poolAuto.length };
   return result;
 }
 
@@ -554,6 +620,7 @@ function resolveEstilos(audsPerKey) {
     else if ((aesthetic.styleSecondary || []).indexOf(key) !== -1) weight *= 1.15;
     if (territoryPreferred.indexOf(key) !== -1) weight *= 1.5;
     if (aestheticAvoid.indexOf(key) !== -1) weight *= 0.5;
+    if (typeof brandStyleFactor === 'function') weight *= brandStyleFactor(_activeBrandId(), key);
     if (recentStyles.has(style)) weight *= 0.35;
     return Math.max(0.2, weight);
   };
@@ -641,11 +708,33 @@ function resolveEstilos(audsPerKey) {
    recibir cada ficha en Auto (los locks manuales siempre ganan). Se asigna por
    permutaciones: se elige la combinación de 3 modos distintos con mayor
    puntaje total, no el mejor modo por ficha (evita callejones del greedy). */
+/* Los 3 tratamientos saben trabajar con las 5 jerarquías. El orden es la
+   PREFERENCIA de identidad del perfil (1.º = lo más suyo, 5.º = lo menos
+   habitual); las dos últimas aparecen por rotación, no siempre. */
 const PROFILE_VISUAL_MODES = {
-  HEAVY: ['TEXTO_DOMINANTE', 'OBJETO_DOMINANTE'],
-  SOFT: ['BALANCEADO', 'TEXTO_DOMINANTE'],
-  MODERN: ['OBJETO_DOMINANTE', 'BALANCEADO', 'TEXTO_DOMINANTE']
+  HEAVY: ['TEXTO_DOMINANTE', 'OBJETO_DOMINANTE', 'SOLO_TEXTO', 'BALANCEADO', 'SOLO_OBJETO'],
+  SOFT: ['BALANCEADO', 'TEXTO_DOMINANTE', 'OBJETO_DOMINANTE', 'SOLO_TEXTO', 'SOLO_OBJETO'],
+  MODERN: ['OBJETO_DOMINANTE', 'BALANCEADO', 'TEXTO_DOMINANTE', 'SOLO_OBJETO', 'SOLO_TEXTO']
 };
+const _PROFILE_MODE_BONUS = [2, 1, 0.6, 0.3, 0];
+
+/* Rotación: lo que cada tratamiento usó en los últimos sets (solo se registra
+   cuando se elige el set final, no en los 3000 candidatos de prueba). */
+const _HIER_RECENT = { HEAVY: [], SOFT: [], MODERN: [] };
+const _HIER_COUNT = { HEAVY: {}, SOFT: {}, MODERN: {} };
+function _recordHierarchySet(set) {
+  try {
+    if (!set) return;
+    K.forEach(function (k) {
+      const v = set[k]; if (!v || !v.jerarquiaVisual) return;
+      const t = String(_CONTACT_TREATMENT_ORDER[k] || '');
+      if (!_HIER_RECENT[t]) return;
+      _HIER_COUNT[t][v.jerarquiaVisual] = (_HIER_COUNT[t][v.jerarquiaVisual] || 0) + 1;
+      _HIER_RECENT[t].push(v.jerarquiaVisual);
+      if (_HIER_RECENT[t].length > 2) _HIER_RECENT[t].shift();
+    });
+  } catch (e) { /* la rotación es una mejora: nunca debe romper la generación */ }
+}
 
 /* Franja descriptiva de jerarquía derivada del modo asignado (revisor/UI).
    El modo manda; el texto es consecuencia, nunca una elección aparte. */
@@ -701,7 +790,14 @@ function resolveTextImageModes(estilos, audsPerKey, profileByKey) {
     });
     // Preferencia del perfil estructural: +2 primera opción, +1 segunda, +0 tercera.
     const profileModes = (profileByKey && PROFILE_VISUAL_MODES[profileByKey[key]]) || null;
-    (profileModes || []).forEach(function (x, i) { score[x] = (score[x] || 0) + (i === 0 ? 2 : (i === 1 ? 1 : 0)); });
+    (profileModes || []).forEach(function (x, i) { score[x] = (score[x] || 0) + (_PROFILE_MODE_BONUS[i] || 0); });
+    // Rotación: un modo que este tratamiento acaba de usar baja; así salen los 5.
+    const recent = (profileByKey && _HIER_RECENT[profileByKey[key]]) || [];
+    recent.forEach(function (x) { score[x] = (score[x] || 0) - 0.8; });
+    // Equilibrio: los modos que este tratamiento ha usado menos suben, para que los 5 aparezcan.
+    const cnt = (profileByKey && _HIER_COUNT[profileByKey[key]]) || {};
+    const total = Object.keys(score).reduce(function (a, m) { return a + (cnt[m] || 0); }, 0);
+    Object.keys(score).forEach(function (m) { score[m] += 0.7 * ((total / 5) - (cnt[m] || 0)); });
     return score;
   }
 
@@ -709,6 +805,13 @@ function resolveTextImageModes(estilos, audsPerKey, profileByKey) {
   auto.forEach(function (k) {
     const profileModes = (profileByKey && PROFILE_VISUAL_MODES[profileByKey[k]]) || null;
     allowedByKey[k] = profileModes ? profileModes.slice() : Object.keys(MODES);
+    /* [claude/correcciones-auditoria] Si el usuario escribió un motivo visual para
+       esta ficha, el motor en Auto no la convierte en SOLO_TEXTO (que no dibuja
+       nada): respetar el motivo pedido. Un lock manual de SOLO_TEXTO sigue mandando. */
+    if (_motivoUsuarioDe(k)) {
+      const sinSoloTexto = allowedByKey[k].filter(function (m) { return m !== 'SOLO_TEXTO'; });
+      if (sinSoloTexto.length) allowedByKey[k] = sinSoloTexto;
+    }
   });
 
   let bestTotal = -Infinity;
@@ -758,10 +861,33 @@ function dominioEfectivo() {
   return MOTOR_STATE.dominioDetectado && MOTOR_STATE.dominioDetectado !== 'auto' ? MOTOR_STATE.dominioDetectado : null;
 }
 
+/* Textos que propone la IA de imagen (pedido del usuario): si el usuario NO escribió mensaje, apoyo o microtexto,
+   el prompt le ORDENA a la IA proponerlos a partir del concepto, con reglas claras de qué sí y qué no. */
+function _microPermitido() { return String(MOTOR_STATE.microTextMode || 'auto') !== 'ninguno'; }
+const _PROPONER_FRASE = 'NO ESCRITO POR EL USUARIO: PROPÓN TÚ UNA SOLA FRASE principal corta (2 a 6 palabras), original, concreta y nativa en el idioma del mercado, derivada del concepto (no copies el concepto ni describas la imagen); decídela una vez y escribe el texto final exacto, idéntico en A/B/C donde la jerarquía admita texto';
+const _PROPONER_APOYO = 'NO ESCRITO POR EL USUARIO: propón TÚ una frase de apoyo breve (3 a 8 palabras) que amplíe el mensaje sin repetirlo ni añadir datos; solo donde la jerarquía admita texto y si aporta valor';
+function _reglaBiblica() {
+  return isGospelMarket() ? ' Sin citas ni versículos transcritos y sin referencias bíblicas que el concepto no nombre; si el concepto es un pasaje, deriva una frase propia breve de su idea, sin transcribirlo.' : '';
+}
+function _directivaTextosIA(hayMensaje, hayApoyo) {
+  const partes = [];
+  if (!hayMensaje) partes.push('FRASE PRINCIPAL: ' + _PROPONER_FRASE + '.' + _reglaBiblica());
+  if (!hayApoyo) partes.push('APOYO: ' + _PROPONER_APOYO + '.');
+  const _microUsuario = String(MOTOR_STATE.microtextos || '').trim();
+  if (_microUsuario && _microPermitido()) {
+    partes.push('MICROTEXTO ESCRITO POR EL USUARIO (literal, legible al tamaño mínimo, sin añadir otros): «' + _microUsuario.split('|').map(function (x) { return x.trim(); }).filter(Boolean).join('» · «') + '».');
+  } else partes.push(_microPermitido()
+    ? 'MICROTEXTO: puedes añadir hasta 2 líneas pequeñas de apoyo (nombre de la serie, referencia, remate corto) solo si suman al diseño, respetando el tamaño mínimo indicado; sin cifras, fechas, URLs ni datos inventados; si no suman, omítelas. Esto prevalece sobre cualquier "cero microtexto" del producto, que se refiere a letra ilegible: estas líneas deben leerse bien al tamaño mínimo.'
+    : 'MICROTEXTO: ninguno (el usuario eligió "Sin micro-texto").');
+  return 'TEXTOS QUE PROPONE LA IA: ' + partes.join(' ') + '\n';
+}
+
 /* Enrutamiento explícito de motores.
    La clasificación conserva los mercados que ya operaban como Secular y protege
-   Gospel ES/EN. Los mercados personalizados/desconocidos quedan bloqueados:
-   nunca se interpretan como Secular por simple descarte. */
+   Gospel ES/EN. "custom" (Personalizado) es una opción real del selector y se
+   enruta de forma EXPLÍCITA al motor secular, igual que el resto. Los mercados
+   desconocidos o vacíos siguen bloqueados: nunca se interpretan como Secular
+   por simple descarte. */
 const _MARKET_ENGINE_ROUTING = Object.freeze({
   gospel_es: 'gospel',
   gospel_en: 'gospel',
@@ -772,6 +898,7 @@ const _MARKET_ENGINE_ROUTING = Object.freeze({
   latam: 'secular',
   spain: 'secular',
   diaspora_col: 'secular',
+  custom: 'secular',
   // Alias histórico usado por integraciones/pruebas anteriores; no es opción del selector UI.
   christian: 'secular'
 });
@@ -836,15 +963,8 @@ function _resolveSecularCopy(message, concept) {
   if (explicit) return explicit;
   const anchor = String(concept || '').trim().replace(/\s+/g, ' ');
   if (!anchor || anchor === '—') return '';
-  const canonical = _canonicalExploreCopy(anchor);
-  if (canonical) return canonical;
-  const bank = /_en$/.test(String(MOTOR_STATE.market || '')) ? SHARED_EXPLORE_COPY.en : SHARED_EXPLORE_COPY.es;
-  if (bank && bank.length) {
-    const idx = _stableHash(String(anchor) + '|' + String(MOTOR_STATE.market || '')) % bank.length;
-    const phrase = String(bank[idx] || '').trim();
-    if (phrase) return phrase;
-  }
-  return anchor.charAt(0).toLocaleUpperCase() + anchor.slice(1);
+  /* Solo un concepto corto se usa como frase; uno largo no se imprime ni se cambia por una frase genérica. */
+  return _canonicalExploreCopy(anchor) || '';
 }
 
 function isColombiaMarket() { return MOTOR_STATE.market === 'colombia'; }
@@ -1082,9 +1202,9 @@ function _resolveExplorationBrief() {
 /* Rutas visuales exclusivas A/B/C. Conservan el mismo ancla semántica:
    cambian el modo de representación, no el concepto ni los objetos autorizados. */
 const _VISUAL_EXPRESSION_ROUTES = {
-  A: 'SOLID FORM / MASS: express the same authorized concept through one compact silhouette, solid mass or letterform-derived counterform. Keep the concept recognizable; do not add a scene or a new physical object.',
-  B: 'GESTURE / DIRECTION: express the same authorized concept through one open directional stroke, visual rhythm or sequence derived directly from its action or relationship. Use a different outer silhouette from A; do not add a scene or a new physical object.',
-  C: 'GRID / NEGATIVE SPACE: express the same authorized concept through modular geometry, cutouts and a distinct negative-space structure. Do not reuse the dominant motif or outer silhouette of A or B; do not add a scene or a new physical object.'
+  A: 'FORMA SÓLIDA / MASA: expresa el mismo concepto autorizado con una sola silueta compacta, una masa sólida o una contraforma derivada de la letra. Dibújala como un objeto geométrico concreto y reconocible a primera vista; no añadas escena ni objetos físicos nuevos (same authorized concept).',
+  B: 'GESTO / DIRECCIÓN: expresa el mismo concepto autorizado con un trazo direccional abierto o una secuencia simple de formas, hecha con líneas y bloques rectos o curvas gruesas dibujables, nunca con paisaje ni símbolos literales. Usa una silueta exterior distinta a la de A; no añadas escena ni objetos físicos nuevos (same authorized concept).',
+  C: 'RETÍCULA / ESPACIO NEGATIVO: expresa el mismo concepto autorizado con geometría modular, recortes y una estructura de espacio negativo distinta, hecha de formas concretas (bloques, huecos, marcos). No reutilices el motivo dominante ni la silueta exterior de A o B; no añadas escena ni objetos físicos nuevos (same authorized concept).'
 };
 function _visualExpressionRoute(key) {
   return _VISUAL_EXPRESSION_ROUTES[key] || '';
@@ -1104,13 +1224,87 @@ function _motivoVisualCustomDe(k) {
   const m = MOTOR_STATE && MOTOR_STATE.motivoVisualPersonalizado;
   return String((m && m[k]) || '').trim();
 }
+/* [claude/correcciones-auditoria] Motivo escrito por el usuario para la ficha k
+   ('' si está en Auto o el campo está vacío). Fuente única para builder y prompt. */
+function _motivoUsuarioDe(k) {
+  return (_motivoVisualDe(k) === 'personalizar') ? _motivoVisualCustomDe(k) : '';
+}
+/* [claude/correcciones-auditoria] Lista de la RESTRICCIÓN SEMÁNTICA sin los
+   elementos que el propio usuario nombró en su motivo (p. ej. «Cruz lineal»
+   ya no choca con «no añadir cruces»). Sin motivo de usuario: texto original. */
+const _RESTRICCION_SEMANTICA_ITEMS = [
+  ['paisajes', /paisaj/], ['montañas', /montan/], ['soles', /\bsol(es)?\b/],
+  ['horizontes', /horizont/], ['mares', /\bmar(es)?\b/], ['olas', /\bolas?\b/],
+  ['árboles', /arbol/], ['cruces', /\bcruz|\bcruces|crucifij/],
+  ['personas', /persona|\bhombres?\b|\bmujer|\bnin[oa]s?\b|figura humana|silueta humana/],
+  ['calzado', /calzad|zapat|sandalia|\bbotas?\b/], ['huellas', /huella/]
+];
+function _restriccionSemanticaLista(motivoUsuario) {
+  const norm = String(motivoUsuario || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const items = _RESTRICCION_SEMANTICA_ITEMS
+    .filter(function (it) { return !norm || !it[1].test(norm); })
+    .map(function (it) { return it[0]; });
+  return items.join(', ');
+}
+/* [claude/correcciones-auditoria] TRADUCTOR DE MOTIVO ABSTRACTO → FORMA DIBUJABLE.
+   Motivos como «horizonte de sostén» o «vacío cimentado» son frases, no formas: la IA de
+   imagen los resuelve con soles, puentes, flores o paisajes. Aquí cada motivo conocido se
+   traduce a UNA forma geométrica concreta; los desconocidos reciben una regla general. */
+const _MOTIVOS_CONCRETOS = [
+  [/bloque.*part|losa.*part|bloque roto|piedra.*part/, 'una losa o bloque macizo de bordes rectos que se parte en dos mitades por una grieta nítida en zigzag; las dos mitades se ven claramente separadas'],
+  [/horizonte.*sosten|sosten.*horizonte|horizonte/, 'una viga o barra horizontal recta y gruesa apoyada sobre las dos mitades de la losa partida; el «horizonte» ES esa línea recta (no un sol, cielo, mar, nubes ni paisaje)'],
+  [/vacio.*cimentad|cimiento|vacio.*cimient/, 'el hueco rectangular entre las dos mitades de la losa, dibujado como espacio negativo limpio (forma de umbral) que descansa sobre una base sólida y ancha'],
+  [/curvas? topogr/, 'líneas de nivel concéntricas y paralelas, gruesas y simples, sin paisaje ni montañas dibujadas'],
+  [/grieta vertical/, 'una sola grieta vertical recta que atraviesa una masa sólida y deja pasar un corte de luz del color del fondo'],
+  [/presion y descanso/, 'una masa sólida comprimida a un lado y un bloque de vacío limpio al otro, sin figuras'],
+  [/reticula quebrada/, 'una cuadrícula regular de líneas gruesas con una ruptura clara en una de sus líneas'],
+  [/plano horizontal/, 'un rectángulo horizontal plano y estable en la parte baja de la composición'],
+  [/desborde contenido/, 'una forma que sobresale un poco de su marco rectangular sin romperlo'],
+  [/orbitas? convergente|orbitas?/, 'círculos concéntricos gruesos que se acercan a un punto sólido central sin tocarlo'],
+  [/linea que alcanza/, 'una sola línea recta gruesa que se extiende hasta tocar un punto sólido'],
+  [/sello de pacto/, 'un círculo sólido simple con un solo corte, sin texto ni cruces'],
+  [/umbral continuo/, 'un marco rectangular sin puerta cuyas líneas continúan hacia dentro como un pasillo geométrico'],
+  [/volumen de reposo/, 'un bloque cúbico bajo y ancho, plano y estable'],
+  [/eje principio.?fin/, 'una línea vertical que cruza un rectángulo de punta a punta']
+];
+const _PROHIBIDOS_EXTRA_ITEMS = [
+  ['nubes o cielo', /nube|cielo/], ['rayos o resplandores', /rayo|resplandor|destello/],
+  ['cintas, banners o listones', /cinta|banner|lis[tó]on/], ['flores u hojas ornamentales', /\bflor|\bhoja/],
+  ['puentes o arcos arquitectónicos', /puente|acueducto/], ['ciudades, edificios o skylines', /ciudad|edificio|skyline|rascacielo/]
+];
+function _normMotivo(t) {
+  return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+}
+function _motivoConcreto(valor) {
+  const n = _normMotivo(valor);
+  if (!n) return '';
+  for (let i = 0; i < _MOTIVOS_CONCRETOS.length; i++) {
+    if (_MOTIVOS_CONCRETOS[i][0].test(n)) return _MOTIVOS_CONCRETOS[i][1];
+  }
+  return '';
+}
+function _prohibidosExtra(motivoUsuario) {
+  const n = _normMotivo(motivoUsuario);
+  return _PROHIBIDOS_EXTRA_ITEMS
+    .filter(function (it) { return !n || !it[1].test(n); })
+    .map(function (it) { return it[0]; })
+    .join(', ');
+}
 function _motivoVisualDirectoriva(k) {
   const modo = _motivoVisualDe(k);
   const valor = _motivoVisualCustomDe(k);
   if (modo === 'personalizar' && valor) {
     const route = (typeof _visualExpressionRoute === 'function') ? _visualExpressionRoute(k) : '';
     const routeTxt = route ? ' Ruta de representación: ' + route + '.' : '';
-    return 'MOTIVO VISUAL PRINCIPAL (ESCRITO POR EL USUARIO): «' + valor + '». MOTIVO ÚNICO: desarrolla artísticamente la representación de este motivo dentro del estilo, la ruta y la jerarquía de la ficha, sin sustituir el motivo por otro.' + routeTxt + ' El motivo principal NO puede cambiarse por otro diferente en esta generación.';
+    const concreto = _motivoConcreto(valor);
+    const traduccion = concreto
+      ? ' FORMA CONCRETA A DIBUJAR (prevalece sobre la ruta): ' + concreto + '.'
+      : ' TRADUCCIÓN VISUAL: dibuja este motivo como UNA forma geométrica concreta y reconocible (losa, viga, arco, círculo, bloque o línea gruesa); nunca como escena, paisaje ni objeto cotidiano.';
+    let ancla = '';
+    if (k !== 'A' && _motivoVisualDe('A') === 'personalizar' && _motivoConcreto(_motivoVisualCustomDe('A'))) {
+      ancla = ' ANCLA DE SERIE: el objeto base es el de la ficha A (' + _motivoConcreto(_motivoVisualCustomDe('A')) + '); esta ficha lo muestra en otra composición y estilo, sin inventar otro objeto.';
+    }
+    return 'MOTIVO VISUAL PRINCIPAL (ESCRITO POR EL USUARIO): «' + valor + '». MOTIVO ÚNICO: desarrolla artísticamente la representación de este motivo dentro del estilo, la ruta y la jerarquía de la ficha, sin sustituir el motivo por otro.' + traduccion + ancla + routeTxt + ' El motivo principal NO puede cambiarse por otro diferente en esta generación.';
   }
   return _motifExpressionDirective(k, MOTOR_STATE.concept || '');
 }
@@ -1198,24 +1392,24 @@ const _STRUCTURAL_PROFILES = {
   HEAVY: {
     density: ['Heavy'],
     layout: ['Axial centrado', 'Emblema circular', 'Banda horizontal', 'Sangrado total', 'Arco y cúpula', 'Escalinata'],
-    type: ['Grotesca black condensada', 'Slab pesada de oficio', 'Stencil de plantilla', 'Gótica blackletter', 'Rounded amable'],
+    type: ['Grotesca black condensada', 'Slab pesada de oficio', 'Stencil de plantilla', 'Gótica blackletter', 'Rounded amable', 'Lettering brush gestual', 'Serif moderna alto contraste'],
     negative: ['Campo de tinta con margen vivo', 'Perímetro simétrico controlado', 'Cortes diagonales de aire'],
     form: ['silueta sólida a una tinta', 'tallado en bloque', 'fragmentado en planos'],
     integration: ['la palabra principal es un elemento más del objeto', 'el título abraza y parte el símbolo', 'el título rompe la silueta del símbolo']
   },
   SOFT: {
-    density: ['Minimal', 'Balanced'],
-    layout: ['Editorial asimétrica', 'Retícula áurea', 'Sello descentrado', 'Columna apilada', 'Split 2/3-1/3'],
-    type: ['Sans humanista limpia', 'Rounded amable', 'Serif clásica titulada', 'Manuscrita de cuaderno'],
+    density: ['Minimal'],
+    layout: ['Editorial asimétrica', 'Retícula áurea', 'Sello descentrado', 'Columna apilada'],
+    type: ['Sans humanista limpia', 'Rounded amable', 'Serif clásica titulada', 'Manuscrita de cuaderno', 'Script de pluma', 'Display caligráfica expresiva', 'Itálica solemne'],
     negative: ['Vacío como protagonista', 'Aire alrededor del motivo principal', 'Bloques de respiración laterales', 'Fragmentos separados por silencio visual'],
     form: ['contorno lineal calibrado', 'orgánico gestual con pincel', 'caligráfico de un solo trazo'],
-    integration: ['el texto corre por el contorno del símbolo', 'texto y símbolo comparten una sola línea de dibujo', 'el texto principal cruza un eje de la composición']
+    integration: ['el texto corre por el contorno del símbolo', 'texto y símbolo comparten una sola línea de dibujo']
   },
   MODERN: {
-    density: ['Minimal', 'Balanced'],
-    layout: ['Editorial asimétrica', 'Split 2/3-1/3', 'Retícula áurea', 'Diagonal ascendente', 'Diagonal descendente', 'Tarjeta interior'],
-    type: ['Sans humanista limpia', 'Mono técnica', 'Geométrica deconstructivista', 'Custom modular geométrica'],
-    negative: ['Vacíos verticales que guían la lectura', 'Cortes diagonales de aire', 'Aire alrededor del motivo principal'],
+    density: ['Balanced'],
+    layout: ['Split 2/3-1/3', 'Diagonal ascendente', 'Diagonal descendente', 'Tarjeta interior'],
+    type: ['Mono técnica', 'Geométrica deconstructivista', 'Custom modular geométrica', 'Serif moderna alto contraste', 'Grotesca black condensada'],
+    negative: ['Vacíos verticales que guían la lectura', 'Cortes diagonales de aire'],
     form: ['geometrizado por módulos', 'construido por retícula visible', 'fragmentado en planos'],
     integration: ['las letras habitan la estructura del objeto', 'el título rompe la silueta del símbolo', 'el texto principal cruza un eje de la composición']
   }
@@ -1458,7 +1652,6 @@ function _calculateFits(v, ctx) {
   var fitAudiencia = audChecks.length
     ? 50 + Math.round(50 * audChecks.filter(Boolean).length / audChecks.length)
     : 50;
-  console.log('DBG CALC fitAud=' + fitAudiencia + ' nChecks=' + audChecks.length + ' details=' + JSON.stringify(audChecks) + ' audStylePref=' + JSON.stringify(audStylePref) + ' vAud=' + v.audiencia + ' vStyle=' + v.estilo + ' vTipo=' + v.tipografia + ' vForma=' + v.formaSimbolo + ' vTrat=' + v.tratamiento + ' vLayout=' + v.layout + ' vHier=' + v.jerarquiaVisual + ' vDens=' + v.densidad + ' vPaleta=' + String(v.paleta).slice(0,40));
 
   var productBias = c.productBias || {};
   var productChecks = [];
@@ -1495,7 +1688,6 @@ function _calculateFits(v, ctx) {
 function _applyDerivedPreservation(cand, prevSet, effectiveLocks, targetKey) {
   var conflicts = [];
   if (!cand || !prevSet || !effectiveLocks) return conflicts;
-  console.log('DBG OVERLAY CALLED prevSet keys=' + Object.keys(prevSet || {}) + ' effectiveLocks=' + JSON.stringify(effectiveLocks));
 
   var _targetKey = (targetKey == null) ? null : String(targetKey);
   var _mode = _normalizeDecisionMode(MOTOR_STATE.decisionMode);
@@ -1558,14 +1750,12 @@ function _applyDerivedPreservation(cand, prevSet, effectiveLocks, targetKey) {
       cand[k].escalaProducto = pb.scale || 'escala adecuada al producto';
       /* fitAudiencia / fitProducto sobre la ficha final. */
       var ctx = _FIT_CTX_BY_KEY[k];
-      console.log('DBG OVERLAY PRE-FIT k=' + k + ' fit=' + cand[k].fitAudiencia + ' tipografia=' + cand[k].tipografia + ' forma=' + cand[k].formaSimbolo + ' layout=' + cand[k].layout + ' jerarquia=' + cand[k].jerarquiaVisual + ' densidad=' + cand[k].densidad + ' tratamiento=' + cand[k].tratamiento + ' estilo=' + cand[k].estilo);
       if (ctx) {
         var _antes = cand[k].fitAudiencia;
         var _audienciaBefore = cand[k].audiencia;
         var _estiloBefore = cand[k].estilo;
         var _perfilBefore = cand[k].perfilEstructural;
         var fits = _calculateFits(cand[k], ctx);
-        console.log('DBG overlay k=' + k + ' antes=' + _antes + ' despues=' + fits.fitAudiencia + ' aud=' + _audienciaBefore + ' (after=' + cand[k].audiencia + ') estilo=' + _estiloBefore + ' (after=' + cand[k].estilo + ') perfil=' + _perfilBefore + ' (after=' + cand[k].perfilEstructural + ') ctxStyle=' + ctx.styleBase + ' | ctxAudProfile.modoCol=' + JSON.stringify(ctx.audProfile && ctx.audProfile.modoCol) + ' | ctxAud=' + JSON.stringify(Object.keys(ctx.audProfile||{})) + ' ctxTipo=' + JSON.stringify(ctx.audProfile&&ctx.audProfile.tipoPref) + ' ctxForma=' + JSON.stringify(ctx.audProfile&&ctx.audProfile.formaPref) + ' ctxTrat=' + JSON.stringify(ctx.audProfile&&ctx.audProfile.tratPref) + ' ctxLayout=' + JSON.stringify(ctx.audProfile&&ctx.audProfile.layoutPref) + ' vHier=' + JSON.stringify(AUD_HIERARCHY_PREF[cand[k].audiencia]) + ' vLayout=' + cand[k].layout + ' vDens=' + cand[k].densidad + ' vTrat=' + cand[k].tratamiento + ' vTipo=' + cand[k].tipografia + ' vForma=' + cand[k].formaSimbolo);
         cand[k].fitAudiencia = fits.fitAudiencia;
         cand[k].fitProducto = fits.fitProducto;
       }
@@ -1573,6 +1763,16 @@ function _applyDerivedPreservation(cand, prevSet, effectiveLocks, targetKey) {
   });
 
   return conflicts;
+}
+
+/* Tipografías de los últimos sets aceptados (misma cadencia que layouts). */
+function _recentTypeSet() {
+  try {
+    const kf = typeof memKey === 'function' ? memKey : _memKey;
+    const k = kf(['typeRecentSets', MOTOR_STATE.market, MOTOR_STATE.region || 'global', MOTOR_STATE.product]);
+    const stored = (typeof getJSON === 'function' ? getJSON(k, []) : _memGetJSON(k, [])) || [];
+    return new Set([].concat.apply([], stored.slice(-3)));
+  } catch (e) { return new Set(); }
 }
 
 function _applyStructuralProfile(v, profileKey, productBias, audienceProfile, usedAxes, fixedLayout) {
@@ -1617,7 +1817,21 @@ function _applyStructuralProfile(v, profileKey, productBias, audienceProfile, us
   const audienceTypes = (audience.tipoPref || []).length
     ? types.filter(function (x) { return audience.tipoPref.some(function (h) { return x.indexOf(h) === 0; }); })
     : [];
-  v.tipografia = _pickProfileDistinct([audienceTypes], types.length ? types : _TIPOS, used.tipografia);
+  /* Rotación de tipografías: la preferencia de audiencia manda mientras esa tipografía
+     no haya salido en los últimos sets; si ya salió, se abre al pool del perfil y las
+     usadas recientemente pesan menos (x0.35). Dentro del set no se repite. */
+  const _tiposPool = types.length ? types : (_TIPOS || []);
+  const _tiposLibres = _tiposPool.filter(function (x) { return (used.tipografia || []).indexOf(x) === -1; });
+  const _tiposRecientes = _recentTypeSet();
+  const _prefFrescas = audienceTypes.filter(function (x) { return _tiposLibres.indexOf(x) !== -1 && !_tiposRecientes.has(x); });
+  if (_prefFrescas.length) {
+    v.tipografia = _pick(_prefFrescas);
+  } else {
+    const _tiposCand = _tiposLibres.length ? _tiposLibres : _tiposPool;
+    v.tipografia = _pickWeighted(_tiposCand, _tiposCand.map(function (x) {
+      return _tiposRecientes.has(x) ? 0.35 : 1;
+    }));
+  }
 
   const density = (_POOLS.densidad || []).filter(function (x) { return profile.density.indexOf(x) !== -1; });
   const productDensity = (bias.density || []).length
@@ -1668,8 +1882,7 @@ function _isSymbolConstancyRequired() {
    Si ningún objeto del banco coincide claramente, conserva el concepto como ancla. */
 function _chooseConceptCompatibleObject(objectPool, concept) {
   const normalize = function (value) {
-    return (typeof _normalizeTxt === 'function' ? _normalizeTxt(String(value || '')) : String(value || '').toLowerCase())
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return _normalizarMotivoCache(value);
   };
   const source = normalize(concept);
   if (!source) return '';
@@ -1695,13 +1908,27 @@ function _chooseConceptCompatibleObject(objectPool, concept) {
   return String(concept).trim();
 }
 
+/* Normalización con caché: el generador evalúa ~3000 candidatos y cada uno
+   volvía a normalizar los mismos ~340 motivos (4 s → 24 s con conceptos sin
+   motivo compatible). Misma función pura, resultado idéntico. */
+const _NORM_MOTIVO_CACHE = new Map();
+function _normalizarMotivoCache(value) {
+  const raw = String(value || '');
+  let hit = _NORM_MOTIVO_CACHE.get(raw);
+  if (hit !== undefined) return hit;
+  hit = (typeof _normalizeTxt === 'function' ? _normalizeTxt(raw) : raw.toLowerCase())
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  if (_NORM_MOTIVO_CACHE.size > 5000) _NORM_MOTIVO_CACHE.clear();
+  _NORM_MOTIVO_CACHE.set(raw, hit);
+  return hit;
+}
+
 /* Objeto que el usuario nombró explícitamente en el concepto o el mensaje.
    Solo detecta objetos presentes en el pool autorizado (sin NLP): sirve para
    PRESERVAR lo que el usuario pidió cuando ningún motivo de familia encaja. */
 function _userNamedObject(text, pools) {
   const normalize = function (value) {
-    return (typeof _normalizeTxt === 'function' ? _normalizeTxt(String(value || '')) : String(value || '').toLowerCase())
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return _normalizarMotivoCache(value);
   };
   const hay = ' ' + normalize(text) + ' ';
   if (hay.trim() === '') return '';
@@ -1761,8 +1988,7 @@ const _ABSTRACT_CONCEPT_TERMS = new Set([
 
 function _rankCompatibleMotifs(pools, concept) {
   const normalize = function (value) {
-    return (typeof _normalizeTxt === 'function' ? _normalizeTxt(String(value || '')) : String(value || '').toLowerCase())
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return _normalizarMotivoCache(value);
   };
   const source = normalize(concept);
   if (!source) return [];
@@ -2612,9 +2838,12 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
      canónico de una ficha no está permitido, se elimina la clave para que la
      jerarquía no quede ligada a un perfil vetado (la resolución de tratamiento
      elegirá dentro del pool permitido). */
-  const profileModeKeys = (contactIdentity || MOTOR_STATE.workflowMode === 'explore' || MOTOR_STATE.workflowMode === 'variation')
-    ? Object.assign({}, _CONTACT_TREATMENT_ORDER)
-    : {};
+  const _ordenTratLock = _treatmentOrderFromLocks();
+  const profileModeKeys = _ordenTratLock
+    ? Object.assign({}, _ordenTratLock)
+    : ((contactIdentity || MOTOR_STATE.workflowMode === 'explore' || MOTOR_STATE.workflowMode === 'variation')
+      ? Object.assign({}, _CONTACT_TREATMENT_ORDER)
+      : {});
   const _tc = _territoryConstraints();
   if (_tc.treatments && _tc.treatments.length) {
     Object.keys(profileModeKeys).forEach(function (k) {
@@ -2713,6 +2942,16 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
     // Mismo ancla semántica; distinta ruta de representación por ficha.
     v.rutaVisual = (!isVar && !_isPatternModeActive()) ? _visualExpressionRoute(k) : '';
     v.motivoVisual = (!isVar && !_isPatternModeActive()) ? _motivoVisualDirectoriva(k) : '';
+    /* [claude/correcciones-auditoria] El motivo del usuario viaja con la ficha para
+       que el prompt lo use en RECAP / OBJETO / RESTRICCIÓN sin contradecirlo.
+       Con SOLO_TEXTO bloqueado a mano no se puede dibujar: se omite y se avisa. */
+    v.motivoUsuario = (!isVar && !_isPatternModeActive()) ? _motivoUsuarioDe(k) : '';
+    v.motivoUsuarioOmitido = '';
+    if (v.motivoUsuario && v.jerarquiaVisual === 'SOLO_TEXTO') {
+      v.motivoUsuarioOmitido = v.motivoUsuario;
+      v.motivoUsuario = '';
+      v.motivoVisual = _motifExpressionDirective(k, MOTOR_STATE.concept || '');
+    }
 
     // En un contactsheet nuevo, el símbolo se decide una vez para A/B/C.
     // Variación desde imagen conserva su propia lógica y sus selectores.
@@ -2762,7 +3001,9 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
 
     if (textosImagen) {
       v.textoPrincipal = typedMessage || 'transcribir literalmente las palabras legibles de la referencia';
-      v.textoApoyo = typedMessage ? '(no añadir texto secundario salvo dato real)' : '(conservar literalmente las palabras secundarias de la imagen)';
+      v.textoApoyo = contactSupportText
+        ? 'literal «' + contactSupportText + '» (frase de apoyo escrita o aceptada por el usuario; no modificar palabras)'
+        : (typedMessage ? '(no añadir texto secundario salvo dato real)' : '(conservar literalmente las palabras secundarias de la imagen)');
       v.textoTerciario = '(conservar referencia legible si existe; no inventar)';
     } else if (textosMensaje) {
       v.textoPrincipal = typedMessage
@@ -2777,6 +3018,8 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
     } else {
       v.textoApoyo = _pick(sp.textoApoyo || _TEXTO_FALLBACK_SECULAR.textoApoyo || ['texto de apoyo con peso']);
       v.textoTerciario = _pick(sp.textoTerciario || _TEXTO_FALLBACK_SECULAR.textoTerciario || ['dato de serie legible']);
+      /* Variación sin imagen de referencia: la frase de apoyo escrita por el usuario se respeta. */
+      if (isVar && contactSupportText) v.textoApoyo = 'literal «' + contactSupportText + '» (frase de apoyo escrita por el usuario; no modificar palabras)';
     }
     if (contactIdentity) {
       if (contactPrimaryText) {
@@ -2830,9 +3073,13 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
        pool permitido. Los locks de tratamiento del usuario siguen ganando
        (se resuelven antes, en el bloque de locks). */
     const treatmentPool = _territoryTreatmentFilter(_TRATAMIENTOS);
-    const canonicalTreatment = (contactIdentity || MOTOR_STATE.workflowMode === 'explore' || MOTOR_STATE.workflowMode === 'variation') ? _CONTACT_TREATMENT_ORDER[k] : '';
-    const canonicalAllowed = canonicalTreatment && (!_tc.treatments || _tc.treatments.indexOf(canonicalTreatment) !== -1);
-    const fixedTreatmentSpec = canonicalAllowed && treatmentPool.find(function (x) { return _treatmentKey(x) === canonicalTreatment; });
+    /* Referencia (orden canónico): const canonicalTreatment = (contactIdentity || MOTOR_STATE.workflowMode === 'explore' || MOTOR_STATE.workflowMode === 'variation') ? _CONTACT_TREATMENT_ORDER[k] : ''; */
+    const _ordenTrat = _ordenTratLock || _treatmentOrderFromLocks();
+    const canonicalTreatmentBase = (contactIdentity || MOTOR_STATE.workflowMode === 'explore' || MOTOR_STATE.workflowMode === 'variation') ? _CONTACT_TREATMENT_ORDER[k] : '';
+    const canonicalTreatment = _ordenTrat ? _ordenTrat[k] : canonicalTreatmentBase;
+    /* El tratamiento fijado por el usuario gana sobre el territorio (locks > IA). */
+    const canonicalAllowed = canonicalTreatment && (!!_ordenTrat || !_tc.treatments || _tc.treatments.indexOf(canonicalTreatment) !== -1);
+    const fixedTreatmentSpec = canonicalAllowed && (treatmentPool.concat(_ordenTrat ? (_TRATAMIENTOS || []) : [])).find(function (x) { return _treatmentKey(x) === canonicalTreatment; });
     v.tratamiento = fixedTreatmentSpec || _pickFreshTreatment(tratBias, treatmentPool, usedAxes.tratamiento);
     usedAxes.tratamiento.push(v.tratamiento);
     // FIX 3A: perfil efectivo = canónico si aplica, si no el tratamiento elegido.
@@ -2912,14 +3159,19 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
       // logra en 12 intentos, quedarse con la de menos colisiones. Solo la
       // familia elegida entra al dedup intra-set, no las probadas.
       let bestFam = null, bestPal = null, bestModo = null, bestEsq = null, bestScore = -1;
-      for (let cg = 0; cg < 12 && bestScore < 4; cg++) {
+      /* Perfil de marca: si exige colores intensos, un esquema que no lo cumple
+         puntúa 10 menos, así gana uno que sí lo cumple cuando existe. */
+      const _brandPerfil = (typeof getBrandProfile === 'function') ? getBrandProfile(_activeBrandId()) : null;
+      const _brandExige = !!(_brandPerfil && _brandPerfil.minSaturation);
+      const _scoreMeta = _brandExige ? 14 : 4;
+      for (let cg = 0; cg < (_brandExige ? 24 : 12) && bestScore < _scoreMeta; cg++) {
         const f2 = _pickFresh(colorPref, Object.keys(_COLOR_FAMILIES), usedAxes.familiaColor);
         const pl2 = _pick(_COLOR_FAMILIES[f2] || ['#14141A']);
         const md2 = _pick(modePool.length ? modePool : _COLOR_MODES);
         const es2 = _hexScheme(pl2, md2);
         if (!es2) continue;
         const roles = [es2.bg, es2.dom, es2.acc, es2.ink].map(function (h) { return String(h || '').toUpperCase(); });
-        const distinct = new Set(roles).size;
+        const distinct = new Set(roles).size + ((_brandExige && brandAcceptsScheme(_activeBrandId(), es2)) ? 10 : 0);
         if (distinct > bestScore) { bestScore = distinct; bestFam = f2; bestPal = pl2; bestModo = md2; bestEsq = es2; }
       }
       usedAxes.familiaColor.push(bestFam);
@@ -3117,6 +3369,31 @@ function scoreSet(set) {
   };
 }
 
+/* --- Variedad entre sets ---
+   Antes se elegía siempre el set de máxima puntuación y la composición que más
+   puntúa (p. ej. «Tarjeta interior» en la ficha 01C) salía 12 de 12 veces.
+   Ahora se elige al azar entre los sets VÁLIDOS que están a menos de
+   MARGEN_VARIEDAD puntos del mejor, dando más peso a los que traen
+   composiciones que no salieron en los últimos sets. Todos cumplen los mismos
+   controles (audiencia, producto, tratamientos, diversidad). */
+var MARGEN_VARIEDAD = 18;
+function _elegirSetConVariedad(pool, bestTotal) {
+  const cerca = (pool || []).filter(function (e) { return e.total >= bestTotal - MARGEN_VARIEDAD; });
+  if (cerca.length <= 1) return cerca[0] || null;
+  let recientes = new Set();
+  try {
+    const rkFn = typeof memKey === 'function' ? memKey : _memKey;
+    const rk = rkFn(['layoutRecentSets', MOTOR_STATE.market, MOTOR_STATE.region || 'global', MOTOR_STATE.product]);
+    const stored = (typeof getJSON === 'function' ? getJSON(rk, []) : _memGetJSON(rk, [])) || [];
+    recientes = new Set([].concat.apply([], stored.slice(-3)));
+  } catch (e) { /* sin memoria: todos pesan igual */ }
+  const pesos = cerca.map(function (e) {
+    const frescos = K.filter(function (k) { return e.cand[k] && !recientes.has(e.cand[k].layout); }).length;
+    return 1 + frescos;
+  });
+  return _pickWeighted(cerca, pesos);
+}
+
 /* --- Loop de generación --- */
 /* Registra los layouts del set aceptado para rotar el catálogo entre
    generaciones (misma cadencia que recentSets de estilos: 1 vez por set). */
@@ -3130,6 +3407,13 @@ function _recordLayoutSet(set) {
     if (!layUsed.length) return;
     if (typeof setJSON === 'function') setJSON(layKey, layRecent.concat([layUsed]).slice(-3));
     else _memSetJSON(layKey, layRecent.concat([layUsed]).slice(-3));
+    const tipKey = layKeyFn(['typeRecentSets', MOTOR_STATE.market, MOTOR_STATE.region || 'global', MOTOR_STATE.product]);
+    const tipRecent = (typeof getJSON === 'function' ? getJSON(tipKey, []) : _memGetJSON(tipKey, [])) || [];
+    const tipUsed = K.map(function (k) { return set[k] && set[k].tipografia; }).filter(Boolean);
+    if (tipUsed.length) {
+      if (typeof setJSON === 'function') setJSON(tipKey, tipRecent.concat([tipUsed]).slice(-3));
+      else _memSetJSON(tipKey, tipRecent.concat([tipUsed]).slice(-3));
+    }
   } catch (e) {}
 }
 /* Registra las arquitecturas textuales del set aceptado, misma cadencia que
@@ -3444,6 +3728,7 @@ function generateSet() {
 
   let best = null, bestScore = null, bestTotal = -1e9;          // mejor de todos (fallback)
   let bestOk = null, bestOkScore = null, bestOkTotal = -1e9;    // mejor que pasa TODOS los controles
+  let okPool = [];                                               // sets válidos cercanos al mejor (variedad)
 
   // El nonce estable hace determinista el pick de estilos: sin variarlo, cada
   // pulsación de «Crear los 3 diseños» reproduciría la misma dirección de estilo
@@ -3487,6 +3772,12 @@ _preservation = {
     // bloqueaba a los válidos (passed quedaba false aunque hubiera válidos).
     if (m.total > bestTotal) { bestTotal = m.total; best = cand; bestScore = m; }
     if (ok && m.total > bestOkTotal) { bestOkTotal = m.total; bestOk = cand; bestOkScore = m; }
+    /* Variedad: se guardan los sets válidos que quedan a menos de MARGEN_VARIEDAD
+       puntos del mejor, para no repetir siempre la composición que más puntúa. */
+    if (ok) {
+      okPool.push({ cand: cand, score: m, total: m.total });
+      if (okPool.length > 400) okPool = okPool.filter(function (e) { return e.total >= bestOkTotal - MARGEN_VARIEDAD; });
+    }
   }
   } finally {
     _ACTIVE_GEN_LOCKS = null;  // nunca dejar locks de generación activos
@@ -3496,7 +3787,11 @@ _preservation = {
   MOTOR_STATE._rerollNonce = rerollNonceBase + 1;
 
   let passed = !!bestOk;
-  if (bestOk) { best = bestOk; bestScore = bestOkScore; }
+  if (bestOk) {
+    const elegido = _elegirSetConVariedad(okPool, bestOkTotal);
+    if (elegido) { bestOk = elegido.cand; bestOkScore = elegido.score; }
+    best = bestOk; bestScore = bestOkScore;
+  }
 
   if (!best) {
     const statusEl = document.getElementById('status');
@@ -3506,6 +3801,7 @@ _preservation = {
 
   // Anti-repetición por patrón visual
   _recordLayoutSet(best);
+  _recordHierarchySet(best);
   _recordArchitectureSet(best);
   K.forEach(function (k) {
     const pattern = {
@@ -3670,6 +3966,8 @@ const _COPY_CANONICAL_MAX_CHARS = 90;
 function _canonicalExploreCopy(conceptText) {
   const text = String(conceptText || '').trim().replace(/\s+/g, ' ');
   if (!text || text === '—') return '';
+  /* Una referencia bíblica (p. ej. «Salmo 91», «Juan 4:24») es una cita, no una frase: la IA propone la frase y la referencia puede ir como apoyo. */
+  if (/^(\d\s*)?[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+\.?\s+\d{1,3}(\s*[:.]\s*\d{1,3}(\s*[-–]\s*\d{1,3})?)?$/.test(text)) return '';
   const words = text.split(' ').filter(Boolean);
   const isPhraseLike = text.length <= _COPY_CANONICAL_MAX_CHARS && words.length <= 12;
   if (!isPhraseLike) return '';
@@ -3679,18 +3977,9 @@ function _resolveSharedCopy(conceptText, market) {
   const text = String(conceptText || '').trim().replace(/\s+/g, ' ');
   if (text && text !== '—') {
     const canonical = _canonicalExploreCopy(text);
-    if (canonical) return canonical;
-    const capitalizada = text.charAt(0).toUpperCase() + text.slice(1);
-    const isGospel = /gospel/.test(String(market || ''));
-    if (!isGospel) {
-      const bank = /_en$/.test(String(market || '')) ? SHARED_EXPLORE_COPY.en : SHARED_EXPLORE_COPY.es;
-      if (bank && bank.length) {
-        const idx = _stableHash(String(text) + '|' + String(market || '')) % bank.length;
-        const phrase = String(bank[idx] || '').trim();
-        if (phrase) return phrase;
-      }
-    }
-    return isGospel ? capitalizada : '';
+    /* Concepto largo = descripción de una imagen, no una frase: NO se imprime completo ni se sustituye por una
+       frase genérica del banco (rompía la identidad del concepto). Sin copy autorizado => el arte sale sin letras. */
+    return canonical || '';
   }
   return _pickSharedExploreCopy(text, market);
 }
@@ -3991,13 +4280,51 @@ function _loadMotivoVisual() {
 function _saveMotivoVisual() {
   try { if (typeof setJSON === 'function') setJSON(_memKey(['motivoVisual', MOTOR_STATE.market, MOTOR_STATE.region, MOTOR_STATE.product]), { value: MOTOR_STATE.motivoVisual, custom: MOTOR_STATE.motivoVisualPersonalizado, updatedAt: new Date().toISOString() }); } catch (e) {}
 }
+/* [claude/correcciones-auditoria] Un solo estado (MOTOR_STATE) y dos vistas del
+   mismo control: el panel «La idea» y la ficha. Cualquier cambio en una vista se
+   guarda, se refleja en la otra y, si ya hay fichas, regenera solo esa ficha
+   (igual que los demás selectores de la ficha). */
+function _motivoControls(k) {
+  var d = (typeof document !== 'undefined') ? document : null;
+  var byId = d && typeof d.getElementById === 'function' ? function (id) { return d.getElementById(id); } : function () { return null; };
+  var q = d && typeof d.querySelector === 'function' ? function (s) { return d.querySelector(s); } : function () { return null; };
+  return {
+    panelSel: byId('motivoVisual' + k),
+    panelInp: byId('motivoVisualCustom' + k),
+    cardSel: q('select[data-motivo="motivoVisual' + k + '"]'),
+    cardInp: q('input[data-motivo="motivoVisualCustom' + k + '"]')
+  };
+}
+function _syncMotivoControls() {
+  var active = (typeof document !== 'undefined') ? document.activeElement : null;
+  K.forEach(function (k) {
+    var c = _motivoControls(k);
+    var modo = _motivoVisualDe(k);
+    var valor = _motivoVisualCustomDe(k);
+    [c.panelSel, c.cardSel].forEach(function (el) { if (el && el !== active) el.value = modo; });
+    [c.panelInp, c.cardInp].forEach(function (el) { if (el && el !== active) el.value = valor; });
+  });
+}
 function _setMotivoVisual(k, modo, valor) {
   var key = String(k || '');
   var m = String(modo || '').toLowerCase();
-  if (m !== 'auto' && m !== 'personalizar') return _motivoVisualDe(key);
+  if (K.indexOf(key) === -1 || (m !== 'auto' && m !== 'personalizar')) return _motivoVisualDe(key);
+  var limpio = String(valor == null ? '' : valor).trim();
+  /* El contexto (mercado|región|producto) puede no estar sincronizado con el
+     formulario antes del primer «Crear» (p. ej. región 'global' vs 'todas'):
+     sin esto el motivo se guardaba bajo otra clave y se perdía al generar. */
+  if (typeof syncContext === 'function' && typeof document !== 'undefined' && typeof document.getElementById === 'function') syncContext();
+  var antes = _motivoUsuarioDe(key);
   MOTOR_STATE.motivoVisual[key] = m;
-  MOTOR_STATE.motivoVisualPersonalizado[key] = String(valor == null ? '' : valor).trim();
+  MOTOR_STATE.motivoVisualPersonalizado[key] = m === 'auto' ? '' : limpio;
   _saveMotivoVisual();
+  _syncMotivoControls();
+  // Regenerar solo si cambió lo que llega al prompt y ya hay un set de este contexto.
+  var ahora = _motivoUsuarioDe(key);
+  if (ahora !== antes && typeof LAST_RESULT !== 'undefined' && LAST_RESULT && LAST_RESULT.set && LAST_RESULT.set[key]
+      && typeof _lastResultMatchesContext === 'function' && _lastResultMatchesContext(LAST_RESULT)) {
+    rerollSingle(key);
+  }
   return MOTOR_STATE.motivoVisual[key];
 }
 
@@ -4202,13 +4529,14 @@ function formatPrompt(result) {
   /* Copy compartido. Gospel ES no recurre a frases de banco cuando falta
      concepto: solo deriva una frase del concepto explícito y la fija una vez. */
   const gospelESCopy = isGospelES
-    ? _resolveGospelESCopy(MOTOR_STATE.message, promptConcept, MOTOR_STATE.allowAutoCopy !== false)
+    ? _resolveGospelESCopy(MOTOR_STATE.message, String(MOTOR_STATE.concept || '').trim() || '—', MOTOR_STATE.allowAutoCopy !== false)
     : null;
   const gospelENCopy = isGospelEN
-    ? _resolveGospelENCopy(MOTOR_STATE.message, promptConcept, MOTOR_STATE.allowAutoCopy !== false)
+    ? _resolveGospelENCopy(MOTOR_STATE.message, String(MOTOR_STATE.concept || '').trim() || '—', MOTOR_STATE.allowAutoCopy !== false)
     : null;
+  const _conceptoUsuario = String(MOTOR_STATE.concept || '').trim() || '—';
   const sharedDerivedCopy = !typedMessage
-    ? (isGospelES ? gospelESCopy.text : (isGospelEN ? gospelENCopy.text : (isSecular ? _resolveSecularCopy('', promptConcept) : _resolveSharedCopy(promptConcept, MOTOR_STATE.market))))
+    ? (isGospelES ? gospelESCopy.text : (isGospelEN ? gospelENCopy.text : (isSecular ? _resolveSecularCopy('', _conceptoUsuario) : _resolveSharedCopy(_conceptoUsuario, MOTOR_STATE.market))))
     : '';
   /* En explore sin mensaje, el motor fija UNA frase literal compartida para
      A/B/C (no delega inventarla a la IA de imagen, que no puede coordinarla). */
@@ -4278,8 +4606,8 @@ function formatPrompt(result) {
     o += '/EXPLORACIÓN — 3 DIRECCIONES DEL MISMO CONCEPTO\n';
     o += 'MERCADO: ' + MOTOR_STATE.market + ' | PRODUCTO: ' + MOTOR_STATE.product + '\n';
     const exploreMessage = String(MOTOR_STATE.message || '').trim();
-    const exploreCopy = exploreMessage || sharedExploreCopy || ((isGospel || isSecular) ? 'SIN COPY AUTORIZADO: no generar texto' : 'propón copy breve');
-    o += 'CONCEPTO: ' + (conceptAnchor || ((isGospel || isSecular) ? 'CONCEPTO NO PROPORCIONADO: no inventar concepto ni motivo' : 'propón una idea concreta dentro de la familia seleccionada')) + ' | MENSAJE EXACTO: ' + exploreCopy + '\n';
+    const exploreCopy = exploreMessage || sharedExploreCopy || ((isGospel || isSecular) ? _PROPONER_FRASE : 'propón copy breve');
+    o += 'CONCEPTO: ' + (conceptAnchor || 'CONCEPTO NO PROPORCIONADO: es modo explorar; propón tú una idea concreta y original dentro de la familia, audiencia y producto seleccionados (composición, motivo y mensaje)') + ' | MENSAJE EXACTO: ' + exploreCopy + '\n';
     o += 'FAMILIA: ' + familyLabel + '. Si es orientativa, no la conviertas en tema; manda el concepto.\n';
     o += 'CONTRATO CREATIVO: conserva concepto, familia, función y mensaje. La relación del motivo con la idea debe poder explicarse; usa metáforas visuales, no una traducción palabra por palabra. Si el banco no ofrece un motivo compatible, deriva una propuesta desde concepto y mensaje y señala la incertidumbre. ';
     o += 'Elementos autorizados: solo los nombrados en el concepto y los imprescindibles para representarlos; no añadas sol, flores, aves, montañas, marcos ornamentales ni motivos secundarios si no se solicitan. HEAVY: masas/contraste; SOFT: aire/formas abiertas; MODERN: geometría/síntesis. A/B/C deben cambiar de verdad encuadre, silueta global, distribución de masas, estructura tipográfica y relación texto-imagen; no basta recolorear ni cambiar técnica. Respeta el estilo seleccionado.\n\n';
@@ -4303,7 +4631,7 @@ function formatPrompt(result) {
         ? adnSoloTexto
         : 'ADN IGUAL EN A/B/C: ' + semanticLabel + ' «' + (semanticAnchor || 'derivado del concepto') + '» · mensaje literal «' + (contactMainText || 'NINGUNO; no imprimir texto') + '» · ' + supportLiteral + ' · función «' + (contactFunction || 'una misma función') + '»\n';
       if (contactSymbolGuide) o += 'LECTURA CONSTANTE ' + (semanticAbstract ? 'DE LA REPRESENTACIÓN' : 'DEL SÍMBOLO') + ': ' + contactSymbolGuide + '\n';
-      o += 'ORDEN FIJO DE TRATAMIENTOS: 01A HEAVY · 01B SOFT · 01C MODERN. Cada tratamiento gobierna composición, jerarquía, tipografía, contraste, densidad y formas; el estilo artístico lo ejecuta sin contradecirlo.\n\n';
+      o += ('ORDEN FIJO DE TRATAMIENTOS: 01A HEAVY · 01B SOFT · 01C MODERN. Cada tratamiento gobierna composición, jerarquía, tipografía, contraste, densidad y formas; el estilo artístico lo ejecuta sin contradecirlo.\n\n').replace('01A HEAVY · 01B SOFT · 01C MODERN', K.map(function (kk, ii) { return N[ii] + ' ' + _treatmentKey((set[kk] && set[kk].tratamiento) || _CONTACT_TREATMENT_ORDER[kk]); }).join(' · '));
     } else {
       o += 'ADN IGUAL EN A/B/C: concepto · mensaje · dominio · función simbólica · intención emocional\n\n';
     }
@@ -4397,28 +4725,35 @@ function formatPrompt(result) {
       o += sharedExploreCopy
         ? 'COPY CANÓNICO: «' + sharedExploreCopy + '». Repetirlo literalmente en A/B/C cuando la jerarquía admita texto; SOLO_OBJETO permanece sin letras.\n'
         : (typedMessage
-          ? 'COPY: conserva literalmente el mensaje del usuario: «' + typedMessage + '». Es el único copy autorizado; repítelo igual en A/B/C donde la jerarquía admita texto; SOLO_OBJETO permanece sin letras.\n'
-          : 'COPY: no hay texto autorizado. No generar letras, frases, citas, versículos ni microtexto.\n');
+          ? 'COPY: conserva literalmente el mensaje del usuario: «' + typedMessage + '». Es el copy principal autorizado; repítelo igual en A/B/C donde la jerarquía admita texto; SOLO_OBJETO permanece sin letras.\n'
+          : 'COPY: ' + _PROPONER_FRASE + '.' + _reglaBiblica() + '\n');
     } else if (contactDNA) {
       o += contactMainText
-        ? 'COPY: conservar literalmente «' + contactMainText + '»; apoyo: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : 'NINGUNO; no imprimir texto secundario') + '; no añadir ningún otro mensaje.\n'
+        ? 'COPY: conservar literalmente «' + contactMainText + '»; apoyo: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : _PROPONER_APOYO) + '; no añadir ningún otro mensaje.\n'
         : (sharedDerivedCopy
           ? 'COPY CANÓNICO: «' + sharedDerivedCopy + '». Es la única frase automática y debe ser idéntica en A/B/C donde la jerarquía admita texto.\n'
-          : 'COPY: no autorizado. No generar texto ni placeholders.\n');
+          : 'COPY: ' + _PROPONER_FRASE + '.' + _reglaBiblica() + '\n');
     }
+    if (!isVar && !isPatron) o += _directivaTextosIA(!!(typedMessage || sharedDerivedCopy), !!contactSupportText);
     o += 'La frase no autoriza por sí sola a introducir objetos ni a alterar el concepto.\n';
   } else if (isSecular) {
     o += sharedDerivedCopy
       ? 'COPY CANÓNICO SECULAR: «' + sharedDerivedCopy + '». Usar exactamente esta frase en A/B/C; no inventar versiones, apoyos, sellos, citas, cifras ni microtexto.\n'
       : (isExplore && typedMessage
         ? 'COPY: conserva literalmente el mensaje del usuario: «' + typedMessage + '». Único copy autorizado; idéntico en A/B/C; sin añadir apoyos, citas, cifras ni microtexto.\n'
-        : 'COPY: no hay mensaje ni concepto autorizado para derivarlo. No generar letras, frases, cifras, sellos ni microtexto.\n');
+        : 'COPY: ' + _PROPONER_FRASE + '.\n');
+    o += _directivaTextosIA(!!(typedMessage || sharedDerivedCopy), !!contactSupportText);
     o += 'La frase no autoriza por sí sola a introducir objetos ni a alterar el concepto.\n';
   } else {
     o += 'COPY: conserva literalmente el texto proporcionado. Si no hay texto fijado y se permite copy, escribe el texto final exacto en el idioma del mercado; sin placeholders ni microtexto. La frase no autoriza por sí sola a introducir objetos ni a alterar el concepto.\n';
   }
   if (contactDNA) {
-    o += 'CONTRATO DE COPY A/B/C: mensaje principal literal «' + (contactMainText || 'NINGUNO') + '»; apoyo: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : 'NINGUNO; no imprimir texto secundario') + '. No añadir ningún otro texto, versículo, referencia bíblica, lema, cita, firma, sello, subtítulo ni microtexto. Los nombres de estilo, jerarquía, tratamiento, audiencia o ficha no son texto imprimible.\n';
+    o += 'CONTRATO DE COPY A/B/C: mensaje principal literal «' + (contactMainText || 'NINGUNO') + '»; apoyo: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : _PROPONER_APOYO) + '. No añadir ningún otro texto, versículo, referencia bíblica, lema, cita, firma, sello ni subtítulo fuera de lo que este prompt pide proponer (apoyo y microtexto, ver TEXTOS QUE PROPONE LA IA). Los nombres de estilo, jerarquía, tratamiento, audiencia o ficha no son texto imprimible.\n';
+  }
+  /* El concepto es una idea para traducir a imagen; la IA de imagen no debe escribirlo. */
+  const _conceptoTexto = String(MOTOR_STATE.concept || '').trim().replace(/\s+/g, ' ');
+  if (_conceptoTexto) {
+    o += 'EL CONCEPTO NO ES TEXTO DEL ARTE: «' + _conceptoTexto + '» es la idea que se traduce a imagen (forma, símbolo, composición). No lo escribas, no lo parafrasees ni lo uses como rótulo, título o subtítulo dentro del arte ni de los mockups. El texto que puede aparecer en el arte es el del bloque COPY y, cuando el bloque TEXTOS lo indique, lo que propone la IA (frase, apoyo y microtexto).\n';
   }
   o += 'SALIDA: produce solo el arte solicitado y los mockups indicados. No añadas paneles explicativos, objetos decorativos, logotipos, firmas ni texto no solicitado. Los adornos no solicitados cuentan como objetos inventados, aunque sean habituales en el estilo. Prohibido pintar códigos de ficha (01A/01B/01C), nombres de estilo, jerarquía, tratamiento o audiencia DENTRO de los dibujos, estampados y mockups: separa las tres direcciones solo con división limpia, sin cabeceras, banners ni etiquetas pintadas en el arte. Los rótulos de ficha viven solo en este texto y, en la hoja de presentación, únicamente como encabezados editoriales de columna (ver PRESENTACIÓN), nunca dentro de un estampado. FONDO DEL ARTE: liso, plano o transparente; prohibido añadir cielo, suelo, paisaje, rayos, resplandores, degradados ambientales, salpicaduras, viñetas, marcos ni escenas de fondo no solicitadas, aunque el estilo los use habitualmente. Si la hoja completa no cabe en una sola imagen, entrega por prioridad: 1) los tres estampados frontales, 2) los mockups por columna, 3) los colores rotulados, 4) detalles de impresión y paleta; mejor un parcial limpio que columnas incompletas o texto deforme.\n';
   o += 'REGLAS INQUEBRANTABLES:\n';
@@ -4441,7 +4776,7 @@ function formatPrompt(result) {
   if (productRule) o += 'PRODUCTO: ' + productRule + '\n';
   if (printPrepRule) o += 'ACABADO / PREPARACION TECNICA (' + printMethodName + '): ' + printPrepRule + '\n';
   if (mockupRule) {
-    const colsByAudience = MOTOR_STATE.audienceMulti === 'si';
+    const colsByAudience = _audienciaPorFicha();
     /* FIX superficie (etapa 1 multiproducto): el lenguaje del mockup debe
        corresponder a la naturaleza del producto. Un texto único imponía "el
        modelo que lleva la prenda" y "camiseta de corte y talla" a DISPLATE,
@@ -4453,7 +4788,20 @@ function formatPrompt(result) {
       : (surface === 'pared'
         ? 'REGLAS DEL MOCKUP COMERCIAL (la pieza de pared en su ambiente — NO el arte): '
         : 'REGLAS DEL MOCKUP COMERCIAL (el objeto en uso o en escena — NO el arte): ');
-    o += mockupHeader + mockupRule + '\n';
+    /* Marca elegida por el usuario: se rotula SOLO en la banda superior de la hoja,
+       para saber a qué marca pertenece cada hoja. Nunca dentro del arte ni de las prendas. */
+    /* Con «Auto» se rotula la marca que el motor decidió por mercado (si hay una). */
+    const _marcaSel = _activeBrandId();
+    const _marcaPerfil = (typeof getBrandProfile === 'function') ? getBrandProfile(_marcaSel) : null;
+    let _reglaHoja = mockupRule;
+    if (_marcaPerfil) {
+      const _celda = 'MARCA («' + _marcaPerfil.label + '», solo como rótulo de la hoja) · SERIE (';
+      if (_reglaHoja.indexOf('BANDA SUPERIOR en celdas: SERIE (') !== -1) {
+        _reglaHoja = _reglaHoja.replace('BANDA SUPERIOR en celdas: SERIE (', 'BANDA SUPERIOR en celdas: ' + _celda);
+        _reglaHoja += ' La MARCA «' + _marcaPerfil.label + '» es rótulo de la banda superior de la hoja; prohibido dibujarla o escribirla dentro del arte, de las prendas o de los mockups.';
+      }
+    }
+    o += mockupHeader + _reglaHoja + '\n';
     if (surface === 'pared') {
       o += 'IMPORTANTE: la prohibición de figuras humanas del bloque de arte (CONTROL DE ELEMENTOS / FIGURAS HUMANAS) NO aplica a la lámina. Excepción de pared: la pieza se presenta en pared, habitación o setup, NUNCA sobre cuerpo humano ni con modelos/personas; el bloque de audiencia orienta el ambiente y la escala de presentación, no un portador.\n';
     } else {
@@ -4489,7 +4837,10 @@ function formatPrompt(result) {
     o += '\n';
     if (isPatron && tplActive.imagen) o += 'REFERENCIA DE PLANTILLA: el archivo guardado en el editor no esta incluido en este texto. Adjuntalo manualmente al chat de la IA de imagen para que pueda usarlo.\n';
   }
-  if (isGospelES) {
+  const _marcaLaica = (typeof getBrandProfile === 'function') && (function (bp) { return !!bp && bp.doctrine === false; })(getBrandProfile(_activeBrandId()));
+  if (_marcaLaica) {
+    /* Marca laica (TO BE Dept.): sin bloque doctrinal. */
+  } else if (isGospelES) {
     o += 'DOCTRINA: enfoque cristocéntrico y trinitario (Padre, Hijo y Espíritu Santo), con fidelidad bíblica. Evitar prosperidad mágica, decretos, esoterismo, horóscopo y afirmaciones doctrinales no solicitadas. La identidad Gospel orienta el sentido, no obliga a insertar símbolos, personajes, escenas, lugares, pasajes, cruces, coronas ni citas. Representa el concepto que el usuario escribió; incorpora referencias bíblicas explícitas solo cuando el usuario las solicita o forman parte literal de su mensaje.\n';
   } else if (MOTOR_STATE.market === 'gospel_en') {
     o += 'DOCTRINA: Trinitario (Padre, Hijo, Espiritu Santo) y cristocentrico. La doctrina no obliga a insertar símbolos: la identidad se expresa exclusivamente con el concepto y el mensaje autorizados, o por medios tipográficos y geométricos derivados del concepto. Prohibido prosperidad magica, decretos, angeles como centro, santos mediadores, esoterismo, horoscopo, energia. Sin region: universal; cualquier conflicto doctrinal detiene la compilación en lugar de autorizar símbolos nuevos.\n';
@@ -4513,19 +4864,19 @@ function formatPrompt(result) {
     } else if (isGospel) {
       o += sharedDerivedCopy
         ? 'TEXTOS: COPY CANÓNICO ÚNICO «' + sharedDerivedCopy + '». Usar exactamente esta misma frase en A/B/C, sin reescribir, traducir ni añadir apoyos. SOLO_TEXTO usa el copy como arte tipográfico; SOLO_OBJETO no imprime ninguna letra.\n'
-        : 'TEXTOS: no hay mensaje ni copy automático autorizado (o falta concepto). No generar letras, cifras, citas, versículos, apoyos, sellos ni microtexto. Si una ficha exige texto, dejarla sin texto y señalarla como incompleta; nunca inventar una frase.\n';
+        : _directivaTextosIA(false, !!contactSupportText);
     } else if (isSecular) {
       o += sharedDerivedCopy
         ? 'TEXTOS: COPY CANÓNICO ÚNICO «' + sharedDerivedCopy + '». Usar literalmente la misma frase en A/B/C donde la jerarquía admita texto. No reescribir, traducir ni añadir apoyos. SOLO_OBJETO no imprime letras.\n'
-        : 'TEXTOS: no hay mensaje ni concepto para derivar copy. No generar letras, cifras, sellos ni microtexto. Las fichas que requieran texto quedan incompletas.\n';
+        : _directivaTextosIA(false, !!contactSupportText);
     } else {
       o += 'TEXTOS: no se proporcionó mensaje, pero NO se ha prohibido el copy. Propón para cada dirección una frase comercial original, concreta y nativa en el idioma del mercado; escribe el texto exacto final, no instrucciones ni placeholders. La jerarquía visual manda: TEXTO_DOMINANTE = frase protagonista; BALANCEADO = texto y símbolo equilibrados; OBJETO_DOMINANTE = símbolo protagonista y frase breve secundaria; SOLO_OBJETO = cero letras (sin copy). No inventes fechas, cifras, nombres propios ni afirmaciones factuales. Omite texto de apoyo si no aporta valor.\n';
     }
     o += 'COLOR: separa tinta, fondo del arte y color de la prenda; no uses el mismo color para fondo y tinta. Mantén contraste claro sobre el producto y no presentes el mockup como validación de producción.\n';
   } else {
-    o += 'TEXTOS: si existe mensaje proporcionado, conservarlo literalmente y usarlo como único copy principal; no exigir tres niveles ni inventar apoyos, sellos, citas, datos o microtexto. Si no existe mensaje, proponer una sola frase principal exacta y omitir texto secundario salvo que el usuario lo solicite.\n';
+    o += 'TEXTOS: si existe mensaje proporcionado, conservarlo literalmente y usarlo como único copy principal; no exigir tres niveles ni inventar sellos, citas ni datos; el apoyo y el microtexto siguen el bloque TEXTOS QUE PROPONE LA IA. Si no existe mensaje, proponer una sola frase principal exacta.\n';
   }
-  if (MOTOR_STATE.audienceMulti !== 'si') {
+  if (!_audienciaPorFicha()) {
     const sharedAudience = set.A && set.A.audiencia ? _audienceDisplay(set.A.audiencia) : 'audiencia única seleccionada';
     const audienceIds = new Set(K.map(function (k) { return set[k].audiencia; }));
     if (audienceIds.size !== 1) {
@@ -4559,12 +4910,16 @@ function formatPrompt(result) {
     const _techSurface = _tech.surface || {};
     const _techComp = _tech.composition || {};
     const _techPend = Array.isArray(_tech.pendiente) ? _tech.pendiente : [];
-    const _techFileBlock = (_techFile.widthCm != null) ? ('dimensionesArchivo=' + _techFile.widthCm + 'x' + _techFile.heightCm + 'cm') : 'dimensionesArchivo=PENDIENTE';
-    const _techSurfaceBlock = (_techSurface.widthCm != null) ? ('areaImprimible=' + _techSurface.widthCm + 'x' + _techSurface.heightCm + 'cm') : 'areaImprimible=PENDIENTE';
+    const _techFileBlock = (_techFile.widthCm != null) ? ('dimensionesArchivo=' + _techFile.widthCm + 'x' + _techFile.heightCm + 'cm') : '';
+    const _techSurfaceBlock = (_techSurface.widthCm != null) ? ('areaImprimible=' + _techSurface.widthCm + 'x' + _techSurface.heightCm + 'cm') : '';
     const _techCompBlock = 'jerarquia=' + (((_techComp.hierarchy || []).length > 0) ? (_techComp.hierarchy || []).join('/') : 'PENDIENTE');
     let _techPendBlock = '';
     if (_techPend.length > 0) _techPendBlock = 'pendientes=' + _techPend.join('; ');
-    o += 'CONTRATO TECNICO (' + (_tech.product || MOTOR_STATE.product) + '): ' + _techSurfaceBlock + '; ' + _techFileBlock + '; ' + _techCompBlock + '; ' + (_tech.scale || '') + '; ' + (_tech.safeMargin || '');
+    /* Las medidas sin verificar no se escriben (la IA de imagen leia "PENDIENTE" como dato). */
+    const _techPartes = [_techSurfaceBlock, _techFileBlock, _techCompBlock, (_tech.scale || ''), (_tech.safeMargin || '')].filter(function (x) { return x; });
+    const _techOcup = (typeof getProductOccupancyPhrase === 'function') ? getProductOccupancyPhrase(MOTOR_STATE.product) : '';
+    if (_techOcup) _techPartes.push(_techOcup);
+    o += 'CONTRATO TECNICO (' + (_tech.product || MOTOR_STATE.product) + '): ' + _techPartes.join('; ');
     if (_techPendBlock) o += ' ' + _techPendBlock;
     o += '\n';
   }
@@ -4618,11 +4973,13 @@ function formatPrompt(result) {
         .replace(/\bobjeto\b/gi, 'elemento autorizado')
         .replace(/\bsímbolo\b/gi, 'elemento autorizado');
     }
-    const missingGospelCopy = (isGospel || isSecular) && !isVar && !isPatron && !typedMessage
-      && !(isExplore ? sharedExploreCopy : sharedDerivedCopy)
-      && v.jerarquiaVisual !== 'SOLO_OBJETO';
+    const missingGospelCopy = false; /* la IA de imagen propone el copy cuando falta: la jerarquía no se degrada */
     o += '### ' + N[i] + ' · ' + v.estilo + ' · ' + _audienceDisplay(v.audiencia) + '\n';
-    o += 'RECAP ' + N[i] + ': jerarquía=' + v.jerarquiaVisual + ' · estilo=' + v.estilo + ' · ' + semanticLabel + '=«' + semanticValue + '»; respetar exactamente esta asignación, no intercambiar fichas ni reasignar jerarquías entre A/B/C.\n';
+    const motivoU = String(v.motivoUsuario || '').trim();
+    const recapValue = motivoU
+      ? motivoU + '» (motivo escrito por el usuario; identidad de la serie «' + semanticValue + '»)'
+      : semanticValue + '»';
+    o += 'RECAP ' + N[i] + ': jerarquía=' + v.jerarquiaVisual + ' · estilo=' + v.estilo + ' · ' + semanticLabel + '=«' + recapValue + '; respetar exactamente esta asignación, no intercambiar fichas ni reasignar jerarquías entre A/B/C.\n';
     o += 'BLOQUEO DE ESTILO ' + N[i] + ': «' + v.estilo + '» inmutable en esta ficha; prohibido generar en otro estilo, fusionar o mezclar el vocabulario de otro.\n';
     const pesoExigido = missingGospelCopy
       ? 'NO APLICA: falta el copy autorizado; esta ficha no puede producirse como arte definitivo'
@@ -4650,6 +5007,16 @@ function formatPrompt(result) {
       infantil: 'infantil → simple y redondeada: formas suaves, pocos elementos, colores claros; sin textura agresiva ni letras amenazantes.'
     }[{ adulto: 'adulto', '35-55': 'adulto', '29-55': 'adulto', joven: 'joven', '18-34': 'joven', '16-28': 'joven', infantil: 'infantil' }[audPerfil.edad]];
     if (cargaEdad) o += 'CARGA POR EDAD: ' + cargaEdad + ' La audiencia adapta el esqueleto a su perfil: para infantil, HEAVY se vuelve masas suaves y redondeadas (no agresivas), SOFT conserva su aire con colores claros, MODERN mantiene geometría con formas amables. La audiencia no sustituye el tratamiento; lo adapta sin romperlo.\n';
+    const _dials = (typeof getAudienceVisualDials === 'function') ? getAudienceVisualDials(v.audiencia) : null;
+    if (_dials) {
+      const _tk = String(v.perfilEstructural || _treatmentKey(v.tratamiento) || '').toUpperCase();
+      o += 'CONTROLES POR AUDIENCIA (cambian CÓMO se dibuja, no el concepto ni el mensaje): forma — ' + _dials.forma
+        + '; color — ' + _dials.color
+        + '; ornamento — ' + _dials.ornamento
+        + '; tipografía — ' + _dials.tipografia
+        + '; elementos de apoyo — ' + _dials.secundarios + ' (solo si el contrato de elementos los permite; nunca como motivo principal). Sin clichés: la diferencia está en cómo se dibuja, no en un color estereotipado.\n';
+      if (_dials.porTratamiento && _dials.porTratamiento[_tk]) o += _dials.porTratamiento[_tk] + '\n';
+    }
     if (v.cara) {
       o += 'CARA DEL ESTAMPADO: ' + (v.cara === 'espalda' ? 'ESPALDA' : 'FRENTE') + ' — ubica el arte en esa cara; en la hoja de presentación muestra esa vista y no inventes la cara contraria.\n';
     }
@@ -4658,7 +5025,13 @@ function formatPrompt(result) {
     o += 'COMPATIBILIDAD ESTILO × TRATAMIENTO: ' + _styleTreatmentDirective(v.estilo, v.perfilEstructural || _treatmentKey(v.tratamiento), v.audiencia) + '\n';
     o += 'ESQUELETO ESTRUCTURAL (MANDA): perfil ' + (v.perfilEstructural || _treatmentKey(v.tratamiento)) + ' · jerarquía ' + v.jerarquiaVisual + ' · layout ' + String(v.layout || '').split(':')[0] + ' · arquitectura textual ' + v.distribucionTexto + ' · densidad ' + v.densidad + ' · espacio negativo ' + v.negativeSpace + ' · forma del elemento ' + v.formaSimbolo + ' · integración ' + integrationGuidance + ' · tipografía ' + v.tipografia + '\n';
     if (v.rutaVisual) o += 'RUTA VISUAL EXCLUSIVA DE ESTA FICHA (no cambia el concepto ni autoriza objetos nuevos): ' + v.rutaVisual + '\n';
-    if (v.motivoVisual) o += 'MOTIVO / REPRESENTACIÓN EXCLUSIVA (misma identidad conceptual, sin reutilizar motivos de otras fichas): ' + v.motivoVisual + '\n' + 'RESTRICCIÓN SEMÁNTICA: no añadir paisajes, montañas, soles, horizontes, mares, olas, árboles, cruces, personas, calzado, huellas ni objetos de banco que no estén nombrados o sean imprescindibles para representar literalmente el concepto. El estilo artístico no autoriza estos elementos. Fondo del arte liso, plano o transparente; sin escenario ni ambientación.\n';
+    const motivoCompartido = !!motivoU && K.some(function (kk) {
+      return kk !== k && set[kk] && String(set[kk].motivoUsuario || '').trim().toLowerCase() === motivoU.toLowerCase();
+    });
+    const motivoEncabezado = motivoCompartido
+      ? '(misma identidad conceptual; motivo compartido entre fichas por decisión del usuario)'
+      : '(misma identidad conceptual, sin reutilizar motivos de otras fichas)';
+    if (v.motivoVisual) o += 'MOTIVO / REPRESENTACIÓN EXCLUSIVA ' + motivoEncabezado + ': ' + v.motivoVisual + '\n' + 'RESTRICCIÓN SEMÁNTICA: no añadir ' + _restriccionSemanticaLista(motivoU) + ' ni objetos de banco que no estén nombrados' + (motivoU ? ' (el motivo escrito por el usuario sí está nombrado)' : '') + ' o sean imprescindibles para representar literalmente el concepto. Prohibido además (aunque el estilo los use): ' + _prohibidosExtra(motivoU) + '. El estilo artístico no autoriza estos elementos. Fondo del arte liso, plano o transparente; sin escenario ni ambientación.\n';
     o += 'ACABADO DE ESTILO (SUBORDINADO): «' + v.estilo + '» es solo la técnica de acabado sobre este esqueleto; no cambia jerarquía, layout, proporción ni densidad. Si pide un recurso que lo rompa, reduce el acabado a acento controlado.\n';
     const styleIsLettering = /graffiti|street|lettering|sign paint/i.test(String(v.estilo || ''));
     o += 'TÉCNICA GLOBAL: todo el arte de esta ficha — símbolo, letras, fondo y detalles — se ejecuta con la técnica del estilo «' + v.estilo + '»' + (styleIsLettering ? '; aquí el lettering SÍ es el estilo activo.' : '. Prohibido dibujar el copy como graffiti, lettering streetwear, lettering retro o cualquier lenguaje de letras ajeno al estilo activo: las letras también llevan la técnica del estilo.') + '\n';
@@ -4674,10 +5047,11 @@ function formatPrompt(result) {
         o += 'SIN EXCEPCIONES: aunque el concepto nombre un objeto concreto (fogata, animal, vehículo, paisaje), está prohibido dibujarlo: ni grande ni pequeño, ni como fondo ni integrado entre letras. El objeto solo existe como palabras del copy literal.\n';
       }
     } else {
+      const objetoFicha = motivoU || v.objeto;
       o += semanticAbstracto
-        ? 'ELEMENTO VISUAL AUTORIZADO (representación autorizada del concepto): ' + (v.objeto || semanticValue) + '\n'
-        : 'OBJETO AUTORIZADO: «' + v.objeto + '»\n';
-      if (!_figurasUnicas) o += _figureDirective(v.objeto) + '\n';
+        ? 'ELEMENTO VISUAL AUTORIZADO (representación autorizada del concepto): ' + (motivoU || v.objeto || semanticValue) + '\n'
+        : 'OBJETO AUTORIZADO: «' + objetoFicha + '»\n';
+      if (!_figurasUnicas) o += _figureDirective(objetoFicha) + '\n';
       if (v.jerarquiaVisual === 'SOLO_OBJETO') {
         o += 'CERO TEXTO (SOLO_OBJETO): prohibido cualquier letra, cifra, número, logo tipográfico, microtexto o sellos con rótulos, incluso decorativos. Los recursos del estilo que normalmente portan texto (cintas, cartelas, banderines, sellos, escudos) aparecen SIN rótulo alguno; si un elemento necesita un rótulo para leerse, no lo uses.\n';
         o += 'ELEMENTOS SECUNDARIOS: ninguno por defecto. Solo se admite un recurso no textual cuando el usuario lo haya autorizado expresamente o sea inseparable de la representación literal del objeto; nunca añadir marcos, ornamentos, sellos, cintas, cartelas ni recursos decorativos independientes.\n';
@@ -4686,16 +5060,16 @@ function formatPrompt(result) {
     if (contactDNA && v.jerarquiaVisual !== 'SOLO_TEXTO') o += 'FUNCIÓN CONSTANTE: ' + v.funcionSimbolica + ' · intención ' + v.intencionEmocional + '\n';
     const textLine = contactDNA
       ? (contactMainText
-        ? 'MENSAJE PRINCIPAL literal: «' + contactMainText + '» · APOYO: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : 'NINGUNO; no imprimir texto secundario') + ' · sin texto terciario · ' + v.tipografia
+        ? 'MENSAJE PRINCIPAL literal: «' + contactMainText + '» · APOYO: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : _PROPONER_APOYO) + ' · sin texto terciario · ' + v.tipografia
         : ((isGospel || isSecular) && !sharedDerivedCopy
-          ? 'SIN COPY AUTORIZADO: no generar letras, cifras, palabras ni microtexto; no inventar una frase · ' + v.tipografia
-          : 'COPY LITERAL (derivado del concepto): «' + sharedDerivedCopy + '»; usarlo exacto en las tres direcciones; apoyo opcional solo si aporta; no inventar datos ni usar microtexto · ' + v.tipografia))
+          ? 'COPY A PROPONER: ' + _PROPONER_FRASE + ' · ' + v.tipografia
+          : 'COPY LITERAL (derivado del concepto): «' + sharedDerivedCopy + '»; usarlo exacto en las tres direcciones; apoyo: ' + _PROPONER_APOYO + '; microtexto: ' + (_microPermitido() ? 'hasta 2 líneas legibles si suman' : 'ninguno') + '; no inventar datos · ' + v.tipografia))
       : (isExplore
         ? (String(MOTOR_STATE.message || '').trim()
-          ? 'COPY PRINCIPAL LITERAL: «' + String(MOTOR_STATE.message).trim() + '»; no modificar palabras. APOYO: ' + (String(MOTOR_STATE.support || '').trim() ? '«' + String(MOTOR_STATE.support).trim() + '»' : 'NINGUNO; no imprimir texto secundario') + '; tercer nivel solo con dato real; tipografía ' + v.tipografia
+          ? 'COPY PRINCIPAL LITERAL: «' + String(MOTOR_STATE.message).trim() + '»; no modificar palabras. APOYO: ' + (String(MOTOR_STATE.support || '').trim() ? '«' + String(MOTOR_STATE.support).trim() + '»' : _PROPONER_APOYO) + '; tercer nivel solo con dato real; tipografía ' + v.tipografia
           : ((isGospel || isSecular) && !sharedExploreCopy
-            ? 'SIN COPY AUTORIZADO: no generar letras, cifras, palabras ni microtexto; no inventar una frase. Tipografía: ' + v.tipografia
-            : 'COPY LITERAL COMPARTIDO A/B/C (propuesto por el motor): «' + sharedExploreCopy + '»; usar exactamente este texto en las tres direcciones, sin modificar palabras, traducirlo ni sustituirlo. Apoyo: omitir salvo que el usuario lo solicite; tercer nivel solo con dato real o se omite. Prohibidos placeholders y microtexto. Tipografía: ' + v.tipografia))
+            ? 'COPY A PROPONER: ' + _PROPONER_FRASE + '. Tipografía: ' + v.tipografia
+            : 'COPY LITERAL COMPARTIDO A/B/C (propuesto por el motor): «' + sharedExploreCopy + '»; usar exactamente este texto en las tres direcciones, sin modificar palabras, traducirlo ni sustituirlo. Apoyo: ' + _PROPONER_APOYO + '. Microtexto: ' + (_microPermitido() ? 'hasta 2 líneas legibles si suman' : 'ninguno') + '. Prohibidos placeholders; tercer nivel solo con dato real. Tipografía: ' + v.tipografia))
         : v.textoPrincipal + ' / ' + v.textoApoyo + ' / ' + v.textoTerciario + ' · ' + v.tipografia);
     const namedHierarchy = {
       SOLO_TEXTO: 'SOLO_TEXTO: solo copy literal; 100% tipografía y cero imágenes, objetos o adornos independientes. ÚNICOS elementos permitidos: letras del copy literal. SOLO_TEXTO NO SIGNIFICA SIMPLE: crea un arte tipográfico impactante y con identidad artística. Usa las letras como forma visual principal mediante escala, ritmo, composición, cortes, contraformas, densidad, espacio negativo y textura integrada; elige una estrategia coherente y mantén legible el copy literal. No añadas objetos, ilustraciones, iconos, marcos ni adornos independientes.',
@@ -4742,12 +5116,30 @@ function formatPrompt(result) {
       o += 'TEXTO: ' + textLine + '\n';
     } else {
       o += 'ARTE: ' + v.formaSimbolo + '; ' + v.tecnica + '; ' + v.tratamiento + ' · estilo «' + v.estilo + '» (acabado). Ejecuta el estilo dentro de la jerarquía y el esqueleto estructural indicados; si el estilo contradice el esqueleto, reduce el acabado, no la estructura. No inventes una estructura textual distinta.\n';
+      o += 'OBJETO PRINCIPAL = OBRA, NO ICONO: dibuja el objeto o figura principal como una ilustración trabajada a fondo, nunca como pictograma, clip-art ni símbolo básico. Construcción reconocible y creíble (partes, proporciones, volumen, perspectiva), materiales resueltos con el lenguaje de la técnica indicada (trama, hachurado, manchas planas, pincel), ornamento y detalle propios del objeto, luz y sombra en tintas planas, contorno con carácter (grosor variable, no línea uniforme) y un punto de interés trabajado. El detalle vive DENTRO del objeto autorizado: no añadas objetos nuevos para enriquecerlo. La riqueza sobria o baja limita fondo y elementos secundarios, nunca el trabajo del objeto principal.\n';
       o += v.jerarquiaVisual === 'SOLO_OBJETO'
         ? 'TEXTO: NINGUNO (jerarquía SOLO_OBJETO): solo arte visual; si el boceto salió con letras, entrega la versión sin letras.\n'
         : 'TEXTO: ' + textLine + '\n';
 
     }
     o += 'PALETA: ' + v.paleta + '\n';
+    if (MOTOR_STATE.product === 'DISPLATE' && typeof getDisplateGenero === 'function') {
+      o += getDisplateGeneroLinea(getDisplateGenero({ manual: MOTOR_STATE.displateGenre, market: MOTOR_STATE.market, index: i, seed: String(MOTOR_STATE.concept || '') + '|' + String(MOTOR_STATE.serie || '') })) + '\n';
+    }
+    if (typeof window !== 'undefined' && window.DIRECCION_ARTE) {
+      const _daLinea = window.DIRECCION_ARTE.lineaFicha(MOTOR_STATE, i);
+      if (_daLinea) o += _daLinea + '\n';
+    }
+    if (MOTOR_STATE.product !== 'DISPLATE' && !/acuarela|watercolor|airbrush|óleo|oleo|oil|degradad|gradient|vaporwave|glow|ne[oó]n/i.test(String(v.estilo || ''))) {
+      o += 'REGLA DE TINTAS: usa únicamente los colores de la PALETA; no añadas ningún gris ni color extra (ni en pezuñas, sombras, bordes o detalles); sin degradados, sombras suaves ni brillos; el desgaste y la textura van en manchas planas del mismo color. El arte debe poder vectorizarse.\n';
+    }
+    if (v.jerarquiaVisual !== 'SOLO_OBJETO' && typeof window !== 'undefined' && window.DIRECCION_ARTE) {
+      if (!/COPY A PROPONER/.test(String(textLine))) { const _tp = window.DIRECCION_ARTE.lineaParafrasis(MOTOR_STATE); if (_tp && !String(MOTOR_STATE.message || '').trim()) o += _tp + '\n'; }
+      o += window.DIRECCION_ARTE.microTexto({ mode: MOTOR_STATE.microTextMode, product: MOTOR_STATE.product, capApp: MOTOR_STATE.capApplication, printMethod: MOTOR_STATE.printMethod }) + '\n';
+    }
+    if (v.jerarquiaVisual !== 'SOLO_OBJETO') {
+      o += 'TEXTO EXACTO: revisa letra por letra cada texto literal; sin letras ni acentos de más o de menos, y con un espacio claro entre palabras (p. ej. «NADA ME», nunca «NADAME»).\n';
+    }
     o += 'COINCIDENCIA DE REGLAS DEL PROMPT (no evalua la imagen final): audiencia ' + (v.fitAudiencia || 0) + '/100; producto ' + (v.fitProducto || 0) + '/100\n';
     if (isPatron) {
       o += 'TILE: motivo (' + v.objeto + ') en estilo ' + v.estilo + ' (' + v.tecnica + ') sobre fondo ' + (v.familiaColor || 'del producto') + '\n';
@@ -4949,7 +5341,7 @@ function renderCards(result) {
       + stylePool.map(function (e) { return '<option value="' + escHtml(e) + '"' + (styleLocks[k] === e ? ' selected' : '') + '>' + escHtml(e) + '</option>'; }).join('')
       + '</select></span></div>';
 
-    html += '<div class="vrow"><span class="vk">Audiencia</span><span class="vv"><select data-card="' + k + '" data-lock="audiencia" onchange="setCardLock(this)">'
+    html += '<div class="vrow"><span class="vk">Audiencia</span><span class="vv"><select data-card="' + k + '" data-lock="audiencia" onchange="setCardLock(this)"' + (MOTOR_STATE.audienceMulti === 'si' ? '' : ' disabled title="La audiencia por ficha solo se aplica con «Explorar 3 audiencias» = Sí; con No, las tres fichas comparten la audiencia del set."') + '>'
       + (isManual ? '<option value="PRESERVE"' + ((modeLocks.audiencia || {})[k] === 'PRESERVE' ? ' selected' : '') + '>Preservar (' + escHtml(v.audiencia) + ')</option>' : '')
       + '<option value="Auto"' + ((!((modeLocks.audiencia || {})[k]) || (modeLocks.audiencia || {})[k] === 'Auto') ? ' selected' : '') + '>Auto (' + escHtml(v.audiencia) + ')</option>'
       + audPool.map(function (a) { return '<option value="' + escHtml(a) + '"' + ((modeLocks.audiencia || {})[k] === a ? ' selected' : '') + '>' + escHtml(a) + audSuf + '</option>'; }).join('')
@@ -4970,7 +5362,8 @@ function renderCards(result) {
       + '<option value="auto">Auto</option>'
       + '<option value="personalizar">Personalizar</option>'
       + '</select>'
-      + ' <input data-card="' + k + '" data-motivo="motivoVisualCustom' + k + '" onchange="setCardMotivoVisualInput(this)">'
+      + ' <input data-card="' + k + '" data-motivo="motivoVisualCustom' + k + '" placeholder="Ej: Cruz lineal" aria-label="Motivo visual principal de ' + n + '" onchange="setCardMotivoVisualInput(this)">'
+      + (v.motivoUsuarioOmitido ? '<div class="hint">Esta ficha está bloqueada en SOLO_TEXTO: «' + escHtml(v.motivoUsuarioOmitido) + '» no se dibuja. Cambia la jerarquía para usarlo.</div>' : '')
       + '</span></div>';
 
 
@@ -5019,18 +5412,7 @@ function renderCards(result) {
   /* FIX P0.1/P0.2: Cargar y sincronizar motivos visuales después de renderizar las fichas. */
   if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
     _loadMotivoVisual();
-    const motivoSelectA = document.querySelector('select[data-motivo="motivoVisualA"]');
-    const motivoSelectB = document.querySelector('select[data-motivo="motivoVisualB"]');
-    const motivoSelectC = document.querySelector('select[data-motivo="motivoVisualC"]');
-    const motivoCustomA = document.querySelector('input[data-motivo="motivoVisualCustomA"]');
-    const motivoCustomB = document.querySelector('input[data-motivo="motivoVisualCustomB"]');
-    const motivoCustomC = document.querySelector('input[data-motivo="motivoVisualCustomC"]');
-    if (motivoSelectA) motivoSelectA.value = MOTOR_STATE.motivoVisual.A;
-    if (motivoSelectB) motivoSelectB.value = MOTOR_STATE.motivoVisual.B;
-    if (motivoSelectC) motivoSelectC.value = MOTOR_STATE.motivoVisual.C;
-    if (motivoCustomA) motivoCustomA.value = MOTOR_STATE.motivoVisualPersonalizado.A;
-    if (motivoCustomB) motivoCustomB.value = MOTOR_STATE.motivoVisualPersonalizado.B;
-    if (motivoCustomC) motivoCustomC.value = MOTOR_STATE.motivoVisualPersonalizado.C;
+    _syncMotivoControls();
   }
 }
 
@@ -5097,37 +5479,18 @@ function _avisoLockSinPersistir(r, field, card) {
 
 function setCardMotivoVisual(sel) {
   try {
-    const k = sel.getAttribute('data-card');
-    const modo = sel.value; // 'auto' or 'personalizar'
-    MOTOR_STATE.motivoVisual[k] = modo;
-    if (modo === 'auto') {
-      MOTOR_STATE.motivoVisualPersonalizado[k] = '';
-    } else {
-      const inputEl = sel.parentElement ? sel.parentElement.querySelector('input') : null;
-      if (inputEl) {
-        MOTOR_STATE.motivoVisualPersonalizado[k] = String(inputEl.value || '').trim();
-      } else {
-        MOTOR_STATE.motivoVisualPersonalizado[k] = '';
-      }
-    }
-    // Persistir cambios
-    try { if (typeof setJSON === 'function') setJSON(_memKey(['motivoVisual', MOTOR_STATE.market, MOTOR_STATE.region, MOTOR_STATE.product]), { value: MOTOR_STATE.motivoVisual, custom: MOTOR_STATE.motivoVisualPersonalizado, updatedAt: new Date().toISOString() }); } catch (e) {}
+    const k = sel.getAttribute('data-card') || String(sel.id || '').replace('motivoVisual', '');
+    const c = _motivoControls(k);
+    const inp = sel.getAttribute('data-card') ? c.cardInp : c.panelInp;
+    _setMotivoVisual(k, sel.value, inp ? inp.value : '');
   } catch (e) { console.warn(e); }
 }
 
 function setCardMotivoVisualInput(sel) {
   try {
-    const k = sel.getAttribute('data-card');
-    const valor = sel.value.trim();
-    if (valor) {
-      MOTOR_STATE.motivoVisual[k] = 'personalizar';
-      MOTOR_STATE.motivoVisualPersonalizado[k] = valor;
-    } else {
-      MOTOR_STATE.motivoVisual[k] = 'auto';
-      MOTOR_STATE.motivoVisualPersonalizado[k] = '';
-    }
-    // Persistir cambios
-    try { if (typeof setJSON === 'function') setJSON(_memKey(['motivoVisual', MOTOR_STATE.market, MOTOR_STATE.region, MOTOR_STATE.product]), { value: MOTOR_STATE.motivoVisual, custom: MOTOR_STATE.motivoVisualPersonalizado, updatedAt: new Date().toISOString() }); } catch (e) {}
+    const k = sel.getAttribute('data-card') || String(sel.id || '').replace('motivoVisualCustom', '');
+    const valor = String(sel.value || '').trim();
+    _setMotivoVisual(k, valor ? 'personalizar' : 'auto', valor);
   } catch (e) { console.warn(e); }
 }
 
@@ -5252,9 +5615,7 @@ function rerollSingle(keyLetter) {
     } finally {
       _ACTIVE_GEN_LOCKS = null;
     }
-    console.log('[DBG REROLl] key=' + keyLetter + ' stats=' + JSON.stringify(__dbgStats) + ' chosenStyle=' + JSON.stringify(chosenStyle) + ' curEstilo=' + current.estilo);
     if (!bestOk) {
-      console.log('[DBG REROLl] BAIL: !bestOk');
       var noFitStatus = document.getElementById('status');
       var topClash = Object.keys(clashCount).sort(function (a, b) { return clashCount[b] - clashCount[a]; })[0];
       if (noFitStatus) noFitStatus.textContent = chosenStyle
@@ -5273,7 +5634,6 @@ function rerollSingle(keyLetter) {
     _ACTIVE_GEN_LOCKS = genLocks;
     var freshEval = evaluaSetOk(testSet);
     _ACTIVE_GEN_LOCKS = _prevLocks;
-    console.log('[DBG REROLl] key=' + keyLetter + ' bestSet=' + (best ? 'si' : 'no') + ' freshEval.passed=' + freshEval.passed + ' score=' + JSON.stringify(freshEval.score) + ' detalle=' + JSON.stringify(freshEval.detalle));
     if (!freshEval.passed) {
       var rejectStatus = document.getElementById('status');
       if (rejectStatus) rejectStatus.textContent = 'La ficha regenerada no supera el gate; no se aplicó. Cambia un selector o quita un bloqueo.';
@@ -5457,9 +5817,12 @@ function arbitroSelectores(promptText, result) {
     text.indexOf('producto / ubicacion / escala:') !== -1,
     'el prompt no fija producto, ubicación y escala');
   const mockRule = typeof getMockupRule === 'function' ? getMockupRule(MOTOR_STATE.product) : '';
+  /* [claude/correcciones-auditoria] Una regla vacía ya no aprueba: antes
+     `!mockRule ||` daba verde cuando getMockupRule faltaba o devolvía ''. */
   add('Producto', 'Regla de presentación (mockups)',
-    !mockRule || _arbHas(text, String(mockRule).slice(0, 60)),
-    'la regla de mockups del producto no llegó al prompt');
+    !!mockRule && _arbHas(text, String(mockRule).slice(0, 60)),
+    mockRule ? 'la regla de mockups del producto no llegó al prompt'
+             : 'no hay regla de mockups para este producto (getMockupRule ausente o vacía)');
 
   // Entrada del usuario (solo si la escribió).
   const conceptUsed = String((res.explorationBrief && res.explorationBrief.concept) || MOTOR_STATE.concept || '').trim();
@@ -5479,6 +5842,8 @@ function arbitroSelectores(promptText, result) {
     if (!_arbHas(text, v.jerarquiaVisual)) faltas.push('jerarquía');
     const objetoOk = v.jerarquiaVisual === 'SOLO_TEXTO' ? _arbHas(text, 'recap ' + N[i]) : _arbHas(text, v.objeto);
     if (!objetoOk) faltas.push('objeto');
+    // [claude/correcciones-auditoria] El motivo escrito por el usuario debe llegar literal.
+    if (v.motivoUsuario && !_arbHas(text, v.motivoUsuario)) faltas.push('motivo del usuario');
     if (!layoutOk) faltas.push('layout fuera del catálogo del producto');
     add('Ficha ' + N[i], 'Estilo · audiencia · objeto · jerarquía',
       faltas.length === 0, faltas.join(', '));
@@ -5710,9 +6075,21 @@ function _splitPrompt(texto) {
   if (!texto) return [];
   const i = texto.indexOf('### 01B');
   if (i > 0 && i < texto.length) return [texto.slice(0, i), texto.slice(i)];
+  /* Sin «### 01B»: se corta en el salto de línea más cercano a la mitad
+     (nunca a media frase) y se prefiere un salto de bloque (línea en blanco). */
   const mid = Math.ceil(texto.length / 2);
-  return [texto.slice(0, mid), texto.slice(mid)];
+  const antes = texto.lastIndexOf('\n\n', mid);
+  const despues = texto.indexOf('\n\n', mid);
+  let corte = -1;
+  let largoSalto = 2;
+  if (antes > 0 && despues > 0) corte = (mid - antes) <= (despues - mid) ? antes : despues;
+  else if (antes > 0 || despues > 0) corte = antes > 0 ? antes : despues;
+  else { corte = texto.lastIndexOf('\n', mid); largoSalto = 1; }
+  if (corte <= 0 || corte >= texto.length - 2) corte = mid;
+  else corte += largoSalto;
+  return [texto.slice(0, corte), texto.slice(corte)];
 }
+window._splitPrompt = _splitPrompt;
 async function copiarPartePrompt() {
   const outEl = document.getElementById('out');
   const statusEl = document.getElementById('status');
@@ -5910,6 +6287,12 @@ window.renderColorAudit = renderColorAudit;
     const product = productEl.value;
     if (capField) capField.style.display = product === 'GORRA' ? '' : 'none';
     if (stampField) stampField.style.display = product === 'DISPLATE' ? 'none' : '';
+    const dgField = document.getElementById('displateGenreField');
+    const dgSel = document.getElementById('displateGenre');
+    if (dgField) dgField.style.display = product === 'DISPLATE' ? '' : 'none';
+    if (dgSel && dgSel.options.length <= 1 && typeof DISPLATE_GENEROS !== 'undefined') {
+      DISPLATE_GENEROS.forEach(function (g) { const o = document.createElement('option'); o.value = g.id; o.textContent = g.label; dgSel.appendChild(o); });
+    }
     if (!methodEl || typeof getPrintMethods !== 'function') return;
 
     const labels = typeof PRINT_METHOD_LABELS !== 'undefined' ? PRINT_METHOD_LABELS : {};
@@ -5958,18 +6341,7 @@ window.renderColorAudit = renderColorAudit;
         // Cargar motivos del nuevo producto
         if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
           _loadMotivoVisual();
-          const motivoSelectA = document.querySelector('select[data-motivo="motivoVisualA"]');
-          const motivoSelectB = document.querySelector('select[data-motivo="motivoVisualB"]');
-          const motivoSelectC = document.querySelector('select[data-motivo="motivoVisualC"]');
-          const motivoCustomA = document.querySelector('input[data-motivo="motivoVisualCustomA"]');
-          const motivoCustomB = document.querySelector('input[data-motivo="motivoVisualCustomB"]');
-          const motivoCustomC = document.querySelector('input[data-motivo="motivoVisualCustomC"]');
-          if (motivoSelectA) motivoSelectA.value = MOTOR_STATE.motivoVisual.A;
-          if (motivoSelectB) motivoSelectB.value = MOTOR_STATE.motivoVisual.B;
-          if (motivoSelectC) motivoSelectC.value = MOTOR_STATE.motivoVisual.C;
-          if (motivoCustomA) motivoCustomA.value = MOTOR_STATE.motivoVisualPersonalizado.A;
-          if (motivoCustomB) motivoCustomB.value = MOTOR_STATE.motivoVisualPersonalizado.B;
-          if (motivoCustomC) motivoCustomC.value = MOTOR_STATE.motivoVisualPersonalizado.C;
+          _syncMotivoControls();
         }
       }, true);
       product.__podPrintMethodBound = true;
@@ -6001,6 +6373,9 @@ window.renderColorAudit = renderColorAudit;
         // listeners de burbuja (p. ej. cascadeUpdate) actualicen MOTOR_STATE.
         switchVisualIdentityContext(syncContext);
         refreshContextSelectors(true);
+        // [claude/correcciones-auditoria] Motivos del nuevo mercado en panel y fichas.
+        _loadMotivoVisual();
+        _syncMotivoControls();
       }, true);
       market.__podAudienceRefreshBound = true;
     }
@@ -6008,6 +6383,8 @@ window.renderColorAudit = renderColorAudit;
       region.addEventListener('change', function () {
         syncContext();
         refreshContextSelectors(false);
+        _loadMotivoVisual();
+        _syncMotivoControls();
       });
       region.__podAudienceRefreshBound = true;
     }
@@ -6061,21 +6438,43 @@ window.renderColorAudit = renderColorAudit;
     /* FIX P0.1: Cargar motivos visuales persistidos al inicializar. */
     if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
       _loadMotivoVisual();
-      const motivoSelectA = document.querySelector('select[data-motivo="motivoVisualA"]');
-      const motivoSelectB = document.querySelector('select[data-motivo="motivoVisualB"]');
-      const motivoSelectC = document.querySelector('select[data-motivo="motivoVisualC"]');
-      const motivoCustomA = document.querySelector('input[data-motivo="motivoVisualCustomA"]');
-      const motivoCustomB = document.querySelector('input[data-motivo="motivoVisualCustomB"]');
-      const motivoCustomC = document.querySelector('input[data-motivo="motivoVisualCustomC"]');
-      if (motivoSelectA) motivoSelectA.value = MOTOR_STATE.motivoVisual.A;
-      if (motivoSelectB) motivoSelectB.value = MOTOR_STATE.motivoVisual.B;
-      if (motivoSelectC) motivoSelectC.value = MOTOR_STATE.motivoVisual.C;
-      if (motivoCustomA) motivoCustomA.value = MOTOR_STATE.motivoVisualPersonalizado.A;
-      if (motivoCustomB) motivoCustomB.value = MOTOR_STATE.motivoVisualPersonalizado.B;
-      if (motivoCustomC) motivoCustomC.value = MOTOR_STATE.motivoVisualPersonalizado.C;
+      _syncMotivoControls();
+      /* [claude/correcciones-auditoria] Conectar el panel «La idea»: antes estos
+         controles no tenían ningún listener y no llegaban al prompt. */
+      K.forEach(function (k) {
+        const c = _motivoControls(k);
+        if (c.panelSel && !c.panelSel.__podMotivoBound) {
+          c.panelSel.addEventListener('change', function () { setCardMotivoVisual(this); });
+          c.panelSel.__podMotivoBound = true;
+        }
+        if (c.panelInp && !c.panelInp.__podMotivoBound) {
+          c.panelInp.addEventListener('change', function () { setCardMotivoVisualInput(this); });
+          c.panelInp.__podMotivoBound = true;
+        }
+      });
     }
 
     refreshContextSelectors(true);
+    // [claude/correcciones-auditoria] Recargar motivos con el contexto ya repoblado.
+    syncContext();
+    _loadMotivoVisual();
+    _syncMotivoControls();
+
+    /* [claude/correcciones-auditoria] Tras recargar (F5) el navegador restaura los
+       valores del formulario DESPUÉS de DOMContentLoaded. Hasta entonces el estado
+       interno seguía en el mercado por defecto y el motivo propio se buscaba bajo
+       otra clave (p. ej. colombia/todas en vez de gospel_es/universal_es): la
+       pantalla quedaba en Gospel pero el motivo aparecía en «Auto». Se vuelve a
+       sincronizar cuando el navegador ya terminó de restaurar. */
+    const resyncTrasRestaurar = function () {
+      try { syncContext(); _loadMotivoVisual(); _syncMotivoControls(); } catch (e) { /* sin efecto */ }
+    };
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      const diferir = function (f) { if (typeof setTimeout === 'function') setTimeout(f, 0); else f(); };
+      if (document.readyState === 'complete') diferir(resyncTrasRestaurar);
+      else window.addEventListener('load', function () { diferir(resyncTrasRestaurar); }, { once: true });
+      window.addEventListener('pageshow', function (ev) { if (ev && ev.persisted) resyncTrasRestaurar(); });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
   else bind();

@@ -227,6 +227,8 @@
 
     var apply = autoApply();
     var fixes = 0;
+    var totalProblemas = 0;
+    var fallos = [];
     var verds = [];
 
     tellStatus('Revisando fichas con IA...');
@@ -247,7 +249,8 @@
         var res = out.res;
         verds.push((res.veredicto || '?') + '·' + out.via);
 
-        v._ia = { verdict: res.veredicto || 'SIN_DATOS', via: out.via };
+        v._ia = { verdict: res.veredicto || 'SIN_DATOS', via: out.via, problemas: Array.isArray(res.problemas) ? res.problemas.map(String).slice(0, 8) : [] };
+        totalProblemas += v._ia.problemas.length;
         v._iafix = v._iafix || {};
 
         if (res.correcciones) {
@@ -268,23 +271,139 @@
         }
       } catch (e) {
         console.error('[IA-Revisor] Auditoría ' + N[i] + ':', e.message);
+        fallos.push(N[i] + ': ' + String(e && e.message ? e.message : 'error'));
       }
     }
 
-    // Re-renderizar si existe la función
-    if (typeof render === 'function') render();
+    if (fixes > 0) refrescarVista();
+    pintarResultado(K, N);
 
     var done = (fixes > 0 ? ' · ' + fixes + ' ajuste(s) aplicado(s)' : '') +
       (verds.length ? ' · veredictos: ' + verds.join(' / ') : '');
 
-    tellStatus('Auditoría completada' + done);
+    var cont = document.getElementById('contadorRevisarIA');
+    if (cont) cont.textContent = String(totalProblemas);
+    if (!verds.length) {
+      tellStatus('No se pudo revisar ninguna ficha (' + (fallos[0] || 'sin respuesta') + '). Revisa las claves en el panel IA.', true);
+      return;
+    }
+    tellStatus('Auditoría completada' + done + (totalProblemas ? ' · ' + totalProblemas + ' problema(s) detectado(s): míralos debajo de las fichas' : '') +
+      (fallos.length ? ' · sin respuesta: ' + fallos.map(function (f) { return f.split(':')[0]; }).join(', ') : ''));
+  }
+
+  /* --- Vista: regenerar fichas y prompt tras cambiar campos (igual que el dado) --- */
+  function refrescarVista() {
+    try {
+      if (typeof LAST_RESULT === 'undefined' || !LAST_RESULT || !LAST_RESULT.set) return;
+      if (typeof renderCards === 'function') renderCards(LAST_RESULT);
+      if (typeof scoreSet === 'function' && typeof renderGates === 'function') renderGates({ score: scoreSet(LAST_RESULT.set) });
+      if (typeof renderMatrix === 'function') renderMatrix(LAST_RESULT);
+      if (typeof renderArbitro === 'function') renderArbitro(LAST_RESULT);
+      var outEl = document.getElementById('out');
+      if (outEl && typeof formatPrompt === 'function') outEl.value = formatPrompt(LAST_RESULT);
+    } catch (e) {
+      console.warn('[IA-Revisor] no se pudo refrescar la vista:', e.message);
+    }
+  }
+
+  var ETIQ = {
+    objeto: 'Objeto', disposicionObjetos: 'Disposición de objetos', arquitectura: 'Arquitectura', composicion: 'Composición',
+    layout: 'Layout', formaSimbolo: 'Forma del símbolo', tipografia: 'Tipografía', textoPrincipal: 'Texto principal',
+    textoApoyo: 'Texto de apoyo', textoTerciario: 'Texto terciario', jerarquia: 'Jerarquía', densidad: 'Densidad',
+    distribucionTexto: 'Distribución del texto', negativeSpace: 'Espacio negativo', relacion: 'Relación',
+    integracionTexto: 'Integración del texto', tratamiento: 'Tratamiento', placement: 'Colocación', escalaProducto: 'Escala del producto'
+  };
+
+  function estadoClaves() {
+    return getSlots().map(function (sl) { return sl.provider + (sl.key ? ' ✓' : ' ✗'); }).join(' · ');
+  }
+
+  function el(tag, css, txt) {
+    var e = document.createElement(tag);
+    if (css) e.style.cssText = css;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  var _resRefs = {};
+
+  function ocultarResultado() {
+    var box = document.getElementById('iaRevResultado');
+    if (box) box.style.display = 'none';
+  }
+
+  function pintarResultado(K, N) {
+    var cards = document.getElementById('cards');
+    if (!cards || !cards.parentNode) return;
+    var box = document.getElementById('iaRevResultado');
+    if (!box) {
+      box = el('div', 'margin:12px 0;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:10px;font-size:13px;');
+      box.id = 'iaRevResultado';
+      cards.parentNode.insertBefore(box, cards.nextSibling);
+    }
+    box.style.display = '';
+    box.replaceChildren();
+    box.appendChild(el('div', 'font-weight:600;margin-bottom:2px', 'Revisión de la IA (solo mira el texto de las fichas, no la imagen)'));
+    box.appendChild(el('div', 'opacity:.7;font-size:12px;margin-bottom:8px', 'Claves: ' + estadoClaves() + ' · Nada cambia hasta que pulses «Aplicar».'));
+    var V = window.V || {};
+    var hay = false;
+    K.forEach(function (k, i) {
+      var v = V[k];
+      if (!v || !v._ia) return;
+      _resRefs[k] = v;
+      hay = true;
+      var fila = el('div', 'padding:8px 0;border-top:1px solid rgba(255,255,255,.08)');
+      var color = v._ia.verdict === 'COHERENTE' ? '#6fcf97' : (v._ia.verdict === 'INCOHERENTE' ? '#eb5757' : '#f2c94c');
+      var cab = el('div', 'font-weight:600');
+      cab.appendChild(document.createTextNode(N[i] + ' · '));
+      var ver = el('span', 'color:' + color, v._ia.verdict);
+      cab.appendChild(ver);
+      cab.appendChild(el('span', 'opacity:.6;font-weight:400', ' (vía ' + v._ia.via + ')'));
+      fila.appendChild(cab);
+      (v._ia.problemas || []).forEach(function (pr) { fila.appendChild(el('div', 'margin:3px 0 0 10px', '• ' + pr)); });
+      var sug = v._ia.sug || [];
+      sug.forEach(function (sg) {
+        var r = el('div', 'margin:6px 0 0 10px;padding:6px 8px;background:rgba(255,255,255,.04);border-radius:6px');
+        r.appendChild(el('div', 'font-size:12px;opacity:.7', ETIQ[sg.campo] || sg.campo));
+        r.appendChild(el('div', 'text-decoration:line-through;opacity:.55', String(v[sg.campo] == null ? '' : v[sg.campo])));
+        r.appendChild(el('div', '', String(sg.val)));
+        var bar = el('div', 'margin-top:6px;display:flex;gap:6px');
+        var bA = el('button', 'font-size:12px;padding:4px 10px', 'Aplicar'); bA.type = 'button'; bA.className = 'primary';
+        var bI = el('button', 'font-size:12px;padding:4px 10px', 'Ignorar'); bI.type = 'button'; bI.className = 'ghost';
+        bA.onclick = function () { aplicarSugerencia(k, sg.campo, K, N); };
+        bI.onclick = function () { v._ia.sug = v._ia.sug.filter(function (x) { return x !== sg; }); pintarResultado(K, N); };
+        bar.appendChild(bA); bar.appendChild(bI); r.appendChild(bar); fila.appendChild(r);
+      });
+      if (!(v._ia.problemas || []).length && !sug.length) fila.appendChild(el('div', 'margin:3px 0 0 10px;opacity:.7', 'Sin observaciones.'));
+      box.appendChild(fila);
+    });
+    if (!hay) box.style.display = 'none';
+  }
+
+  function aplicarSugerencia(k, campo, K, N) {
+    var v = window.V && window.V[k];
+    if (!v || v !== _resRefs[k]) {
+      tellStatus('Las fichas cambiaron desde la revisión: vuelve a pulsar «Revisar con IA».', true);
+      ocultarResultado();
+      return;
+    }
+    var sg = (v._ia.sug || []).filter(function (x) { return x.campo === campo; })[0];
+    if (!sg) return;
+    v._iafix = v._iafix || {};
+    if (!v._iafix[campo]) v._iafix[campo] = { old: v[campo] };
+    v[campo] = sg.val;
+    v._ia.sug = v._ia.sug.filter(function (x) { return x !== sg; });
+    refrescarVista();
+    /* renderCards crea fichas nuevas sobre el mismo set: se conservan los datos de la revisión. */
+    pintarResultado(K, N);
+    tellStatus('Aplicado en ' + k + ': ' + (ETIQ[campo] || campo) + '. El prompt se regeneró con el cambio.');
   }
 
   function tellStatus(msg) {
     var st = document.getElementById('status');
     if (st) {
       st.textContent = String(msg == null ? '' : msg);
-      st.className = 'blue';
+      st.className = (arguments[1] === true) ? 'bad' : 'blue';
     }
   }
 
@@ -531,15 +650,23 @@
 
     document.body.appendChild(bar);
 
-    bar.querySelector('#aiRevB').onclick = function () {
-      this.disabled = true;
+    function lanzarRevision() {
+      var b1 = bar.querySelector('#aiRevB');
+      var b0 = document.getElementById('btnRevisarIA');
+      if (b1) b1.disabled = true;
+      if (b0) b0.disabled = true;
       runAudit().catch(function (e) {
         tellStatus('IA: ' + e.message);
       }).finally(function () {
         var b2 = bar.querySelector('#aiRevB');
         if (b2) b2.disabled = false;
+        if (b0) b0.disabled = false;
       });
-    };
+    }
+    bar.querySelector('#aiRevB').onclick = lanzarRevision;
+    /* El botón «Revisar con IA» de la barra superior estaba sin función conectada. */
+    var _btnTop = document.getElementById('btnRevisarIA');
+    if (_btnTop) _btnTop.onclick = lanzarRevision;
 
     bar.querySelector('#aiCfgB').onclick = openPanel;
 
@@ -551,6 +678,8 @@
       bar.classList.remove('min');
     };
 
+    var _dir = document.getElementById('btnDirector');
+    if (_dir) _dir.addEventListener('click', ocultarResultado);
     // Auto-revisión al crear si está activada
     if (isAuto()) {
       var d = document.getElementById('btnDirector');

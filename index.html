@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-pagina="taller">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Spline+Sans:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  </head>
+  <link rel="stylesheet" href="pod-nav.css">
+</head>
 <body>
 
 <div class="app-topbar">
@@ -123,6 +124,14 @@
     <div class="panel-title" style="font-size:14px"><span class="step-num">▤</span><span>Historial local</span>
       <span class="badge-src">máx. 20 lotes · rotación automática</span>
     </div>
+    <div style="margin:6px 0 8px"><label for="mpHistMarca" style="font-size:12px">Marca&nbsp;</label>
+      <select id="mpHistMarca" aria-label="Filtrar historial por marca">
+        <option value="todas">Todas las marcas</option>
+        <option value="BERESHITH_CO">BERESHITH CO.</option>
+        <option value="CrossLampCo">Cross &amp; Lamp Co.</option>
+        <option value="TOBE_DEPT">TO BE Dept.</option>
+        <option value="UNBRANDED">Sin marca</option>
+      </select></div>
     <div id="mpHistorial"></div>
   </div>
 </section>
@@ -139,17 +148,21 @@
               <div class="field">
                 <label for="market">1. Dónde se vende — Mercado</label>
                 <select id="market">
-                  <optgroup label="Prioritarios">
+                  <optgroup label="Español">
                     <option value="colombia" selected>Colombia — español regional</option>
-                    <option value="global_en">Global English — USA/EU</option>
-                    <option value="global_es">Global Español — neutro</option>
+                    <option value="global_es">Global Español — neutro (con regiones)</option>
+                  </optgroup>
+                  <optgroup label="English">
+                    <option value="global_en">Global English — USA/EU (con regiones)</option>
+                  </optgroup>
+                  <optgroup label="Gospel">
                     <option value="gospel_es">Gospel ES — universal</option>
                     <option value="gospel_en">Gospel EN — universal</option>
                   </optgroup>
                   <optgroup label="Otros (legacy)">
-                    <option value="anglo">Anglo US/UK/CA/AU</option>
-                    <option value="latam">LATAM Español</option>
-                    <option value="spain">España</option>
+                    <option value="anglo">Anglo US/UK/CA/AU (igual a Global English)</option>
+                    <option value="latam">LATAM Español (igual a Global Español)</option>
+                    <option value="spain">España (igual a Global Español)</option>
                     <option value="diaspora_col">Diáspora Colombia</option>
                     <option value="custom">Personalizado</option>
                   </optgroup>
@@ -178,8 +191,10 @@
                 <option value="auto" selected>Auto — según mercado e idioma</option>
                 <option value="BERESHITH_CO">BERESHITH CO. — español</option>
                 <option value="CrossLampCo">Cross &amp; Lamp Co. — inglés</option>
+                <option value="TOBE_DEPT">TO BE Dept. — laica (sin doctrina)</option>
               </select>
-              <div class="hint">La marca separa memoria creativa, locks, identidad visual, preferencias, territorios e historial. Cambiar de marca no mezcla configuraciones.</div>
+              <div class="hint">La marca separa memoria creativa, locks, identidad visual, preferencias, territorios e historial. Cambiar de marca no mezcla configuraciones. La marca guía paletas, estilos y doctrina por dentro. Su nombre aparece solo como rótulo de la banda superior de la hoja contactsheet (con Auto, la que el motor elige por mercado); nunca dentro del arte.</div>
+              <div class="hint" id="brandWarn" role="status" style="color:#f5b041;display:none"></div>
             </div>
           </div>
 
@@ -227,6 +242,99 @@
                   </select>
                 </div>
               </div>
+
+              <div class="field" id="displateGenreField" style="margin-top: 10px; display: none;">
+                <label for="displateGenre">Género de la lámina (solo se usa al elegir DISPLATE)</label>
+                <select id="displateGenre">
+                  <option value="auto" selected>Auto — un género distinto por ficha (Gospel: épico cristiano, fantasía oscura, cósmico)</option>
+                </select>
+                <div class="hint">Cada género trae su propia receta de composición, paleta, detalle y texto. En Auto rota para que las tres fichas no se parezcan.</div>
+              </div>
+
+              <details class="field" id="direccionArteAvanzada" style="margin-top: 10px;">
+                <summary>Dirección de arte avanzada (opcional)</summary>
+                <div class="field">
+                  <label for="artistHand">Mano del artista</label>
+                  <select id="artistHand">
+                    <option value="auto" selected>Auto — sin directiva</option>
+                    <option value="rotar">Rotar — una distinta en cada ficha</option>
+                    <option value="grabador">Grabador / xilógrafo</option>
+                    <option value="ilustrador_libro">Ilustrador de libro antiguo</option>
+                    <option value="tatuador">Tatuador tradicional</option>
+                    <option value="cartelista">Cartelista retro</option>
+                    <option value="pintor">Pintor al óleo / gouache</option>
+                    <option value="tinta">Tinta y pincel (sumi-e)</option>
+                    <option value="linoleo">Linograbado / serigrafía</option>
+                  </select>
+                  <div class="hint">Define quién "dibujó" la pieza: trazo, ritmo y acabado. Con Rotar, las tres fichas salen con manos distintas.</div>
+                </div>
+                <div class="field">
+                  <label for="richness">Riqueza de detalle</label>
+                  <select id="richness">
+                    <option value="auto" selected>Auto — sin directiva</option>
+                    <option value="rotar">Rotar — una distinta en cada ficha</option>
+                    <option value="sobria">Sobria (pocas formas grandes)</option>
+                    <option value="media">Media</option>
+                    <option value="densa">Densa (ornamento y textura)</option>
+                  </select>
+                  <div class="hint">Sobria, media o densa. Con Rotar: HEAVY denso, SOFT sobrio, MODERN medio.</div>
+                </div>
+                <div class="field">
+                  <label for="container">Contenedor</label>
+                  <select id="container">
+                    <option value="auto" selected>Auto — sin directiva</option>
+                    <option value="rotar">Rotar — una distinta en cada ficha</option>
+                    <option value="libre">Libre (sin contorno)</option>
+                    <option value="circulo">Círculo / medallón</option>
+                    <option value="escudo">Escudo / blasón</option>
+                    <option value="rectangulo">Rectángulo / sello</option>
+                    <option value="arco">Arco / ventana</option>
+                  </select>
+                  <div class="hint">Forma que encierra el arte (medallón, escudo, sello, arco) o ninguna.</div>
+                </div>
+                <div class="field">
+                  <label for="typoIntegration">Integración de tipografía</label>
+                  <select id="typoIntegration">
+                    <option value="auto" selected>Auto — sin directiva</option>
+                    <option value="rotar">Rotar — una distinta en cada ficha</option>
+                    <option value="dibujo">Letras como parte del dibujo</option>
+                    <option value="bloque">Bloque tipográfico aparte</option>
+                    <option value="mixta">Mixta (palabra clave integrada + apoyo aparte)</option>
+                  </select>
+                  <div class="hint">Si las letras forman parte del dibujo, van en un bloque aparte o mixto.</div>
+                </div>
+                <div class="field">
+                  <label for="vectorMode">Modo vectorizable</label>
+                  <select id="vectorMode">
+                    <option value="auto" selected>Auto — sin restricción de tintas</option>
+                    <option value="2">2 tintas</option>
+                    <option value="3">3 tintas</option>
+                    <option value="4">4 tintas</option>
+                    <option value="5">5 tintas</option>
+                  </select>
+                  <div class="hint">Pide al arte 2 a 5 tintas planas sin degradados, para venderlo luego como pack vectorizado (la vectorización se hace en VectorPOD).</div>
+                </div>
+                <div class="field">
+                  <label for="paraphraseTone">Tono de paráfrasis</label>
+                  <select id="paraphraseTone">
+                    <option value="auto" selected>Auto — sin directiva (usa el texto que escribas)</option>
+                    <option value="presente_libre">Presente y no literal (5–9 palabras + cita)</option>
+                    <option value="literal_corto">Versículo literal corto + cita</option>
+                    <option value="declaracion">Declaración afirmativa</option>
+                    <option value="pregunta">Pregunta que invita</option>
+                  </select>
+                  <div class="hint">Solo afecta cuando el motor propone el copy. Con tu propio mensaje escrito, se respeta tal cual.</div>
+                </div>
+                <div class="field">
+                  <label for="microTextMode">Tamaño mínimo del micro-texto</label>
+                  <select id="microTextMode">
+                    <option value="auto" selected>Auto — según producto y técnica (Printful, bordado, Displate…)</option>
+                    <option value="estricto">Estricto — 30% más grande</option>
+                    <option value="ninguno">Sin micro-texto</option>
+                  </select>
+                  <div class="hint">Impone un tamaño mínimo de letra real en milímetros para que no se pierda al imprimir o bordar.</div>
+                </div>
+              </details>
 
               <div class="field">
                 <label for="marketplace">Marketplace / Uso</label>
@@ -324,16 +432,17 @@
           </div>
 
           <div class="field-group">
-            <span class="field-group-title">Serie y set</span>
+            <span class="field-group-title">Serie</span>
+            <!-- [claude/correcciones-auditoria] Se quitó «Nombre del set»: nunca se leyó
+                 (desde la migración del 14-oct) y «Serie» ya llega al prompt (SERIE: …). -->
             <div class="field-row" style="margin-top: 12px;">
               <div class="field">
                 <label for="serie">Serie</label>
                 <input id="serie" type="text" placeholder="Ej: CART-001" />
               </div>
-
               <div class="field">
-                <label for="set">Nombre del set</label>
-                <input id="set" type="text" placeholder="Opcional" />
+                <label for="coleccion">Colección (tiendas)</label>
+                <input id="coleccion" type="text" placeholder="Ej: WORSHIP DEPARTMENT" title="Nombre de la colección en Displate / Redbubble. No cambia el prompt: solo ordena la ficha de publicación y las exportaciones." />
               </div>
             </div>
           </div>
@@ -345,10 +454,22 @@
             <span>La idea</span>
           </div>
 
+          <details class="field" id="puenteIdeas">
+            <summary style="cursor:pointer;font-weight:600">Traer ideas de un chat de IA <span class="hint" style="font-weight:400">(desde el Constructor de Prompt)</span></summary>
+            <div class="hint" style="margin:8px 0">Genera el prompt en el <a href="constructor-prompt.html">Constructor de Prompt</a>, pégalo en tu chat de IA y pega aquí la respuesta completa. El Taller lee el bloque técnico del final y te deja cargar cada idea en los campos.</div>
+            <textarea id="puenteTexto" rows="6" placeholder="Pega aquí la respuesta del chat (con el bloque ```json del final)"></textarea>
+            <div class="actions" style="margin-top: 6px;">
+              <button id="puenteLeer" type="button" class="ghost">Leer ideas</button>
+              <button id="puenteLimpiar" type="button" class="ghost">Limpiar</button>
+            </div>
+            <div class="hint" id="puenteEstado" role="status"></div>
+            <div id="puenteLista"></div>
+          </details>
+
           <div class="field">
             <label for="concept">Concepto central (opcional en Explorar ideas)</label>
             <input id="concept" type="text" placeholder="Vacío: el motor propone ideas" title="Déjalo vacío para descubrir ideas; o escribe una idea concreta" />
-            <div class="hint" id="conceptModeHelp">Explorar ideas propone un concepto coherente con el mercado, nicho y producto. Desarrollar un concepto conserva la idea que escribas.</div>
+            <div class="hint" id="conceptModeHelp">Explorar ideas propone un concepto coherente con el mercado, nicho y producto en mercados no religiosos; en mercados Gospel el concepto lo escribes tú (el motor no inventa temas bíblicos). Desarrollar un concepto conserva la idea que escribas.</div>
           </div>
 
           <div class="field">
@@ -396,7 +517,13 @@
           <div class="field">
             <label for="support">Frase de apoyo / dato extra</label>
             <input id="support" type="text" placeholder="Ej: Cartagena · Barrio San Diego" />
-            <div class="hint">Visión puede sugerir una frase aquí al analizar una imagen. Si ya escribiste una, no la reemplaza.</div>
+            <div class="hint">Visión puede sugerir una frase aquí al analizar una imagen. Si ya escribiste una, no la reemplaza. Si la dejas vacía, el prompt le ordena a la IA de imagen proponer una.</div>
+          </div>
+
+          <div class="field">
+            <label for="microtextos">Microtextos (líneas pequeñas, separadas por | )</label>
+            <input id="microtextos" type="text" placeholder="Ej: Worship Department | Salmo 91" />
+            <div class="hint">Remates pequeños y legibles (serie, referencia, firma corta). Si los dejas vacíos, el prompt le ordena a la IA proponer hasta 2 (salvo que elijas «Sin micro-texto»).</div>
           </div>
 
           <div class="field">
@@ -413,14 +540,14 @@
               <select id="audienceSet">
                 <option value="Auto" selected>Auto</option>
               </select>
-              <div class="hint" id="audienceHelp">Auto resuelve según contexto; con &laquo;Explorar 3 audiencias&raquo; cada Auto usa la suya.</div>
+              <div class="hint" id="audienceHelp">Auto: cada ficha (A/B/C) sale con una audiencia distinta, sin repetirse (la infantil solo si la eliges tú). Si fijas una audiencia, las 3 fichas usan esa misma.</div>
             </div>
 
             <div class="field">
               <label for="audienceMulti">Explorar 3 audiencias</label>
               <select id="audienceMulti">
-                <option value="no" selected>No — solo la fijada</option>
-                <option value="si">Sí — cada Auto con la suya</option>
+                <option value="no" selected>No — Auto rota; la fijada vale para las 3</option>
+                <option value="si">Sí — cada Auto con la suya (aunque fijes una)</option>
               </select>
             </div>
           </div>
@@ -722,6 +849,46 @@
           </div>
         </section>
 
+        <section class="panel" id="panelFicha">
+          <div class="panel-title">
+            <span>Ficha de publicación (título, etiquetas, descripción ES/EN)</span>
+          </div>
+          <details class="field" open>
+            <summary style="cursor:pointer;font-weight:600">1 · Pedir la ficha a un chat de IA</summary>
+            <div class="field-row" style="margin-top:8px;">
+              <div class="field"><label for="fichaTitulo">Nombre del arte</label><input id="fichaTitulo" type="text" placeholder="Ej: ADORO EN VERDAD" /></div>
+            </div>
+            <div class="field"><label for="fichaPlat">Plataformas</label>
+              <select id="fichaPlat">
+                <option value="todas" selected>Las tres (Redbubble, Displate, La Tostadora)</option>
+                <option value="redbubble">Solo Redbubble</option>
+                <option value="displate">Solo Displate</option>
+                <option value="latostadora">Solo La Tostadora</option>
+                <option value="redbubble,latostadora">Redbubble y La Tostadora (ropa y accesorios)</option>
+              </select>
+            </div>
+            <div class="actions" style="margin-top:6px;"><button id="fichaPedir" type="button" class="ghost">Copiar el pedido para el chat</button></div>
+            <div class="hint" id="fichaPedirEstado" role="status"></div>
+          </details>
+          <details class="field" open>
+            <summary style="cursor:pointer;font-weight:600">2 · Pegar la respuesta y revisar los límites</summary>
+            <textarea id="fichaTexto" rows="6" placeholder="Pega aquí la respuesta del chat (con el bloque ```json del final)"></textarea>
+            <div class="actions" style="margin-top:6px;">
+              <button id="fichaLeer" type="button" class="ghost">Leer y revisar</button>
+              <button id="fichaGuardar" type="button" class="ghost">Guardar en la lista</button>
+              <button id="fichaCSV" type="button" class="primary">Descargar CSV por plataforma</button>
+              <button id="fichaVaciar" type="button" class="ghost">Vaciar lista</button>
+            </div>
+            <div class="hint" id="fichaEstado" role="status"></div>
+            <div id="fichaLista"></div>
+          </details>
+          <details class="field">
+            <summary style="cursor:pointer;font-weight:600">3 · Revisar el archivo para Displate (tamaño y proporción)</summary>
+            <input id="fichaArchivo" type="file" accept="image/*" />
+            <div class="hint" id="fichaArchivoEstado" role="status">Elige la imagen final. Se mide en tu navegador; no se sube a ningún sitio.</div>
+          </details>
+        </section>
+
         <section class="panel">
           <div class="panel-title">
             <span>Validador de hoja (avisos)</span>
@@ -752,11 +919,15 @@
   <script src="js/data-estilos.js" defer></script>
   <script src="js/data-territorios.js" defer></script>
   <script src="js/data-productos.js" defer></script>
+  <script src="js/banco-displate.js" defer></script>
+  <script src="js/banco-costeno.js" defer></script>
   <script src="js/validacion-archivo.js" defer></script>
   <script src="js/pod-nav.js" defer></script>
+  <script src="js/perfiles-marca.js" defer></script>
   <script src="js/memoria-local.js" defer></script>
   <script src="js/diversidad-saturacion.js" defer></script>
   <script src="js/inteligencia-mercado.js" defer></script>
+  <script src="js/direccion-arte.js" defer></script>
   <script src="js/motor-nucleo.js" defer></script>
   <script src="js/ia-client.js" defer></script>
   <script src="js/ia-analisis.js" defer></script>
@@ -768,6 +939,11 @@
   <script src="js/multiproducto-historial.js" defer></script>
   <script src="js/multiproducto-zip.js" defer></script>
   <script src="js/multiproducto-ui.js" defer></script>
+  <script src="js/puente-taller.js" defer></script>
+  <script src="js/puente-taller-ui.js" defer></script>
+  <script src="js/ficha-publicacion.js" defer></script>
+  <script src="js/ficha-publicacion-ui.js" defer></script>
+  <script src="js/banco-sugerencia-ui.js" defer></script>
   <script src="js/taller-shell.js" defer></script>
   <script src="js/registro-paletas.js" defer></script>
 </body>
