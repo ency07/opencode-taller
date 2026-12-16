@@ -913,6 +913,13 @@ function _dobleLecturaDirectiva() {
   return 'DOBLE LECTURA (mostrar sin mostrar): a primera vista el arte es un objeto o escena cotidiana y bella que cualquiera compraría; la segunda lectura la descubre quien conoce la idea. Sin cruces explícitas ni simbolismo doctrinal, y la segunda lectura nunca se explica ni se escribe. Recursos: (1) contraforma, el símbolo vive en el espacio vacío; (2) sombra, el objeto es normal y su sombra dice otra cosa; (3) objeto cotidiano con segunda lectura; (4) ausencia, lo que falta es lo que habla. Ejemplos que inspiran, sin copiarlos: ' + _BANCO_DOBLE_LECTURA.join('; ') + '.';
 }
 
+/* LÍMITES DEL MERCADO LAICO (afinado): se prohíbe lo doctrinal explícito y se admiten mitos y leyendas de cultura
+   universal con una guarda de «misterio, no terror». */
+function _guardaLaica() {
+  if (isGospelMarket()) return '';
+  return 'LÍMITES DEL MERCADO LAICO: prohibido lo doctrinal explícito (cruz, halo o nimbo, texto bíblico, figura de Jesús, santos o ángeles con aureola). Admitidos como protagonista cuando el concepto o el motivo los nombran: caravelas, duendes, serpientes, sirenas, dragones, fénix y otras criaturas de cultura universal, tratadas con misterio y no con terror; la serpiente se lee como prudencia o sabiduría. MISTERIO, NO TERROR: sin pentagramas, cuernos demoníacos ni figuras satánicas, 666, rituales, invocaciones, sangre ni gore; calaveras, dragones y criaturas son fantasía o misterio, nunca culto ni ocultismo.\n';
+}
+
 function _capasDirectiva(opts) {
   const nivel = _nivelCapas();
   if (nivel === 'ninguna') return '';
@@ -5135,6 +5142,7 @@ function formatPrompt(result) {
         o += 'ELEMENTOS SECUNDARIOS: ninguno por defecto. Solo se admite un recurso no textual cuando el usuario lo haya autorizado expresamente o sea inseparable de la representación literal del objeto; nunca añadir marcos, ornamentos, sellos, cintas, cartelas ni recursos decorativos independientes.\n';
       }
     }
+    o += _guardaLaica();
     o += _capasDirectiva({ objeto: true, texto: v.jerarquiaVisual !== 'SOLO_OBJETO', apoyos: v.jerarquiaVisual !== 'SOLO_OBJETO' });
     if (contactDNA && v.jerarquiaVisual !== 'SOLO_TEXTO') o += 'FUNCIÓN CONSTANTE: ' + v.funcionSimbolica + ' · intención ' + v.intencionEmocional + '\n';
     const textLine = contactDNA

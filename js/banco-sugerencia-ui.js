@@ -35,8 +35,12 @@
       if (!items.length) return { ok: false, msg: 'La familia costeña elegida no tiene motivos.' };
       var it = items[n % items.length];
       texto = it.dibujable || it.es; etiqueta = window.BANCO_COSTENO_FAMILIAS[fam];
+    } else if (!/^gospel/.test(mercado) && typeof window.getMitosMotivos === 'function') {
+      var mi = window.getMitosMotivos(3, seed);
+      var m = mi[n % mi.length];
+      texto = m.dibujable; etiqueta = 'Mitos y leyendas — ' + m.es;
     } else {
-      return { ok: false, msg: 'Para esta combinación no hay banco todavía (hay para Displate y para mercados Colombia / Diáspora).' };
+      return { ok: false, msg: 'Para esta combinación no hay banco todavía (hay para Displate, para Colombia / Diáspora y mitos y leyendas para mercados laicos).' };
     }
 
     var sel = el('motivoVisual' + k), inp = el('motivoVisualCustom' + k);
