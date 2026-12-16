@@ -374,6 +374,13 @@
               </div>
             </label>
             <label class="radio-item">
+              <input type="radio" name="outputFormat" value="descubrir">
+              <div class="label-text">
+                <strong>¿Qué serie hago? (descubrir serie)</strong>
+                <small>No sabes qué tema usar: el chat propone 3 series candidatas con 8 piezas cada una; eliges una y te da el bloque para el Taller.</small>
+              </div>
+            </label>
+            <label class="radio-item">
               <input type="radio" name="outputFormat" value="exploration">
               <div class="label-text">
                 <strong>Exploración por familias / bancos</strong>
@@ -2490,6 +2497,7 @@ function renderOutputFormat() {
   const items = [
     { value: 'ideas', label: 'Lista de ideas / conceptos variados', desc: 'Propón múltiples conceptos independientes, cada uno con su frase clave, tensión emocional y aplicación visual.' },
     { value: 'series', label: 'Variantes / series estructuradas', desc: 'Crea 5 artes coordinados con hilo conductor, usando el formato de serie completa.' },
+    { value: 'descubrir', label: '¿Qué serie hago? (descubrir serie)', desc: 'No sabes qué tema usar: el chat propone 3 series candidatas con 8 piezas cada una; eliges una y te da el bloque para el Taller.' },
     { value: 'exploration', label: 'Exploración por familias / bancos', desc: 'Propón ideas alineadas a las familias y bancos del mercado seleccionado.' }
   ];
   
@@ -3426,6 +3434,64 @@ function poblarListasTaller() {
 }
 
 // ===== CONSTRUIR PROMPT =====
+// ===== DESCUBRIR SERIE (paso previo: el chat propone series; la persona elige) =====
+function buildDescubrirSerie(d, marketLabel) {
+  const gospel = !d.noGospel;
+  const memoria = d.memoria ? '\n--- REGISTRO DE MEMORIA (no repitas nada de esto) ---\n' + d.memoria + '\n-----------------------------------------------------\n' : '';
+  const pista = (d.tema && d.tema !== '[TEMA NO ESPECIFICADO]') ? d.tema : '(sin pista: propón tú los temas)';
+  let bloqueTaller = '';
+  try {
+    if (window.PuenteTaller) {
+      bloqueTaller = window.PuenteTaller.bloquePrompt({
+        mercado: mercadoTallerActual(d), producto: d.product, marketplace: marketplaceTaller(d.product === 'DISPLATE' ? 'displate' : d.marketplace), serie: '', numIdeas: 8, ajustes: d.ajustes,
+        fijos: { territorio: idDe(d.creativeTerritory), estetica: idDe(d.aestheticPreference), subnicho: idDe(d.subniche), dominio: idDe(d.dominio), audiencia: idDe(d.audienceSet) }
+      });
+    }
+  } catch (e) { bloqueTaller = ''; }
+  const reglaMercado = gospel
+    ? 'MERCADO CRISTIANO: cada pieza parte de un versículo o pasaje real, que sirve de referencia (se cita como apoyo corto, p. ej. «SALMO 91»); no transcribas versículos completos ni inventes referencias. La frase principal es propia, corta y derivada de la idea del pasaje.'
+    : 'MERCADO GLOBAL / SECULAR: DOBLE LECTURA. A primera vista cada pieza es un objeto o escena cotidiana y bella que cualquiera compraría; quien conoce el pasaje reconoce la segunda lectura. Sin cruces explícitas ni simbolismo doctrinal; no cites versículos en el arte. Técnicas para mostrar sin mostrar: (1) contraforma (el símbolo vive en el espacio vacío), (2) sombra (el objeto es normal y su sombra dice otra cosa), (3) objeto cotidiano con segunda lectura (pan, faro, pozo, llave, mesa, vid, ancla), (4) ausencia (la silla vacía, la puerta entreabierta). La segunda lectura se descubre, nunca se explica ni se escribe.';
+  return `================================================================
+PROMPT — ¿QUÉ SERIE HAGO? · ${gospel ? 'MODO GOSPEL' : 'MODO SECULAR'}
+================================================================
+
+ROL:
+Actúa como Director Creativo y estratega de colecciones de print-on-demand. NO produzcas piezas todavía: tu trabajo es ayudarme a decidir QUÉ SERIE hacer.
+
+CONTEXTO:
+Mercado: ${marketLabel}
+Producto: ${d.product} · Marketplace: ${d.marketplace || 'generic'}
+Pista opcional del tema: ${pista}
+${memoria}
+${reglaMercado}
+
+MÉTODO OBLIGATORIO (aplícalo a cada pieza):
+1. IMAGEN-FUERZA: cada pieza tiene una imagen concreta y dibujable (un animal, un objeto o una acción). Si el pasaje o la idea no la tiene, propón una o descarta la pieza; nunca entregues una pieza abstracta.
+2. UN PROTAGONISTA por pieza, completo y reconocible, más de 2 a 4 elementos de apoyo del mismo campo, cada uno ligado a él por un verbo (lo envuelve, lo atraviesa, nace de él, cae de él, lo sostiene). Nada suelto ni decorativo ajeno.
+3. VARIEDAD: dentro de una serie no repitas el mismo tipo de protagonista más de 2 veces y mezcla animales, objetos y acciones.
+4. SISTEMA VISUAL FIJO: cada serie define 3 cosas que NO cambian entre piezas (por ejemplo paleta de tintas, estilo de letra y un remate como una cinta con el nombre de la serie); lo único que cambia es el protagonista.
+5. Ajusta el nivel de detalle al producto (${d.product}): una gorra, una funda o un bordado llevan protagonista simple y pocos elementos; una prenda grande o una lámina admiten escena trabajada.
+6. Frases propuestas: 2 a 6 palabras, originales, en el idioma del mercado.
+7. Excluye todo lo que aparezca en mi REGISTRO DE MEMORIA y evita los temas más saturados del marketplace.
+
+PRIMERA RESPUESTA (solo texto, SIN bloque JSON todavía): entrega 3 SERIES CANDIDATAS, distintas entre sí. Para cada una:
+- NOMBRE corto y HILO CONDUCTOR en una línea.
+- SISTEMA VISUAL FIJO (las 3 cosas que no cambian).
+- 8 PIEZAS, una línea cada una: referencia o idea · imagen-fuerza · protagonista + elementos con su verbo · frase propuesta.
+- POR QUÉ VENDE (a quién le habla) y UN RIESGO (qué podría fallar).
+Cierra preguntando: «¿Cuál serie eliges? Puedes pedirme cambiar piezas.» No sigas hasta que yo elija.
+
+SEGUNDA RESPUESTA (cuando yo elija una): entrega las 8 piezas de esa serie, con el bloque técnico de abajo, para pegarlo en el Taller POD. No lo escribas en tu primera respuesta.
+
+${bloqueTaller}
+================================================================
+REGLAS GENERALES:
+- Todo el texto en el idioma del mercado.
+- ${gospel ? 'Mantén la solidez teológica y la fidelidad al pasaje.' : 'No incluyas contenido teológico explícito.'}
+- No ofrezcas más de 3 series ni más de 8 piezas por serie.
+================================================================`;
+}
+
 function construirPrompt(d) {
   const set = d.noGospel ? MARKETS.secular : MARKETS.gospel;
   const marketKey = d.market === 'OTRO' ? 'OTRO' : d.market;
@@ -3441,6 +3507,7 @@ Adapta tono, estética y referencias culturales a ese mercado.`;
     marketLabel = marketData.label;
     marketConfig = marketData.config;
   }
+  if (d.outputFormat === 'descubrir') return buildDescubrirSerie(d, marketLabel);
 
   const rol = d.noGospel
     ? 'Actúa como Director Creativo, Cultural Strategist y Especialista en Merchandise.'

@@ -900,6 +900,19 @@ function _colorCapasDirectiva() {
   if (MOTOR_STATE.product === 'DISPLATE' || /sublim/i.test(String(MOTOR_STATE.printMethod || ''))) return 'COLOR EN CAPAS: un color de acento propio del concepto sobre el protagonista y 1 o 2 elementos de apoyo; bordes definidos, el resto en la gama base de la paleta.';
   return 'COLOR EN CAPAS: tintas planas con borde duro para poder vectorizar; la paleta se aplica por zonas (el acento sobre el protagonista y 1 o 2 elementos de apoyo; el resto en tinta base); máximo 5 tintas más el fondo; sin degradados, brillos ni transparencias; el volumen se da con línea y trama, no con manchas de color.';
 }
+/* DOBLE LECTURA (mercados no cristianos): mostrar sin mostrar. A primera vista un objeto o escena cotidiana y bella;
+   quien conoce la idea reconoce la segunda lectura. Sin cruces explícitas ni simbolismo doctrinal. */
+const _BANCO_DOBLE_LECTURA = Object.freeze([
+  'ancla con raíces (firmeza)', 'faro encendido (luz que no se esconde)', 'silla vacía en una mesa puesta (siempre hay lugar)',
+  'pan partido (compartir)', 'pozo con cuerda y cubo (agua que no se acaba)', 'vid podada que echa brotes (podar para dar fruto)',
+  'semilla que rompe el asfalto (morir para dar fruto)', 'llave con cadenas que caen (libertad)', 'puerta entreabierta con luz (esperanza)',
+  'lámpara de aceite en un camino oscuro (un paso a la vez)', 'roca que parte el agua (firmeza ante la tormenta)', 'vasija agrietada que se vuelve a armar (restauración)'
+]);
+function _dobleLecturaDirectiva() {
+  if (isGospelMarket()) return '';
+  return 'DOBLE LECTURA (mostrar sin mostrar): a primera vista el arte es un objeto o escena cotidiana y bella que cualquiera compraría; la segunda lectura la descubre quien conoce la idea. Sin cruces explícitas ni simbolismo doctrinal, y la segunda lectura nunca se explica ni se escribe. Recursos: (1) contraforma, el símbolo vive en el espacio vacío; (2) sombra, el objeto es normal y su sombra dice otra cosa; (3) objeto cotidiano con segunda lectura; (4) ausencia, lo que falta es lo que habla. Ejemplos que inspiran, sin copiarlos: ' + _BANCO_DOBLE_LECTURA.join('; ') + '.';
+}
+
 function _capasDirectiva(opts) {
   const nivel = _nivelCapas();
   if (nivel === 'ninguna') return '';
@@ -908,6 +921,8 @@ function _capasDirectiva(opts) {
   const conApoyos = !opts || opts.apoyos !== false;
   const partes = [];
   if (conObjeto) {
+    const dl = _dobleLecturaDirectiva();
+    if (dl) partes.push(dl);
     const entero = 'PROTAGONISTA COMPLETO: si es un ser vivo o una figura, se ve entero y reconocible (cabeza, rostro, melena u orejas, extremidades visibles); ningún elemento lo atraviesa, lo parte ni lo oculta a trozos; casco, corona o armadura lo visten sin tapar sus rasgos y las armas o herramientas pasan por detrás, por los lados o por debajo, nunca por la cara.';
     if (!conApoyos) partes.push('PROFUNDIDAD LITERAL: un solo objeto protagonista, grande y detallado, con la textura propia de cada material, nunca un icono simple. ' + entero);
     else if (nivel === 'completa') partes.push('COMPOSICIÓN EN CAPAS: trabaja el arte como un ilustrador en Photoshop, no como un objeto suelto. (1) UN protagonista grande y detallado. (2) De 3 a 5 elementos de apoyo del mismo campo del concepto (su material, su acción o su símbolo), cada uno ligado al protagonista por un verbo (lo envuelve, lo atraviesa, nace de él, cae de él, lo sostiene); ninguno suelto, y nada decorativo ajeno al concepto. (3) Tres planos: lo de delante cruza por delante del protagonista, el protagonista en el medio y lo del fondo apenas asoma. (4) Las siluetas se cruzan y forman UNA masa compacta. (5) Profundidad literal: la textura propia de cada material, detalle alto, nunca simplificado ni tipo icono. ' + entero);

@@ -24,5 +24,6 @@ assert.match(prod, /"STICKER SHEET": "VISTAS: VISTA FRONTAL/);
 assert.match(prod, /"STICKER INDIVIDUAL TROQUELADO": "VISTAS: VISTA FRONTAL/);
 assert.ok(!/atmósfera, textura rica y fondo completo\./.test(prod), 'displate ya no pide atmósfera libre');
 const puente = fs.readFileSync(path.join(__dirname, '..', 'js/puente-taller.js'), 'utf8');
-assert.match(puente, /FORMA GEOMÉTRICA CONCRETA/);
+assert.match(puente, /UN protagonista concreto y completo/);
+assert.match(puente, /ligado al protagonista por un verbo/);
 console.log('PASS motivo-concreto-traductor');
