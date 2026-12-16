@@ -78,6 +78,7 @@
       marketplace: pick('marketplace', 'marketplace', 'generic'),
       subniche: pick('subniche', 'subniche', 'auto'),
       serie: pick('serie', 'serie', ''),
+      coleccion: pick('coleccion', 'coleccion', ''),
       concept: pick('concept', 'concept', ''),
       mensaje: pick('message', 'message', ''),
       apoyo: pick('support', 'support', ''),

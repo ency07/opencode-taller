@@ -440,6 +440,10 @@
                 <label for="serie">Serie</label>
                 <input id="serie" type="text" placeholder="Ej: CART-001" />
               </div>
+              <div class="field">
+                <label for="coleccion">Colección (tiendas)</label>
+                <input id="coleccion" type="text" placeholder="Ej: WORSHIP DEPARTMENT" title="Nombre de la colección en Displate / Redbubble. No cambia el prompt: solo ordena la ficha de publicación y las exportaciones." />
+              </div>
             </div>
           </div>
         </section>
@@ -839,6 +843,46 @@
           </div>
         </section>
 
+        <section class="panel" id="panelFicha">
+          <div class="panel-title">
+            <span>Ficha de publicación (título, etiquetas, descripción ES/EN)</span>
+          </div>
+          <details class="field" open>
+            <summary style="cursor:pointer;font-weight:600">1 · Pedir la ficha a un chat de IA</summary>
+            <div class="field-row" style="margin-top:8px;">
+              <div class="field"><label for="fichaTitulo">Nombre del arte</label><input id="fichaTitulo" type="text" placeholder="Ej: ADORO EN VERDAD" /></div>
+            </div>
+            <div class="field"><label for="fichaPlat">Plataformas</label>
+              <select id="fichaPlat">
+                <option value="todas" selected>Las tres (Redbubble, Displate, La Tostadora)</option>
+                <option value="redbubble">Solo Redbubble</option>
+                <option value="displate">Solo Displate</option>
+                <option value="latostadora">Solo La Tostadora</option>
+                <option value="redbubble,latostadora">Redbubble y La Tostadora (ropa y accesorios)</option>
+              </select>
+            </div>
+            <div class="actions" style="margin-top:6px;"><button id="fichaPedir" type="button" class="ghost">Copiar el pedido para el chat</button></div>
+            <div class="hint" id="fichaPedirEstado" role="status"></div>
+          </details>
+          <details class="field" open>
+            <summary style="cursor:pointer;font-weight:600">2 · Pegar la respuesta y revisar los límites</summary>
+            <textarea id="fichaTexto" rows="6" placeholder="Pega aquí la respuesta del chat (con el bloque ```json del final)"></textarea>
+            <div class="actions" style="margin-top:6px;">
+              <button id="fichaLeer" type="button" class="ghost">Leer y revisar</button>
+              <button id="fichaGuardar" type="button" class="ghost">Guardar en la lista</button>
+              <button id="fichaCSV" type="button" class="primary">Descargar CSV por plataforma</button>
+              <button id="fichaVaciar" type="button" class="ghost">Vaciar lista</button>
+            </div>
+            <div class="hint" id="fichaEstado" role="status"></div>
+            <div id="fichaLista"></div>
+          </details>
+          <details class="field">
+            <summary style="cursor:pointer;font-weight:600">3 · Revisar el archivo para Displate (tamaño y proporción)</summary>
+            <input id="fichaArchivo" type="file" accept="image/*" />
+            <div class="hint" id="fichaArchivoEstado" role="status">Elige la imagen final. Se mide en tu navegador; no se sube a ningún sitio.</div>
+          </details>
+        </section>
+
         <section class="panel">
           <div class="panel-title">
             <span>Validador de hoja (avisos)</span>
@@ -889,6 +933,8 @@
   <script src="js/multiproducto-ui.js" defer></script>
   <script src="js/puente-taller.js" defer></script>
   <script src="js/puente-taller-ui.js" defer></script>
+  <script src="js/ficha-publicacion.js" defer></script>
+  <script src="js/ficha-publicacion-ui.js" defer></script>
   <script src="js/taller-shell.js" defer></script>
   <script src="js/registro-paletas.js" defer></script>
 </body>

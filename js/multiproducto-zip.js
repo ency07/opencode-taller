@@ -87,7 +87,8 @@
       '  concepto: ' + (ctx.concept || ctx.concepto || ''),
       '  mensaje: ' + (ctx.message || ctx.mensaje || ''),
       '  serie: ' + (ctx.serie || '')
-    ].join('\n');
+    ].concat(ctx.coleccion ? ['  colección (tiendas): ' + ctx.coleccion] : [])
+      .concat(ctx.marketplace && ctx.marketplace !== 'generic' ? ['  plataforma: ' + ctx.marketplace] : []).join('\n');
   }
 
   function _construirArchivos(lote) {
