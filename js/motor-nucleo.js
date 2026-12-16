@@ -915,9 +915,15 @@ function _dobleLecturaDirectiva() {
 
 /* LÍMITES DEL MERCADO LAICO (afinado): se prohíbe lo doctrinal explícito y se admiten mitos y leyendas de cultura
    universal con una guarda de «misterio, no terror». */
+function _tonoLatam() {
+  const m = String((MOTOR_STATE && MOTOR_STATE.market) || '');
+  return (m === 'colombia' || m === 'global_es')
+    ? ' TONO PARA PÚBLICO LATINOAMERICANO (más conservador): prefiere criaturas y objetos majestuosos o amables (caravela, faro, ciervo, zorro, fénix, búho, grifo); serpientes, calaveras, dragones o cuervos solo si el concepto los pide y siempre con aire de misterio, sin amenaza, sin dientes ni garras agresivas.'
+    : '';
+}
 function _guardaLaica() {
   if (isGospelMarket()) return '';
-  return 'LÍMITES DEL MERCADO LAICO: prohibido lo doctrinal explícito (cruz, halo o nimbo, texto bíblico, figura de Jesús, santos o ángeles con aureola). Admitidos como protagonista cuando el concepto o el motivo los nombran: caravelas, duendes, serpientes, sirenas, dragones, fénix y otras criaturas de cultura universal, tratadas con misterio y no con terror; la serpiente se lee como prudencia o sabiduría. MISTERIO, NO TERROR: sin pentagramas, cuernos demoníacos ni figuras satánicas, 666, rituales, invocaciones, sangre ni gore; calaveras, dragones y criaturas son fantasía o misterio, nunca culto ni ocultismo.\n';
+  return _tonoLatam().slice(1) + ' ' + 'LÍMITES DEL MERCADO LAICO: prohibido lo doctrinal explícito (cruz, halo o nimbo, texto bíblico, figura de Jesús, santos o ángeles con aureola). Admitidos como protagonista cuando el concepto o el motivo los nombran: caravelas, duendes, serpientes, sirenas, dragones, fénix y otras criaturas de cultura universal, tratadas con misterio y no con terror; la serpiente se lee como prudencia o sabiduría. MISTERIO, NO TERROR: sin pentagramas, cuernos demoníacos ni figuras satánicas, 666, rituales, invocaciones, sangre ni gore; calaveras, dragones y criaturas son fantasía o misterio, nunca culto ni ocultismo.\n';
 }
 
 /* Ajustes que dejan convivir la prohibición de cintas y el detalle fino con la COMPOSICIÓN EN CAPAS. */
@@ -973,6 +979,9 @@ function _directivaTextosIA(hayMensaje, hayApoyo) {
   const _microUsuario = String(MOTOR_STATE.microtextos || '').trim();
   if (_microUsuario && _microPermitido()) {
     partes.push('MICROTEXTO ESCRITO POR EL USUARIO (literal, legible al tamaño mínimo, sin añadir otros): «' + _microUsuario.split('|').map(function (x) { return x.trim(); }).filter(Boolean).join('» · «') + '».');
+  } else if (_microPermitido() && typeof _nivelCapas === 'function' && (_nivelCapas() === 'completa' || _nivelCapas() === 'media')) {
+    const _comp = _nivelCapas() === 'completa';
+    partes.push('MICROTEXTO (OBLIGATORIO en este nivel de capas, no se omite): ' + (_comp ? 'incluye DOS líneas pequeñas' : 'incluye UNA línea pequeña') + ' sobre cinta o placa integrada al dibujo, ' + (_comp ? 'una con la referencia o el nombre de la serie y otra con un remate propuesto por ti de 2 a 5 palabras que cierre la idea' : 'con la referencia o un remate propuesto por ti de 2 a 5 palabras') + '; legibles al tamaño mínimo, sin cifras, fechas, URLs ni datos inventados. Esto prevalece sobre cualquier "cero microtexto" del producto.' + (_comp ? ' APOYO EN CAPAS: si el apoyo es solo una referencia, además propón una segunda línea de apoyo de 3 a 6 palabras para la capa del fondo.' : ''));
   } else partes.push(_microPermitido()
     ? 'MICROTEXTO: puedes añadir hasta 2 líneas pequeñas de apoyo (nombre de la serie, referencia, remate corto) solo si suman al diseño, respetando el tamaño mínimo indicado; sin cifras, fechas, URLs ni datos inventados; si no suman, omítelas. Esto prevalece sobre cualquier "cero microtexto" del producto, que se refiere a letra ilegible: estas líneas deben leerse bien al tamaño mínimo.'
     : 'MICROTEXTO: ninguno (el usuario eligió "Sin micro-texto").');
