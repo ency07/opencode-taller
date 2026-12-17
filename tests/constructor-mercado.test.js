@@ -13,3 +13,7 @@ console.log('PASS constructor-mercado');
 assert.ok(/function metodoTipoSerie\(/.test(c) && /id="tipoSerie"/.test(c) && /NO es tipografía simple/.test(c) && /SEPARABLE/.test(c) && /MINIMALISMO CON INTENCIÓN/.test(c), 'tipo de serie tipográfica/minimalista por capas');
 assert.ok(/tipoSerie: \(\$\('tipoSerie'\)/.test(c), 'el tipo de serie llega al generador');
 console.log('PASS constructor-tipo-serie');
+assert.ok(/ESTRATOS de apoyo/.test(c) && !/2 a 4 CAPAS de apoyo/.test(c), 'estratos en vez de capas (no choca con el ajuste capas)');
+assert.ok(/COMPATIBILIDAD CON EL TALLER/.test(c) && /TEXTO_DOMINANTE/.test(c.split('COMPATIBILIDAD CON EL TALLER')[1].slice(0, 400)) && /SOLO tipográficos/.test(c) && /OBJETO_DOMINANTE o SOLO_OBJETO/.test(c), 'jerarquías válidas y SOLO_TEXTO tipográfico');
+assert.ok(/TRES INTERVENCIONES distintas sobre la MISMA palabra/.test(c), 'motivos A/B/C = intervenciones sobre la palabra');
+console.log('PASS constructor-tipo-serie-compat');

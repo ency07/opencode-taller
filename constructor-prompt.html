@@ -3406,22 +3406,24 @@ function metodoTipoSerie(tipo, producto) {
   if (t === 'objetos') return null;
   const base = {
     titulo: t === 'tipografica' ? 'TIPOGRÁFICA POR CAPAS' : t === 'minimalista' ? 'MINIMALISTA POR CAPAS' : 'TIPOGRÁFICA + MINIMALISTA POR CAPAS',
-    aviso: 'NO es tipografía simple: una frase puesta en una fuente no cuenta como pieza. Se mantiene el método de los objetos (imagen-fuerza, un protagonista completo, capas de apoyo ligadas por un verbo, sistema visual fijo); lo que cambia es la materia: el protagonista es una PALABRA o una LETRA trabajada como imagen.',
+    aviso: 'NO es tipografía simple: una frase puesta en una fuente no cuenta como pieza. Se mantiene el método de los objetos (imagen-fuerza, un protagonista completo, estratos de apoyo ligados por un verbo, sistema visual fijo); lo que cambia es la materia: el protagonista es una PALABRA o una LETRA trabajada como imagen.',
     uno: 'IMAGEN-FUERZA TIPOGRÁFICA: cada pieza tiene una intervención concreta y dibujable sobre la palabra o letra (se parte, se apila, se hunde, se refleja, se talla, se ilumina, se tacha, crece, deja una contraforma, se ata, se desgasta). Se lee como texto a primera vista y como imagen en segunda. Nunca entregues una pieza que sea solo «texto bonito».',
-    dos: 'UN PROTAGONISTA por pieza: una palabra o letra completa y legible (el texto exacto que se imprime) que ocupa al menos el 50% del área, más de 2 a 4 CAPAS de apoyo, cada una ligada a él por un verbo (lo atraviesa, lo corta, lo envuelve, nace de él, lo sostiene, lo sombrea). Capas posibles: filete o línea, contraforma, ornamento mínimo, trama o textura, sombra, marco abierto, símbolo pequeño dentro de una letra. Cada capa es SEPARABLE (color o vector propio) y se enumera en orden: fondo → sombra/textura → protagonista → apoyo → remate. Si apagas una capa de apoyo, la pieza debe seguir funcionando.',
+    dos: 'UN PROTAGONISTA por pieza: una palabra o letra completa y legible (el texto exacto que se imprime) que ocupa al menos el 50% del área, más de 2 a 4 ESTRATOS de apoyo, cada uno ligado a él por un verbo (lo atraviesa, lo corta, lo envuelve, nace de él, lo sostiene, lo sombrea). Estratos posibles: filete o línea, contraforma, ornamento mínimo, trama o textura, sombra, marco abierto, símbolo pequeño dentro de una letra. Cada estrato es SEPARABLE (color o vector propio) y se enumera en orden: fondo → sombra/textura → protagonista → apoyo → remate. Si apagas un estrato de apoyo, la pieza debe seguir funcionando. («Estrato» = capa de la composición; no es el ajuste "capas" del bloque técnico, que se elige aparte.)',
     cuatro: 'SISTEMA VISUAL FIJO: cada serie define lo que NO cambia entre piezas: familia tipográfica (o un par), paleta de tintas, grosor del filete y un remate (por ejemplo una línea o el nombre de la serie en minúsculas). Lo único que cambia es la palabra o letra y la intervención.',
-    cinco: 'Ajusta el nivel de capas al producto (' + producto + '): una gorra, una funda o un bordado llevan UNA palabra y 1 capa de apoyo; una prenda grande o una lámina admiten 3 o 4 capas. Texto de apoyo: como máximo 6 palabras y dos tamaños de texto además del protagonista.',
+    cinco: 'Ajusta el nivel de estratos al producto (' + producto + '): una gorra, una funda o un bordado llevan UNA palabra y 1 estrato de apoyo; una prenda grande o una lámina admiten 3 o 4 estratos. Texto de apoyo: como máximo 6 palabras y dos tamaños de texto además del protagonista.',
+    jerarquia: 'COMPATIBILIDAD CON EL TALLER (jerarquía visual): la palabra manda, así que estas piezas solo encajan con las jerarquías TEXTO_DOMINANTE (palabra grande + objeto o símbolo de apoyo) o BALANCEADO. SOLO_TEXTO también es válida, pero entonces los estratos son SOLO tipográficos (escala, peso, solapamiento, espacio negativo, contraforma de las letras): sin íconos, símbolos, objetos ni marcos dibujados. Nunca plantees una pieza que necesite OBJETO_DOMINANTE o SOLO_OBJETO.',
+    motivos: 'MOTIVOS A/B/C DEL BLOQUE TÉCNICO (esta regla sustituye a la de los motivos dibujables): en una serie tipográfica los tres motivos de cada idea son TRES INTERVENCIONES distintas sobre la MISMA palabra o letra (p. ej. «se parte en dos», «se apila», «deja una contraforma»), no tres objetos. Escríbelos como instrucción de tipografía.',
     tres: 'VARIEDAD: cambia la técnica de intervención entre piezas (corte, apilado, contraforma, espejo, escala, peso, desgaste); una misma técnica como máximo 2 veces por serie; mezcla palabras y letras sueltas. Cumple la sección ANTI-REPETICIÓN.'
   };
   if (t === 'minimalista' || t === 'tipo_minimal') {
-    base.minimal = 'MINIMALISMO CON INTENCIÓN: máximo 2 capas de apoyo y mucho aire; la fuerza viene de la proporción, de un recorte o de UNA sola intervención bien elegida, no de añadir cosas. Si quitas una capa y no se nota, esa capa sobraba: elimínala.';
+    base.minimal = 'MINIMALISMO CON INTENCIÓN: máximo 2 estratos de apoyo y mucho aire; la fuerza viene de la proporción, de un recorte o de UNA sola intervención bien elegida, no de añadir cosas. Si quitas un estrato y no se nota, sobraba: elimínalo.';
   }
   return base;
 }
 function bloqueTipoSerie(d) {
   const m = metodoTipoSerie(d.tipoSerie, d.product);
   if (!m) return '';
-  return 'TIPO DE SERIE: ' + m.titulo + '\n' + m.aviso + '\n1. ' + m.uno + '\n2. ' + m.dos + '\n3. ' + m.tres + '\n4. ' + m.cuatro + '\n5. ' + m.cinco + (m.minimal ? '\n6. ' + m.minimal : '') + '\n';
+  return 'TIPO DE SERIE: ' + m.titulo + '\n' + m.aviso + '\n1. ' + m.uno + '\n2. ' + m.dos + '\n3. ' + m.tres + '\n4. ' + m.cuatro + '\n5. ' + m.cinco + '\n' + (m.minimal ? '6. ' + m.minimal + '\n' : '') + m.jerarquia + '\n' + m.motivos + '\n';
 }
 function bloqueMercadoReal(d) {
   const id = mercadoTallerActual(d);
