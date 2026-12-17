@@ -5233,6 +5233,9 @@ function formatPrompt(result) {
     if (MOTOR_STATE.product === 'DISPLATE' && typeof getDisplateGenero === 'function') {
       o += getDisplateGeneroLinea(getDisplateGenero({ manual: MOTOR_STATE.displateGenre, market: MOTOR_STATE.market, index: i, seed: String(MOTOR_STATE.concept || '') + '|' + String(MOTOR_STATE.serie || '') })) + '\n';
     }
+    if (MOTOR_STATE.product === 'DISPLATE') {
+      o += 'FORMATO DE ENTREGA (lámina): formato VERTICAL con proporción 5:7 (retrato), a la máxima resolución que permita la herramienta (mínimo 2900 × 4060 px), imagen nativa sin reescalar ni estirar; trazo y bordes limpios y nítidos aptos para ampliar o vectorizar, sin ruido, grano ni compresión visible; sin márgenes blancos ni marco, el arte llega a los bordes.\n';
+    }
     if (typeof window !== 'undefined' && window.DIRECCION_ARTE) {
       const _daLinea = window.DIRECCION_ARTE.lineaFicha(MOTOR_STATE, i, { treatment: _treatmentKey(v.tratamiento) });
       if (_daLinea) o += _daLinea + '\n';
