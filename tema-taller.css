@@ -1,0 +1,96 @@
+/* TEMA ÚNICO DEL TALLER POD (sistema de diseño «Taller POD»: oscuro sobrio, rápido y claro).
+   Va en las 7 páginas DESPUÉS de sus estilos propios, así que solo cambia valores (colores, tipografía,
+   bordes); no toca la lógica ni los ids. Reglas del sistema:
+   - Paleta neutra de carbón + UN solo acento naranja quemado (#D04B00): acción principal, copiar y estado activo.
+   - Una sola tipografía (Inter), tres niveles: título 18/600, cuerpo 14/400, etiqueta 12/500.
+   - Plano: bordes de 1px, esquinas de 6px, sin gradientes, sin sombras y sin vidrio.
+   - Cambios de color/borde de 100 ms; nada de animaciones decorativas. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* superficies y texto */
+  --ds-surface: #111317; --ds-low: #16191F; --ds-card: #1C2028; --ds-elev: #242933;
+  --ds-text: #E5E7EB; --ds-text-card: #F3F4F6; --ds-muted: #9CA3AF;
+  --ds-accent: #D04B00; --ds-on-accent: #060606;
+  --ds-line: #2E3440; --ds-line-strong: #434C5E;
+  --ds-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Taller (styles.css) y editor de bancos */
+  --bg: var(--ds-surface); --panel: var(--ds-low); --panel-alt: var(--ds-card);
+  --surface-high: var(--ds-elev); --surface-highest: var(--ds-line); --surface-lowest: #0D0F12;
+  --line: var(--ds-line); --line2: var(--ds-line-strong);
+  --text: var(--ds-text); --mut: var(--ds-muted); --mut2: #6B7280;
+  --acc: var(--ds-text); --acc-dim: rgba(229, 231, 235, 0.08); --acc-ink: var(--ds-on-accent);
+  --primary: var(--ds-accent); --primary-ink: var(--ds-on-accent); --primary-soft: #F3F4F6;
+  --secondary: var(--ds-elev); --on-secondary: var(--ds-text);
+  --r: 6px; --r-sm: 4px; --r-md: 8px; --r-lg: 8px; --shadow: none;
+  --font-head: var(--ds-font); --font-body: var(--ds-font);
+
+  /* Constructor y Constructor IA */
+  --bg-2: var(--ds-low); --bg-3: var(--ds-card); --bg-4: var(--ds-elev); --bg-5: var(--ds-line);
+  --border: var(--ds-line); --text-dim: var(--ds-muted);
+  --accent: var(--ds-accent); --accent-2: var(--ds-accent); --accent-soft: var(--ds-text);
+  --radius: 6px; --radius-sm: 4px; --radius-md: 8px; --radius-lg: 8px;
+  --secular: var(--ds-accent);
+
+  /* Herramienta de bancos / Motor de lenguajes */
+  --txt: var(--ds-text); --dim: var(--ds-muted); --ok: var(--good, #10B981);
+  --p2: var(--ds-card); --muted: var(--ds-muted); --ac: var(--ds-accent); --ac2: var(--ds-accent);
+
+  --pod-acento: var(--ds-accent);
+}
+
+html { font-size: 14px; }
+body, button, input, select, textarea { font-family: var(--ds-font); }
+body { font-size: 14px; line-height: 20px; background: var(--ds-surface); color: var(--ds-text); }
+
+/* tres niveles tipográficos */
+h1, h2, h3, h4, summary .accordion-title, .panel-title, .tp-accordion-title { font-family: var(--ds-font); font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+label, .hint, small, th, .field > label, .field-label, .tp-chip, .badge { font-family: var(--ds-font); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; }
+textarea, pre, code, .mono, #out, #finalOut, #packOut { font-family: 'Fira Code', ui-monospace, SFMono-Regular, monospace; font-size: 13px; }
+
+/* plano: sin sombras, sin vidrio, sin degradados en botones y paneles */
+*, *::before, *::after { box-shadow: none !important; text-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+button, .btn, .panel, details, section, article, aside, header, nav, .card { background-image: none !important; }
+:focus-visible { outline: 2px solid var(--ds-line-strong) !important; outline-offset: 2px; }
+button, a, input, select, textarea, summary { transition: background-color 100ms ease-out, border-color 100ms ease-out, color 100ms ease-out !important; animation: none; }
+
+/* botones: el naranja es solo para la acción principal, copiar y lo activo */
+button, .btn, input[type="button"], input[type="submit"] { border-radius: 6px; font-size: 14px; font-weight: 500; }
+.btn-primary, button.primary, #btnDirector, #btnFinalCopiar, #btnPackCopiar, .btn-copy, button[data-accion="copiar"] { background: var(--ds-accent) !important; color: var(--ds-on-accent) !important; border-color: var(--ds-accent) !important; font-weight: 600; }
+.btn-secondary, .btn-ghost, button.ghost { background: var(--ds-elev); color: var(--ds-text-card); border: 1px solid var(--ds-line); }
+.btn-secondary:hover, .btn-ghost:hover, button.ghost:hover { border-color: var(--ds-line-strong); }
+
+/* campos: etiqueta visible, borde fino, foco naranja */
+input, select, textarea { background: var(--ds-card); color: var(--ds-text-card); border: 1px solid var(--ds-line); border-radius: 6px; }
+input::placeholder, textarea::placeholder { color: var(--ds-muted); }
+input:focus, select:focus, textarea:focus { border-color: var(--ds-accent) !important; outline: none !important; }
+
+/* menú único: un solo acento, activo con subrayado y aria-current */
+html[data-pagina] { --pod-acento: var(--ds-accent); }
+html[data-pagina] .pod-nav, .pod-nav { background: var(--ds-low); border-top: 0; border-bottom: 1px solid var(--ds-line); font-family: var(--ds-font); font-size: 14px; }
+html[data-pagina] .app-topbar .topbar { border-top: 0; }
+html[data-pagina] .pod-nav a, html[data-pagina] .topbar-nav a, .pod-nav a { background: var(--ds-card); border: 1px solid var(--ds-line); color: var(--ds-muted); border-radius: 6px; font-size: 13px; font-weight: 500; padding: 6px 9px; }
+html[data-pagina] .pod-nav a:hover, html[data-pagina] .topbar-nav a:hover, .pod-nav a:hover { color: var(--ds-text-card); border-color: var(--ds-line-strong); background: var(--ds-elev); }
+html[data-pagina] .pod-nav a[aria-current="page"], html[data-pagina] .topbar-nav a[aria-current="page"], .pod-nav a[aria-current="page"] { color: var(--ds-text-card); background: var(--ds-elev); border-color: var(--ds-accent); }
+html[data-pagina] .pod-nav .pod-nav-title::before { background: var(--ds-accent); }
+
+/* pestañas y modo activo: borde naranja sobre fondo elevado (no azul) */
+[role="tab"][aria-selected="true"], .tab.active, .tab-btn.active, .tp-tab.active, .tp-tab[aria-selected="true"], .seg-btn.active, .modo-btn.active {
+  background: var(--ds-elev) !important; color: var(--ds-text-card) !important; border-color: var(--ds-accent) !important;
+}
+/* tarjetas y paneles: contraste tonal + borde 1px */
+.panel, .card, details.panel, .tp-accordion, .ficha, .vcard { background: var(--ds-card); border: 1px solid var(--ds-line); border-radius: 6px; }
+
+/* Sistema matriz: sus botones «COPIAR» llevan el color en el propio HTML */
+button[onclick^="cp("] { background: var(--ds-accent); color: var(--ds-on-accent); border: 1px solid var(--ds-accent); border-radius: 6px; font-weight: 600; }
+
+/* Secciones plegables con pin (Taller) */
+.tp-pin { margin-left: auto; padding: 2px 6px; font-size: 13px; line-height: 1; background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--ds-muted); cursor: pointer; opacity: .55; filter: grayscale(1); }
+.tp-pin:hover { opacity: 1; border-color: var(--ds-line-strong); }
+.tp-pin[aria-pressed="true"] { opacity: 1; filter: none; border-color: var(--ds-accent); background: var(--ds-elev); }
+.tp-accordion > summary { display: flex; align-items: center; gap: 8px; }
+.tp-plegable-titulo { cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.tp-plegable-titulo::after { content: "\25BE"; color: var(--ds-muted); order: 5; }
+.tp-plegable.tp-cerrado > .tp-plegable-titulo::after { content: "\25B8"; }
+.tp-plegable.tp-cerrado > :not(.tp-plegable-titulo) { display: none !important; }
