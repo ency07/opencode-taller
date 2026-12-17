@@ -759,6 +759,38 @@
   }
 
 
+  /* MODO PACK: la IA de visión lista los elementos separables de la imagen subida; el usuario los corrige. */
+  async function detectPackElements() {
+    const fileInput = $('imageUpload');
+    const statusEl = $('packEstado');
+    const out = $('packElementos');
+    if (!fileInput || !fileInput.files || !fileInput.files[0]) { if (statusEl) statusEl.textContent = 'Sube primero la imagen en el panel «Variación desde imagen».'; return; }
+    const cfg = getVisionConfig();
+    const slots = getVisionSlots();
+    if (!slots.length) { if (statusEl) statusEl.innerHTML = '<span class="bad">Configura una clave en la barra IA (Gemini u OpenRouter) para usar visión.</span>'; return; }
+    let reach = { google: true, openrouter: true };
+    if (cfg.provider === 'auto') { try { reach = await preflightVision(5000); } catch (e) {} }
+    const target = pickVisionTarget(slots, cfg, reach);
+    if (!target) { if (statusEl) statusEl.innerHTML = '<span class="bad">Sin proveedor de visión con clave.</span>'; return; }
+    const file = fileInput.files[0];
+    if (!file.type || !/^image\/(png|jpeg|webp|gif)$/i.test(file.type)) { if (statusEl) statusEl.textContent = 'Formato no compatible. Usa PNG, JPG, WEBP o GIF.'; return; }
+    if (statusEl) statusEl.textContent = 'Detectando elementos con ' + (target.kind === 'openrouter' ? 'OpenRouter' : 'Gemini') + '...';
+    try {
+      let fileData = await downscaleImage(file);
+      if (!fileData) fileData = await fileToBase64(file);
+      const prompt = 'Eres un director de arte POD preparando un pack de elementos vectoriales. Mira esta composición y lista los elementos que se pueden separar y dibujar por sí solos (protagonista, cada elemento de apoyo, fondo u objetos secundarios), de 3 a 8. ' +
+        'No incluyas el texto como elemento. Marca "tapado" en true si otro elemento lo cubre en parte. Devuelve SOLO un JSON válido sin markdown con esta forma exacta: ' +
+        '{"elementos":[{"nombre":"nombre corto","descripcion":"cómo se ve, en una frase","tapado":false}]}';
+      const analysis = target.kind === 'openrouter' ? await callOpenRouterVision(target, fileData, prompt) : await callGeminiVision(target, fileData, prompt);
+      const list = Array.isArray(analysis && analysis.elementos) ? analysis.elementos : [];
+      if (!list.length) throw new Error('La IA no devolvió elementos. Escríbelos a mano o reintenta.');
+      if (out) out.value = list.map(function (e) { return String(e.nombre || '').trim() + (e.descripcion ? ' — ' + String(e.descripcion).trim() : '') + (e.tapado ? ' (tapado)' : ''); }).filter(function (l) { return l.trim(); }).join('\n');
+      if (statusEl) statusEl.textContent = 'La IA propuso ' + list.length + ' elementos. Revísalos antes de generar: junta, borra o añade los que falten.';
+    } catch (e) {
+      if (statusEl) statusEl.innerHTML = '<span class="bad">' + String((e && e.message) || e).replace(/</g, '&lt;') + '</span>';
+    }
+  }
+
   async function analyzeImageWithVision() {
     const fileInput = $('imageUpload');
     const statusEl = $('imageAnalysisStatus');
@@ -1194,6 +1226,7 @@
 
     // Análisis de imagen
     on('btnAnalyzeImage', 'click', analyzeImageWithVision);
+    on('btnPackDetectar', 'click', detectPackElements);
     on('btnUseBankPhrase', 'click', useBankPhrase);
 
     // Banco personal

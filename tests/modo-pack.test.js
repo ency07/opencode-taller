@@ -1,0 +1,25 @@
+/* Modo pack: parseo, elementos desde motivo, prompts por pieza y cableado en la página. */
+const fs = require('fs'); const assert = require('assert');
+const P = require(__dirname + '/../js/modo-pack.js');
+const h = fs.readFileSync(__dirname + '/../index.html', 'utf8');
+const ia = fs.readFileSync(__dirname + '/../js/ia-analisis.js', 'utf8');
+const els = P.parsearElementos('Carnero de cuernos — espiral dorada\nMontañas (tapado)\n\nRamas de olivo: tres ramas');
+assert.strictEqual(els.length, 3, 'tres elementos');
+assert.strictEqual(els[0].descripcion, 'espiral dorada');
+assert.ok(els[1].tapado && els[1].nombre === 'Montañas', 'marca tapado y limpia el nombre');
+const mot = P.elementosDesdeMotivo('león entero, dos alas que lo cierran, flechas partidas que caen');
+assert.strictEqual(mot.length, 3, 'el motivo se parte en 3');
+assert.ok(!mot[0].tapado && mot[1].tapado, 'el protagonista no está tapado y los de apoyo sí');
+const out = P.generarPack(els, { fondo: 'blanco', textos: ['«BAJO SUS ALAS»'] });
+assert.ok(/PACK DE ELEMENTOS · 4 piezas/.test(out), 'cuenta 3 elementos + texto');
+assert.ok(/PIEZA 1 de 4/.test(out) && /PIEZA 4 de 4: TEXTO/.test(out), 'numera las piezas');
+assert.ok(/MISMO dibujo/.test(out) && /misma posición y mismo tamaño/.test(out), 'pide mismo dibujo y misma posición');
+assert.ok(/completa la parte oculta/.test(out), 'completa lo tapado');
+assert.ok(/blanco puro/.test(out) && !/transparente \(PNG/.test(out), 'fondo blanco por defecto');
+assert.ok(/transparente \(PNG/.test(P.generarPack(els, { fondo: 'transparente' })), 'fondo transparente');
+assert.strictEqual(P.generarPack([], {}), '', 'sin elementos no genera nada');
+['packPanel', 'packElementos', 'btnPackDetectar', 'btnPackDesdeMotivo', 'btnPackGenerar', 'packOut'].forEach(function (id) { assert.ok(h.indexOf('id="' + id + '"') !== -1, 'existe #' + id); });
+assert.ok(h.indexOf('js/modo-pack.js') !== -1, 'la página carga el módulo');
+assert.ok(/btnPackDetectar/.test(ia) && /"elementos"/.test(ia), 'la visión detecta elementos');
+assert.strictEqual((h.match(/type="checkbox"/g) || []).length, 1, 'index.html conserva un único checkbox');
+console.log('PASS modo-pack');

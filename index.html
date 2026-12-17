@@ -676,6 +676,42 @@
           </div>
         </details>
 
+        <details class="panel" id="packPanel">
+          <summary class="panel-title">
+            <span class="step-num">5</span>
+            <span>Modo pack (elementos por separado)</span>
+            <span class="panel-summary-note">Opcional</span>
+          </summary>
+          <div class="panel-body">
+            <div class="hint">Para vender packs vectorizados: saca cada elemento de una composición ya generada, con el mismo dibujo, lienzo y posición. Primero genera y aprueba la composición; después usa estos prompts con ESA imagen adjunta.</div>
+            <div class="actions" style="margin-top: 10px;">
+              <button id="btnPackDetectar" class="ghost" type="button">Detectar elementos de la imagen subida (IA)</button>
+              <select id="packMotivo" aria-label="Idea de la que tomar los elementos"><option value="A">Motivo A</option><option value="B">Motivo B</option><option value="C">Motivo C</option></select>
+              <button id="btnPackDesdeMotivo" class="ghost" type="button">Tomar elementos del motivo</button>
+            </div>
+            <div class="field" style="margin-top: 12px;">
+              <label for="packElementos">Elementos (uno por línea; añade «(tapado)» si otro lo cubre)</label>
+              <textarea id="packElementos" rows="6" placeholder="Carnero de cuernos en espiral&#10;Montañas (tapado)&#10;Ramas de olivo"></textarea>
+            </div>
+            <div class="field-row-3">
+              <div class="field"><label for="packFondo">Fondo de cada pieza</label>
+                <select id="packFondo"><option value="blanco" selected>Liso blanco</option><option value="transparente">Transparente</option></select></div>
+              <div class="field"><label for="packConTexto">Pieza extra con el texto</label>
+                <select id="packConTexto"><option value="si" selected>Sí, incluir el texto</option><option value="no">No</option></select></div>
+              <div class="field"><label for="packFormato">Formato del lienzo</label>
+                <input id="packFormato" type="text" placeholder="igual al de la referencia" /></div>
+            </div>
+            <div class="actions" style="margin-top: 10px;">
+              <button id="btnPackGenerar" type="button">Generar prompts del pack</button>
+              <button id="btnPackCopiar" class="ghost" type="button">Copiar</button>
+            </div>
+            <div id="packEstado" class="hint" style="margin-top: 8px;"></div>
+            <textarea id="packOut" rows="12" readonly style="width:100%; margin-top: 8px;"></textarea>
+          </div>
+        </details>
+
+
+
         <details class="panel" id="mixPanel">
           <summary class="panel-title">
             <span class="step-num">5</span>
@@ -963,6 +999,7 @@
   <script src="js/ficha-publicacion.js" defer></script>
   <script src="js/ficha-publicacion-ui.js" defer></script>
   <script src="js/banco-mitos.js" defer></script>
+  <script src="js/modo-pack.js" defer></script>
   <script src="js/banco-sugerencia-ui.js" defer></script>
   <script src="js/taller-shell.js" defer></script>
   <script src="js/registro-paletas.js" defer></script>
