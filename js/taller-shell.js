@@ -308,7 +308,7 @@
   var GRUPOS_F2 = {
     contexto: ['market', 'language', 'brand', 'region', 'serie', 'coleccion'],
     producto: ['product', 'marketplace', 'printMethod', 'stampSide', 'capApplication', 'displateGenre', 'artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas', 'tonoPublico'],
-    idea: ['concept', 'message', 'support', 'microtextos', 'audienceSet', 'audienceMulti', 'workflowMode', 'decisionMode', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC', 'motivoVisualCustomA', 'motivoVisualCustomB', 'motivoVisualCustomC'],
+    idea: ['workflowMode', 'decisionMode', 'concept', 'message', 'support', 'microtextos', 'audienceSet', 'audienceMulti', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC', 'motivoVisualCustomA', 'motivoVisualCustomB', 'motivoVisualCustomC'],
     avanzado: ['subniche', 'dominio', 'creativeTerritory', 'visualIdentity', 'aestheticPreference']
   };
 
@@ -344,6 +344,24 @@
       if (campos.length && Object.keys(grupos).length === 1) return fila;
     }
     return campo;
+  }
+
+  /* Muestra solo los paneles del modo elegido. El panel de arte final también se
+     abre desde el botón «Arte final» de cada ficha (data-forzado). */
+  var PANEL_DE_MODO = { variation: 'varPanel', pack: 'packPanel', final: 'finalPanel' };
+  function aplicarModoTrabajo() {
+    var wm = $('workflowMode');
+    var modoW = wm ? wm.value : 'explore';
+    Object.keys(PANEL_DE_MODO).forEach(function (m) {
+      var d = $(PANEL_DE_MODO[m]);
+      if (!d) return;
+      var forzado = d.getAttribute('data-forzado') === '1' && m === 'final';
+      var visible = (modoW === m) || forzado;
+      d.hidden = !visible;
+      d.style.display = visible ? '' : 'none';
+      if (modoW === m) d.open = true;
+    });
+    document.body.setAttribute('data-modo-trabajo', modoW);
   }
 
   function organizarConfiguracion() {
@@ -396,9 +414,19 @@
       });
     });
 
-    /* 2) secciones plegables existentes -> Avanzado */
+    /* 2) paneles propios de cada modo: debajo de «La idea», visibles solo en su modo */
+    var detIdea = config.querySelector('[data-grupo="idea"]');
+    ['varPanel', 'packPanel', 'finalPanel'].forEach(function (id) {
+      var d = $(id);
+      if (d && detIdea && d.parentElement !== detIdea.querySelector('.tp-accordion-body')) detIdea.querySelector('.tp-accordion-body').appendChild(d);
+    });
+    var wm = $('workflowMode');
+    if (wm) { wm.addEventListener('change', function () { var f = $('finalPanel'); if (f) f.removeAttribute('data-forzado'); aplicarModoTrabajo(); }); }
+    aplicarModoTrabajo();
+
+    /* 2b) secciones plegables existentes -> Avanzado */
     var cuerpoAvanzado = config.querySelector('[data-cuerpo="avanzado"]');
-    ['varPanel', 'mixPanel'].forEach(function (id) {
+    ['mixPanel'].forEach(function (id) {
       var d = $(id);
       if (d && cuerpoAvanzado && d.parentElement !== cuerpoAvanzado) cuerpoAvanzado.appendChild(d);
     });

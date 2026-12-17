@@ -377,6 +377,8 @@
                 <option value="explore" selected>Explorar ideas — no tengo concepto</option>
                 <option value="new">Desarrollar un concepto</option>
                 <option value="variation">Variación desde imagen</option>
+                <option value="final">Arte final — una sola lámina grande</option>
+                <option value="pack">Pack — elementos por separado</option>
               </select>
             </div>
             <div class="field">
@@ -683,7 +685,13 @@
             <span class="panel-summary-note">Opcional</span>
           </summary>
           <div class="panel-body">
-            <div class="hint">Para vender packs vectorizados: saca cada elemento de una composición ya generada, con el mismo dibujo, lienzo y posición. Primero genera y aprueba la composición; después usa estos prompts con ESA imagen adjunta.</div>
+            <ol class="hint" style="margin:0 0 4px 18px;padding:0;line-height:1.5;">
+              <li><b>Aprueba primero</b> una composición completa (una sola imagen, ya en el chat de IA).</li>
+              <li><b>Haz la lista de piezas</b> aquí abajo: con «Tomar elementos del motivo» o «Detectar elementos» (si subiste la imagen), y corrígela a mano.</li>
+              <li><b>Pulsa «Generar prompts del pack»</b> y copia el primero.</li>
+              <li><b>En el chat de IA</b>, con ESA composición adjunta, pega un prompt por pieza (uno por mensaje, en el mismo chat).</li>
+              <li><b>Compara cada pieza con el original</b>, vectorízala y apílalas en CorelDRAW.</li>
+            </ol>
             <div class="actions" style="margin-top: 10px;">
               <button id="btnPackDetectar" class="ghost" type="button">Detectar elementos de la imagen subida (IA)</button>
               <select id="packMotivo" aria-label="Idea de la que tomar los elementos"><option value="A">Motivo A</option><option value="B">Motivo B</option><option value="C">Motivo C</option></select>
@@ -695,7 +703,7 @@
             </div>
             <div class="field-row-3">
               <div class="field"><label for="packFondo">Fondo de cada pieza</label>
-                <select id="packFondo"><option value="blanco" selected>Liso blanco</option><option value="transparente">Transparente</option></select></div>
+                <select id="packFondo"><option value="chroma" selected>Color plano verde (recomendado para vectorizar)</option><option value="blanco">Liso blanco (solo si el arte no tiene tonos claros)</option><option value="negro">Liso negro</option><option value="transparente">Transparente</option></select></div>
               <div class="field"><label for="packConTexto">Pieza extra con el texto</label>
                 <select id="packConTexto"><option value="si" selected>Sí, incluir el texto</option><option value="no">No</option></select></div>
               <div class="field"><label for="packFormato">Formato del lienzo</label>
@@ -711,6 +719,44 @@
         </details>
 
 
+
+        <details class="panel" id="finalPanel">
+          <summary class="panel-title">
+            <span class="step-num">6</span>
+            <span>Arte final (una sola lámina, tamaño grande)</span>
+            <span class="panel-summary-note">Después de aprobar</span>
+          </summary>
+          <div class="panel-body">
+            <ol class="hint" style="margin:0 0 4px 18px;padding:0;line-height:1.5;">
+              <li><b>Elige la ficha</b> aprobada (A, B o C) y el producto.</li>
+              <li><b>Con imagen anexa (recomendado):</b> el prompt dice «reprodúcela tal cual, más grande». Pégalo en un chat nuevo con la imagen de ESA ficha adjunta.</li>
+              <li><b>Sin imagen:</b> el prompt reconstruye la ficha desde sus datos; saldrá parecida, no idéntica.</li>
+              <li><b>Compara con el original.</b> La resolución real final sale de vectorizar o de un escalador: la IA redibuja, no amplía.</li>
+            </ol>
+            <div class="field-row-3" style="margin-top: 10px;">
+              <div class="field"><label for="finalFicha">Ficha</label>
+                <select id="finalFicha"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div>
+              <div class="field"><label for="finalProducto">Producto</label>
+                <select id="finalProducto"></select></div>
+              <div class="field"><label for="finalImagen">Imagen de la ficha</label>
+                <select id="finalImagen"><option value="si" selected>Con imagen anexa (recomendado)</option><option value="no">Sin imagen (desde los datos)</option></select></div>
+            </div>
+            <div class="field-row-3">
+              <div class="field"><label for="finalProporcion">Proporción</label><input id="finalProporcion" type="text" /></div>
+              <div class="field"><label for="finalOrientacion">Orientación</label><input id="finalOrientacion" type="text" /></div>
+              <div class="field"><label for="finalMinPx">Tamaño mínimo (px)</label><input id="finalMinPx" type="text" placeholder="opcional, ej. 2900 × 4060 px" /></div>
+            </div>
+            <div class="hint" id="finalFormatoNota"></div>
+            <div class="field" style="margin-top: 8px;"><label for="finalFondo">Fondo (si el arte no llena el lienzo)</label>
+              <select id="finalFondo"><option value="chroma">Color plano verde (recomendado para vectorizar)</option><option value="blanco" selected>Liso blanco</option><option value="negro">Liso negro</option><option value="transparente">Transparente</option></select></div>
+            <div class="actions" style="margin-top: 10px;">
+              <button id="btnFinalGenerar" type="button">Generar prompt de arte final</button>
+              <button id="btnFinalCopiar" class="ghost" type="button">Copiar</button>
+            </div>
+            <div id="finalEstado" class="hint" style="margin-top: 8px;"></div>
+            <textarea id="finalOut" rows="12" readonly style="width:100%; margin-top: 8px;"></textarea>
+          </div>
+        </details>
 
         <details class="panel" id="mixPanel">
           <summary class="panel-title">
@@ -1000,6 +1046,7 @@
   <script src="js/ficha-publicacion-ui.js" defer></script>
   <script src="js/banco-mitos.js" defer></script>
   <script src="js/modo-pack.js" defer></script>
+  <script src="js/modo-final.js" defer></script>
   <script src="js/banco-sugerencia-ui.js" defer></script>
   <script src="js/taller-shell.js" defer></script>
   <script src="js/registro-paletas.js" defer></script>

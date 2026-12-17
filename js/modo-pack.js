@@ -4,7 +4,9 @@
 (function (root) {
   'use strict';
   var FONDOS = {
+    chroma: 'fondo de un solo color plano verde (#00B140) que NO aparece en la pieza, sin sombras ni degradados (así los tonos claros del dibujo no se confunden con el fondo al vectorizar)',
     blanco: 'fondo liso blanco puro (#FFFFFF), sin sombras, sin degradados, sin suelo',
+    negro: 'fondo liso negro puro (#000000), sin sombras, sin degradados',
     transparente: 'fondo transparente (PNG con canal alfa), sin sombras ni halos'
   };
 
@@ -32,7 +34,7 @@
 
   function promptElemento(el, i, n, o) {
     o = o || {};
-    var fondo = FONDOS[o.fondo] || FONDOS.blanco;
+    var fondo = FONDOS[o.fondo] || FONDOS.chroma;
     var L = [];
     L.push('PACK · PIEZA ' + (i + 1) + ' de ' + n + ': ' + el.nombre);
     L.push('Con la composición terminada adjunta como referencia, entrega SOLO este elemento' + (el.descripcion ? ' (' + el.descripcion + ')' : '') + '. Borra todo lo demás: los otros elementos, el texto y el fondo.');
@@ -45,7 +47,7 @@
   }
 
   function promptTexto(txt, i, n, o) {
-    var fondo = FONDOS[(o || {}).fondo] || FONDOS.blanco;
+    var fondo = FONDOS[(o || {}).fondo] || FONDOS.chroma;
     return ['PACK · PIEZA ' + (i + 1) + ' de ' + n + ': TEXTO (capa de lettering)',
       'Con la composición adjunta como referencia, entrega SOLO el texto: ' + txt + '.',
       '- Mismo lettering, mismas letras, mismo tamaño y misma posición que en la referencia; no cambies la tipografía ni las proporciones. Conserva las capas del texto (palabra grande, frase, microtexto) con sus tamaños relativos.',

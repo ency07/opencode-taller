@@ -259,7 +259,10 @@ function readStateFromDOM() {
   MOTOR_STATE.dominio = v('dominio', 'auto');
   // Familia elegida para guiar los objetos en variación; Auto se resuelve abajo.
   MOTOR_STATE.domImagen = v('domImagen', 'Auto');
+  /* 'final' y 'pack' son modos de pantalla (después de aprobar); el motor los trata como 'new'. */
   MOTOR_STATE.workflowMode = v('workflowMode', 'new');
+  MOTOR_STATE.uiModo = MOTOR_STATE.workflowMode;
+  if (MOTOR_STATE.workflowMode === 'final' || MOTOR_STATE.workflowMode === 'pack') MOTOR_STATE.workflowMode = 'new';
   MOTOR_STATE.repeatType = v('repeatType', 'medio salto');
   MOTOR_STATE.variationOptions.simbolo = v('simboloVar', 'sustituir');
   MOTOR_STATE.variationOptions.textos = v('textosVar', 'conservar_palabras');
@@ -3165,7 +3168,12 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
     const layoutBiasRaw = (productBias.layout || []).concat(audProfile.layoutPref || []);
     const layoutBias = allowedPool ? layoutBiasRaw.filter(function (x) { return allowedPool.some(function (a) { return a.indexOf(x) === 0 || String(x).indexOf(a) === 0; }); }) : layoutBiasRaw;
     const fixedLayout = ((_resolveLocks().layout) || {})[k] || '';
-    v.layout = (fixedLayout && fixedLayout !== 'Auto') ? fixedLayout : _pickFresh(layoutBias, allowedPool || _LAYOUTS, usedAxes.layout);
+    /* Un «sello pequeño descentrado» contradice un texto dominante (70-80 % de la lámina): GPT lo señaló antes de dibujar. */
+    const _textoManda = (v.jerarquiaVisual === 'TEXTO_DOMINANTE' || v.jerarquiaVisual === 'SOLO_TEXTO');
+    const _sinSello = function (arr) { const f = (arr || []).filter(function (x) { return !/^Sello descentrado/.test(String(x)); }); return f.length >= 3 ? f : arr; };
+    const _poolLayout = _textoManda ? _sinSello(allowedPool || _LAYOUTS) : (allowedPool || _LAYOUTS);
+    const _biasLayout = _textoManda ? layoutBias.filter(function (x) { return !/^Sello descentrado/.test(String(x)); }) : layoutBias;
+    v.layout = (fixedLayout && fixedLayout !== 'Auto') ? fixedLayout : _pickFresh(_biasLayout, _poolLayout, usedAxes.layout);
     usedAxes.layout.push(v.layout);
 
     const tipoBias = (audProfile.tipoPref || []).concat(_STYLE_TIPO_PREF[styleBase] || []);
@@ -5442,7 +5450,8 @@ function renderCards(result) {
     card.className = 'vcard';
 
     let html = '<div class="vhead"><span class="vname">' + n + '</span><span class="vstyle">' + escHtml(v.estilo) + '</span>'
-      + '<button type="button" class="ghost" style="margin-left:auto;font-size:14px;padding:2px 8px;" title="Re-tirar solo ' + n + '" aria-label="Volver a generar ' + n + '" onclick="window.rerollSingle(\'' + k + '\')">\u{1F3B2}</button></div>';
+      + '<button type="button" class="ghost" style="margin-left:auto;font-size:14px;padding:2px 8px;" title="Re-tirar solo ' + n + '" aria-label="Volver a generar ' + n + '" onclick="window.rerollSingle(\'' + k + '\')">\u{1F3B2}</button>'
+      + '<button type="button" class="ghost" style="font-size:13px;padding:2px 8px;" title="Prompt de arte final de ' + n + ': una sola lámina, sin hoja ni mockups" aria-label="Arte final de ' + n + '" onclick="window.abrirArteFinal && window.abrirArteFinal(\'' + k + '\')">Arte final</button></div>';
     html += '<div class="vbody">';
 
     html += '<div class="vrow"><span class="vk">Estilo</span><span class="vv"><select data-card="' + k + '" data-lock="estilo" onchange="setCardLock(this)">'
