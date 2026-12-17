@@ -354,6 +354,12 @@
           <h2>1b. Mercado del Taller (para importar las ideas)</h2>
           <h3>El chat devolverá un bloque que el Taller lee; necesita el mercado exacto del Taller.</h3>
           <select id="mercadoTaller" aria-label="Mercado del Taller"><option value="auto">Auto — según el mercado e idioma de arriba</option></select>
+          <div id="infoMercado" class="hint" style="margin:8px 0;" aria-live="polite"></div>
+          <div style="margin-top:8px;">
+            <label for="subniche">Subnicho del mercado:</label>
+            <select id="subniche"><option value="">— libre (que el chat proponga) —</option></select>
+            <div class="hint">Si el mercado tiene subnichos, el prompt obliga al chat a usar uno (el tuyo si lo eliges, o uno por serie).</div>
+          </div>
         </div>
 
         <div class="panel">
@@ -701,10 +707,6 @@
           <h2>7. Avanzado y Bancos</h2>
           <h3>Subnicho, dominio y territorios creativos.</h3>
           <div class="field-row">
-            <div>
-              <label for="subniche">Subnicho:</label>
-              <select id="subniche"><option value="">— libre (que el chat proponga) —</option></select>
-            </div>
             <div>
               <label for="dominio">Dominio:</label>
               <select id="dominio">
@@ -2748,9 +2750,9 @@ function buildOutputSection(d) {
   /* Los bancos reales (Displate / costeño) mandan sobre los dominios cuando existen para ese producto o mercado. */
   const reales = familiasRealesBanco(d.product, mercadoTallerActual(d));
   if (reales) families = reales;
-  const marketLabel = d.market === 'OTRO' 
+  const marketLabel = etiquetaMercado(d.market === 'OTRO' 
     ? `OTRO — ${$('otroIdioma').value || 'no especificado'}`
-    : ((d.noGospel ? MARKETS.secular : MARKETS.gospel)[d.market] || {}).label;
+    : ((d.noGospel ? MARKETS.secular : MARKETS.gospel)[d.market] || {}).label);
   
   if (d.outputFormat === 'ideas') {
     return buildFormatIdeas(d, marketLabel, families);
@@ -3374,6 +3376,57 @@ function valorTaller(id) {
   const o = e.options[e.selectedIndex];
   return o && o.textContent && o.textContent.trim() !== e.value ? e.value + ' — ' + o.textContent.trim() : e.value;
 }
+
+/* ===== MERCADO REAL + ANTI-REPETICIÓN =====
+   Antes el prompt solo decía «Mercado: ES» (el idioma del radio) y el mercado del Taller viajaba únicamente
+   dentro del JSON. La directriz cultural, el idioma, lo legal, las regiones y el subnicho del mercado
+   (js/data-mercados.js, que el Taller sí usa) no llegaban al chat. Este bloque los lleva en el texto, para TODOS los mercados. */
+const ANTI_REPETICION = `ANTI-REPETICIÓN (obligatorio; revísalo ANTES de responder y corrige lo que falle):
+1. Ninguna frase se repite ni dentro de una serie ni entre las series candidatas. Dos frases con el mismo sentido (p. ej. «Baja y sube» en dos piezas) cuentan como repetidas.
+2. Ningún dibujo se repite con otro nombre: dos piezas no pueden resolverse con la misma imagen (mismo protagonista + misma escena + mismo gesto). Cambia protagonista, escena o acción.
+3. No uses la misma fórmula en todas las piezas (p. ej. los mismos 3 elementos juntos en las 8): en cada pieza manda UN elemento distinto y los demás cambian, se reducen o se omiten.
+4. Entre series candidatas: protagonistas, elementos de apoyo, mecánica visual (sombra, contraforma, ausencia, escala…) y color dominante distintos. Que todas compartan el negro no cuenta como paleta distinta.
+5. Una misma mecánica o giro conceptual aparece como máximo 2 veces dentro de una serie.
+6. Verificación silenciosa antes de entregar: lista frases, protagonistas y escenas, reemplaza cualquier duplicado y entrega solo la versión corregida.`;
+
+function bloqueMercadoReal(d) {
+  const id = mercadoTallerActual(d);
+  let m = null, lineas = [];
+  try { m = (typeof getMarket === 'function') ? getMarket(id) : null; } catch (e) { m = null; }
+  const P = window.PuenteTaller;
+  let vocab = null; try { vocab = P ? P.vocabulario(id) : null; } catch (e) { vocab = null; }
+  lineas.push('MERCADO REAL DEL TALLER (manda sobre cualquier regla genérica de abajo):');
+  lineas.push('- Mercado: ' + ((m && m.label) || id) + ' [' + id + ']' + (m && m.language ? ' · idioma base: ' + m.language : ''));
+  if (m && m.description) lineas.push('- Qué es: ' + m.description);
+  try { if (typeof getCulturalDirective === 'function') lineas.push('- Directriz cultural: ' + getCulturalDirective(id)); } catch (e) {}
+  try { if (typeof getLanguageDirective === 'function') lineas.push('- Idioma: ' + getLanguageDirective(id, d.language)); } catch (e) {}
+  try { if (typeof getLegalDirective === 'function') lineas.push('- Legal: ' + getLegalDirective(id, marketplaceTaller(d.product === 'DISPLATE' ? 'displate' : d.marketplace))); } catch (e) {}
+  try {
+    const regs = (typeof getRegionsForMarket === 'function') ? getRegionsForMarket(id) : [];
+    const reales = regs.filter(r => r && r.id && r.id !== 'global');
+    if (reales.length > 1 && !/^(anglo|global_en|global_es|custom|gospel_es|gospel_en)$/.test(id)) {
+      lineas.push('- Regiones de este mercado: ' + reales.map(r => r.label || r.id).join(', ') + '. Cada pieza respeta UNA región; no mezcles códigos de regiones incompatibles.');
+    }
+  } catch (e) {}
+  const subs = vocab && vocab.subnichos ? vocab.subnichos : [];
+  const fijo = idDe(d.subniche);
+  if (subs.length) {
+    if (fijo) {
+      lineas.push('- SUBNICHO FIJADO POR LA PERSONA: «' + fijo + '». Todas las series y piezas pertenecen a ese subnicho; no cambies de subnicho.');
+    } else {
+      lineas.push('- SUBNICHO OBLIGATORIO: este mercado tiene subnichos (lista cerrada abajo, campo "subnicho"). Cada serie declara UN subnicho con su id exacto y todas sus piezas pertenecen a él; entre series candidatas usa subnichos distintos. No lo dejes vacío salvo que ninguno encaje.');
+    }
+  } else {
+    lineas.push('- Subnicho: no aplica en este mercado (no inventes uno).');
+  }
+  return lineas.join('\n');
+}
+
+function etiquetaMercado(base) {
+  const sel = ($('mercadoTaller') || {}).value;
+  if (!sel || sel === 'auto' || typeof getMarket !== 'function') return base;
+  try { const m = getMarket(sel); return m.label + ' [' + sel + ']' + (base ? ' — radio de idioma: ' + base : ''); } catch (e) { return base; }
+}
 /* Mercado del Taller según lo que hay en pantalla (radios + modo secular + selector manual). */
 function mercadoTallerPantalla() {
   const r = document.querySelector('input[name="market"]:checked');
@@ -3407,6 +3460,18 @@ function refrescarListasTaller() {
   if (sub) {
     llenar('subniche', v.subnichos, v.subnichos.length ? '— libre (que el chat proponga) —' : '— no aplica en este mercado —');
     sub.disabled = v.subnichos.length === 0;
+  }
+  const inf = $('infoMercado');
+  if (inf) {
+    const dd = { market: (document.querySelector('input[name="market"]:checked') || {}).value || 'ES', noGospel: !!state.noGospel };
+    const m = (typeof getMarket === 'function') ? getMarket(mercado) : null;
+    const avisos = [];
+    const esGospelMk = /^gospel_/.test(mercado);
+    if (esGospelMk && state.noGospel) avisos.push('⚠ Elegiste un mercado Gospel pero el modo está en Secular.');
+    if (!esGospelMk && mercado !== 'custom' && !state.noGospel && ($('mercadoTaller') || {}).value !== 'auto') avisos.push('⚠ Elegiste un mercado no Gospel pero el modo está en Gospel (activa Secular si quieres ese mercado).');
+    const sel = ($('mercadoTaller') || {}).value;
+    if (sel && sel !== 'auto' && m && m.language && dd.market !== 'OTRO' && String(dd.market).toLowerCase() !== m.language) avisos.push('⚠ El radio de arriba dice ' + dd.market + ' pero este mercado es en «' + m.language + '». Manda el mercado del Taller.');
+    inf.textContent = (m ? m.label + (m.language ? ' · idioma ' + m.language : '') + ' · ' : '') + (v.subnichos.length ? v.subnichos.length + ' subnichos disponibles' : 'sin subnichos en este mercado') + (avisos.length ? '  ' + avisos.join('  ') : '');
   }
 }
 
@@ -3453,7 +3518,10 @@ function buildDescubrirSerie(d, marketLabel) {
       });
     }
   } catch (e) { bloqueTaller = ''; }
-  const reglaMercado = gospel
+  const mercadoLocal = /^(colombia|diaspora_col|spain|latam)$/.test(mercadoTallerActual(d));
+  const reglaMercado = mercadoLocal
+    ? 'MERCADO LOCAL: el tema de cada pieza sale de la cultura, los lugares, los oficios, el humor y las costumbres del mercado y del subnicho elegidos (ver MERCADO REAL). Escenas reconocibles para esa gente, dibujables y vendibles; frases en el habla natural de ese mercado. No uses símbolos genéricos de motivación (águila, sol, olas, brújula…) salvo que el subnicho los pida.'
+    : gospel
     ? 'MERCADO CRISTIANO: cada pieza parte de un versículo o pasaje real, que sirve de referencia (se cita como apoyo corto, p. ej. «SALMO 91»); no transcribas versículos completos ni inventes referencias. La frase principal es propia, corta y derivada de la idea del pasaje.'
     : 'MERCADO GLOBAL / SECULAR: DOBLE LECTURA. A primera vista cada pieza es un objeto o escena cotidiana y bella que cualquiera compraría; quien conoce el pasaje reconoce la segunda lectura. Sin cruces explícitas ni simbolismo doctrinal; no cites versículos en el arte. Técnicas para mostrar sin mostrar: (1) contraforma (el símbolo vive en el espacio vacío), (2) sombra (el objeto es normal y su sombra dice otra cosa), (3) objeto cotidiano con segunda lectura (pan, faro, pozo, llave, mesa, vid, ancla), (4) ausencia (la silla vacía, la puerta entreabierta). La segunda lectura se descubre, nunca se explica ni se escribe.';
   return `================================================================
@@ -3468,12 +3536,16 @@ Mercado: ${marketLabel}
 Producto: ${d.product} · Marketplace: ${d.marketplace || 'generic'}
 Pista opcional del tema: ${pista}
 ${memoria}
+${bloqueMercadoReal(d)}
+
 ${reglaMercado}
+
+${ANTI_REPETICION}
 
 MÉTODO OBLIGATORIO (aplícalo a cada pieza):
 1. IMAGEN-FUERZA: cada pieza tiene una imagen concreta y dibujable (un animal, un objeto o una acción). Si el pasaje o la idea no la tiene, propón una o descarta la pieza; nunca entregues una pieza abstracta.
 2. UN PROTAGONISTA por pieza, completo y reconocible, más de 2 a 4 elementos de apoyo del mismo campo, cada uno ligado a él por un verbo (lo envuelve, lo atraviesa, nace de él, cae de él, lo sostiene). Nada suelto ni decorativo ajeno.
-3. VARIEDAD: dentro de una serie no repitas el mismo tipo de protagonista más de 2 veces y mezcla animales, objetos y acciones.
+3. VARIEDAD: dentro de una serie no repitas el mismo tipo de protagonista más de 2 veces y mezcla animales, objetos y acciones. Cumple la sección ANTI-REPETICIÓN de arriba.
 4. SISTEMA VISUAL FIJO: cada serie define 3 cosas que NO cambian entre piezas (por ejemplo paleta de tintas, estilo de letra y un remate como una cinta con el nombre de la serie); lo único que cambia es el protagonista.
 5. Ajusta el nivel de detalle al producto (${d.product}): una gorra, una funda o un bordado llevan protagonista simple y pocos elementos; una prenda grande o una lámina admiten escena trabajada.
 6. Frases propuestas: 2 a 6 palabras, originales, en el idioma del mercado.
@@ -3512,6 +3584,7 @@ Adapta tono, estética y referencias culturales a ese mercado.`;
     marketLabel = marketData.label;
     marketConfig = marketData.config;
   }
+  marketLabel = etiquetaMercado(marketLabel);
   if (d.outputFormat === 'descubrir') return buildDescubrirSerie(d, marketLabel);
 
   const rol = d.noGospel
@@ -3544,7 +3617,7 @@ Adapta tono, estética y referencias culturales a ese mercado.`;
   const ruleTextsDesign = {
     antiliteral: 'Ancla reconocible: cada diseño lleva UN motivo principal que se entienda a primera vista (objeto, figura o escena dibujable); la metáfora o lo abstracto solo acompaña, nunca reemplaza al ancla. No traducir la palabra al objeto más gastado ni a una forma geométrica sin significado.',
     'coherencia-serie': 'Coherencia de serie: los 5 artes deben tener hilo conductor conceptual y visual.',
-    antirepeticion: 'Anti-repetición: revisar REGISTRO DE MEMORIA antes de generar. No repetir conceptos previos.',
+    antirepeticion: 'Anti-repetición: revisar REGISTRO DE MEMORIA antes de generar. No repetir conceptos previos, frases, dibujos ni la misma fórmula de elementos en todas las ideas.',
     validacion: 'Validación semántica: justificar cada motivo visual (qué idea comunica y qué tensión representa).'
   };
   const reglasDiseno = '\nREGLAS DE DISEÑO (activas):\n' +
@@ -3584,6 +3657,8 @@ MERCADO OBJETIVO: ${marketLabel}
 CONFIGURACIÓN DEL MERCADO:
 ${marketConfig}
 
+${bloqueMercadoReal(d)}
+${(d.designRules || []).indexOf('antirepeticion') !== -1 ? '\n' + ANTI_REPETICION + '\n' : ''}
 IMPORTANTE: Todo el output (conceptos, frases, giros idiomáticos, referencias culturales) debe adaptarse ESTRICTAMENTE al mercado indicado. Si es inglés, piensa en inglés. Si es español, piensa en español. No traduzcas literalmente.
 
 ${d.noGospel ? 'REGLAS DE CONTENIDO SECULAR (activas):' : 'REGLAS DE CONTENIDO GOSPEL (activas):'}
@@ -3592,7 +3667,7 @@ ${reglasEspecificas}
 REGLAS DE DISEÑO (activas):
 - Ancla reconocible: cada diseño lleva UN motivo principal que se entienda a primera vista (objeto, figura o escena dibujable); la metáfora o lo abstracto solo acompaña, nunca reemplaza al ancla. No traducir la palabra al objeto más gastado ni a una forma geométrica sin significado.
 - Coherencia de serie: los 5 artes deben tener hilo conductor conceptual y visual.
-- Anti-repetición: revisar REGISTRO DE MEMORIA antes de generar. No repetir conceptos previos.
+- Anti-repetición: revisar REGISTRO DE MEMORIA antes de generar. No repetir conceptos previos, frases, dibujos ni la misma fórmula de elementos en todas las ideas.
 - Validación semántica: justificar cada motivo visual (qué idea comunica y qué tensión representa).
 ================================================================
 DATOS DE LA SERIE (TALLER POD COMPLETO)
@@ -3906,5 +3981,6 @@ marketPanel.classList.add('gospel-mode');
 </script>
 <script src="js/pod-nav.js"></script>
 <script>try{if(window.PODNav){window.PODNav.prefill();}}catch(e){}</script>
+<script src="js/secciones-paginas.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+/* Constructor: el mercado elegido, su subnicho y la anti-repetición deben llegar al prompt en TODOS los formatos. */
+const assert = require('assert');
+const c = require('fs').readFileSync(__dirname + '/../constructor-prompt.html', 'utf8');
+assert.ok(/function bloqueMercadoReal\(d\)/.test(c), 'bloque de mercado real');
+['getCulturalDirective', 'getLanguageDirective', 'getLegalDirective', 'getRegionsForMarket'].forEach(f => assert.ok(new RegExp(f + '\\(').test(c.split('function bloqueMercadoReal')[1].slice(0, 3000)), 'usa ' + f));
+assert.ok(/SUBNICHO OBLIGATORIO/.test(c) && /SUBNICHO FIJADO POR LA PERSONA/.test(c) && /Subnicho: no aplica/.test(c), 'subnicho obligatorio / fijado / no aplica');
+assert.ok(/ANTI-REPETICIÓN \(obligatorio/.test(c) && /Baja y sube/.test(c), 'regla anti-repetición detallada');
+const usos = (c.match(/\$\{bloqueMercadoReal\(d\)\}/g) || []).length;
+assert.ok(usos >= 2, 'el bloque entra en descubrir y en ideas/series/exploración (' + usos + ')');
+assert.ok(/etiquetaMercado\(/.test(c), 'la etiqueta del mercado refleja el mercado del Taller');
+assert.ok(/<select id="subniche">/.test(c.split('1b. Mercado del Taller')[1].slice(0, 1500)), 'subnicho visible junto al mercado');
+console.log('PASS constructor-mercado');

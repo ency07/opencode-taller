@@ -94,3 +94,6 @@ button[onclick^="cp("] { background: var(--ds-accent); color: var(--ds-on-accent
 .tp-plegable-titulo::after { content: "\25BE"; color: var(--ds-muted); order: 5; }
 .tp-plegable.tp-cerrado > .tp-plegable-titulo::after { content: "\25B8"; }
 .tp-plegable.tp-cerrado > :not(.tp-plegable-titulo) { display: none !important; }
+.tp-plegable-titulo > .tp-pin { flex: none; }
+.tp-plegable > h2.tp-plegable-titulo { margin-bottom: 0; }
+.tp-plegable:not(.tp-cerrado) > h2.tp-plegable-titulo { margin-bottom: 8px; }
