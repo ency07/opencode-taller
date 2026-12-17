@@ -356,6 +356,16 @@
           <select id="mercadoTaller" aria-label="Mercado del Taller"><option value="auto">Auto — según el mercado e idioma de arriba</option></select>
           <div id="infoMercado" class="hint" style="margin:8px 0;" aria-live="polite"></div>
           <div style="margin-top:8px;">
+            <label for="tipoSerie">Tipo de serie:</label>
+            <select id="tipoSerie">
+              <option value="objetos">Objetos / escenas (protagonista dibujable)</option>
+              <option value="tipografica">Tipográfica por capas (palabra o letra como protagonista)</option>
+              <option value="minimalista">Minimalista por capas (poco, pero con intención)</option>
+              <option value="tipo_minimal">Tipográfica + minimalista</option>
+            </select>
+            <div class="hint">Tipográfica no es «una frase en una fuente»: mantiene el mismo método de los objetos (protagonista + capas de apoyo ligadas por verbos + sistema visual fijo), pero el protagonista es la palabra o la letra.</div>
+          </div>
+          <div style="margin-top:8px;">
             <label for="subniche">Subnicho del mercado:</label>
             <select id="subniche"><option value="">— libre (que el chat proponga) —</option></select>
             <div class="hint">Si el mercado tiene subnichos, el prompt obliga al chat a usar uno (el tuyo si lo eliges, o uno por serie).</div>
@@ -3389,6 +3399,30 @@ const ANTI_REPETICION = `ANTI-REPETICIÓN (obligatorio; revísalo ANTES de respo
 5. Una misma mecánica o giro conceptual aparece como máximo 2 veces dentro de una serie.
 6. Verificación silenciosa antes de entregar: lista frases, protagonistas y escenas, reemplaza cualquier duplicado y entrega solo la versión corregida.`;
 
+
+/* ===== TIPO DE SERIE: mismo método que con objetos, pero con la palabra/letra como protagonista ===== */
+function metodoTipoSerie(tipo, producto) {
+  const t = tipo || 'objetos';
+  if (t === 'objetos') return null;
+  const base = {
+    titulo: t === 'tipografica' ? 'TIPOGRÁFICA POR CAPAS' : t === 'minimalista' ? 'MINIMALISTA POR CAPAS' : 'TIPOGRÁFICA + MINIMALISTA POR CAPAS',
+    aviso: 'NO es tipografía simple: una frase puesta en una fuente no cuenta como pieza. Se mantiene el método de los objetos (imagen-fuerza, un protagonista completo, capas de apoyo ligadas por un verbo, sistema visual fijo); lo que cambia es la materia: el protagonista es una PALABRA o una LETRA trabajada como imagen.',
+    uno: 'IMAGEN-FUERZA TIPOGRÁFICA: cada pieza tiene una intervención concreta y dibujable sobre la palabra o letra (se parte, se apila, se hunde, se refleja, se talla, se ilumina, se tacha, crece, deja una contraforma, se ata, se desgasta). Se lee como texto a primera vista y como imagen en segunda. Nunca entregues una pieza que sea solo «texto bonito».',
+    dos: 'UN PROTAGONISTA por pieza: una palabra o letra completa y legible (el texto exacto que se imprime) que ocupa al menos el 50% del área, más de 2 a 4 CAPAS de apoyo, cada una ligada a él por un verbo (lo atraviesa, lo corta, lo envuelve, nace de él, lo sostiene, lo sombrea). Capas posibles: filete o línea, contraforma, ornamento mínimo, trama o textura, sombra, marco abierto, símbolo pequeño dentro de una letra. Cada capa es SEPARABLE (color o vector propio) y se enumera en orden: fondo → sombra/textura → protagonista → apoyo → remate. Si apagas una capa de apoyo, la pieza debe seguir funcionando.',
+    cuatro: 'SISTEMA VISUAL FIJO: cada serie define lo que NO cambia entre piezas: familia tipográfica (o un par), paleta de tintas, grosor del filete y un remate (por ejemplo una línea o el nombre de la serie en minúsculas). Lo único que cambia es la palabra o letra y la intervención.',
+    cinco: 'Ajusta el nivel de capas al producto (' + producto + '): una gorra, una funda o un bordado llevan UNA palabra y 1 capa de apoyo; una prenda grande o una lámina admiten 3 o 4 capas. Texto de apoyo: como máximo 6 palabras y dos tamaños de texto además del protagonista.',
+    tres: 'VARIEDAD: cambia la técnica de intervención entre piezas (corte, apilado, contraforma, espejo, escala, peso, desgaste); una misma técnica como máximo 2 veces por serie; mezcla palabras y letras sueltas. Cumple la sección ANTI-REPETICIÓN.'
+  };
+  if (t === 'minimalista' || t === 'tipo_minimal') {
+    base.minimal = 'MINIMALISMO CON INTENCIÓN: máximo 2 capas de apoyo y mucho aire; la fuerza viene de la proporción, de un recorte o de UNA sola intervención bien elegida, no de añadir cosas. Si quitas una capa y no se nota, esa capa sobraba: elimínala.';
+  }
+  return base;
+}
+function bloqueTipoSerie(d) {
+  const m = metodoTipoSerie(d.tipoSerie, d.product);
+  if (!m) return '';
+  return 'TIPO DE SERIE: ' + m.titulo + '\n' + m.aviso + '\n1. ' + m.uno + '\n2. ' + m.dos + '\n3. ' + m.tres + '\n4. ' + m.cuatro + '\n5. ' + m.cinco + (m.minimal ? '\n6. ' + m.minimal : '') + '\n';
+}
 function bloqueMercadoReal(d) {
   const id = mercadoTallerActual(d);
   let m = null, lineas = [];
@@ -3518,6 +3552,7 @@ function buildDescubrirSerie(d, marketLabel) {
       });
     }
   } catch (e) { bloqueTaller = ''; }
+  const mt = metodoTipoSerie(d.tipoSerie, d.product);
   const mercadoLocal = /^(colombia|diaspora_col|spain|latam)$/.test(mercadoTallerActual(d));
   const reglaMercado = mercadoLocal
     ? 'MERCADO LOCAL: el tema de cada pieza sale de la cultura, los lugares, los oficios, el humor y las costumbres del mercado y del subnicho elegidos (ver MERCADO REAL). Escenas reconocibles para esa gente, dibujables y vendibles; frases en el habla natural de ese mercado. No uses símbolos genéricos de motivación (águila, sol, olas, brújula…) salvo que el subnicho los pida.'
@@ -3542,19 +3577,20 @@ ${reglaMercado}
 
 ${ANTI_REPETICION}
 
+${bloqueTipoSerie(d)}
 MÉTODO OBLIGATORIO (aplícalo a cada pieza):
-1. IMAGEN-FUERZA: cada pieza tiene una imagen concreta y dibujable (un animal, un objeto o una acción). Si el pasaje o la idea no la tiene, propón una o descarta la pieza; nunca entregues una pieza abstracta.
-2. UN PROTAGONISTA por pieza, completo y reconocible, más de 2 a 4 elementos de apoyo del mismo campo, cada uno ligado a él por un verbo (lo envuelve, lo atraviesa, nace de él, cae de él, lo sostiene). Nada suelto ni decorativo ajeno.
-3. VARIEDAD: dentro de una serie no repitas el mismo tipo de protagonista más de 2 veces y mezcla animales, objetos y acciones. Cumple la sección ANTI-REPETICIÓN de arriba.
-4. SISTEMA VISUAL FIJO: cada serie define 3 cosas que NO cambian entre piezas (por ejemplo paleta de tintas, estilo de letra y un remate como una cinta con el nombre de la serie); lo único que cambia es el protagonista.
-5. Ajusta el nivel de detalle al producto (${d.product}): una gorra, una funda o un bordado llevan protagonista simple y pocos elementos; una prenda grande o una lámina admiten escena trabajada.
+1. ${mt ? mt.uno : `IMAGEN-FUERZA: cada pieza tiene una imagen concreta y dibujable (un animal, un objeto o una acción). Si el pasaje o la idea no la tiene, propón una o descarta la pieza; nunca entregues una pieza abstracta.`}
+2. ${mt ? mt.dos : `UN PROTAGONISTA por pieza, completo y reconocible, más de 2 a 4 elementos de apoyo del mismo campo, cada uno ligado a él por un verbo (lo envuelve, lo atraviesa, nace de él, cae de él, lo sostiene). Nada suelto ni decorativo ajeno.`}
+3. ${mt ? mt.tres : `VARIEDAD: dentro de una serie no repitas el mismo tipo de protagonista más de 2 veces y mezcla animales, objetos y acciones. Cumple la sección ANTI-REPETICIÓN de arriba.`}
+4. ${mt ? mt.cuatro : `SISTEMA VISUAL FIJO: cada serie define 3 cosas que NO cambian entre piezas (por ejemplo paleta de tintas, estilo de letra y un remate como una cinta con el nombre de la serie); lo único que cambia es el protagonista.`}
+5. ${mt ? mt.cinco : `Ajusta el nivel de detalle al producto (${d.product}): una gorra, una funda o un bordado llevan protagonista simple y pocos elementos; una prenda grande o una lámina admiten escena trabajada.`}
 6. Frases propuestas: 2 a 6 palabras, originales, en el idioma del mercado.
 7. Excluye todo lo que aparezca en mi REGISTRO DE MEMORIA y evita los temas más saturados del marketplace.
 
 PRIMERA RESPUESTA (solo texto, SIN bloque JSON todavía): entrega 3 SERIES CANDIDATAS, distintas entre sí. Para cada una:
 - NOMBRE corto y HILO CONDUCTOR en una línea.
 - SISTEMA VISUAL FIJO (las 3 cosas que no cambian).
-- 8 PIEZAS, una línea cada una: referencia o idea · imagen-fuerza · protagonista + elementos con su verbo · frase propuesta.
+- 8 PIEZAS, una línea cada una: referencia o idea · imagen-fuerza · protagonista + elementos (o capas, en serie tipográfica/minimalista) con su verbo · frase propuesta.
 - POR QUÉ VENDE (a quién le habla) y UN RIESGO (qué podría fallar).
 Cierra preguntando: «¿Cuál serie eliges? Puedes pedirme cambiar piezas.» No sigas hasta que yo elija.
 
@@ -3658,7 +3694,7 @@ CONFIGURACIÓN DEL MERCADO:
 ${marketConfig}
 
 ${bloqueMercadoReal(d)}
-${(d.designRules || []).indexOf('antirepeticion') !== -1 ? '\n' + ANTI_REPETICION + '\n' : ''}
+${bloqueTipoSerie(d) ? '\n' + bloqueTipoSerie(d) : ''}${(d.designRules || []).indexOf('antirepeticion') !== -1 ? '\n' + ANTI_REPETICION + '\n' : ''}
 IMPORTANTE: Todo el output (conceptos, frases, giros idiomáticos, referencias culturales) debe adaptarse ESTRICTAMENTE al mercado indicado. Si es inglés, piensa en inglés. Si es español, piensa en español. No traduzcas literalmente.
 
 ${d.noGospel ? 'REGLAS DE CONTENIDO SECULAR (activas):' : 'REGLAS DE CONTENIDO GOSPEL (activas):'}
@@ -3809,7 +3845,8 @@ $('btnGenerar').addEventListener('click', () => {
     language, brand, set, audienceSet, audienceMulti, workflowMode, decisionMode,
     motivoVisualA, motivoVisualB, motivoVisualC, motivoVisualCustomA, motivoVisualCustomB, motivoVisualCustomC,
     product, marketplace, printMethod, stampSide, capApplication,
-    subniche, dominio, creativeTerritory, visualIdentity, aestheticPreference, subnicheExtra, ajustes
+    subniche, dominio, creativeTerritory, visualIdentity, aestheticPreference, subnicheExtra, ajustes,
+    tipoSerie: ($('tipoSerie') || {}).value || 'objetos'
   });
 
   output.textContent = prompt;

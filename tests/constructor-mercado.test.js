@@ -10,3 +10,6 @@ assert.ok(usos >= 2, 'el bloque entra en descubrir y en ideas/series/exploració
 assert.ok(/etiquetaMercado\(/.test(c), 'la etiqueta del mercado refleja el mercado del Taller');
 assert.ok(/<select id="subniche">/.test(c.split('1b. Mercado del Taller')[1].slice(0, 1500)), 'subnicho visible junto al mercado');
 console.log('PASS constructor-mercado');
+assert.ok(/function metodoTipoSerie\(/.test(c) && /id="tipoSerie"/.test(c) && /NO es tipografía simple/.test(c) && /SEPARABLE/.test(c) && /MINIMALISMO CON INTENCIÓN/.test(c), 'tipo de serie tipográfica/minimalista por capas');
+assert.ok(/tipoSerie: \(\$\('tipoSerie'\)/.test(c), 'el tipo de serie llega al generador');
+console.log('PASS constructor-tipo-serie');
