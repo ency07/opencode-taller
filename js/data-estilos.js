@@ -168,7 +168,7 @@ const LAYOUTS = [
   "Diagonal descendente: masa y texto caen de arriba-izq a abajo-der; vacío en esquina superior derecha",
   "Diagonal ascendente: masa y texto suben de abajo-izq a arriba-der; vacío en esquina inferior derecha",
   "Banda horizontal: franja de texto cruza el lienzo; el símbolo interrumpe la banda y la rompe",
-  "Tarjeta interior: todo dentro de un marco con margen generoso; el fondo respira",
+  "Tarjeta interior: todo el arte dentro de un área con margen generoso, sin marco dibujado ni caja visible; el fondo respira",
   "Columna apilada: símbolo arriba; textos apilados en columna estrecha de 3-4 líneas",
   "Sangrado total: masa a sangre en dos o tres lados; el texto cae en la esquina opuesta",
   "Sello descentrado: emblema pequeño en un cuadrante; gran vacío dominante",
