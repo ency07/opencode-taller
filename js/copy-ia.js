@@ -17,7 +17,7 @@
     var s = String(f || '').trim();
     if (s.length < 2 || s.length > 60) return false;
     var words = s.split(/\s+/g);
-    if (words.length < 1 || words.length > 10) return false;
+    if (words.length < 2 || words.length > 6) return false; /* prompt pide 3 a 5; se tolera ±1 para no rechazar respuestas buenas */
     for (var i = 0; i < words.length; i++) {
       if (words[i].length > 16) return false;
     }
@@ -26,7 +26,7 @@
 
   function construirPromptContexto(ctx) {
     ctx = ctx || {};
-    var o = 'Eres redactor comercial de arte POD. El usuario no definió el mensaje visible del diseño. Escribe UNA frase original de 2 a 8 palabras para estampar en el producto.\n';
+    var o = 'Eres redactor comercial de arte POD. El usuario no definió el mensaje visible del diseño. Escribe UNA frase original de 3 a 5 palabras para estampar en el producto.\n';
     o += 'CONTEXTO: mercado ' + (ctx.mercado || 'global') + '; producto ' + (ctx.producto || 'CAMISETA SOFT') + '; familia ' + (ctx.familia || 'sin definir') + (ctx.concepto ? '; concepto: ' + ctx.concepto : '') + (ctx.audiencia ? '; audiencia ' + ctx.audiencia : '') + '.\n';
     /* DEBT-014: el prompt del copy-IA nace con las directivas de idioma y cultura
        del mercado activo (mismo criterio que el motor), no solo con el contexto crudo. */
@@ -38,7 +38,7 @@
     if (langDir) o += 'IDIOMA: ' + langDir + '\n';
     if (cultDir) o += 'CULTURA: ' + cultDir + '\n';
     o += 'REGLAS: nativa del idioma del mercado; concreta y comercial; prohibidas citas doctrinales, versículos, fechas, cifras, nombres propios, datos factuales, claims medibles, marcas, tildes inventadas y palabras sueltas sin sentido; no mezcles idiomas; la frase debe existir por sí sola en el arte.\n';
-    o += 'También propón una frase de APOYO: 2 a 6 palabras que amplíe la misma idea sin repetir la frase principal, sin datos; si no aporta, usa "" (vacío).\n';
+    o += 'También propón una frase de APOYO: 3 a 5 palabras que amplíe la misma idea sin repetir la frase principal, sin datos; si no aporta, usa "" (vacío).\n';
     o += 'Devuelve SOLO un JSON válido, sin markdown: {"frase":"frase final","apoyo":"frase de apoyo o vacía","alternativas":["frase","frase"]}.\n';
     return o;
   }

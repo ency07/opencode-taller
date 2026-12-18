@@ -15,10 +15,10 @@
   ];
   /* ---- 2. Tono de paráfrasis (copy bíblico/inspiracional; solo se aplica si el copy lo pide) ---- */
   const TONOS = [
-    { id: 'presente_libre', label: 'Presente y no literal (5–9 palabras + cita)', line: 'TONO DEL COPY: paráfrasis en presente, en primera o segunda persona, NO literal ni copia del versículo; entre 5 y 9 palabras; idea central del pasaje sin adornos; con la cita bíblica abajo en texto pequeño (libro capítulo:versículo)' },
-    { id: 'literal_corto', label: 'Versículo literal corto + cita', line: 'TONO DEL COPY: el versículo literal más corto posible (máx. 9 palabras, sin recortar el sentido) y la cita debajo' },
-    { id: 'declaracion', label: 'Declaración afirmativa', line: 'TONO DEL COPY: una declaración afirmativa en presente (quién es Dios o quién soy en Él), 4 a 7 palabras, sin signos de exclamación, con cita pequeña' },
-    { id: 'pregunta', label: 'Pregunta que invita', line: 'TONO DEL COPY: una pregunta corta (5 a 9 palabras) que abre la reflexión; sin respuesta escrita; cita pequeña' }
+    { id: 'presente_libre', label: 'Presente y no literal (3–5 palabras + cita)', line: 'TONO DEL COPY: paráfrasis en presente, en primera o segunda persona, NO literal ni copia del versículo; entre 3 y 5 palabras; idea central del pasaje sin adornos; con la cita bíblica abajo en texto pequeño (libro capítulo:versículo)' },
+    { id: 'literal_corto', label: 'Versículo literal corto + cita', line: 'TONO DEL COPY: el versículo literal más corto posible (3 a 5 palabras; solo si el sentido lo exige, hasta 9: es la única excepción de longitud) y la cita debajo' },
+    { id: 'declaracion', label: 'Declaración afirmativa', line: 'TONO DEL COPY: una declaración afirmativa en presente (quién es Dios o quién soy en Él), 3 a 5 palabras, sin signos de exclamación, con cita pequeña' },
+    { id: 'pregunta', label: 'Pregunta que invita', line: 'TONO DEL COPY: una pregunta corta (3 a 5 palabras) que abre la reflexión; sin respuesta escrita; cita pequeña' }
   ];
   /* ---- 3. Integración de tipografía ---- */
   const TIPO_INTEGRACION = [

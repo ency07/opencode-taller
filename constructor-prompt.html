@@ -766,7 +766,7 @@
               <div><label for="ajVectorMode">Modo vectorizable (tintas):</label>
                 <select id="ajVectorMode"><option value="">— que decida la IA —</option><option value="2">2 tintas</option><option value="3">3 tintas</option><option value="4">4 tintas</option><option value="5">5 tintas</option></select></div>
               <div><label for="ajParaphraseTone">Tono de paráfrasis:</label>
-                <select id="ajParaphraseTone"><option value="">— que decida la IA —</option><option value="presente_libre">Presente y no literal (5–9 palabras + cita)</option><option value="literal_corto">Versículo literal corto + cita</option><option value="declaracion">Declaración afirmativa</option><option value="pregunta">Pregunta que invita</option></select></div>
+                <select id="ajParaphraseTone"><option value="">— que decida la IA —</option><option value="presente_libre">Presente y no literal (3–5 palabras + cita)</option><option value="literal_corto">Versículo literal corto + cita</option><option value="declaracion">Declaración afirmativa</option><option value="pregunta">Pregunta que invita</option></select></div>
             </div>
           </details>
         </div>
@@ -2586,9 +2586,9 @@ FORMATO DE SALIDA: LISTA DE IDEAS VARIADAS (${count} propuestas independientes)
 
 PROPIEDADES CADA IDEA:
 - CONCEPTO: Idea central con su tensión o temática
-- MENSAJE VISIBLE: Frase corta que aparecería en el diseño
-- FRASE DE APOYO: frase breve de 3 a 8 palabras que amplía el mensaje (propónla siempre que el diseño lleve texto)
-- MICROTEXTOS: 0 a 2 remates muy cortos y legibles (serie, referencia o firma corta), separados por |
+- MENSAJE VISIBLE: frase de 3 a 5 palabras que aparecería en el diseño
+- FRASE DE APOYO: frase de 3 a 5 palabras que amplía el mensaje (propónla siempre que el diseño lleve texto)
+- MICROTEXTOS: 0 a 2 remates legibles de 3 a 5 palabras (serie, referencia o firma corta), separados por |
 - DOMINIO/FAMILIA: ${families ? families.join(', ') : '[usar familias del mercado]'}
 - MOTIVO VISUAL: Sugerencia de motivo principal (un objeto o escena concreta y dibujable; lo abstracto solo de apoyo). Nunca un objeto básico o genérico: descríbelo con carácter propio (época, materiales, ornamento, estado: desgastado, forjado, tallado...) para que se dibuje como una obra, no como un icono
 - AUDIENCIA: Perfil específico
@@ -2599,8 +2599,8 @@ PROPIEDADES CADA IDEA:
 
 Para cada idea escribe:
 1. CONCEPTO: [tema central con tensión o paradoja]
-2. MENSAJE VISIBLE: [frase clave en el idioma del mercado]
-3. FRASE DE APOYO: [frase breve de 3 a 8 palabras] + MICROTEXTOS: [0 a 2 remates cortos separados por |]
+2. MENSAJE VISIBLE: [frase de 3 a 5 palabras en el idioma del mercado]
+3. FRASE DE APOYO: [frase de 3 a 5 palabras] + MICROTEXTOS: [0 a 2 remates de 3 a 5 palabras separados por |]
 4. DOMINIO/FAMILIA: [familia relevante del mercado]
 5. MOTIVO VISUAL: [motivo principal - ancla reconocible: objeto o escena concreta y dibujable; lo abstracto solo de apoyo]
 6. AUDIENCIA: [perfil específico]
@@ -2627,8 +2627,8 @@ ESTILO VISUAL GENERAL: [${d.estilo}]
 --- ARTE 1 de 5 ---
 Título: [nombre interno]
 Frase principal: [texto en camiseta — EN EL IDIOMA DEL MERCADO]
-Frase de apoyo: [frase breve de 3 a 8 palabras]
-Microtextos: [0 a 2 remates cortos separados por |]
+Frase de apoyo: [frase de 3 a 5 palabras]
+Microtextos: [0 a 2 remates de 3 a 5 palabras separados por |]
 Concepto abstracto: [qué idea representa]
 Ancla visual: [qué objeto o escena concreta se dibuja y qué la hace reconocible; apoyo abstracto opcional]
 Tensión que comunica: [qué paradoja, emoción o conflicto]
@@ -2654,8 +2654,8 @@ Producto: [Camiseta + variantes]
 --- DATOS DEL TALLER ---
 Concepto central: [usar ${d.tema}]
 Mensaje visible: [frase principal por arte]
-Frase de apoyo: [frase breve de 3 a 8 palabras]
-Microtextos: [0 a 2 remates cortos separados por |]
+Frase de apoyo: [frase de 3 a 5 palabras]
+Microtextos: [0 a 2 remates de 3 a 5 palabras separados por |]
 Dominio/Familia: [${families ? families.join(' / ') : 'usar familias del mercado'}]
 Motivo visual: [ancla reconocible por arte; apoyo abstracto opcional]
 Audiencia: [perfil específico]
@@ -2688,8 +2688,8 @@ ${families ? families.map(f => `- ${f}`).join('\n') : '[usar familias dinámicas
 --- PROPIEDADES REQUERIDAS PARA CADA PROPUESTA ---
 
 1. CONCEPTO CENTRAL: [idea con tensión o temática]
-2. MENSAJE VISIBLE: [frase corta que aparecería en el diseño]
-3. FRASE DE APOYO: [frase breve de 3 a 8 palabras] + MICROTEXTOS: [0 a 2 remates cortos separados por |]
+2. MENSAJE VISIBLE: [frase de 3 a 5 palabras que aparecería en el diseño]
+3. FRASE DE APOYO: [frase de 3 a 5 palabras] + MICROTEXTOS: [0 a 2 remates de 3 a 5 palabras separados por |]
 4. DOMINIO/FAMILIA: [una de las familias del mercado]
 5. MOTIVO VISUAL: [motivo principal - ancla reconocible: objeto o escena concreta y dibujable; lo abstracto solo de apoyo]
 6. AUDIENCIA: [perfil específico coherente con el mercado]
@@ -2701,8 +2701,8 @@ ${families ? families.map(f => `- ${f}`).join('\n') : '[usar familias dinámicas
 
 Concepto central: ${d.tema}
 Mensaje visible: [frase que el usuario quiere transmitir]
-Frase de apoyo: [frase breve de 3 a 8 palabras o referencia cultural]
-Microtextos: [0 a 2 remates cortos separados por |]
+Frase de apoyo: [frase de 3 a 5 palabras o referencia cultural]
+Microtextos: [0 a 2 remates de 3 a 5 palabras separados por |]
 Dominio/Familia: [${families ? families.join(' / ') : 'seleccionar según familia del mercado'}]
 Motivo visual: [motivo principal - ancla reconocible y dibujable; apoyo abstracto opcional]
 Audiencia: [demografía específica]
@@ -3391,6 +3391,8 @@ function valorTaller(id) {
    Antes el prompt solo decía «Mercado: ES» (el idioma del radio) y el mercado del Taller viajaba únicamente
    dentro del JSON. La directriz cultural, el idioma, lo legal, las regiones y el subnicho del mercado
    (js/data-mercados.js, que el Taller sí usa) no llegaban al chat. Este bloque los lleva en el texto, para TODOS los mercados. */
+const REGLA_TEXTOS = `LONGITUD DE LOS TEXTOS (una sola regla para todo): toda frase impresa (mensaje visible, frase de apoyo y cada microtexto) tiene de 3 a 5 palabras. UNA sola frase de apoyo por pieza. Excepciones: la palabra o letra protagonista de una serie tipográfica (1 a 2 palabras) y la cita bíblica corta (p. ej. «Rom 5:8»). Si una frase no cabe en 5 palabras, redúcela; no la alargues.`;
+
 const ANTI_REPETICION = `ANTI-REPETICIÓN (obligatorio; revísalo ANTES de responder y corrige lo que falle):
 1. Ninguna frase se repite ni dentro de una serie ni entre las series candidatas. Dos frases con el mismo sentido (p. ej. «Baja y sube» en dos piezas) cuentan como repetidas.
 2. Ningún dibujo se repite con otro nombre: dos piezas no pueden resolverse con la misma imagen (mismo protagonista + misma escena + mismo gesto). Cambia protagonista, escena o acción.
@@ -3412,6 +3414,8 @@ function metodoTipoSerie(tipo, producto) {
     cuatro: 'SISTEMA VISUAL FIJO: cada serie define lo que NO cambia entre piezas: familia tipográfica (o un par), paleta de tintas, grosor del filete y un remate (por ejemplo una línea o el nombre de la serie en minúsculas). Lo único que cambia es la palabra o letra y la intervención.',
     cinco: 'Ajusta el nivel de estratos al producto (' + producto + '): una gorra, una funda o un bordado llevan UNA palabra y 1 estrato de apoyo; una prenda grande o una lámina admiten 3 o 4 estratos. Texto de apoyo: como máximo 6 palabras y dos tamaños de texto además del protagonista.',
     jerarquia: 'COMPATIBILIDAD CON EL TALLER (jerarquía visual): la palabra manda, así que estas piezas solo encajan con las jerarquías TEXTO_DOMINANTE (palabra grande + objeto o símbolo de apoyo) o BALANCEADO. SOLO_TEXTO también es válida, pero entonces los estratos son SOLO tipográficos (escala, peso, solapamiento, espacio negativo, contraforma de las letras): sin íconos, símbolos, objetos ni marcos dibujados. Nunca plantees una pieza que necesite OBJETO_DOMINANTE o SOLO_OBJETO.',
+    textos: 'TEXTOS DE LA PIEZA: mensaje = la palabra o letra protagonista (1 a 2 palabras, es la excepción de la regla de longitud); UNA sola frase de apoyo de 3 a 5 palabras que aporte sentido y NO describa la técnica (nada de «se parte y se sostiene»); microtextos: máximo 1 y solo una cita bíblica corta o el nombre de la serie. Ningún texto se repite entre piezas.',
+    fijos: 'ESTILO UNIFICADO: en una serie tipográfica elige UN solo "territorio" y UNA sola "estetica" de las listas y úsalos en todas las ideas (esto sustituye la regla de VARIEDAD de territorio/estética del bloque técnico); la variedad viene de la palabra y de la intervención, no del estilo.',
     motivos: 'MOTIVOS A/B/C DEL BLOQUE TÉCNICO (esta regla sustituye a la de los motivos dibujables): en una serie tipográfica los tres motivos de cada idea son TRES INTERVENCIONES distintas sobre la MISMA palabra o letra (p. ej. «se parte en dos», «se apila», «deja una contraforma»), no tres objetos. Escríbelos como instrucción de tipografía.',
     tres: 'VARIEDAD: cambia la técnica de intervención entre piezas (corte, apilado, contraforma, espejo, escala, peso, desgaste); una misma técnica como máximo 2 veces por serie; mezcla palabras y letras sueltas. Cumple la sección ANTI-REPETICIÓN.'
   };
@@ -3423,7 +3427,7 @@ function metodoTipoSerie(tipo, producto) {
 function bloqueTipoSerie(d) {
   const m = metodoTipoSerie(d.tipoSerie, d.product);
   if (!m) return '';
-  return 'TIPO DE SERIE: ' + m.titulo + '\n' + m.aviso + '\n1. ' + m.uno + '\n2. ' + m.dos + '\n3. ' + m.tres + '\n4. ' + m.cuatro + '\n5. ' + m.cinco + '\n' + (m.minimal ? '6. ' + m.minimal + '\n' : '') + m.jerarquia + '\n' + m.motivos + '\n';
+  return 'TIPO DE SERIE: ' + m.titulo + '\n' + m.aviso + '\n1. ' + m.uno + '\n2. ' + m.dos + '\n3. ' + m.tres + '\n4. ' + m.cuatro + '\n5. ' + m.cinco + '\n' + (m.minimal ? '6. ' + m.minimal + '\n' : '') + m.jerarquia + '\n' + m.motivos + '\n' + m.textos + '\n' + m.fijos + '\n';
 }
 function bloqueMercadoReal(d) {
   const id = mercadoTallerActual(d);
@@ -3455,6 +3459,7 @@ function bloqueMercadoReal(d) {
   } else {
     lineas.push('- Subnicho: no aplica en este mercado (no inventes uno).');
   }
+  lineas.push('- ' + REGLA_TEXTOS);
   return lineas.join('\n');
 }
 
@@ -3586,7 +3591,7 @@ MÉTODO OBLIGATORIO (aplícalo a cada pieza):
 3. ${mt ? mt.tres : `VARIEDAD: dentro de una serie no repitas el mismo tipo de protagonista más de 2 veces y mezcla animales, objetos y acciones. Cumple la sección ANTI-REPETICIÓN de arriba.`}
 4. ${mt ? mt.cuatro : `SISTEMA VISUAL FIJO: cada serie define 3 cosas que NO cambian entre piezas (por ejemplo paleta de tintas, estilo de letra y un remate como una cinta con el nombre de la serie); lo único que cambia es el protagonista.`}
 5. ${mt ? mt.cinco : `Ajusta el nivel de detalle al producto (${d.product}): una gorra, una funda o un bordado llevan protagonista simple y pocos elementos; una prenda grande o una lámina admiten escena trabajada.`}
-6. Frases propuestas: 2 a 6 palabras, originales, en el idioma del mercado.
+6. Frases propuestas: de 3 a 5 palabras, originales, en el idioma del mercado.
 7. Excluye todo lo que aparezca en mi REGISTRO DE MEMORIA y evita los temas más saturados del marketplace.
 
 PRIMERA RESPUESTA (solo texto, SIN bloque JSON todavía): entrega 3 SERIES CANDIDATAS, distintas entre sí. Para cada una:

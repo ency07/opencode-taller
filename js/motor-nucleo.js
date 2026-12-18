@@ -969,8 +969,8 @@ function _capasDirectiva(opts) {
 /* Textos que propone la IA de imagen (pedido del usuario): si el usuario NO escribió mensaje, apoyo o microtexto,
    el prompt le ORDENA a la IA proponerlos a partir del concepto, con reglas claras de qué sí y qué no. */
 function _microPermitido() { return String(MOTOR_STATE.microTextMode || 'auto') !== 'ninguno'; }
-const _PROPONER_FRASE = 'NO ESCRITO POR EL USUARIO: PROPÓN TÚ UNA SOLA FRASE principal corta (2 a 6 palabras), original, concreta y nativa en el idioma del mercado, derivada del concepto (no copies el concepto ni describas la imagen); decídela una vez y escribe el texto final exacto, idéntico en A/B/C donde la jerarquía admita texto';
-const _PROPONER_APOYO = 'NO ESCRITO POR EL USUARIO: propón TÚ una frase de apoyo breve (3 a 8 palabras) que amplíe el mensaje sin repetirlo ni añadir datos; solo donde la jerarquía admita texto y si aporta valor';
+const _PROPONER_FRASE = 'NO ESCRITO POR EL USUARIO: PROPÓN TÚ UNA SOLA FRASE principal corta (3 a 5 palabras), original, concreta y nativa en el idioma del mercado, derivada del concepto (no copies el concepto ni describas la imagen); decídela una vez y escribe el texto final exacto, idéntico en A/B/C donde la jerarquía admita texto';
+const _PROPONER_APOYO = 'NO ESCRITO POR EL USUARIO: propón TÚ una frase de apoyo breve (3 a 5 palabras) que amplíe el mensaje sin repetirlo ni añadir datos; solo donde la jerarquía admita texto y si aporta valor';
 function _reglaBiblica() {
   return isGospelMarket() ? ' Sin citas ni versículos transcritos y sin referencias bíblicas que el concepto no nombre; si el concepto es un pasaje, deriva una frase propia breve de su idea, sin transcribirlo.' : '';
 }
@@ -983,7 +983,7 @@ function _directivaTextosIA(hayMensaje, hayApoyo) {
     partes.push('MICROTEXTO ESCRITO POR EL USUARIO (literal, legible al tamaño mínimo, sin añadir otros): «' + _microUsuario.split('|').map(function (x) { return x.trim(); }).filter(Boolean).join('» · «') + '».');
   } else if (_microPermitido() && typeof _nivelCapas === 'function' && (_nivelCapas() === 'completa' || _nivelCapas() === 'media')) {
     const _comp = _nivelCapas() === 'completa';
-    partes.push('MICROTEXTO (OBLIGATORIO en este nivel de capas, no se omite): ' + (_comp ? 'incluye DOS líneas pequeñas' : 'incluye UNA línea pequeña') + ' sobre cinta o placa integrada al dibujo, ' + (_comp ? 'una con la referencia o el nombre de la serie y otra con un remate propuesto por ti de 2 a 5 palabras que cierre la idea' : 'con la referencia o un remate propuesto por ti de 2 a 5 palabras') + '; legibles al tamaño mínimo, sin cifras, fechas, URLs ni datos inventados. Esto prevalece sobre cualquier "cero microtexto" del producto.' + (_comp ? ' APOYO EN CAPAS: si el apoyo es solo una referencia, además propón una segunda línea de apoyo de 3 a 6 palabras para la capa del fondo.' : ''));
+    partes.push('MICROTEXTO (OBLIGATORIO en este nivel de capas, no se omite): ' + (_comp ? 'incluye DOS líneas pequeñas' : 'incluye UNA línea pequeña') + ' sobre cinta o placa integrada al dibujo, ' + (_comp ? 'una con la referencia o el nombre de la serie y otra con un remate propuesto por ti de 3 a 5 palabras que cierre la idea' : 'con la referencia o un remate propuesto por ti de 3 a 5 palabras') + '; legibles al tamaño mínimo, sin cifras, fechas, URLs ni datos inventados. Esto prevalece sobre cualquier "cero microtexto" del producto.' + (_comp ? ' APOYO EN CAPAS: si el apoyo es solo una referencia, además propón una segunda línea de apoyo de 3 a 5 palabras para la capa del fondo.' : ''));
   } else partes.push(_microPermitido()
     ? 'MICROTEXTO: puedes añadir hasta 2 líneas pequeñas de apoyo (nombre de la serie, referencia, remate corto) solo si suman al diseño, respetando el tamaño mínimo indicado; sin cifras, fechas, URLs ni datos inventados; si no suman, omítelas. Esto prevalece sobre cualquier "cero microtexto" del producto, que se refiere a letra ilegible: estas líneas deben leerse bien al tamaño mínimo.'
     : 'MICROTEXTO: ninguno (el usuario eligió "Sin micro-texto").');
@@ -4687,7 +4687,10 @@ function formatPrompt(result) {
     }
     if (MOTOR_STATE.variationOptions.esencia) o += 'ESENCIA ESCRITA POR EL USUARIO: ' + MOTOR_STATE.variationOptions.esencia + '\n';
     o += 'SELECTORES: simbolo=' + MOTOR_STATE.variationOptions.simbolo + '; color=' + MOTOR_STATE.variationOptions.paleta + '; textos=' + MOTOR_STATE.variationOptions.textos + '.\n';
-    if (MOTOR_STATE.variationOptions.simbolo !== 'sustituir') {
+    if (MOTOR_STATE.variationOptions.simbolo !== 'sustituir' && !image) {
+      /* Sin imagen no hay símbolo de referencia que conservar: se reinterpreta desde el concepto (antes el texto se contradecía con «NO se cargo imagen»). */
+      o += 'SIMBOLO: SIN IMAGEN DE REFERENCIA no hay símbolo que conservar; el selector «conservar» no aplica. Reinterpreta el concepto: propón para cada dirección una representación visual nueva derivada del concepto, la función simbólica y el nicho.\n';
+    } else if (MOTOR_STATE.variationOptions.simbolo !== 'sustituir') {
       o += 'SIMBOLO: CONSERVAR EL ADN CONCEPTUAL, NO CALCAR LA REPRESENTACION. Mantén reconocible la categoría del símbolo/personaje, pero crea una representación gráfica nueva. No reproduzcas el mismo rostro, pose, ángulo, encuadre, silueta, marco ni distribución de la referencia. Rediseña la construcción visual y la relación con la composición; conserva solo los rasgos conceptuales necesarios para entender quién/qué es. Cada dirección debe resolverlo de forma distinta.\n';
       if (!hasAnalysis) o += 'Sin análisis confirmado, no afirmes detalles que no conoces: usa la imagen adjunta para identificar el concepto, pero construye una solución visual independiente.\n';
     } else {

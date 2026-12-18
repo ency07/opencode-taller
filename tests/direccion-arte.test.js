@@ -15,9 +15,9 @@ const fijo = [0, 1, 2].map(function (i) { return A.lineaFicha({ artistHand: 'tat
 assert.ok(fijo[0] === fijo[1] && fijo[1] === fijo[2] && /tatuador/i.test(fijo[0]));
 /* 4. Vectorizable 2-5 tintas */
 ['2', '3', '4', '5'].forEach(function (n) { assert.ok(new RegExp('(exactamente|máximo) ' + n + ' tintas').test(A.lineaFicha({ vectorMode: n }, 0)), 'vector ' + n); });
-/* 5. Paráfrasis: 5–9 palabras, presente, cita */
+/* 5. Paráfrasis: 3–5 palabras, presente, cita */
 const t = A.lineaParafrasis({ paraphraseTone: 'presente_libre' });
-assert.ok(/presente/.test(t) && /5 y 9 palabras/.test(t) && /cita bíblica/.test(t));
+assert.ok(/presente/.test(t) && /3 y 5 palabras/.test(t) && /cita bíblica/.test(t));
 /* 6. Micro-texto por proveedor: bordado > camiseta > displate; estricto > auto; ninguno prohíbe */
 function mm(o) { return parseFloat(A.microTexto(o).match(/al menos ([\d.]+) mm de alto/)[1]); }
 assert.ok(mm({ product: 'GORRA' }) > mm({ product: 'CAMISETA SOFT' }), 'bordado más grande que DTG');

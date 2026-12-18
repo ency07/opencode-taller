@@ -246,7 +246,7 @@ const JS = path.join(ROOT, 'js');
   /* --- 14) frase de apoyo (feat/copy-ia-apoyo) --- */
   const p14 = PODCopyIA.construirPromptContexto({ mercado: 'global_es', producto: 'CAMISETA SOFT', familia: 'viaje', concepto: 'maleta de primer viaje', audiencia: '' });
   ok(p14.indexOf('"apoyo"') !== -1, 'el prompt pide el campo apoyo en el JSON');
-  ok(p14.indexOf('2 a 6 palabras') !== -1, 'el prompt define la frase de apoyo (corta, sin repetir)');
+  ok(p14.indexOf('3 a 5 palabras') !== -1, 'el prompt define la frase de apoyo (corta, sin repetir)');
   ok(idx.indexOf('id="support"') !== -1, 'index.html tiene el campo #support destino del apoyo');
 
   /* 14b) apoyo válido → llena #support si está vacío */
