@@ -56,9 +56,61 @@
       '- Máxima resolución nativa, mismo lienzo y misma posición que la referencia, sin reescalar.'].join('\n');
   }
 
+
+  /* ENTREGA «HOJA» (un solo mensaje): una imagen con todas las piezas separadas en cuadrícula.
+     Si hay lista de elementos se respeta; si no, la IA los identifica (máx. 8). */
+  function bloqueLista(els, max) {
+    els = (els || []).filter(function (e) { return e && e.nombre; });
+    if (!els.length) return 'Identifica los elementos principales del diseño: objeto principal, objetos secundarios, efectos o manchas de color y cada bloque de texto completo como un solo elemento (máximo ' + max + ' elementos; junta los parecidos).';
+    return 'Los elementos son EXACTAMENTE estos (no añadas ni quites):\n' + els.map(function (e, i) {
+      return (i + 1) + '. ' + e.nombre + (e.descripcion ? ' — ' + e.descripcion : '') + (e.tapado ? ' (estaba parcialmente tapado por otro)' : '');
+    }).join('\n');
+  }
+
+  function promptHoja(els, o) {
+    o = o || {};
+    var fondo = FONDOS[o.fondo] || FONDOS.chroma;
+    var L = ['Analiza el diseño adjunto, que es un diseño terminado para estampar.', bloqueLista(els, 8),
+      'Luego entrégame UNA SOLA imagen tipo hoja de piezas:',
+      '- Cada elemento separado y completo, sin que se toquen ni se encimen, repartidos en cuadrícula.',
+      '- Fondo: ' + fondo + '.',
+      '- EXACTAMENTE el mismo dibujo, trazo y colores que el original; no rediseñes nada.',
+      '- Si un elemento estaba tapado por otro, complétalo con el mismo estilo y trazo, sin inventar detalles nuevos.',
+      '- Textos escritos exactos, letra por letra, con la misma tipografía.',
+      '- Cada pieza con un número pequeño al lado (1, 2, 3...), sin ningún otro texto.',
+      '- Formato ' + limpia(o.formato || 'igual al de la referencia') + ', máxima resolución nativa.',
+      'Al final dime en una línea qué número es cada elemento.',
+      '',
+      'Si una pieza sale mal, en el mismo chat pide: «Rehaz solo la pieza N, más grande, sola en el lienzo, mismo dibujo, mismo fondo.»'];
+    return L.join('\n');
+  }
+
+  /* ENTREGA «SECUENCIA» (un mensaje de arranque y luego «sigue»): una imagen por pieza. */
+  function promptSecuencia(els, o) {
+    o = o || {};
+    var fondo = FONDOS[o.fondo] || FONDOS.chroma;
+    var L = ['Analiza el diseño adjunto, que es un diseño terminado para estampar.',
+      els && els.length ? bloqueLista(els, 10) + '\nConfirma la lista numerada en pocas líneas.' : 'Haz una lista numerada de sus elementos principales (máximo 10; junta los parecidos; cada bloque de texto completo es un solo elemento). Solo la lista, en pocas líneas.',
+      'Después, cada vez que yo escriba «sigue», entrégame UNA imagen con el siguiente elemento de la lista, en orden, y avísame cuál número fue. No me preguntes nada ni expliques; solo entrega la imagen.',
+      'Reglas de cada imagen:',
+      '- Solo ese elemento: borra todo lo demás.',
+      '- Exactamente el mismo dibujo, trazo, colores y proporciones; no lo rediseñes.',
+      '- Mismo tamaño y misma posición en el lienzo que en el original.',
+      '- Fondo: ' + fondo + '. Bordes nítidos y contornos cerrados, aptos para vectorizar.',
+      '- Si estaba tapado por otro elemento, complétalo con el mismo estilo, sin inventar detalles.',
+      '- Textos exactos, letra por letra, con la misma tipografía.',
+      '- Formato ' + limpia(o.formato || 'igual al de la referencia') + ', máxima resolución nativa.',
+      'Cuando se acaben los elementos, escribe «FIN».',
+      '',
+      'Si una pieza sale mal, escribiré «repite el N» y la rehaces.'];
+    return L.join('\n');
+  }
+
   function generarPack(elementos, o) {
     o = o || {};
     var els = (elementos || []).filter(function (e) { return e && e.nombre; });
+    if (o.entrega === 'hoja') return promptHoja(els.concat((o.textos || []).length ? [{ nombre: 'Texto: ' + o.textos.join(' / '), descripcion: '', tapado: false }] : []), o);
+    if (o.entrega === 'secuencia') return promptSecuencia(els.concat((o.textos || []).length ? [{ nombre: 'Texto: ' + o.textos.join(' / '), descripcion: '', tapado: false }] : []), o);
     var textos = (o.textos || []).map(limpia).filter(Boolean);
     var n = els.length + (textos.length ? 1 : 0);
     if (!n) return '';
@@ -69,7 +121,7 @@
     return out.join('\n\n---\n\n');
   }
 
-  var api = { parsearElementos: parsearElementos, elementosDesdeMotivo: elementosDesdeMotivo, promptElemento: promptElemento, generarPack: generarPack };
+  var api = { parsearElementos: parsearElementos, elementosDesdeMotivo: elementosDesdeMotivo, promptElemento: promptElemento, promptHoja: promptHoja, promptSecuencia: promptSecuencia, generarPack: generarPack };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.ModoPack = api;
 
@@ -92,9 +144,11 @@
         var els = parsearElementos(($('packElementos') || {}).value);
         var textos = [];
         if (($('packConTexto') || {}).value === 'si') { ['message', 'support'].forEach(function (id) { var v = limpia(($(id) || {}).value); if (v) textos.push('«' + v + '»'); }); }
-        var out = generarPack(els, { fondo: ($('packFondo') || {}).value, textos: textos, formato: ($('packFormato') || {}).value });
+        var entrega = ($('packEntrega') || {}).value || 'una';
+        var out = generarPack(els, { fondo: ($('packFondo') || {}).value, textos: textos, formato: ($('packFormato') || {}).value, entrega: entrega });
         $('packOut').value = out;
-        var st = $('packEstado'); if (st) st.textContent = out ? 'Listo: ' + (els.length + (textos.length ? 1 : 0)) + ' prompts.' : 'Escribe al menos un elemento.';
+        var st = $('packEstado');
+        if (st) st.textContent = !out ? 'Escribe al menos un elemento.' : entrega === 'hoja' ? 'Listo: UN prompt. Pégalo en tu IA de imagen con tu diseño adjunto' + (els.length ? '.' : ' (la IA identificará los elementos sola).') : entrega === 'secuencia' ? 'Listo: UN prompt de arranque. Pégalo con tu diseño adjunto y luego escribe «sigue» por cada pieza.' : 'Listo: ' + (els.length + (textos.length ? 1 : 0)) + ' prompts.';
       });
       if (bCopy) bCopy.addEventListener('click', function () { var t = $('packOut'); if (!t || !t.value) return; t.select(); try { document.execCommand('copy'); } catch (e) {} });
     });

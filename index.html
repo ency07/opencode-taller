@@ -687,11 +687,11 @@
           </summary>
           <div class="panel-body">
             <ol class="hint" style="margin:0 0 4px 18px;padding:0;line-height:1.5;">
-              <li><b>Aprueba primero</b> una composición completa (una sola imagen, ya en el chat de IA).</li>
-              <li><b>Haz la lista de piezas</b> aquí abajo: con «Tomar elementos del motivo» o «Detectar elementos» (si subiste la imagen), y corrígela a mano.</li>
-              <li><b>Pulsa «Generar prompts del pack»</b> y copia el primero.</li>
-              <li><b>En el chat de IA</b>, con ESA composición adjunta, pega un prompt por pieza (uno por mensaje, en el mismo chat).</li>
-              <li><b>Compara cada pieza con el original</b>, vectorízala y apílalas en CorelDRAW.</li>
+              <li><b>Ten a mano tu diseño ganador</b> (una sola imagen, ya aprobada).</li>
+              <li><b>Opcional:</b> haz la lista de piezas aquí abajo («Tomar elementos del motivo» o «Detectar elementos»). Si la dejas vacía, la IA de imagen los identifica sola.</li>
+              <li><b>Elige «Cómo quieres recibir las piezas»</b> y pulsa «Generar prompts del pack».</li>
+              <li><b>Pega el prompt en tu IA de imagen con tu diseño adjunto.</b> Una sola imagen con todo, o escribe «sigue» por cada pieza, según lo que elegiste.</li>
+              <li><b>Compara cada pieza con el original</b>, quita el fondo verde al vectorizar (CorelDRAW → PowerTRACE → Eliminar fondo) y apílalas.</li>
             </ol>
             <div class="actions" style="margin-top: 10px;">
               <button id="btnPackDetectar" class="ghost" type="button">Detectar elementos de la imagen subida (IA)</button>
@@ -701,6 +701,15 @@
             <div class="field" style="margin-top: 12px;">
               <label for="packElementos">Elementos (uno por línea; añade «(tapado)» si otro lo cubre)</label>
               <textarea id="packElementos" rows="6" placeholder="Carnero de cuernos en espiral&#10;Montañas (tapado)&#10;Ramas de olivo"></textarea>
+            </div>
+            <div class="field" style="margin-top: 12px;">
+              <label for="packEntrega">Cómo quieres recibir las piezas</label>
+              <select id="packEntrega">
+                <option value="hoja" selected>Una sola imagen con todas las piezas separadas (la más rápida)</option>
+                <option value="secuencia">Una pieza por imagen: tú solo escribes «sigue» (mejor calidad por pieza)</option>
+                <option value="una">Un prompt por pieza, pegados uno por mensaje (el más lento)</option>
+              </select>
+              <div class="hint">Si dejas la lista de elementos vacía, en las dos primeras opciones la IA los identifica sola a partir de tu diseño.</div>
             </div>
             <div class="field-row-3">
               <div class="field"><label for="packFondo">Fondo de cada pieza</label>
