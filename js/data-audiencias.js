@@ -1605,7 +1605,20 @@ function normalizeAudienceId(id) {
   return Object.prototype.hasOwnProperty.call(AUD_LEGACY_ALIASES, v) ? AUD_LEGACY_ALIASES[v] : id;
 }
 
+/* Estilos PROHIBIDOS por audiencia (a diferencia de AUD_STYLE_PREF, que solo inclina el sorteo):
+   en Auto jamás se elige uno de estos para esa audiencia. Un bloqueo manual del usuario sigue ganando. */
+const AUD_STYLE_PROHIBIDOS = (function () {
+  const OSCUROS = ["Dark Tattoo", "Gótico Ornamental", "Brutalist", "Brutalist Block", "Grunge / DIY", "Irezumi / Wabori"];
+  return { gospel_infantil: OSCUROS.slice(), infantil_col: OSCUROS.slice() };
+})();
+function getProhibitedStyles(audId) {
+  const id = typeof normalizeAudienceId === 'function' ? normalizeAudienceId(audId) : audId;
+  return AUD_STYLE_PROHIBIDOS[id] || [];
+}
+
 window.AUD_PROFILES = AUD_PROFILES;
+window.AUD_STYLE_PROHIBIDOS = AUD_STYLE_PROHIBIDOS;
+window.getProhibitedStyles = getProhibitedStyles;
 window.getAudiencesForRegion = getAudiencesForRegion;
 window.getAudiencesForMarketRegion = getAudiencesForMarketRegion;
 window.getAudiencesForSubniche = getAudiencesForSubniche;

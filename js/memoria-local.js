@@ -604,7 +604,7 @@
       return;
     }
 
-    var choice = concepts[Math.floor(Math.random() * concepts.length)];
+    var choice = pickFresh(concepts, makeUsedKey(m + '|' + s, 'concepto')) || concepts[Math.floor(Math.random() * concepts.length)];
     var conceptFieldEl = conceptField || (typeof document !== 'undefined' ? document.getElementById('concept') : null);
     if (!conceptFieldEl) {
       safeTell('No se encontró el campo de concepto');
@@ -1027,6 +1027,31 @@
 
     data.usedObjects = Array.from(set).slice(-250);
     return saveSetHistory(key, data);
+  }
+
+  /* Memoria de lo ya usado por MERCADO + PRODUCTO (no por concepto ni serie: esa clave se reiniciaba
+     con cada concepto y por eso los objetos se repetían). La usan el sorteo del banco y el botón de conceptos. */
+  function makeUsedKey(market, product) {
+    return memKey(['usedmp', market || 'global', product || 'GENERIC']);
+  }
+
+  /* Elige de la lista algo que NO se haya usado todavía; si ya se usó todo, reinicia la vuelta (solo esa lista). */
+  function pickFresh(list, key, rnd) {
+    const arr = (list || []).filter(function (x) { return typeof x === 'string' && x.trim(); });
+    if (!arr.length) return '';
+    const r = typeof rnd === 'function' ? rnd : Math.random;
+    const used = new Set((loadSetHistory(key).usedObjects || []).map(function (x) { return String(x).trim().toLowerCase(); }));
+    let fresh = arr.filter(function (x) { return !used.has(x.trim().toLowerCase()); });
+    if (!fresh.length) {
+      const data = loadSetHistory(key);
+      const inList = new Set(arr.map(function (x) { return x.trim().toLowerCase(); }));
+      data.usedObjects = (data.usedObjects || []).filter(function (x) { return !inList.has(String(x).trim().toLowerCase()); });
+      saveSetHistory(key, data);
+      fresh = arr;
+    }
+    const choice = fresh[Math.floor(r() * fresh.length)];
+    addUsedObjects(key, [choice]);
+    return choice;
   }
 
   function clearSetHistory(key) {
@@ -2202,6 +2227,8 @@
   window.loadSetHistory = loadSetHistory;
   window.saveSetHistory = saveSetHistory;
   window.addUsedObjects = addUsedObjects;
+  window.makeUsedKey = makeUsedKey;
+  window.pickFresh = pickFresh;
   window.clearSetHistory = clearSetHistory;
 
   window.loadCreativeMemory = loadCreativeMemory;

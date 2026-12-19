@@ -87,6 +87,8 @@ const _recordPattern = typeof recordPattern === 'function' ? recordPattern : fun
 const _findPatternConflicts = typeof findPatternConflicts === 'function' ? findPatternConflicts : function () { return { ok: true, conflicts: [], maxMatches: 0 }; };
 const _getPersonalObjects = typeof getPersonalObjects === 'function' ? getPersonalObjects : function () { return []; };
 const _addUsedObjects = typeof addUsedObjects === 'function' ? addUsedObjects : function () { };
+const _makeUsedKey = typeof makeUsedKey === 'function' ? makeUsedKey : function () { return ''; };
+const _pickConceptFresh = typeof pickFresh === 'function' ? pickFresh : function (list) { return _pick(list); };
 const _makeHistoryKey = typeof makeHistoryKey === 'function' ? makeHistoryKey : function () { return ''; };
 const _loadSetHistory = typeof loadSetHistory === 'function' ? loadSetHistory : function () { return { history: [], usedObjects: [], prevPicks: null }; };
 const _saveSetHistory = typeof saveSetHistory === 'function' ? saveSetHistory : function () { };
@@ -600,12 +602,21 @@ function _pickWeightedStable(pool, weights, seed) {
   return pool[pool.length - 1];
 }
 
+/* Quita los estilos prohibidos de la audiencia; si por error quedara vacío, no se toca (nunca dejar sin opciones). */
+function _sinProhibidos(lista, aud) {
+  const ban = typeof getProhibitedStyles === 'function' ? getProhibitedStyles(aud) : [];
+  if (!ban.length) return lista;
+  const ok = lista.filter(function (e) { return ban.indexOf(_getStyleBase(e)) === -1; });
+  return ok.length ? ok : lista;
+}
+
 function resolveEstilos(audsPerKey) {
   const locks = _resolveLocks();
   /* FIX 3A: el pool completo se usa para validar locks (locks ganan sobre el
      territorio); el pool filtrado se usa para la selección automática. */
   const fullCandidates = _styleCandidatesForContext();
-  const candidates = _territoryStyleFilter(fullCandidates);
+  const allCandidates = _territoryStyleFilter(fullCandidates);
+  const candidates = allCandidates;
   const aesthetic = typeof getAestheticPreferenceProfile === 'function'
     ? (getAestheticPreferenceProfile(MOTOR_STATE.aestheticPreference) || {})
     : {};
@@ -649,10 +660,11 @@ function resolveEstilos(audsPerKey) {
     const baseAud = audsPerKey[K[0]] || 'unisex_nacional';
     const basePref = (typeof AUD_STYLE_PREF !== 'undefined' ? AUD_STYLE_PREF[baseAud] : []) || [];
     const combinedPref = Array.from(new Set(basePref.concat(aestheticPreferred)));
-    const weights = candidates.map(function (style) {
+    const okBase = _sinProhibidos(candidates, baseAud);
+    const weights = okBase.map(function (style) {
       return styleWeight(style, combinedPref.indexOf(_getStyleBase(style)) !== -1 ? 3 : 1);
     });
-    const base = Object.values(fixed)[0] || _pickWeightedStable(candidates, weights, stableBase + '|same-group|' + baseAud);
+    const base = Object.values(fixed)[0] || _pickWeightedStable(okBase, weights, stableBase + '|same-group|' + baseAud);
     auto.forEach(function (k) { fixed[k] = base; });
     const usedStyles = Array.from(new Set(Object.values(fixed)));
     if (typeof setJSON === 'function') setJSON(recentKey, recentSets.concat([usedStyles]).slice(-3));
@@ -671,6 +683,7 @@ function resolveEstilos(audsPerKey) {
     const demographicPref = (typeof AUD_STYLE_PREF !== 'undefined' ? AUD_STYLE_PREF[aud] : []) || [];
     const pref = Array.from(new Set(demographicPref.concat(aestheticPreferred)));
     const isLast = idx === autoKeys.length - 1;
+    const candidates = _sinProhibidos(allCandidates, aud);
     const mustExplore = (quotaUsed < quotaNeeded) && (isLast || _stableUnit(stableBase + '|explore|' + k + '|' + aud) < 0.8);
     const biasPool = candidates.filter(function (e) {
       return pref.indexOf(_getStyleBase(e)) !== -1 && !used.has(e);
@@ -1280,7 +1293,7 @@ function _resolveExplorationBrief() {
       selectedFrom = 'market-compatible-bank';
     }
   }
-  const concept = explicitConcept || (isGospelMarket() ? '' : (candidates.length ? String(_pick(candidates) || '').trim() : ''));
+  const concept = explicitConcept || (isGospelMarket() ? '' : (candidates.length ? String(_pickConceptFresh(candidates, _makeUsedKey(MOTOR_STATE.market + '|' + MOTOR_STATE.region + '|' + (familyId || 'auto'), MOTOR_STATE.product)) || '').trim() : ''));
   const detectedFamilyLabel = familyId && typeof getSubnicheLabel === 'function'
     ? (getSubnicheLabel(familyId, MOTOR_STATE.market) || familyId)
     : (familyId || 'sin familia confirmada');
@@ -3960,6 +3973,7 @@ _preservation = {
   });
   const usedObjs = K.filter(function (k) { return best[k].jerarquiaVisual !== 'SOLO_TEXTO'; }).map(function (k) { return best[k].objeto; });
   _addUsedObjects(historyKey, usedObjs);
+  _addUsedObjects(_makeUsedKey(MOTOR_STATE.market + '|' + MOTOR_STATE.region + '|' + (dominioEfectivo() || 'auto'), MOTOR_STATE.product), usedObjs);
 
   const prevColorAuditSet = (LAST_RESULT && LAST_RESULT.set && _lastResultMatchesContext(LAST_RESULT)) ? LAST_RESULT.set : null;
   LAST_RESULT = {
