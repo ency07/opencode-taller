@@ -9,11 +9,12 @@ const P = ex('AUD_PROFILES'); const legacy = ex('AUD_LEGACY_ALIASES');
 const CAMPOS = ['label', 'region', 'genero', 'edad', 'perfil', 'codigos', 'rechaza', 'contexto', 'directiva', 'tipoPref', 'modoCol', 'tratPref', 'formaPref'];
 const TABLAS = ['AUD_HIERARCHY_PREF', 'AUD_DENSITY_PREF', 'AUD_STYLE_PREF', 'AUD_LAYOUT_PREF'];
 const mostradas = new Set();
+['colombia','gospel_es','gospel_en','global_es','global_en','latam','spain','anglo','diaspora_col','custom'].forEach(m => ['todas','global','costa_caribe','andina','pacifica','llanos','amazonia','barranquilla','paisa','rolo'].forEach(r => vm.runInContext('getAudiencesForMarketRegion("'+m+'","'+r+'")', ctx).forEach(i => mostradas.add(i))));
 [ex('MARKET_AUDIENCE_LISTS'), ex('REGION_AUDIENCES')].forEach(o => Object.values(o || {}).forEach(a => (Array.isArray(a) ? a : Object.values(a).flat()).forEach(i => mostradas.add(i))));
 Object.keys(P).forEach(id => {
   CAMPOS.forEach(c => assert.ok(P[id][c] != null && P[id][c] !== '', id + ' sin campo ' + c));
   TABLAS.forEach(t => assert.ok((ex(t) || {})[id] && ex(t)[id].length, id + ' sin entrada en ' + t));
-  if (!(id in legacy)) assert.ok(mostradas.has(id), id + ' no pertenece a ningún mercado');
+  if (!(id in legacy) && !(id in (ex('AUD_COLOMBIA_OCULTAS') || {}))) assert.ok(mostradas.has(id), id + ' no pertenece a ningún mercado');
 });
 Object.keys(legacy).forEach(id => { assert.ok(P[legacy[id]], 'el alias ' + id + ' apunta a una audiencia que no existe'); assert.ok(!(legacy[id] in legacy), 'el alias ' + id + ' apunta a otro alias'); });
 assert.strictEqual(vm.runInContext('normalizeAudienceId("gospel_family_faith")', ctx), 'gospel_familia');
@@ -25,3 +26,12 @@ const ban = vm.runInContext('getProhibitedStyles("gospel_infantil")', ctx);
 ['Dark Tattoo', 'Gótico Ornamental', 'Brutalist', 'Grunge / DIY', 'Irezumi / Wabori'].forEach(s => assert.ok(ban.indexOf(s) !== -1, 'infantil debe prohibir ' + s));
 assert.ok(vm.runInContext('getProhibitedStyles("infantil_col")', ctx).indexOf('Dark Tattoo') !== -1);
 assert.strictEqual(vm.runInContext('getProhibitedStyles("gospel_mujer")', ctx).length, 0, 'mujer no lleva prohibiciones');
+
+/* Colombia por persona: hombre/mujer/niño, joven vs adulto, igual en todas las regiones */
+const COL = ['col_hombre_joven', 'col_hombre_adulto', 'col_mujer_joven', 'col_mujer_adulta', 'infantil_col', 'unisex_nacional'];
+['todas', 'costa_caribe', 'andina', 'pacifica', 'llanos', 'amazonia', 'barranquilla', 'paisa', 'rolo'].forEach(r => assert.strictEqual(JSON.stringify(vm.runInContext('getAudiencesForMarketRegion("colombia","' + r + '")', ctx)), JSON.stringify(COL), 'Colombia/' + r));
+assert.ok(P.col_hombre_joven.edad === 'joven' && P.col_hombre_adulto.edad === 'adulto' && P.col_mujer_joven.genero === 'femenino');
+assert.notStrictEqual(P.col_hombre_joven.perfil, P.col_hombre_adulto.perfil);
+const oc = ex('AUD_COLOMBIA_OCULTAS'); ['coste_joven_m', 'andino_adulta_f', 'pacifico_raiz'].forEach(id => assert.ok(oc[id] && P[id] && P[oc[id]], 'oculta ' + id));
+Object.keys(oc).forEach(id => assert.ok(COL.indexOf(oc[id]) !== -1));
+assert.ok(!COL.some(id => /coste|andin|costeñ|paisa/i.test(P[id].label)), 'sin regionalismos en las etiquetas');

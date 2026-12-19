@@ -44,13 +44,13 @@ ok(PODValidador._audienceMockupExpectation('infantil_col').indexOf('modelo infan
   'infantil → modelo infantil');
 ok(PODValidador._audienceMockupExpectation('infantil_col').indexOf('talla infantil') !== -1,
   'infantil → talla infantil');
-ok(PODValidador._audienceMockupExpectation('coste_adulta_f').indexOf('modelo mujer') !== -1,
+ok(PODValidador._audienceMockupExpectation('col_mujer_adulta').indexOf('modelo mujer') !== -1,
   'femenina → modelo mujer');
-ok(PODValidador._audienceMockupExpectation('coste_adulta_f').indexOf('corte y talla femeninos') !== -1,
+ok(PODValidador._audienceMockupExpectation('col_mujer_adulta').indexOf('corte y talla femeninos') !== -1,
   'femenina → corte y talla femeninos');
-ok(PODValidador._audienceMockupExpectation('coste_adulto_m').indexOf('modelo hombre') !== -1,
+ok(PODValidador._audienceMockupExpectation('col_hombre_adulto').indexOf('modelo hombre') !== -1,
   'masculina → modelo hombre');
-ok(PODValidador._audienceMockupExpectation('coste_adulto_m').indexOf('corte y talla masculinos') !== -1,
+ok(PODValidador._audienceMockupExpectation('col_hombre_adulto').indexOf('corte y talla masculinos') !== -1,
   'masculina → corte y talla masculinos');
 ok(PODValidador._audienceMockupExpectation('unisex_nacional').indexOf('modelo acorde al perfil') !== -1,
   'unisex → modelo acorde al perfil');
@@ -104,8 +104,8 @@ MOTOR_STATE.region = 'todas';
 /* Forzar audiencias distintas mediante locks (bajo la clave market|region correcta) */
 clearAudience('colombia|todas');
 setLockValue('colombia|todas', 'CAMISETA SOFT', 'audiencia', 'A', 'infantil_col');
-setLockValue('colombia|todas', 'CAMISETA SOFT', 'audiencia', 'B', 'coste_adulta_f');
-setLockValue('colombia|todas', 'CAMISETA SOFT', 'audiencia', 'C', 'coste_adulto_m');
+setLockValue('colombia|todas', 'CAMISETA SOFT', 'audiencia', 'B', 'col_mujer_adulta');
+setLockValue('colombia|todas', 'CAMISETA SOFT', 'audiencia', 'C', 'col_hombre_adulto');
 
 const set = buildCandidate(resolveAudiences(), null);
 const prompt = formatPrompt({ set: set });
@@ -117,13 +117,13 @@ vm.runInThisContext('try { LAST_RESULT = { set: global.__podSet }; } catch (e) {
 const contrato = PODValidador.extraerContrato();
 ok(Array.isArray(contrato) && contrato.length === 3, 'contrato de 3 fichas');
 ok(contrato[0].audiencia === 'infantil_col', 'ficha A audiencia infantil_col');
-ok(contrato[1].audiencia === 'coste_adulta_f', 'ficha B audiencia coste_adulta_f');
-ok(contrato[2].audiencia === 'coste_adulto_m', 'ficha C audiencia coste_adulto_m');
+ok(contrato[1].audiencia === 'col_mujer_adulta', 'ficha B audiencia col_mujer_adulta');
+ok(contrato[2].audiencia === 'col_hombre_adulto', 'ficha C audiencia col_hombre_adulto');
 
 const vPrompt = PODValidador.construirPromptValidador(contrato, PODValidador._truncarReglaMockup(getMockupRule('CAMISETA SOFT'), 3000));
 ok(vPrompt.indexOf('audiencia ID=infantil_col') !== -1, 'contrato incluye audiencia infantil');
-ok(vPrompt.indexOf('audiencia ID=coste_adulta_f') !== -1, 'contrato incluye audiencia femenina');
-ok(vPrompt.indexOf('audiencia ID=coste_adulto_m') !== -1, 'contrato incluye audiencia masculina');
+ok(vPrompt.indexOf('audiencia ID=col_mujer_adulta') !== -1, 'contrato incluye audiencia femenina');
+ok(vPrompt.indexOf('audiencia ID=col_hombre_adulto') !== -1, 'contrato incluye audiencia masculina');
 ok(vPrompt.indexOf('audiencia_ok') !== -1, 'criterio audiencia_ok presente');
 ok(vPrompt.indexOf('modelo infantil') !== -1, 'instrucción infantil presente');
 ok(vPrompt.indexOf('corte y talla femeninos') !== -1, 'instrucción femenina presente');

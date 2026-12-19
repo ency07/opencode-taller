@@ -108,13 +108,13 @@ runScenario('infantil_col', {
 });
 
 /* --- Escenario 2: Femenino --- */
-runScenario('coste_adulta_f', {
+runScenario('col_mujer_adulta', {
   mockup: 'modelo mujer',
   forbidden: ['modelo infantil', 'corte y talla masculinos']
 });
 
 /* --- Escenario 3: Masculino --- */
-runScenario('coste_adulto_m', {
+runScenario('col_hombre_adulto', {
   mockup: 'modelo hombre',
   forbidden: ['modelo infantil', 'corte y talla femeninos']
 });
@@ -129,8 +129,8 @@ runScenario('unisex_nacional', {
 baseState();
 clearAudience('colombia|todas');
 setLockValue('colombia|todas', 'CAMISETA SOFT', 'audiencia', 'A', 'infantil_col');
-setLockValue('colombia|todas', 'CAMISETA SOFT', 'audiencia', 'B', 'coste_adulta_f');
-setLockValue('colombia|todas', 'CAMISETA SOFT', 'audiencia', 'C', 'coste_adulto_m');
+setLockValue('colombia|todas', 'CAMISETA SOFT', 'audiencia', 'B', 'col_mujer_adulta');
+setLockValue('colombia|todas', 'CAMISETA SOFT', 'audiencia', 'C', 'col_hombre_adulto');
 const setMix = buildCandidate(resolveAudiences(), null);
 const promptMix = formatPrompt({ set: setMix });
 els.out = { value: promptMix };
@@ -139,15 +139,15 @@ vm.runInThisContext('try { LAST_RESULT = { set: global.__podSet }; } catch (e) {
 const contratoMix = PODValidador.extraerContrato();
 ok(Array.isArray(contratoMix) && contratoMix.length === 3, 'mixto: 3 fichas');
 ok(contratoMix[0].audiencia === 'infantil_col', 'mixto: A = infantil_col');
-ok(contratoMix[1].audiencia === 'coste_adulta_f', 'mixto: B = coste_adulta_f');
-ok(contratoMix[2].audiencia === 'coste_adulto_m', 'mixto: C = coste_adulto_m');
+ok(contratoMix[1].audiencia === 'col_mujer_adulta', 'mixto: B = col_mujer_adulta');
+ok(contratoMix[2].audiencia === 'col_hombre_adulto', 'mixto: C = col_hombre_adulto');
 // no cross-contamination: cada ficha mantiene su audiencia
 ok(contratoMix[0].audiencia !== contratoMix[1].audiencia && contratoMix[1].audiencia !== contratoMix[2].audiencia,
   'mixto: audiencias distintas entre columnas');
 const vPromptMix = PODValidador.construirPromptValidador(contratoMix, PODValidador._truncarReglaMockup(getMockupRule('CAMISETA SOFT'), 3000));
 ok(vPromptMix.indexOf('audiencia ID=infantil_col') !== -1, 'mixto: infantil en contrato');
-ok(vPromptMix.indexOf('audiencia ID=coste_adulta_f') !== -1, 'mixto: femenina en contrato');
-ok(vPromptMix.indexOf('audiencia ID=coste_adulto_m') !== -1, 'mixto: masculina en contrato');
+ok(vPromptMix.indexOf('audiencia ID=col_mujer_adulta') !== -1, 'mixto: femenina en contrato');
+ok(vPromptMix.indexOf('audiencia ID=col_hombre_adulto') !== -1, 'mixto: masculina en contrato');
 ok(vPromptMix.indexOf('modelo infantil') !== -1 && vPromptMix.indexOf('corte y talla femeninos') !== -1 && vPromptMix.indexOf('corte y talla masculinos') !== -1,
   'mixto: las 3 expectativas de mockup presentes');
 

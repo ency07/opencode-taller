@@ -1881,10 +1881,15 @@ function getAudiencesForSubniche(id, region) {
     ? getAudiencesForRegion(region)
     : null;
 
-  if (!regionalAudiences || !regionalAudiences.length) return s.audiencias;
+  /* Los subnichos listan los ids colombianos viejos (por región); se leen como su equivalente por persona. */
+  const ocultas = (typeof AUD_COLOMBIA_OCULTAS !== "undefined") ? AUD_COLOMBIA_OCULTAS : {};
+  const auds = Array.from(new Set(s.audiencias.map(function (a) { return ocultas[a] || a; })));
 
-  return s.audiencias.filter(function (aud) {
-    return regionalAudiences.includes(aud);
+  if (!regionalAudiences || !regionalAudiences.length) return auds;
+
+  /* mismo orden que el catálogo de la región (así el selector y este resultado coinciden) */
+  return regionalAudiences.filter(function (aud) {
+    return auds.includes(aud);
   });
 }
 

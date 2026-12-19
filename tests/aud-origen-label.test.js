@@ -114,10 +114,10 @@ ok(valuesDe(htmlHumor).indexOf('Auto') !== -1, 'Auto sigue presente tras filtrar
 ok(valuesDe(htmlHumor).slice(1).join() === getAudiencesForSubniche('humor_costeno', regActiva, 'colombia').join(),
   'los value son exactamente los ids del pool (sin sufijo en los value)');
 
-els.audienceSet.value = 'coste_adulto_m';
+els.audienceSet.value = 'col_hombre_adulto';
 els.subniche.value = 'humor_costeno';
 global.cascadeUpdate();
-ok(els.audienceSet.value === 'coste_adulto_m', 'elección manual válida se preserva con el sufijo presente');
+ok(els.audienceSet.value === 'col_hombre_adulto', 'elección manual válida se preserva con el sufijo presente');
 
 els.subniche.value = 'comida_sabor';
 global.cascadeUpdate();

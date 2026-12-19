@@ -715,66 +715,77 @@ Object.assign(AUD_PROFILES, {
 /* Las nuevas audiencias heredan preferencias visuales deliberadas.
    Se agregan antes de exportar, sin eliminar las claves legacy. */
 
+/* ============================================================
+   COLOMBIA — AUDIENCIAS POR PERSONA, NO POR REGIÓN
+   Hombre / mujer / niño y, dentro de adultos, joven vs adulto. La región (costa, andina,
+   pacífica...) ya la pone el selector de región y el territorio creativo: no se repite aquí.
+   Los ids viejos (coste_*, andino_*, pacifico_raiz...) siguen existiendo como alias.
+   ============================================================ */
+const _unionLista = function (a, b) { return Array.from(new Set((a || []).concat(b || []))); };
+const _heredarPrefs = function (ids) {
+  const out = { tipoPref: [], modoCol: [], tratPref: [], formaPref: [] };
+  ids.forEach(function (id) { const o = AUD_PROFILES[id]; if (!o) return; Object.keys(out).forEach(function (k) { out[k] = _unionLista(out[k], o[k]); }); });
+  return out;
+};
+const COL_PERSONAS = {
+  col_hombre_joven: { de: ["coste_joven_m", "andino_joven_m"], label: "Hombres jóvenes (18–30)", genero: "masculino", edad: "joven",
+    perfil: "Hombre joven colombiano: calle, música, parche, humor y actitud propia, sin cliché regional",
+    codigos: "parche, barrio, música urbana, fútbol, moto, rebusque, humor, color fuerte",
+    rechaza: "estética corporativa, nostalgia solemne, decoración delicada, importado sin raíz",
+    contexto: "camiseta de salida, parche, calle, festival, regalo entre panas",
+    directiva: "Alto impacto, tipografía fuerte, lectura inmediata, actitud" },
+  col_hombre_adulto: { de: ["coste_adulto_m", "andino_adulto_m"], label: "Hombres adultos (30+)", genero: "masculino", edad: "adulto",
+    perfil: "Hombre adulto colombiano: oficio, familia, raíz, orgullo tranquilo",
+    codigos: "oficio, domingo, fútbol, carro viejo, finca, palabra empeñada, herencia",
+    rechaza: "modas pasajeras, ruido visual, humor adolescente, estética hipster",
+    contexto: "camiseta de trabajo, domingo en familia, regalo del Día del Padre, asado",
+    directiva: "Sobriedad con carácter, buena lectura, tonos terrosos, objeto con historia" },
+  col_mujer_joven: { de: ["coste_joven_f", "andino_joven_f"], label: "Mujeres jóvenes (18–30)", genero: "femenino", edad: "joven",
+    perfil: "Mujer joven colombiana: fuerza, frescura y autenticidad, sin infantilizar",
+    codigos: "color, risa, amigas, pelo, flores, emprendimiento, calle, fuerza",
+    rechaza: "rosa genérico, delicadeza vacía, sexualización, cliché de princesa",
+    contexto: "camiseta casual, salida, redes, emprendimiento, regalo personal",
+    directiva: "Color vivo, trazo expresivo, composición viva pero limpia" },
+  col_mujer_adulta: { de: ["coste_adulta_f", "andino_adulta_f"], label: "Mujeres adultas (30+)", genero: "femenino", edad: "adulto",
+    perfil: "Mujer adulta colombiana: familia, trabajo, fe y calidez con carácter",
+    codigos: "casa, cocina, flores, tejido, trabajo, memoria, tradición, fe",
+    rechaza: "estridencia, humor soez, minimalismo frío, rosa cliché",
+    contexto: "regalo del Día de la Madre, trabajo, encuentro familiar, uso diario",
+    directiva: "Calidez, buena lectura, detalle artesanal, color armónico" }
+};
+Object.keys(COL_PERSONAS).forEach(function (id) {
+  const c = COL_PERSONAS[id]; const h = _heredarPrefs(c.de);
+  AUD_PROFILES[id] = { label: c.label, region: "nacional", genero: c.genero, edad: c.edad, perfil: c.perfil, codigos: c.codigos, rechaza: c.rechaza,
+    contexto: c.contexto, directiva: c.directiva, tipoPref: h.tipoPref.slice(0, 4), modoCol: h.modoCol.slice(0, 4), tratPref: h.tratPref.slice(0, 3), formaPref: h.formaPref.slice(0, 4) };
+});
+AUD_PROFILES.unisex_nacional.label = "Público general / familia";
+
 const AUD_NAMES = Object.keys(AUD_PROFILES);
+
 
 /* ============================================================
    COMPATIBILIDAD POR REGIÓN
    ============================================================ */
 
+const COL_LISTA = [
+    "col_hombre_joven",
+    "col_hombre_adulto",
+    "col_mujer_joven",
+    "col_mujer_adulta",
+    "infantil_col",
+    "unisex_nacional"
+  ];
+
 const REGION_AUDIENCES = {
-  todas: AUD_NAMES,
-  costa_caribe: [
-    "coste_joven_m",
-    "coste_joven_f",
-    "coste_adulto_m",
-    "coste_adulta_f",
-    "infantil_col",
-    "unisex_nacional"
-  ],
-  andina: [
-    "andino_joven_m",
-    "andino_joven_f",
-    "andino_adulto_m",
-    "andino_adulta_f",
-    "infantil_col",
-    "unisex_nacional"
-  ],
-  pacifica: [
-    "pacifico_raiz",
-    "infantil_col",
-    "unisex_nacional"
-  ],
-  llanos: [
-    "llanos_identidad",
-    "infantil_col",
-    "unisex_nacional"
-  ],
-  amazonia: [
-    "amazonia_territorio",
-    "infantil_col",
-    "unisex_nacional"
-  ],
-  barranquilla: [
-    "coste_joven_m",
-    "coste_joven_f",
-    "coste_adulto_m",
-    "coste_adulta_f",
-    "unisex_nacional"
-  ],
-  paisa: [
-    "andino_joven_m",
-    "andino_joven_f",
-    "andino_adulto_m",
-    "andino_adulta_f",
-    "unisex_nacional"
-  ],
-  rolo: [
-    "andino_joven_m",
-    "andino_joven_f",
-    "andino_adulto_m",
-    "andino_adulta_f",
-    "unisex_nacional"
-  ],
+  todas: COL_LISTA,
+  costa_caribe: COL_LISTA,
+  andina: COL_LISTA,
+  pacifica: COL_LISTA,
+  llanos: COL_LISTA,
+  amazonia: COL_LISTA,
+  barranquilla: COL_LISTA,
+  paisa: COL_LISTA,
+  rolo: COL_LISTA,
   global: [
     "global_young_en",
     "global_adult_en",
@@ -1185,12 +1196,7 @@ function getAudiencesForMarketRegion(marketId, regionId) {
 
   // "todas" es válido para Colombia, no debe contaminar otros mercados.
   if (regionId === "todas" && marketId === "colombia") {
-    return [
-      "coste_joven_m", "coste_joven_f", "coste_adulto_m", "coste_adulta_f",
-      "andino_joven_m", "andino_joven_f", "andino_adulto_m", "andino_adulta_f",
-      "pacifico_raiz", "llanos_identidad", "amazonia_territorio",
-      "infantil_col", "unisex_nacional"
-    ];
+    return COL_LISTA.slice();
   }
 
   // Región que define una lista propia de mercado (spain/latam/...).
@@ -1234,9 +1240,9 @@ function getAudiencesForSubniche(subniche, region, marketId) {
   if (faith) wanted = ["gospel_hombre","gospel_mujer","gospel_infantil","gospel_familia","gospel_pareja","gospel_comunidad","gospel_joven_fe","gospel_adulto_fe","gospel_familia_fe","gospel_joven_adulto","gospel_youth_faith","gospel_adult_faith","gospel_family_faith"];
   else if (kids) wanted = ["infantil_col","global_familia_es","global_family_en","gospel_infantil","gospel_familia","gospel_joven_fe","gospel_youth_faith"];
   else if (family) wanted = ["infantil_col","global_familia_es","global_family_en","gospel_familia","gospel_pareja","gospel_familia_fe","gospel_family_faith","unisex_nacional"];
-  else if (couple) wanted = ["coste_joven_m","coste_joven_f","global_joven_es","global_young_en","gospel_pareja","global_familia_es","global_family_en"];
-  else if (youth) wanted = ["coste_joven_m","coste_joven_f","andino_joven_m","andino_joven_f","global_joven_es","global_young_en","gospel_hombre","gospel_mujer","gospel_joven_fe","gospel_youth_faith","unisex_nacional"];
-  else if (adult) wanted = ["coste_adulto_m","coste_adulta_f","andino_adulto_m","andino_adulta_f","global_adulto_es","global_adult_en","gospel_hombre","gospel_mujer","gospel_adulto_fe","gospel_adult_faith","unisex_nacional"];
+  else if (couple) wanted = ["col_hombre_joven","col_mujer_joven","coste_joven_m","coste_joven_f","global_joven_es","global_young_en","gospel_pareja","global_familia_es","global_family_en"];
+  else if (youth) wanted = ["col_hombre_joven","col_mujer_joven","coste_joven_m","coste_joven_f","andino_joven_m","andino_joven_f","global_joven_es","global_young_en","gospel_hombre","gospel_mujer","gospel_joven_fe","gospel_youth_faith","unisex_nacional"];
+  else if (adult) wanted = ["col_hombre_adulto","col_mujer_adulta","coste_adulto_m","coste_adulta_f","andino_adulto_m","andino_adulta_f","global_adulto_es","global_adult_en","gospel_hombre","gospel_mujer","gospel_adulto_fe","gospel_adult_faith","unisex_nacional"];
 
   // Subnichos sin restricción demográfica explícita heredan el mercado, no otro mercado.
   if (!wanted) return base;
@@ -1589,9 +1595,28 @@ function getAudienceVisualDials(audId) {
 }
 
 
+
+/* Tablas paralelas de las audiencias colombianas nuevas: heredan la unión de sus dos antecesoras
+   (costeña + andina), en el mismo orden de prioridad. */
+Object.keys(COL_PERSONAS).forEach(function (id) {
+  const de = COL_PERSONAS[id].de;
+  [AUD_HIERARCHY_PREF, AUD_DENSITY_PREF, AUD_STYLE_PREF, AUD_LAYOUT_PREF].forEach(function (t) {
+    t[id] = _unionLista(t[de[0]], t[de[1]]);
+  });
+});
+
 /* Audiencias Gospel antiguas: ningún mercado las muestra, pero pueden venir en memorias,
    bloqueos o datos sincronizados. Se leen como su equivalente canónica; el perfil viejo
    se conserva intacto por compatibilidad. */
+/* Perfiles colombianos antiguos por región: siguen siendo válidos (memorias, bloqueos, tests) pero ya no se
+   muestran en ningún selector. Cada uno apunta a su equivalente por persona. */
+const AUD_COLOMBIA_OCULTAS = {
+  coste_joven_m: 'col_hombre_joven', andino_joven_m: 'col_hombre_joven',
+  coste_joven_f: 'col_mujer_joven', andino_joven_f: 'col_mujer_joven',
+  coste_adulto_m: 'col_hombre_adulto', andino_adulto_m: 'col_hombre_adulto',
+  coste_adulta_f: 'col_mujer_adulta', andino_adulta_f: 'col_mujer_adulta',
+  pacifico_raiz: 'unisex_nacional', llanos_identidad: 'unisex_nacional', amazonia_territorio: 'unisex_nacional'
+};
 const AUD_LEGACY_ALIASES = {
   gospel_joven_fe: 'gospel_joven_adulto',
   gospel_adulto_fe: 'gospel_joven_adulto',
@@ -1633,4 +1658,5 @@ window.AUD_LAYOUT_PREF = AUD_LAYOUT_PREF;
 window.AUD_VISUAL_DIALS = AUD_VISUAL_DIALS;
 window.getAudienceVisualDials = getAudienceVisualDials;
 window.AUD_LEGACY_ALIASES = AUD_LEGACY_ALIASES;
+window.AUD_COLOMBIA_OCULTAS = AUD_COLOMBIA_OCULTAS;
 window.normalizeAudienceId = normalizeAudienceId;
