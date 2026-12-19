@@ -1883,7 +1883,8 @@ function getAudiencesForSubniche(id, region) {
 
   /* Los subnichos listan los ids colombianos viejos (por región); se leen como su equivalente por persona. */
   const ocultas = (typeof AUD_COLOMBIA_OCULTAS !== "undefined") ? AUD_COLOMBIA_OCULTAS : {};
-  const auds = Array.from(new Set(s.audiencias.map(function (a) { return ocultas[a] || a; })));
+  const expand = (typeof AUD_GLOBAL_EXPANDIDAS !== "undefined") ? AUD_GLOBAL_EXPANDIDAS : {};
+  const auds = Array.from(new Set([].concat.apply([], s.audiencias.map(function (a) { return expand[a] || [ocultas[a] || a]; }))));
 
   if (!regionalAudiences || !regionalAudiences.length) return auds;
 

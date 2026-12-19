@@ -760,7 +760,69 @@ Object.keys(COL_PERSONAS).forEach(function (id) {
 });
 AUD_PROFILES.unisex_nacional.label = "Público general / familia";
 
+/* ============================================================
+   MERCADOS GLOBALES (español neutro e inglés): mismas 6 personas que Colombia, sin regionalismos.
+   hombre/mujer × joven/adulto + niños + familia. Los ids viejos joven/adulto siguen válidos pero ocultos.
+   ============================================================ */
+const GLOBAL_PERSONAS = {
+  glob_hombre_joven_es: { col: "col_hombre_joven", lang: "es", label: "Hombres jóvenes (18–34)", genero: "masculino", edad: "18-34", region: "global_es",
+    perfil: "Hombre joven hispano global: parche, música, deporte y humor sin regionalismos",
+    codigos: "amigos, música, deporte, gym, moto, videojuegos, humor, superación", rechaza: "modismos de un solo país, política local, solemnidad, decoración delicada",
+    contexto: "regalo, uso diario, redes, salida con amigos", directiva: "Neutro, de impacto, lectura inmediata, una idea por diseño" },
+  glob_hombre_adulto_es: { col: "col_hombre_adulto", lang: "es", label: "Hombres adultos (35–55)", genero: "masculino", edad: "35-55", region: "global_es",
+    perfil: "Hombre adulto hispano global: oficio, familia y afición con orgullo tranquilo",
+    codigos: "trabajo, familia, pesca, taller, fútbol, carro, asado, herencia", rechaza: "ironía adolescente, ruido visual, letra diminuta, modas pasajeras",
+    contexto: "regalo para papá, orgullo de oficio, fin de semana", directiva: "Sobrio, legible, cálido, objeto con historia" },
+  glob_mujer_joven_es: { col: "col_mujer_joven", lang: "es", label: "Mujeres jóvenes (18–34)", genero: "femenino", edad: "18-34", region: "global_es",
+    perfil: "Mujer joven hispana global: fuerza, frescura y autenticidad sin infantilizar",
+    codigos: "amigas, color, risa, flores, emprendimiento, viajes, música, autocuidado", rechaza: "rosa genérico, delicadeza vacía, sexualización, modismos de un solo país",
+    contexto: "regalo, uso diario, redes, salida", directiva: "Neutro, color vivo, trazo expresivo, composición limpia" },
+  glob_mujer_adulta_es: { col: "col_mujer_adulta", lang: "es", label: "Mujeres adultas (35–55)", genero: "femenino", edad: "35-55", region: "global_es",
+    perfil: "Mujer adulta hispana global: familia, trabajo y calidez con carácter",
+    codigos: "casa, cocina, flores, tejido, trabajo, memoria, viajes, fe", rechaza: "estridencia, humor soez, minimalismo frío, rosa cliché",
+    contexto: "regalo para mamá, uso diario, encuentro familiar", directiva: "Cálido, legible, detalle artesanal, color armónico" },
+  glob_ninos_es: { col: "infantil_col", lang: "es", label: "Niños y niñas", genero: "unisex", edad: "infantil", region: "global_es",
+    perfil: "Infantil hispano global: juego, animales, color y ternura sin violencia",
+    codigos: "animales, cuento, escuela, cumpleaños, juego, colores vivos", rechaza: "oscuridad, violencia, texto denso, simbolismo adulto",
+    contexto: "camiseta infantil, cumpleaños, colegio, regalo familiar", directiva: "Formas amables, lectura fácil, color limpio, cero amenaza" },
+  glob_man_young_en: { col: "col_hombre_joven", lang: "en", label: "Young men (18–34)", genero: "masculino", edad: "18-34", region: "global",
+    perfil: "Young global man: friends, music, sport and humor with attitude",
+    codigos: "friends, music, sport, gym, bikes, gaming, humor, hustle", rechaza: "corporate polish, solemn nostalgia, delicate decoration, local politics",
+    contexto: "gift, daily wear, social, nights out", directiva: "High impact, bold type, instant read, one idea per design" },
+  glob_man_adult_en: { col: "col_hombre_adulto", lang: "en", label: "Adult men (35–55)", genero: "masculino", edad: "35-55", region: "global",
+    perfil: "Adult global man: craft, family and proud hobbies, quiet confidence",
+    codigos: "work, family, fishing, garage, sports, truck, barbecue, legacy", rechaza: "teen irony, clutter, tiny text, passing trends",
+    contexto: "gift for dad, work pride, weekend", directiva: "Trustworthy, legible, warm, an object with history" },
+  glob_woman_young_en: { col: "col_mujer_joven", lang: "en", label: "Young women (18–34)", genero: "femenino", edad: "18-34", region: "global",
+    perfil: "Young global woman: strength, freshness and authenticity without being infantilized",
+    codigos: "friends, color, laughter, flowers, side hustle, travel, music, self-care", rechaza: "generic pink, empty delicacy, sexualization, princess cliché",
+    contexto: "gift, daily wear, social, nights out", directiva: "Vivid color, expressive line, clean lively composition" },
+  glob_woman_adult_en: { col: "col_mujer_adulta", lang: "en", label: "Adult women (35–55)", genero: "femenino", edad: "35-55", region: "global",
+    perfil: "Adult global woman: family, work and warmth with character",
+    codigos: "home, kitchen, flowers, knitting, work, memory, travel, faith", rechaza: "loudness, crude humor, cold minimalism, pink cliché",
+    contexto: "gift for mom, daily wear, family gatherings", directiva: "Warm, legible, handmade detail, harmonious color" },
+  glob_kids_en: { col: "infantil_col", lang: "en", label: "Kids", genero: "unisex", edad: "infantil", region: "global",
+    perfil: "Global kids: play, animals, color and tenderness without violence",
+    codigos: "animals, storybook, school, birthday, play, bright colors", rechaza: "darkness, violence, dense text, adult symbolism",
+    contexto: "kids tee, birthday, school, family gift", directiva: "Friendly shapes, easy reading, clean color, zero threat" }
+};
+Object.keys(GLOBAL_PERSONAS).forEach(function (id) {
+  const g = GLOBAL_PERSONAS[id]; const base = AUD_PROFILES[g.col];
+  AUD_PROFILES[id] = { label: g.label, region: g.region, genero: g.genero, edad: g.edad, perfil: g.perfil, codigos: g.codigos, rechaza: g.rechaza,
+    contexto: g.contexto, directiva: g.directiva, tipoPref: base.tipoPref.slice(), modoCol: base.modoCol.slice(), tratPref: base.tratPref.slice(), formaPref: base.formaPref.slice() };
+});
+AUD_PROFILES.global_familia_es.label = "Familia / público general";
+AUD_PROFILES.global_family_en.label = "Family / general audience";
+const GLOBAL_ES_LISTA = ["glob_hombre_joven_es", "glob_hombre_adulto_es", "glob_mujer_joven_es", "glob_mujer_adulta_es", "glob_ninos_es", "global_familia_es"];
+const GLOBAL_EN_LISTA = ["glob_man_young_en", "glob_man_adult_en", "glob_woman_young_en", "glob_woman_adult_en", "glob_kids_en", "global_family_en"];
+/* Cada audiencia vieja (joven/adulto sin género) se lee como las dos personas que la reemplazan. */
+const AUD_GLOBAL_EXPANDIDAS = {
+  global_joven_es: ["glob_hombre_joven_es", "glob_mujer_joven_es"], global_adulto_es: ["glob_hombre_adulto_es", "glob_mujer_adulta_es"],
+  global_young_en: ["glob_man_young_en", "glob_woman_young_en"], global_adult_en: ["glob_man_adult_en", "glob_woman_adult_en"]
+};
+
 const AUD_NAMES = Object.keys(AUD_PROFILES);
+
 
 
 /* ============================================================
@@ -786,16 +848,8 @@ const REGION_AUDIENCES = {
   barranquilla: COL_LISTA,
   paisa: COL_LISTA,
   rolo: COL_LISTA,
-  global: [
-    "global_young_en",
-    "global_adult_en",
-    "global_family_en"
-  ],
-  global_es: [
-    "global_joven_es",
-    "global_adulto_es",
-    "global_familia_es"
-  ],
+  global: GLOBAL_EN_LISTA,
+  global_es: GLOBAL_ES_LISTA,
   universal_es: [
     "gospel_joven_fe",
     "gospel_adulto_fe",
@@ -806,10 +860,10 @@ const REGION_AUDIENCES = {
     "gospel_adult_faith",
     "gospel_family_faith"
   ],
-  us: ["global_young_en", "global_adult_en", "global_family_en"],
-  uk: ["global_young_en", "global_adult_en", "global_family_en"],
-  ca: ["global_young_en", "global_adult_en", "global_family_en"],
-  au: ["global_young_en", "global_adult_en", "global_family_en"]
+  us: GLOBAL_EN_LISTA,
+  uk: GLOBAL_EN_LISTA,
+  ca: GLOBAL_EN_LISTA,
+  au: GLOBAL_EN_LISTA
 };
 
 /* ============================================================
@@ -1161,16 +1215,13 @@ function getAudiencesForRegion(region) {
    (España mostrando costeños). Aquí cada mercado decide sus propias audiencias. */
 const MARKET_AUDIENCE_LISTS = {
   // Español neutro global: perfiles sin acento de un solo país
-  neutral_es: ["global_joven_es", "global_adulto_es", "global_familia_es"],
+  neutral_es: GLOBAL_ES_LISTA,
   // Inglés neutro global
-  neutral_en: ["global_young_en", "global_adult_en", "global_family_en"],
+  neutral_en: GLOBAL_EN_LISTA,
   // Caribe hispano (códigos culturales caribeños, no andinos ni globales)
   caribe: ["coste_joven_m", "coste_joven_f", "coste_adulto_m", "coste_adulta_f"],
   // Diáspora: ES + EN juntas (el mandato es inglés/español/spanglish)
-  diaspora: [
-    "global_joven_es", "global_adulto_es", "global_familia_es",
-    "global_young_en", "global_adult_en", "global_family_en"
-  ]
+  diaspora: GLOBAL_ES_LISTA.concat(GLOBAL_EN_LISTA)
 };
 
 const MARKET_AUDIENCES = {
@@ -1238,11 +1289,11 @@ function getAudiencesForSubniche(subniche, region, marketId) {
   const adult = /professions|coffee_culture|motorcycle_biker|retro_nostalgia|outdoors_nature|travel_adventure|plant_parent|crypto_web3|ai_tech|oficios|emprendimiento|artesania|concreto_ciudad|metas_logro|naturaleza_territorio|viaje_ruta|comida_sabor|food_drink|thanksgiving|black_friday|plants|retro|outdoors|travel|profession/.test(id);
   let wanted = null;
   if (faith) wanted = ["gospel_hombre","gospel_mujer","gospel_infantil","gospel_familia","gospel_pareja","gospel_comunidad","gospel_joven_fe","gospel_adulto_fe","gospel_familia_fe","gospel_joven_adulto","gospel_youth_faith","gospel_adult_faith","gospel_family_faith"];
-  else if (kids) wanted = ["infantil_col","global_familia_es","global_family_en","gospel_infantil","gospel_familia","gospel_joven_fe","gospel_youth_faith"];
+  else if (kids) wanted = ["infantil_col","glob_ninos_es","glob_kids_en","global_familia_es","global_family_en","gospel_infantil","gospel_familia","gospel_joven_fe","gospel_youth_faith"];
   else if (family) wanted = ["infantil_col","global_familia_es","global_family_en","gospel_familia","gospel_pareja","gospel_familia_fe","gospel_family_faith","unisex_nacional"];
-  else if (couple) wanted = ["col_hombre_joven","col_mujer_joven","coste_joven_m","coste_joven_f","global_joven_es","global_young_en","gospel_pareja","global_familia_es","global_family_en"];
-  else if (youth) wanted = ["col_hombre_joven","col_mujer_joven","coste_joven_m","coste_joven_f","andino_joven_m","andino_joven_f","global_joven_es","global_young_en","gospel_hombre","gospel_mujer","gospel_joven_fe","gospel_youth_faith","unisex_nacional"];
-  else if (adult) wanted = ["col_hombre_adulto","col_mujer_adulta","coste_adulto_m","coste_adulta_f","andino_adulto_m","andino_adulta_f","global_adulto_es","global_adult_en","gospel_hombre","gospel_mujer","gospel_adulto_fe","gospel_adult_faith","unisex_nacional"];
+  else if (couple) wanted = ["col_hombre_joven","col_mujer_joven","coste_joven_m","coste_joven_f","glob_hombre_joven_es","glob_mujer_joven_es","glob_man_young_en","glob_woman_young_en","global_joven_es","global_young_en","gospel_pareja","global_familia_es","global_family_en"];
+  else if (youth) wanted = ["col_hombre_joven","col_mujer_joven","coste_joven_m","coste_joven_f","andino_joven_m","andino_joven_f","glob_hombre_joven_es","glob_mujer_joven_es","glob_man_young_en","glob_woman_young_en","global_joven_es","global_young_en","gospel_hombre","gospel_mujer","gospel_joven_fe","gospel_youth_faith","unisex_nacional"];
+  else if (adult) wanted = ["col_hombre_adulto","col_mujer_adulta","coste_adulto_m","coste_adulta_f","andino_adulto_m","andino_adulta_f","glob_hombre_adulto_es","glob_mujer_adulta_es","glob_man_adult_en","glob_woman_adult_en","global_adulto_es","global_adult_en","gospel_hombre","gospel_mujer","gospel_adulto_fe","gospel_adult_faith","unisex_nacional"];
 
   // Subnichos sin restricción demográfica explícita heredan el mercado, no otro mercado.
   if (!wanted) return base;
@@ -1605,6 +1656,10 @@ Object.keys(COL_PERSONAS).forEach(function (id) {
   });
 });
 
+Object.keys(GLOBAL_PERSONAS).forEach(function (id) {
+  [AUD_HIERARCHY_PREF, AUD_DENSITY_PREF, AUD_STYLE_PREF, AUD_LAYOUT_PREF].forEach(function (t) { t[id] = (t[GLOBAL_PERSONAS[id].col] || []).slice(); });
+});
+
 /* Audiencias Gospel antiguas: ningún mercado las muestra, pero pueden venir en memorias,
    bloqueos o datos sincronizados. Se leen como su equivalente canónica; el perfil viejo
    se conserva intacto por compatibilidad. */
@@ -1659,4 +1714,5 @@ window.AUD_VISUAL_DIALS = AUD_VISUAL_DIALS;
 window.getAudienceVisualDials = getAudienceVisualDials;
 window.AUD_LEGACY_ALIASES = AUD_LEGACY_ALIASES;
 window.AUD_COLOMBIA_OCULTAS = AUD_COLOMBIA_OCULTAS;
+window.AUD_GLOBAL_EXPANDIDAS = AUD_GLOBAL_EXPANDIDAS;
 window.normalizeAudienceId = normalizeAudienceId;

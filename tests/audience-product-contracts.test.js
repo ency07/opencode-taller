@@ -42,7 +42,7 @@ ok(getAudiencesForMarketRegion('colombia', 'todas').every(function (id) { return
 ok(typeof getAudiencesForSubniche === 'function', 'resolver por subnicho debe estar exportado');
 ok(typeof getAudienceSelectOptions === 'function', 'helper de opciones de audiencia debe estar exportado');
 ok(getAudiencesForSubniche('skate_culture', 'global', 'global_en').every(function (id) {
-  return ['global_young_en','global_adult_en','global_family_en'].includes(id);
+  return ['glob_man_young_en','glob_woman_young_en','glob_man_adult_en','glob_woman_adult_en','glob_kids_en','global_family_en'].includes(id);
 }), 'subnicho global en inglés debe conservar el pool del mercado y no importar audiencias colombianas');
 ok(getAudiencesForSubniche('fe_popular_col', 'todas', 'colombia').every(function (id) {
   return id.indexOf('global_') !== 0 && id.indexOf('gospel_') !== 0;
@@ -50,7 +50,7 @@ ok(getAudiencesForSubniche('fe_popular_col', 'todas', 'colombia').every(function
 ok(getAudiencesForSubniche('gospel_es', 'global', 'gospel_es').every(function (id) {
   return id.indexOf('gospel_') === 0;
 }), 'subnicho Gospel debe limitarse al catálogo Gospel');
-ok(getAudienceSelectOptions('global', 'global_es', 'auto').includes('global_joven_es'), 'selector debe usar mercado global español');
+ok(getAudienceSelectOptions('global', 'global_es', 'auto').includes('glob_hombre_joven_es'), 'selector debe usar mercado global español');
 ok(!getAudienceSelectOptions('global', 'global_es', 'auto').includes('coste_joven_m'), 'selector global español no debe incluir audiencia costeña');
 
 // Regresión transversal: todos los mercados deben devolver IDs reales y aislados.
@@ -76,8 +76,8 @@ Object.keys(marketRegions).forEach(function (market) {
     ok(options.indexOf('value="' + id + '"') !== -1, market + ': selector incluye ' + id);
   });
 });
-ok(getAudiencesForMarketRegion('custom', 'global').some(function (id) { return id.indexOf('global_joven_es') === 0; }), 'custom debe permitir audiencias en español');
-ok(getAudiencesForMarketRegion('custom', 'global').some(function (id) { return id.indexOf('global_young_en') === 0; }), 'custom debe permitir audiencias en inglés');
+ok(getAudiencesForMarketRegion('custom', 'global').some(function (id) { return id.indexOf('glob_hombre_joven_es') === 0; }), 'custom debe permitir audiencias en español');
+ok(getAudiencesForMarketRegion('custom', 'global').some(function (id) { return id.indexOf('glob_man_young_en') === 0; }), 'custom debe permitir audiencias en inglés');
 
 const globalSubniches = [
   'pets','professions','hobbies','sarcasm_introvert','fitness_mental','family_milestones',

@@ -14,7 +14,7 @@ const mostradas = new Set();
 Object.keys(P).forEach(id => {
   CAMPOS.forEach(c => assert.ok(P[id][c] != null && P[id][c] !== '', id + ' sin campo ' + c));
   TABLAS.forEach(t => assert.ok((ex(t) || {})[id] && ex(t)[id].length, id + ' sin entrada en ' + t));
-  if (!(id in legacy) && !(id in (ex('AUD_COLOMBIA_OCULTAS') || {}))) assert.ok(mostradas.has(id), id + ' no pertenece a ningún mercado');
+  if (!(id in legacy) && !(id in (ex('AUD_COLOMBIA_OCULTAS') || {})) && !(id in (ex('AUD_GLOBAL_EXPANDIDAS') || {}))) assert.ok(mostradas.has(id), id + ' no pertenece a ningún mercado');
 });
 Object.keys(legacy).forEach(id => { assert.ok(P[legacy[id]], 'el alias ' + id + ' apunta a una audiencia que no existe'); assert.ok(!(legacy[id] in legacy), 'el alias ' + id + ' apunta a otro alias'); });
 assert.strictEqual(vm.runInContext('normalizeAudienceId("gospel_family_faith")', ctx), 'gospel_familia');
@@ -35,3 +35,12 @@ assert.notStrictEqual(P.col_hombre_joven.perfil, P.col_hombre_adulto.perfil);
 const oc = ex('AUD_COLOMBIA_OCULTAS'); ['coste_joven_m', 'andino_adulta_f', 'pacifico_raiz'].forEach(id => assert.ok(oc[id] && P[id] && P[oc[id]], 'oculta ' + id));
 Object.keys(oc).forEach(id => assert.ok(COL.indexOf(oc[id]) !== -1));
 assert.ok(!COL.some(id => /coste|andin|costeñ|paisa/i.test(P[id].label)), 'sin regionalismos en las etiquetas');
+
+/* Mercados globales: las mismas 6 personas, en español y en inglés */
+const ES6 = ['glob_hombre_joven_es', 'glob_hombre_adulto_es', 'glob_mujer_joven_es', 'glob_mujer_adulta_es', 'glob_ninos_es', 'global_familia_es'];
+const EN6 = ['glob_man_young_en', 'glob_man_adult_en', 'glob_woman_young_en', 'glob_woman_adult_en', 'glob_kids_en', 'global_family_en'];
+['global_es', 'latam', 'spain'].forEach(m => assert.strictEqual(JSON.stringify(vm.runInContext('getAudiencesForMarketRegion("' + m + '","global")', ctx)), JSON.stringify(ES6), m));
+['global_en', 'anglo'].forEach(m => assert.strictEqual(JSON.stringify(vm.runInContext('getAudiencesForMarketRegion("' + m + '","global")', ctx)), JSON.stringify(EN6), m));
+assert.strictEqual(JSON.stringify(vm.runInContext('getAudiencesForMarketRegion("custom","global")', ctx)), JSON.stringify(ES6.concat(EN6)));
+const gx = ex('AUD_GLOBAL_EXPANDIDAS'); Object.keys(gx).forEach(id => { assert.ok(P[id]); gx[id].forEach(n => assert.ok(P[n], n)); });
+assert.ok(P.glob_mujer_joven_es.genero === 'femenino' && P.glob_kids_en.edad === 'infantil' && P.glob_man_adult_en.edad === '35-55');
