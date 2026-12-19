@@ -1,0 +1,104 @@
+[pendiente] PROCESS · árbol podado con corona de espinas
+[pendiente] PROCESS · cesto de espigas rebuscadas con sandalias y velo rasgado
+[pendiente] PROCESS · venda de lino con nube y cadena rota
+[pendiente] PROCESS · olivo con tela y clavos
+[pendiente] PROCESS · telar con agua y sandalias
+[pendiente] PROCESS · puerta estrecha con tela y raíces
+[pendiente] PROCESS · escalera apoyada con llave y sandalias
+[pendiente] PROCESS · artesa con cadena rota y vara florecida
+[pendiente] BATTLE · cadenas rotas con cadena rota y agua
+[pendiente] BATTLE · estandarte clavado con sal y agua
+[pendiente] BATTLE · faro con hacha apoyada y manto
+[pendiente] BATTLE · semilla con fragua de herrero y aceite
+[pendiente] BATTLE · cayado de pastor con centinela despierto y corona de espinas
+[pendiente] BATTLE · olivo con columna de nube y cadena rota
+[pendiente] BATTLE · montaña firme con semillas
+[pendiente] BATTLE · monte con sandalias y clavos
+[pendiente] GROWTH · mano abierta con corona de espinas y nube
+[pendiente] GROWTH · nube con semillas y pan
+[pendiente] GROWTH · brote verde con espiga y clavos
+[pendiente] GROWTH · vid con tocón de árbol y corona de espinas
+[pendiente] GROWTH · canasta de primicias llevada con semillas y clavos
+[pendiente] GROWTH · raíz profunda con semillas y corona de espinas
+[pendiente] GROWTH · pozo con tocón de árbol y espiga
+[pendiente] GROWTH · planta de lino con aceite y nube
+[pendiente] LIGHT · semilla con nube y clavos
+[pendiente] LIGHT · estrella con llave y raíces
+[pendiente] LIGHT · trigo con farol de mano
+[pendiente] LIGHT · pozo con farola encendida y sal
+[pendiente] LIGHT · ventana abierta con vino y sandalias
+[pendiente] LIGHT · barca con ventana abierta y aceite
+[pendiente] LIGHT · ballena con mujer y espiga
+[pendiente] LIGHT · nube con sandalias y raíces
+[pendiente] COVENANT · hornillo humeante con sandalias y agua
+[pendiente] COVENANT · haz de hisopo con corona de espinas y espiga
+[pendiente] COVENANT · mitra sacerdotal con raíces y aceite
+[pendiente] COVENANT · arcoíris tras tormenta con corona de espinas y sal
+[pendiente] COVENANT · hornillo humeante con arco iris y manto
+[pendiente] COVENANT · sello de cera con agua y espiga
+[pendiente] COVENANT · pozo con gavilla de primicias atada
+[pendiente] COVENANT · anillo de pacto con raíces y manto
+[pendiente] IDENTITY · ancla con agua y espiga
+[pendiente] IDENTITY · cinturón ceñido con espiga y raíces
+[pendiente] IDENTITY · cayado de pastor con velo rasgado y vara florecida
+[pendiente] IDENTITY · oveja marcada con aceite y estrella
+[pendiente] IDENTITY · espejo con espiga y nube
+[pendiente] IDENTITY · red de pesca con grillete abierto
+[pendiente] IDENTITY · espigas con rollo genealógico y sal
+[pendiente] IDENTITY · retrato restaurado con corona de espinas y arco iris
+[pendiente] REST · gallo con conejo de las peñas
+[pendiente] REST · manta con semillas
+[pendiente] REST · piedra de betel con raíces y aceite
+[pendiente] REST · senda antigua con arco iris y luz
+[pendiente] REST · cordero con manta
+[pendiente] REST · cayado de pastor con paño de lino doblado y espiga
+[pendiente] REST · vasija de barro con cuna de madera y vara florecida
+[pendiente] REST · vid con panecillo y velo rasgado
+[pendiente] CROSS · esponja empapada con aceite
+[pendiente] CROSS · piedra con río rojo
+[pendiente] CROSS · rama de olivo inclinada con semillas
+[pendiente] CROSS · piedra angular asentada con manto
+[pendiente] CROSS · manto escarlata con semillas y agua
+[pendiente] CROSS · llave forjada con luz y manto
+[pendiente] CROSS · llave forjada con manto y cadena rota
+[pendiente] CROSS · barca con monedas de plata derramadas
+[pendiente] KINGDOM · pozo con campo
+[pendiente] KINGDOM · ciudad con velo rasgado
+[pendiente] KINGDOM · río de agua viva con vino
+[pendiente] KINGDOM · azada con nube
+[pendiente] KINGDOM · río de agua viva con velo rasgado y semillas
+[pendiente] KINGDOM · trigo con corona de rey y luz
+[pendiente] KINGDOM · barca con luz y aceite
+[pendiente] KINGDOM · cetro con espiga y corona de espinas
+[pendiente] PERSON · pan partido con corona de espinas
+[pendiente] PERSON · mano abierta con maestro y pan
+[pendiente] PERSON · mujer con nube
+[pendiente] PERSON · semilla con samaritano vendando heridas y pan
+[pendiente] PERSON · lidia con agua
+[pendiente] PERSON · barca con niño y vino
+[pendiente] PERSON · lidia con espiga
+[pendiente] PERSON · lidia con luz y espiga
+[pendiente] PLACE · camino a emaús con luz
+[pendiente] PLACE · aposento alto con llave y arco iris
+[pendiente] PLACE · escalera con barca
+[pendiente] PLACE · llave con taller de nazaret y arco iris
+[pendiente] PLACE · pozo con huerto
+[pendiente] PLACE · camino a emaús con sandalias y pan
+[pendiente] PLACE · sinagoga con sandalias y raíces
+[pendiente] PLACE · puerto de jope con raíces y estrella
+[pendiente] SYMBOL · olivo con serpiente de bronce y corona de espinas
+[pendiente] SYMBOL · trigo con cuenco de sal y llave
+[pendiente] SYMBOL · toalla doblada con agua y clavos
+[pendiente] SYMBOL · león con arca y luz
+[pendiente] SYMBOL · barca con cuenco de sal y cadena rota
+[pendiente] SYMBOL · red llena de peces con clavos
+[pendiente] SYMBOL · cordero con candelero y velo rasgado
+[pendiente] SYMBOL · toalla doblada con sal y raíces
+[pendiente] WORSHIP · burro con vara florecida y clavos
+[pendiente] WORSHIP · pandero de miriam levantado con semillas y llave
+[pendiente] WORSHIP · instrumento de cuerda apoyado con pan y vino
+[pendiente] WORSHIP · pan partido con cadena rota y agua
+[pendiente] WORSHIP · vid con esteban de rodillas y arco iris
+[pendiente] WORSHIP · cordero con manos levantadas y cadena rota
+[pendiente] WORSHIP · cordero con pan y nube
+[pendiente] WORSHIP · monte con llave

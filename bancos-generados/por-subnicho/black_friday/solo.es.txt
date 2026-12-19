@@ -1,0 +1,12 @@
+[pendiente] carrito
+[pendiente] recibo más largo
+[pendiente] fila marcada
+[pendiente] bolsa cargada
+[pendiente] volante
+[pendiente] carrito de compras
+[pendiente] etiqueta de precio
+[pendiente] taza
+[pendiente] cupón
+[pendiente] fila
+[pendiente] cartel de descuento
+[pendiente] caza

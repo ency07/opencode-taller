@@ -1,0 +1,65 @@
+[pendiente] PROCESS · gallo con reloj y un lazo de lino
+[pendiente] PROCESS · burro con sandalia gastada y flores del campo
+[pendiente] PROCESS · ballena con cuerda de medir extendida y espigas
+[pendiente] PROCESS · ballena con espigas y flores del campo
+[pendiente] PROCESS · león con escalera apoyada y espigas
+[pendiente] BATTLE · ballena con hacha apoyada y flores del campo
+[pendiente] BATTLE · ballena con león de judá y un lazo de lino
+[pendiente] BATTLE · león con cadenas rotas y una manta de lana
+[pendiente] BATTLE · burro con arca y gotas de rocío
+[pendiente] BATTLE · ballena con espigas y flores del campo
+[pendiente] GROWTH · león con vid verdadera y espigas
+[pendiente] GROWTH · ballena con una estrella pequeña y un lazo de lino
+[pendiente] GROWTH · cordero con raíz profunda y una luz tenue
+[pendiente] GROWTH · león con una luz tenue y una manta de lana
+[pendiente] GROWTH · ballena con una luz tenue y flores del campo
+[pendiente] LIGHT · león con puerta entreabierta y un lazo de lino
+[pendiente] LIGHT · cordero con espigas y hojas de olivo
+[pendiente] LIGHT · gallo con estrella y una estrella pequeña
+[pendiente] LIGHT · cordero con farola encendida y una estrella pequeña
+[pendiente] LIGHT · burro con hojas de olivo y un lazo de lino
+[pendiente] COVENANT · león con una luz tenue y espigas
+[pendiente] COVENANT · burro con mitra sacerdotal y una luz tenue
+[pendiente] COVENANT · burro con gotas de rocío y hojas de olivo
+[pendiente] COVENANT · ballena con una manta de lana y flores del campo
+[pendiente] COVENANT · león con anillo de pacto y espigas
+[pendiente] IDENTITY · gallo con espejo y una estrella pequeña
+[pendiente] IDENTITY · ballena con una manta de lana y una estrella pequeña
+[pendiente] IDENTITY · burro con una estrella pequeña y flores del campo
+[pendiente] IDENTITY · león con rollo genealógico y hojas de olivo
+[pendiente] IDENTITY · burro con oveja marcada y hojas de olivo
+[pendiente] REST · cordero con una luz tenue y hojas de olivo
+[pendiente] REST · burro con conejo de las peñas y una luz tenue
+[pendiente] REST · ballena con silla vacía y flores del campo
+[pendiente] REST · ballena con hojas de olivo y una estrella pequeña
+[pendiente] REST · cordero con yugo ligero y flores del campo
+[pendiente] CROSS · ballena con piedra angular asentada y hojas de olivo
+[pendiente] CROSS · burro con espigas y una manta de lana
+[pendiente] CROSS · burro con una manta de lana y gotas de rocío
+[pendiente] CROSS · gallo con manos perforadas y una manta de lana
+[pendiente] CROSS · cordero con gotas de rocío y una luz tenue
+[pendiente] KINGDOM · ballena con camilla y una manta de lana
+[pendiente] KINGDOM · burro con espigas y flores del campo
+[pendiente] KINGDOM · gallo con una luz tenue y una estrella pequeña
+[pendiente] KINGDOM · ballena con una estrella pequeña y flores del campo
+[pendiente] KINGDOM · burro con gotas de rocío y una luz tenue
+[pendiente] PERSON · gallo con ana presentando niño y espigas
+[pendiente] PERSON · ballena con espigas y gotas de rocío
+[pendiente] PERSON · ballena con maestro y gotas de rocío
+[pendiente] PERSON · cordero con ana presentando niño y una luz tenue
+[pendiente] PERSON · burro con gotas de rocío y una luz tenue
+[pendiente] PLACE · cordero con una estrella pequeña y un lazo de lino
+[pendiente] PLACE · cordero con molino de piedra y gotas de rocío
+[pendiente] PLACE · cordero con monte y una manta de lana
+[pendiente] PLACE · león con espigas y hojas de olivo
+[pendiente] PLACE · cordero con huerto y un lazo de lino
+[pendiente] SYMBOL · gallo con gotas de rocío y una luz tenue
+[pendiente] SYMBOL · ballena con un lazo de lino y hojas de olivo
+[pendiente] SYMBOL · gallo con una estrella pequeña y gotas de rocío
+[pendiente] SYMBOL · cordero con toalla doblada y flores del campo
+[pendiente] SYMBOL · burro con ciervo inclinado y flores del campo
+[pendiente] WORSHIP · burro con espigas y una estrella pequeña
+[pendiente] WORSHIP · burro con palmas y una estrella pequeña
+[pendiente] WORSHIP · cordero con hojas de olivo y una estrella pequeña
+[pendiente] WORSHIP · león con rey david danzando delante y una luz tenue
+[pendiente] WORSHIP · cordero con manos levantadas y una luz tenue

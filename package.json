@@ -9,7 +9,11 @@
     "test:phase4": "node tests/integration/phase4-mockup.test.js",
     "test:phase5": "node tests/integration/phase5-final-validation.test.js",
     "test:all": "npm run test && npm run test:phase3 && npm run test:phase4 && npm run test:phase5",
-    "generate:mockups": "node scripts/mockup-generator.js"
+    "generate:mockups": "node scripts/mockup-generator.js",
+    "bancos:generar": "node scripts/bancos/generar.js",
+    "bancos:pulir": "node scripts/bancos/pulir.js",
+    "bancos:revisar": "node scripts/bancos/revisar.js",
+    "bancos:exportar": "node scripts/bancos/exportar.js"
   },
   "dependencies": {
     "sharp": "0.33.5"

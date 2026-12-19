@@ -1,0 +1,9 @@
+[pendiente] muro
+[pendiente] esquina
+[pendiente] jugador de dominó
+[pendiente] bici
+[pendiente] tiendita
+[pendiente] globo
+[pendiente] portería de dos piedras
+[pendiente] fila
+[pendiente] escalón

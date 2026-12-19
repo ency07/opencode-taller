@@ -1,0 +1,12 @@
+[pendiente] ledger book
+[pendiente] key split
+[pendiente] block sealed
+[pendiente] chart
+[pendiente] contract
+[pendiente] coin stamped
+[pendiente] whitepaper folded
+[pendiente] full signal
+[pendiente] seed phrase hat
+[pendiente] hardware wallet
+[pendiente] cold card
+[pendiente] block explorer list
