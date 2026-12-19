@@ -818,8 +818,52 @@ const GLOBAL_EN_LISTA = ["glob_man_young_en", "glob_man_adult_en", "glob_woman_y
 /* Cada audiencia vieja (joven/adulto sin género) se lee como las dos personas que la reemplazan. */
 const AUD_GLOBAL_EXPANDIDAS = {
   global_joven_es: ["glob_hombre_joven_es", "glob_mujer_joven_es"], global_adulto_es: ["glob_hombre_adulto_es", "glob_mujer_adulta_es"],
-  global_young_en: ["glob_man_young_en", "glob_woman_young_en"], global_adult_en: ["glob_man_adult_en", "glob_woman_adult_en"]
+  global_young_en: ["glob_man_young_en", "glob_woman_young_en"], global_adult_en: ["glob_man_adult_en", "glob_woman_adult_en"],
+  gospel_hombre: ["gospel_hombre_joven", "gospel_hombre_adulto"], gospel_mujer: ["gospel_mujer_joven", "gospel_mujer_adulta"]
+  /* gospel_joven_adulto sigue visible como opción mixta (unisex): no se expande */
 };
+
+/* ============================================================
+   GOSPEL (ES/EN): las mismas personas que el resto de mercados, con lo propio de la fe.
+   hombre/mujer × joven/adulto + niños + familia, y dos grupos que solo existen en Gospel: pareja y comunidad.
+   gospel_hombre, gospel_mujer y gospel_joven_adulto siguen siendo válidos pero ocultos.
+   ============================================================ */
+const GOSPEL_PERSONAS = {
+  gospel_hombre_joven: { de: "gospel_hombre", label: "Hombres jóvenes en la fe (16–30)", genero: "masculino", edad: "16-30",
+    perfil: "Joven cristiano: identidad en Cristo, propósito, lucha y comunidad; energía sin estereotipo de macho",
+    codigos: "identidad, propósito, tentación y victoria, adoración, amistad, discipulado, música",
+    rechaza: "estereotipos de masculinidad, promesas mágicas, confusión doctrinal, tono de sermón",
+    contexto: "uso personal, grupo de jóvenes, evento, regalo entre amigos",
+    directiva: "Diseñar para hombre joven creyente: ejecución directa y contemporánea (forma, color, ornamento, tipografía) según los CONTROLES POR AUDIENCIA; el concepto y el mensaje no cambian y sin cliché de iglesia.",
+    estilos: ["Minimal Modern", "Hand-Drawn", "Grabado / Linóleo", "Brutalist", "Retro 70s", "Collage Cut-Paper", "Vintage Desgastado"] },
+  gospel_hombre_adulto: { de: "gospel_hombre", label: "Hombres adultos en la fe (31+)", genero: "masculino", edad: "31-60",
+    perfil: "Hombre cristiano adulto: paternidad, trabajo, perseverancia, liderazgo servicial y fe probada",
+    codigos: "familia, trabajo, perseverancia, paternidad, oración, servicio, fidelidad",
+    rechaza: "estereotipos de masculinidad, promesas mágicas, confusión doctrinal, estética adolescente",
+    contexto: "uso personal, iglesia, regalo para papá, grupo de hombres",
+    directiva: "Diseñar para hombre adulto creyente: sobrio, legible y con peso; ejecución según los CONTROLES POR AUDIENCIA; el concepto y el mensaje no cambian.",
+    estilos: ["Grabado / Linóleo", "Vintage Desgastado", "Folk Popular", "Hand-Drawn", "Minimal Modern", "Vitral / Mosaico"] },
+  gospel_mujer_joven: { de: "gospel_mujer", label: "Mujeres jóvenes en la fe (16–30)", genero: "femenino", edad: "16-30",
+    perfil: "Joven cristiana: identidad, valor, propósito y comunidad; frescura sin infantilizar",
+    codigos: "identidad, valor, propósito, amistad, adoración, oración, creatividad",
+    rechaza: "estereotipos de feminidad, paleta rosa automática, confusión doctrinal, tono de sermón",
+    contexto: "uso personal, grupo de jóvenes, evento, regalo entre amigas",
+    directiva: "Diseñar para mujer joven creyente: ejecución viva y actual (forma, color, ornamento, tipografía) según los CONTROLES POR AUDIENCIA; el concepto y el mensaje no cambian.",
+    estilos: ["Hand-Drawn", "Minimal Modern", "Collage Cut-Paper", "Acuarela Suelta", "Retro 70s", "Grabado / Linóleo"] },
+  gospel_mujer_adulta: { de: "gospel_mujer", label: "Mujeres adultas en la fe (31+)", genero: "femenino", edad: "31-60",
+    perfil: "Mujer cristiana adulta: oración, familia, ministerio y fe cotidiana con calidez y firmeza",
+    codigos: "oración, familia, hospitalidad, ministerio, fidelidad, esperanza, vida cotidiana",
+    rechaza: "estereotipos de feminidad, paleta rosa automática, confusión doctrinal, estridencia",
+    contexto: "uso personal, iglesia, regalo para mamá, grupo de mujeres",
+    directiva: "Diseñar para mujer adulta creyente: cálido, legible y con detalle artesanal; ejecución según los CONTROLES POR AUDIENCIA; el concepto y el mensaje no cambian.",
+    estilos: ["Folk Popular", "Hand-Drawn", "Vintage Desgastado", "Acuarela Suelta", "Grabado / Linóleo", "Bordado / Puntada"] }
+};
+Object.keys(GOSPEL_PERSONAS).forEach(function (id) {
+  const g = GOSPEL_PERSONAS[id]; const b = AUD_PROFILES[g.de];
+  AUD_PROFILES[id] = { label: g.label, region: "universal", genero: g.genero, edad: g.edad, perfil: g.perfil, codigos: g.codigos, rechaza: g.rechaza,
+    contexto: g.contexto, directiva: g.directiva, tipoPref: b.tipoPref.slice(), modoCol: b.modoCol.slice(), tratPref: b.tratPref.slice(), formaPref: b.formaPref.slice() };
+});
+const GOSPEL_LISTA = ["gospel_hombre_joven", "gospel_hombre_adulto", "gospel_mujer_joven", "gospel_mujer_adulta", "gospel_joven_adulto", "gospel_infantil", "gospel_familia", "gospel_pareja", "gospel_comunidad"];
 
 const AUD_NAMES = Object.keys(AUD_PROFILES);
 
@@ -1237,7 +1281,7 @@ const MARKET_AUDIENCES = {
 function getAudiencesForMarketRegion(marketId, regionId) {
   // Gospel ES/EN comparte un catálogo compacto; solo cambia el idioma/mercado.
   if (marketId === "gospel_es" || marketId === "gospel_en") {
-    return ["gospel_hombre", "gospel_mujer", "gospel_infantil", "gospel_familia", "gospel_pareja", "gospel_joven_adulto", "gospel_comunidad"];
+    return GOSPEL_LISTA.slice();
   }
 
   // Diáspora y mercado personalizado admiten ES/EN sin mezclar perfiles regionales.
@@ -1288,12 +1332,12 @@ function getAudiencesForSubniche(subniche, region, marketId) {
   const youth = /skate_culture|gaming_setup|booktok_reader|back_to_school|music_fandom|crypto_web3|ai_tech|streetwear|tattoo_lifestyle|humor_costeno|humor_colombiano|calle_urbano|sonido_ritmo|barranquilla_curramba|musica_ritmo|deporte_barra|resistencia_orgullo|fitness_mental|sarcasm_introvert|hobbies|inspirational_clean|surf_culture|new_year|st_patricks|pride/.test(id);
   const adult = /professions|coffee_culture|motorcycle_biker|retro_nostalgia|outdoors_nature|travel_adventure|plant_parent|crypto_web3|ai_tech|oficios|emprendimiento|artesania|concreto_ciudad|metas_logro|naturaleza_territorio|viaje_ruta|comida_sabor|food_drink|thanksgiving|black_friday|plants|retro|outdoors|travel|profession/.test(id);
   let wanted = null;
-  if (faith) wanted = ["gospel_hombre","gospel_mujer","gospel_infantil","gospel_familia","gospel_pareja","gospel_comunidad","gospel_joven_fe","gospel_adulto_fe","gospel_familia_fe","gospel_joven_adulto","gospel_youth_faith","gospel_adult_faith","gospel_family_faith"];
+  if (faith) wanted = ["gospel_hombre_joven","gospel_hombre_adulto","gospel_mujer_joven","gospel_mujer_adulta","gospel_hombre","gospel_mujer","gospel_infantil","gospel_familia","gospel_pareja","gospel_comunidad","gospel_joven_fe","gospel_adulto_fe","gospel_familia_fe","gospel_joven_adulto","gospel_youth_faith","gospel_adult_faith","gospel_family_faith"];
   else if (kids) wanted = ["infantil_col","glob_ninos_es","glob_kids_en","global_familia_es","global_family_en","gospel_infantil","gospel_familia","gospel_joven_fe","gospel_youth_faith"];
   else if (family) wanted = ["infantil_col","global_familia_es","global_family_en","gospel_familia","gospel_pareja","gospel_familia_fe","gospel_family_faith","unisex_nacional"];
   else if (couple) wanted = ["col_hombre_joven","col_mujer_joven","coste_joven_m","coste_joven_f","glob_hombre_joven_es","glob_mujer_joven_es","glob_man_young_en","glob_woman_young_en","global_joven_es","global_young_en","gospel_pareja","global_familia_es","global_family_en"];
-  else if (youth) wanted = ["col_hombre_joven","col_mujer_joven","coste_joven_m","coste_joven_f","andino_joven_m","andino_joven_f","glob_hombre_joven_es","glob_mujer_joven_es","glob_man_young_en","glob_woman_young_en","global_joven_es","global_young_en","gospel_hombre","gospel_mujer","gospel_joven_fe","gospel_youth_faith","unisex_nacional"];
-  else if (adult) wanted = ["col_hombre_adulto","col_mujer_adulta","coste_adulto_m","coste_adulta_f","andino_adulto_m","andino_adulta_f","glob_hombre_adulto_es","glob_mujer_adulta_es","glob_man_adult_en","glob_woman_adult_en","global_adulto_es","global_adult_en","gospel_hombre","gospel_mujer","gospel_adulto_fe","gospel_adult_faith","unisex_nacional"];
+  else if (youth) wanted = ["col_hombre_joven","col_mujer_joven","coste_joven_m","coste_joven_f","andino_joven_m","andino_joven_f","glob_hombre_joven_es","glob_mujer_joven_es","glob_man_young_en","glob_woman_young_en","global_joven_es","global_young_en","gospel_hombre_joven","gospel_mujer_joven","gospel_hombre","gospel_mujer","gospel_joven_fe","gospel_youth_faith","unisex_nacional"];
+  else if (adult) wanted = ["col_hombre_adulto","col_mujer_adulta","coste_adulto_m","coste_adulta_f","andino_adulto_m","andino_adulta_f","glob_hombre_adulto_es","glob_mujer_adulta_es","glob_man_adult_en","glob_woman_adult_en","global_adulto_es","global_adult_en","gospel_hombre_adulto","gospel_mujer_adulta","gospel_hombre","gospel_mujer","gospel_adulto_fe","gospel_adult_faith","unisex_nacional"];
 
   // Subnichos sin restricción demográfica explícita heredan el mercado, no otro mercado.
   if (!wanted) return base;
@@ -1658,6 +1702,12 @@ Object.keys(COL_PERSONAS).forEach(function (id) {
 
 Object.keys(GLOBAL_PERSONAS).forEach(function (id) {
   [AUD_HIERARCHY_PREF, AUD_DENSITY_PREF, AUD_STYLE_PREF, AUD_LAYOUT_PREF].forEach(function (t) { t[id] = (t[GLOBAL_PERSONAS[id].col] || []).slice(); });
+});
+
+Object.keys(GOSPEL_PERSONAS).forEach(function (id) {
+  const g = GOSPEL_PERSONAS[id];
+  AUD_STYLE_PREF[id] = g.estilos.slice();
+  [AUD_HIERARCHY_PREF, AUD_DENSITY_PREF, AUD_LAYOUT_PREF].forEach(function (t) { t[id] = (t[g.de] || []).slice(); });
 });
 
 /* Audiencias Gospel antiguas: ningún mercado las muestra, pero pueden venir en memorias,

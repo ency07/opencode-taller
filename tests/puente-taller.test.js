@@ -27,13 +27,13 @@ ok(P.estilos().length === ctx.ESTILOS_LIST.length - P.ESTILOS_PRODUCCION.length 
 /* Vocabulario por mercado */
 const vg = P.vocabulario('gospel_es');
 ok(vg.mercados.length === 10 && vg.productos.length === 12, '10 mercados y 12 productos del Taller');
-ok(vg.audiencias.some(function (a) { return a.id === 'gospel_hombre'; }) && vg.dominios.some(function (d) { return d.id === 'BATTLE'; }), 'audiencias y dominios gospel_es');
+ok(vg.audiencias.some(function (a) { return a.id === 'gospel_hombre_adulto'; }) && vg.dominios.some(function (d) { return d.id === 'BATTLE'; }), 'audiencias y dominios gospel_es');
 ok(P.vocabulario('global_en').audiencias.some(function (a) { return a.id === 'global_family_en'; }), 'audiencias de global_en');
 
 /* Bloque para el chat */
 const blq = P.bloquePrompt({ mercado: 'gospel_es', producto: 'HOODIE', serie: 'Armadura', numIdeas: 5 });
 ok(/taller-pod-ideas/.test(blq) && /"producto": "HOODIE"/.test(blq) && /exactamente 5 elementos/.test(blq), 'el bloque pide el formato y 5 ideas');
-ok(/gospel_hombre/.test(blq) && /BATTLE/.test(blq) && /Grabado \/ Linóleo/.test(blq) && !/Glitter Zone/.test(blq), 'el bloque lista valores exactos y sin técnicas de producción');
+ok(/gospel_hombre_adulto/.test(blq) && /BATTLE/.test(blq) && /Grabado \/ Linóleo/.test(blq) && !/Glitter Zone/.test(blq), 'el bloque lista valores exactos y sin técnicas de producción');
 ok(/NO es texto del arte/.test(blq), 'el bloque separa concepto (idea) de mensaje (texto del arte)');
 
 const bm = P.bloquePrompt({ mercado: 'gospel_es', producto: 'HOODIE', marketplace: 'Etsy', serie: 'S', numIdeas: 5 });
@@ -57,13 +57,13 @@ ok(!P.variedad([{ audiencia: '' }, { audiencia: '' }]).some(function (a) { retur
 ok(P.variedad([{ audiencia: 'x' }, { audiencia: 'x' }, { audiencia: 'x' }]).some(function (a) { return /misma audiencia/.test(a); }), 'avisa si todas las ideas comparten audiencia');
 ok(!P.variedad([{ audiencia: 'x' }, { audiencia: 'y' }]).some(function (a) { return /audiencia/.test(a); }), 'sin aviso cuando las audiencias varían');
 
-const bf = P.bloquePrompt({ mercado: 'gospel_es', producto: 'HOODIE', numIdeas: 5, fijos: { territorio: 'SACRED_EDITORIAL', estetica: 'editorial_moderno', subnicho: 'x', dominio: 'LIGHT', audiencia: 'gospel_mujer' } });
-ok(/FIJADO POR LA PERSONA/.test(bf) && /"territorio": "SACRED_EDITORIAL"/.test(bf) && /"audiencia": "gospel_mujer"/.test(bf) && !/"subnicho": "x"/.test(bf), 'los valores fijados por la persona se mandan y los inválidos se descartan');
+const bf = P.bloquePrompt({ mercado: 'gospel_es', producto: 'HOODIE', numIdeas: 5, fijos: { territorio: 'SACRED_EDITORIAL', estetica: 'editorial_moderno', subnicho: 'x', dominio: 'LIGHT', audiencia: 'gospel_mujer_adulta' } });
+ok(/FIJADO POR LA PERSONA/.test(bf) && /"territorio": "SACRED_EDITORIAL"/.test(bf) && /"audiencia": "gospel_mujer_adulta"/.test(bf) && !/"subnicho": "x"/.test(bf), 'los valores fijados por la persona se mandan y los inválidos se descartan');
 ok(!/FIJADO POR LA PERSONA/.test(blq), 'sin fijos no hay línea de fijados');
 
 /* Lectura de la respuesta pegada */
 const J = { format: 'taller-pod-ideas', schemaVersion: 1, mercado: 'gospel_es', producto: 'hoodie', serie: 'S', ideas: [
-  { concepto: 'Uno', mensaje: 'HOLA', dominio: 'BATTLE', audiencia: 'Hombre cristiano', estilo: 'grabado / linóleo', motivos: { A: 'a', B: 'b', C: 'c' } },
+  { concepto: 'Uno', mensaje: 'HOLA', dominio: 'BATTLE', audiencia: 'Hombres adultos en la fe (31+)', estilo: 'grabado / linóleo', motivos: { A: 'a', B: 'b', C: 'c' } },
   { concepto: 'Dos', dominio: 'NOEXISTE', estilo: 'Inventado' },
   { concepto: '', mensaje: 'x' },
   'basura'
@@ -73,7 +73,7 @@ const r = P.parse(txt);
 ok(r.obj && r.obj.format === 'taller-pod-ideas', 'lee el bloque entre texto del chat');
 const v = P.validar(r.obj);
 ok(v.ok && v.ideas.length === 2 && v.producto === 'HOODIE', 'valida: omite ideas vacías o inválidas y normaliza el producto');
-ok(v.ideas[0].dominio === 'BATTLE' && v.ideas[0].audiencia === 'gospel_hombre' && v.ideas[0].estilo === 'Grabado / Linóleo', 'acepta ids, etiquetas y mayúsculas distintas');
+ok(v.ideas[0].dominio === 'BATTLE' && v.ideas[0].audiencia === 'gospel_hombre_adulto' && v.ideas[0].estilo === 'Grabado / Linóleo', 'acepta ids, etiquetas y mayúsculas distintas');
 ok(v.ideas[1].dominio === '' && v.ideas[1].estilo === '' && v.ideas[1].avisos.length === 2, 'valores fuera de las listas se ignoran con aviso');
 ok(P.parse('sin json').obj === null && P.parse('').obj === null, 'sin bloque devuelve error legible');
 ok(!P.validar({ format: 'taller-pod-ideas', mercado: 'marte', ideas: [{ concepto: 'x' }] }).ok, 'mercado inexistente se rechaza');

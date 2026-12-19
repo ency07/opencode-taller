@@ -10,7 +10,7 @@ let checks = 0;
 const failures = [];
 function ok(condition, message) { checks++; if (!condition) failures.push(message); }
 
-const expectedGospel = ['gospel_hombre','gospel_mujer','gospel_infantil','gospel_familia','gospel_pareja','gospel_joven_adulto','gospel_comunidad'];
+const expectedGospel = ['gospel_hombre_joven','gospel_hombre_adulto','gospel_mujer_joven','gospel_mujer_adulta','gospel_joven_adulto','gospel_infantil','gospel_familia','gospel_pareja','gospel_comunidad'];
 ['gospel_es','gospel_en'].forEach(function (market) {
   const ids = getAudiencesForMarketRegion(market, 'global');
   ok(JSON.stringify(ids) === JSON.stringify(expectedGospel), market + ' debe exponer el catálogo Gospel canónico compacto');

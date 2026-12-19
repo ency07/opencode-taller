@@ -57,8 +57,8 @@ function promptPara(aud) {
   MOTOR_STATE.concept = 'cordero con pastor'; MOTOR_STATE.message = 'Nada me faltará'; MOTOR_STATE._rerollNonce = 0;
   return formatPrompt({ set: buildCandidate(resolveAudiences(), null) });
 }
-const pH = promptPara('gospel_hombre');
-const pM = promptPara('gospel_mujer');
+const pH = promptPara('gospel_hombre_adulto');
+const pM = promptPara('gospel_mujer_adulta');
 const pI = promptPara('gospel_infantil');
 const pF = promptPara('gospel_familia');
 function lineas(p) { return p.split('\n').filter(function (l) { return l.indexOf('CONTROLES POR AUDIENCIA (') === 0; }); }

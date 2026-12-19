@@ -19,7 +19,7 @@ Object.keys(P).forEach(id => {
 Object.keys(legacy).forEach(id => { assert.ok(P[legacy[id]], 'el alias ' + id + ' apunta a una audiencia que no existe'); assert.ok(!(legacy[id] in legacy), 'el alias ' + id + ' apunta a otro alias'); });
 assert.strictEqual(vm.runInContext('normalizeAudienceId("gospel_family_faith")', ctx), 'gospel_familia');
 /* Gospel: las 7 audiencias reales existen en gospel_es y gospel_en */
-['gospel_hombre', 'gospel_mujer', 'gospel_infantil', 'gospel_familia', 'gospel_pareja', 'gospel_joven_adulto', 'gospel_comunidad'].forEach(id => assert.ok(P[id] && mostradas.has(id), id));
+['gospel_hombre_joven', 'gospel_hombre_adulto', 'gospel_mujer_joven', 'gospel_mujer_adulta', 'gospel_joven_adulto', 'gospel_infantil', 'gospel_familia', 'gospel_pareja', 'gospel_comunidad'].forEach(id => assert.ok(P[id] && mostradas.has(id), id));
 console.log('audiencias-orden OK', Object.keys(P).length, 'perfiles,', Object.keys(legacy).length, 'alias');
 /* Estilos prohibidos: infantil nunca recibe los oscuros */
 const ban = vm.runInContext('getProhibitedStyles("gospel_infantil")', ctx);
