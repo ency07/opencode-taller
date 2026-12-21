@@ -1,12 +1,12 @@
-[pendiente] engine cooling loud
-[pendiente] chain oiled
-[pendiente] leather vest
-[pendiente] throttle hand scarred
-[pendiente] kickstand down
-[pendiente] tank bag strapped
-[pendiente] mirror
-[pendiente] chain guard
-[pendiente] engine oil can
-[pendiente] motorcycle boot
-[pendiente] fuel tank
-[pendiente] exhaust pipe
+[rechazado] engine cooling loud
+[aprobado] chain oiled
+[aprobado] leather vest
+[rechazado] throttle hand scarred
+[aprobado] kickstand down
+[aprobado] strapped tank bag
+[aprobado] mirror
+[aprobado] chain guard
+[aprobado] engine oil can
+[aprobado] motorcycle boot
+[aprobado] fuel tank
+[aprobado] exhaust pipe

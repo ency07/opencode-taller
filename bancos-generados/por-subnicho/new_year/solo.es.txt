@@ -1,12 +1,12 @@
-[pendiente] esfera
-[pendiente] serpentina pegada
-[pendiente] página partida limpio
-[pendiente] humo de cohetes
-[pendiente] propósito escrito
-[pendiente] puerta abierta de par
-[pendiente] reloj de cuenta atrás
-[pendiente] globo
-[pendiente] copas de champán
-[pendiente] reloj
-[pendiente] confeti
-[pendiente] champán
+[aprobado] esfera
+[aprobado] serpentina pegada
+[aprobado] página partida limpia
+[aprobado] humo de cohetes
+[rechazado] propósito escrito
+[aprobado] puerta de par abierta
+[aprobado] reloj de cuenta atrás
+[aprobado] globo
+[aprobado] copas de champán
+[aprobado] reloj
+[aprobado] confeti
+[aprobado] champán

@@ -1,12 +1,12 @@
-[pendiente] ola cerrándose
-[pendiente] tabla clavada
-[pendiente] palma
-[pendiente] sal seca blanca
-[pendiente] patrulla
-[pendiente] ducha de playa fría
-[pendiente] leash
-[pendiente] bolsa de tabla
-[pendiente] peine de cera
-[pendiente] espuma
-[pendiente] neoprene colgado
-[pendiente] arena
+[aprobado] ola cerrándose
+[aprobado] tabla clavada
+[aprobado] palma
+[aprobado] sal seca blanca
+[rechazado] patrulla
+[aprobado] ducha de playa fría
+[aprobado] leash
+[aprobado] bolsa de tabla
+[aprobado] peine de cera
+[aprobado] espuma
+[aprobado] neoprene colgado
+[aprobado] arena

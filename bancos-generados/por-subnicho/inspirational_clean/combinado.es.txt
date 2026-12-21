@@ -1,24 +1,24 @@
-[pendiente] lápiz afilado con bufanda y humo
+[pendiente] sobre de semillas con bufanda y humo
 [pendiente] bote pequeño empujado con llave vieja
-[pendiente] escalón con llave vieja
+[pendiente] portada de diario con llave vieja
 [pendiente] sobre de semillas con telescopio y guitarra
-[pendiente] sobre de semillas con guitarra y pandereta
-[pendiente] motociclista con escalón y bastón
-[pendiente] bicicleta con bote pequeño empujado y pandereta
-[pendiente] portada de diario con linterna
-[pendiente] sobre de semillas abierto con mapa
-[pendiente] listón de escalera con mapa y linterna
-[pendiente] dinosaurio con portada de diario
-[pendiente] portada de diario con reloj de bolsillo y paraguas
-[pendiente] camión con hilo traido
-[pendiente] alfeizar con guitarra
-[pendiente] computador con piedra pulida y skate
-[pendiente] hilo tendido con reloj de bolsillo
-[pendiente] hilo tendido con capa y acordeón
-[pendiente] piedra pulida con micrófono y gotas de lluvia
-[pendiente] hilo traido con brújula
-[pendiente] página con sombrero
-[pendiente] barco con paso dibujado y engranajes
-[pendiente] computador con hilo traido
-[pendiente] hilo tendido con maleta y brújula
-[pendiente] camión con capa y paraguas
+[pendiente] portada de diario con guitarra y pandereta
+[pendiente] motociclista con escalera apoyada y audífonos
+[pendiente] abeja con sobre de semillas y telarañas
+[pendiente] lápiz afilado con mapa
+[pendiente] sobre de semillas con corona
+[pendiente] mariposa con bote pequeño empujado y bufanda
+[pendiente] portada de diario con capa y gotas de lluvia
+[pendiente] montaña con listón de escalera
+[pendiente] bombero con listón de escalera y telescopio
+[pendiente] hilo traido con linterna y cintas
+[pendiente] sobre de semillas con llave vieja
+[pendiente] lápiz afilado con reloj de bolsillo y corona
+[pendiente] serpiente con sobre de semillas
+[pendiente] escalera apoyada con maleta
+[pendiente] astronauta con sobre de semillas abierto y cintas
+[pendiente] listón de escalera con gorro de lana y flores
+[pendiente] sobre de semillas con libro abierto
+[pendiente] hilo traido con linterna
+[pendiente] cangrejo con hilo traido
+[pendiente] lápiz afilado con maleta y brújula

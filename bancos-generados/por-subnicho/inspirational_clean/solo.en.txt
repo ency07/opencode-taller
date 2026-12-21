@@ -1,9 +1,9 @@
-[pendiente] seed envelope opened
-[pendiente] step drawn
-[pendiente] door standing wide open
-[pendiente] small boat pushed off
-[pendiente] ladder rung
-[pendiente] journal cover
-[pendiente] window sill
-[pendiente] pebble collected
-[pendiente] seed envelope
+[aprobado] seed envelope opened
+[aprobado] step drawn
+[aprobado] door standing wide open
+[aprobado] small boat pushed off
+[aprobado] ladder rung
+[aprobado] journal cover
+[aprobado] window sill
+[aprobado] pebble collected
+[aprobado] seed envelope

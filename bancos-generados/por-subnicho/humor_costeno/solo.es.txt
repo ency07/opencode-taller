@@ -1,12 +1,12 @@
-[pendiente] hamaca
-[pendiente] ventilador de techo
-[pendiente] limonada de coco
-[pendiente] recocha
-[pendiente] picó
-[pendiente] mamadera de gallo
-[pendiente] nojoda
-[pendiente] eche
-[pendiente] bololó
-[pendiente] erda
-[pendiente] cuadro
-[pendiente] ñapa
+[aprobado] hamaca
+[aprobado] ventilador de techo
+[aprobado] limonada de coco
+[rechazado] recocha
+[aprobado] picó
+[rechazado] mamadera de gallo
+[rechazado] nojoda
+[rechazado] eche
+[rechazado] bololó
+[rechazado] erda
+[rechazado] cuadro
+[rechazado] ñapa

@@ -1,24 +1,24 @@
-[pendiente] bandeja con guitarra
-[pendiente] inteligencia artificial con llave vieja y linterna
-[pendiente] cold brew con tambor y llamas
-[pendiente] caracol con audífonos
-[pendiente] taza gruesa con taza de café y nubes
-[pendiente] cepillo de cerdas duras con casco y tambor
-[pendiente] cepillo de cerdas duras con gorro de lana y espinas
-[pendiente] cold brew con skate y raíces
-[pendiente] camión con tostadora tibia
-[pendiente] ballena con jarra de leche y sombrero
-[pendiente] molino con cámara de fotos y capa
-[pendiente] reloj de arena con martillo y plumas
-[pendiente] dripper de vertido con tambor y nubes
-[pendiente] bolsa de café con bufanda y antorcha
-[pendiente] toro con sombrero y taza de café
-[pendiente] locomotora con prensa francesa y maleta
-[pendiente] lobo con chemex goteando lento y luciérnagas
-[pendiente] bandeja con llave vieja y mapa
-[pendiente] reloj de arena con reloj de bolsillo y telescopio
-[pendiente] oso con filtro de papel y luciérnagas
-[pendiente] águila con bolsa de café y tambor
-[pendiente] árbol con vaso de cartón y gorro de lana
-[pendiente] prensa francesa con paraguas y taza de café
-[pendiente] cámara con bandeja y plumas
+[pendiente] vaso de cartón con guitarra
+[pendiente] inteligencia artificial con cuchara de medir
+[pendiente] molino con audífonos y pandereta
+[pendiente] tostadora tibia con tambor y linterna
+[pendiente] jarra de leche con bufanda y mochila
+[pendiente] pulpo con jarra de leche y notas musicales
+[pendiente] astronauta con chemex goteando lento
+[pendiente] chemex goteando lento con mochila y luciérnagas
+[pendiente] vaso de cartón con reloj de bolsillo
+[pendiente] filtro de papel con gafas de sol y luna
+[pendiente] árbol con cold brew y mochila
+[pendiente] prensa francesa con linterna y capa
+[pendiente] dragón con cold brew y ramas
+[pendiente] kraken con tostadora tibia
+[pendiente] taza gruesa con ancla
+[pendiente] filtro de papel con sombrero y taza de café
+[pendiente] locomotora con cold brew y hojas
+[pendiente] camión con cold brew y plumas
+[pendiente] taza gruesa con cámara de fotos y llave vieja
+[pendiente] vaso de cartón con reloj de bolsillo y skate
+[pendiente] filtro de papel con gorro de lana
+[pendiente] prensa francesa con audífonos y grietas
+[pendiente] cold brew con cámara de fotos
+[pendiente] árbol con cold brew y estrellas

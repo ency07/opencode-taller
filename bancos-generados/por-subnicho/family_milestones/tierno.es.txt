@@ -1,16 +1,16 @@
-[pendiente] rana con silla acercada y mariposas alrededor
-[pendiente] toro con una manta tejida y un paraguas pequeño
-[pendiente] jirafa con un paraguas pequeño y una galleta
-[pendiente] serpiente con lista de compras doblada y gorro de lana
-[pendiente] dragón con medidas de crecimiento y mariposas alrededor
-[pendiente] gato con un globo atado y estrellitas
-[pendiente] ciervo con estrellitas y un globo atado
-[pendiente] serpiente con llave y una manta tejida
-[pendiente] águila con una manta tejida y una taza humeante
-[pendiente] alce con regalo envuelto y bufanda a rayas
-[pendiente] búho con vela de cumpleaños guardada y una taza humeante
-[pendiente] cuervo con una carta con sello y bufanda a rayas
-[pendiente] kraken con primera llave de casa y hojitas en el pelo
-[pendiente] toro con una galleta y un corazón diminuto
-[pendiente] toro con una linterna de papel y pantuflas
-[pendiente] pulpo con primera llave de casa y un paraguas pequeño
+[pendiente] rana con receta manuscrita y mariposas alrededor
+[pendiente] gato con medidas de crecimiento y estrellitas
+[pendiente] jirafa con medidas de crecimiento y un paraguas pequeño
+[pendiente] jirafa con marcas de crecimiento y un lazo
+[pendiente] cuervo con receta manuscrita y una galleta
+[pendiente] dragón con lista de compras doblada y mariposas alrededor
+[pendiente] águila con acta de nacimiento enmarcada y un lazo
+[pendiente] cuervo con marcas de crecimiento y flores en la cabeza
+[pendiente] cuervo con acta de nacimiento enmarcada y un lazo
+[pendiente] cangrejo con lista de compras doblada y una galleta
+[pendiente] águila con vela de cumpleaños guardada y una manta tejida
+[pendiente] toro con receta manuscrita y una carta con sello
+[pendiente] caballo con lista de compras doblada y flores en la cabeza
+[pendiente] dragón con primera llave de casa y un corazón diminuto
+[pendiente] motociclista con tarjeta de receta y bufanda a rayas
+[pendiente] kraken con medidas de crecimiento y hojitas en el pelo

@@ -1,24 +1,24 @@
-[pendiente] artesanía llanera con maleta y llamas
-[pendiente] abeja con llave vieja y gorro de lana
-[pendiente] serpiente con casco y guitarra
-[pendiente] montaña con tambor y cámara de fotos
-[pendiente] mono con linterna
-[pendiente] madera con guitarra y espinas
-[pendiente] tejido de fibra con gafas de sol
-[pendiente] totumo convertido con tambor
-[pendiente] serpiente con cuero trabajado y skate
-[pendiente] elefante con pintura de tierra y sombrero
-[pendiente] computador con marimba artesanal y hojas
-[pendiente] silla de montar con llave vieja y bastón
-[pendiente] sombrero aguadeño de palma con martillo y telarañas
-[pendiente] cuervo con cerámica ancestral y cintas
-[pendiente] computador con sombrero aguadeño de palma
-[pendiente] moto con brújula y taza de café
-[pendiente] silla de montar con casco y hojas
-[pendiente] cerámica ancestral con gafas de sol y casco
-[pendiente] filigrana momposina con mochila y paraguas
-[pendiente] artesanía llanera con mapa y tambor
-[pendiente] ballena con totumo convertido y libro abierto
-[pendiente] candela de fogón con gorro de lana y gafas de sol
-[pendiente] ave fénix con tambor y casco
-[pendiente] ciervo con totumo convertido y humo
+[pendiente] cuero trabajado a mano con maleta y llamas
+[pendiente] abeja con sombrero llanero
+[pendiente] tejido de fibra con acordeón y notas musicales
+[pendiente] tejido de fibra con martillo y brújula
+[pendiente] barco con cuero trabajado a mano y taza de café
+[pendiente] mono con ruana de lana y notas musicales
+[pendiente] soga trenzada con maleta y plumas
+[pendiente] cuero trabajado a mano con gafas de sol y pandereta
+[pendiente] serpiente con soga trenzada y maleta
+[pendiente] cuero trabajado a mano con capa y audífonos
+[pendiente] dinosaurio con artesanía colombiana
+[pendiente] moto con canoa tallada y estrellas
+[pendiente] águila con filigrana momposina de oro y telarañas
+[pendiente] hamaca san jacinto con linterna y ancla
+[pendiente] sombrero llanero con pandereta y cintas
+[pendiente] computador con filigrana momposina y mapa
+[pendiente] moto con sombrero llanero de palma y bastón
+[pendiente] mono con sombrero llanero y mochila
+[pendiente] filigrana momposina de oro con micrófono y capa
+[pendiente] sombrero vueltiao con antorcha y llamas
+[pendiente] kraken con cerámica ancestral y luna
+[pendiente] mariposa con pintura de tierra y hojas
+[pendiente] cuero trabajado a mano con paraguas y humo
+[pendiente] elefante con artesanía colombiana

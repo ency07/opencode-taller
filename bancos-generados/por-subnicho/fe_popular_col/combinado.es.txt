@@ -1,24 +1,24 @@
 [pendiente] altar de madera con mochila
-[pendiente] lobo con skate y bufanda
-[pendiente] milagro contado con martillo
-[pendiente] vela encendida con mochila y martillo
-[pendiente] búho con pandereta y olas
-[pendiente] dinosaurio con skate
-[pendiente] vela de madrugada con ancla y casco
-[pendiente] águila con libro abierto
-[pendiente] vela encendida con mochila
-[pendiente] vela con tambor y luciérnagas
-[pendiente] santo con ancla y acordeón
-[pendiente] virgen de chiquinquirá con micrófono y mapa
-[pendiente] cofradía con acordeón y humo
-[pendiente] astronauta con espíritu de territorio y telescopio
-[pendiente] caballo con ancla y linterna
-[pendiente] procesión con bastón
-[pendiente] altar de madera oscura con paraguas
-[pendiente] pulpo con ancla y nubes
-[pendiente] altar de madera oscura con taza de café y antorcha
-[pendiente] espíritu de territorio con linterna y flores
-[pendiente] águila con ancla
-[pendiente] espíritu de territorio con libro abierto y plumas
-[pendiente] capilla de carretera con telescopio
-[pendiente] cámara con brújula y guitarra
+[pendiente] lobo con promesa cumplida y sombrero
+[pendiente] águila con altar popular
+[pendiente] gato con vela de madrugada y luna
+[pendiente] llave con vela de silencio y cámara de fotos
+[pendiente] mono con vela y reloj de bolsillo
+[pendiente] cangrejo con vela de madrugada y ancla
+[pendiente] robot con capilla de carretera
+[pendiente] bicicleta con procesión de semana santa y raíces
+[pendiente] promesa de selva con mapa
+[pendiente] bicicleta con vela
+[pendiente] exvoto pintado a mano con antorcha y cintas
+[pendiente] canto de promesa con telescopio y telarañas
+[pendiente] serpiente con divino niño y corona
+[pendiente] camión con virgen de chiquinquirá
+[pendiente] caballo con capilla de pueblo
+[pendiente] promesa cumplida con corona y notas musicales
+[pendiente] promesa cumplida con brújula
+[pendiente] romería de sabana con bufanda
+[pendiente] abeja con altar casero y audífonos
+[pendiente] fe de comunidad ribereña con ancla y reloj de bolsillo
+[pendiente] romería de montaña con guitarra y grietas
+[pendiente] barco con exvoto pintado a mano y reloj de bolsillo
+[pendiente] bicicleta con vela encendida y olas

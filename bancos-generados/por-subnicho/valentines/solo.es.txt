@@ -1,12 +1,12 @@
-[pendiente] corazón dibujado
-[pendiente] dos entradas partidas
-[pendiente] caramelito
-[pendiente] listón atado
-[pendiente] carta doblada
-[pendiente] segunda taza servida sin
-[pendiente] dos anillos apilados
-[pendiente] cuadrado de chocolate
-[pendiente] vela encendida
-[pendiente] tira de fotos
-[pendiente] almohada de anillo
-[pendiente] corazón de papel
+[aprobado] corazón dibujado
+[rechazado] dos entradas partidas
+[aprobado] caramelito
+[aprobado] listón atado
+[aprobado] carta doblada
+[rechazado] segunda taza servida sin
+[aprobado] dos anillos apilados
+[aprobado] cuadrado de chocolate
+[aprobado] vela encendida
+[aprobado] tira de fotos
+[aprobado] almohada de anillo
+[aprobado] corazón de papel

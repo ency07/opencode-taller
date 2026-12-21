@@ -1,10 +1,10 @@
-[pendiente] table extended
-[pendiente] plate served
-[pendiente] pie crust crimped
-[pendiente] shoes lined up
-[pendiente] leftovers packed
-[pendiente] chair hauled
-[pendiente] turkey
-[pendiente] feast table
-[pendiente] cornucopia
-[pendiente] gratitude jar
+[rechazado] table extended
+[aprobado] plate of food
+[aprobado] pie crust crimped
+[aprobado] shoes lined up
+[aprobado] leftovers packed
+[aprobado] chair hauled
+[aprobado] turkey
+[aprobado] feast table
+[aprobado] cornucopia
+[aprobado] gratitude jar

@@ -1,16 +1,16 @@
 [pendiente] mono entre dos caminos sin elegir
 [pendiente] conejo con las alas pesadas de ceniza
 [pendiente] faro con una luz encendida en el pecho
-[pendiente] vela de cordero mirando una puerta que no se abre
+[pendiente] cesta mirando una puerta que no se abre
 [pendiente] camión con una máscara que se cae a pedazos
-[pendiente] vela encendida antes de con un reloj derretido en el pecho
+[pendiente] listón con un reloj derretido en el pecho
 [pendiente] montaña con las alas pesadas de ceniza
 [pendiente] astronauta frente a una mesa servida para nadie
 [pendiente] ciervo mirando una puerta que no se abre
-[pendiente] campana de iglesia con las alas pesadas de ceniza
+[pendiente] cesta con las alas pesadas de ceniza
 [pendiente] perro con la jaula abierta y sin salir
-[pendiente] almohada frente a una mesa servida para nadie
-[pendiente] huevo de chocolate rodeado de espejos rotos
+[pendiente] huevo de chocolate frente a una mesa servida para nadie
 [pendiente] cruz rodeado de espejos rotos
+[pendiente] nido vacío rodeado de espejos rotos
 [pendiente] gato frente a una mesa servida para nadie
-[pendiente] zapato dejado frente a una mesa servida para nadie
+[pendiente] caracola frente a una mesa servida para nadie

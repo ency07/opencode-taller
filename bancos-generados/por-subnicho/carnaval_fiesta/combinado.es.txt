@@ -1,24 +1,24 @@
-[pendiente] computador con acordeón
-[pendiente] marimonda con martillo y mariposas
-[pendiente] caracol con monocuco y bastón
-[pendiente] disfraz hecho a mano con paraguas y capa
-[pendiente] dinosaurio con batalla de flores y paraguas
-[pendiente] montaña con cámara de fotos
+[pendiente] computador con reina popular
+[pendiente] elefante con marimonda
+[pendiente] marimonda con tambor
+[pendiente] monocuco con skate y paraguas
+[pendiente] cumbiamba con skate
+[pendiente] carroza con martillo y paraguas
+[pendiente] montaña con reina popular y tambor
 [pendiente] marimonda con bufanda y corona
 [pendiente] tambor con gorro de lana y bastón
-[pendiente] dinosaurio con monocuco
-[pendiente] casa con disfraz hecho a mano y corona
-[pendiente] cumbiamba con paraguas y audífonos
-[pendiente] toro con marimonda y telescopio
-[pendiente] marimonda con libro abierto y grietas
-[pendiente] reina popular con tambor y casco
-[pendiente] ballena con gorro de lana y skate
-[pendiente] caballo con guitarra y luciérnagas
-[pendiente] camión con disfraz hecho a mano
-[pendiente] oso con batalla de flores y raíces
-[pendiente] oso con tambor y skate
-[pendiente] faro con sombrero y hojas
-[pendiente] disfraz hecho a mano con acordeón y mapa
-[pendiente] oso con carroza
-[pendiente] llave con cámara de fotos
-[pendiente] serpiente con reina popular y linterna
+[pendiente] dinosaurio con disfraz hecho a mano y tambor
+[pendiente] casa con cumbiamba y llamas
+[pendiente] marimonda con taza de café y espinas
+[pendiente] locomotora con disfraz hecho a mano y flores
+[pendiente] batalla de flores con gafas de sol y maleta
+[pendiente] cumbiamba con telescopio y pandereta
+[pendiente] carroza con corona y acordeón
+[pendiente] marimonda con brújula y ancla
+[pendiente] alce con monocuco y maleta
+[pendiente] monocuco con telescopio y humo
+[pendiente] dragón con marimonda y ancla
+[pendiente] carroza con antorcha y skate
+[pendiente] faro con batalla de flores y llamas
+[pendiente] carroza con gorro de lana
+[pendiente] reina popular con gorro de lana y luciérnagas

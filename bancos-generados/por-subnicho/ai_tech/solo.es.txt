@@ -1,12 +1,12 @@
-[pendiente] nodos encendidos
-[pendiente] chip
-[pendiente] prompt antes
-[pendiente] datos trenzados
-[pendiente] algoritmo podado
-[pendiente] futuro
-[pendiente] rack de gpu
-[pendiente] base vectorial
-[pendiente] ventana
-[pendiente] alerta de error
-[pendiente] dataset guardado
-[pendiente] neurona artificial dibujada
+[rechazado] nodos encendidos
+[aprobado] chip
+[rechazado] prompt antes
+[aprobado] cable trenzado
+[rechazado] algoritmo podado
+[rechazado] futuro
+[aprobado] rack de gpu
+[rechazado] base vectorial
+[rechazado] ventana
+[aprobado] alerta de error
+[rechazado] dataset guardado
+[aprobado] neurona artificial dibujada

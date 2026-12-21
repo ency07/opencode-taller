@@ -1,12 +1,12 @@
-[pendiente] botón de graduación guardado
-[pendiente] silla acercada
-[pendiente] receta manuscrita
-[pendiente] esquina
-[pendiente] vela de cumpleaños guardada
-[pendiente] acta de nacimiento enmarcada
-[pendiente] lista de compras doblada
-[pendiente] medidas de crecimiento
-[pendiente] primera llave de casa
-[pendiente] tarjeta de receta
-[pendiente] marcas de crecimiento
-[pendiente] foto
+[rechazado] botón de graduación guardado
+[aprobado] silla cercana
+[aprobado] receta manuscrita
+[rechazado] esquina
+[aprobado] vela de cumpleaños guardada
+[aprobado] acta de nacimiento enmarcada
+[aprobado] lista de compras doblada
+[aprobado] medidas de crecimiento
+[aprobado] primera llave de casa
+[aprobado] tarjeta de receta
+[aprobado] marcas de crecimiento
+[rechazado] foto

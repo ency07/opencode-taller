@@ -1,12 +1,12 @@
-[pendiente] trail worn wide
-[pendiente] river stone carried home
-[pendiente] rope coiled
-[pendiente] tent stake pulled loose
-[pendiente] compass
-[pendiente] hammock strung
-[pendiente] camp stove
-[pendiente] fishing line coiled
-[pendiente] tent footprint spread
-[pendiente] trail marker
-[pendiente] river stone stacked
-[pendiente] trail worn
+[aprobado] trail worn wide
+[aprobado] river stone carried home
+[aprobado] rope coiled
+[aprobado] tent stake pulled loose
+[aprobado] compass
+[aprobado] hammock strung
+[aprobado] camp stove
+[aprobado] fishing line coiled
+[aprobado] tent footprint outline spread on ground
+[aprobado] trail marker
+[aprobado] river stone stacked
+[aprobado] worn trail path through forest

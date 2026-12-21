@@ -1,24 +1,24 @@
-[pendiente] jirafa con pandereta
-[pendiente] motociclista con regalo envuelto y ancla
-[pendiente] ave fénix con casco y skate
-[pendiente] alce con mochila y guitarra
-[pendiente] regalo envuelto con bufanda y linterna
-[pendiente] zorro con linterna y skate
-[pendiente] pulpo con reloj de bolsillo
-[pendiente] medalla con bufanda y libro abierto
-[pendiente] medidas de crecimiento con casco y antorcha
-[pendiente] acta de nacimiento enmarcada con audífonos y acordeón
-[pendiente] silla acercada con cámara de fotos
-[pendiente] robot con sombrero y engranajes
-[pendiente] lista de compras doblada con maleta y martillo
-[pendiente] ciervo con cámara de fotos y paraguas
-[pendiente] alce con vela de cumpleaños guardada y guitarra
-[pendiente] toro con llave y taza de café
-[pendiente] serpiente con brújula
-[pendiente] moto con marcas de crecimiento
-[pendiente] receta manuscrita con guitarra
-[pendiente] caballo con primera llave de casa y micrófono
-[pendiente] llave con botón de graduación guardado y engranajes
-[pendiente] dinosaurio con tarjeta de receta y bufanda
-[pendiente] tiburón con receta manuscrita y ancla
-[pendiente] cuervo con foto y linterna
+[pendiente] jirafa con tarjeta de receta
+[pendiente] bombero con medidas de crecimiento y martillo
+[pendiente] marcas de crecimiento con llave vieja y skate
+[pendiente] receta manuscrita con pandereta y paraguas
+[pendiente] cuervo con lista de compras doblada y telescopio
+[pendiente] tortuga con primera llave de casa y estrellas
+[pendiente] primera llave de casa con mapa
+[pendiente] pulpo con primera llave de casa
+[pendiente] tortuga con tarjeta de receta y sombrero
+[pendiente] conejo con vela de cumpleaños guardada y grietas
+[pendiente] mono con acta de nacimiento enmarcada y gafas de sol
+[pendiente] tortuga con acta de nacimiento enmarcada y martillo
+[pendiente] robot con marcas de crecimiento y plumas
+[pendiente] receta manuscrita con libro abierto y estrellas
+[pendiente] bicicleta con medidas de crecimiento
+[pendiente] rana con medidas de crecimiento y cintas
+[pendiente] acta de nacimiento enmarcada con bastón
+[pendiente] tarjeta de receta con tambor y taza de café
+[pendiente] serpiente con tarjeta de receta y antorcha
+[pendiente] moto con acta de nacimiento enmarcada y brújula
+[pendiente] vela de cumpleaños guardada con guitarra
+[pendiente] caballo con receta manuscrita y luna
+[pendiente] elefante con receta manuscrita y estrellas
+[pendiente] mono con lista de compras doblada y nubes

@@ -1,16 +1,16 @@
-[pendiente] arnés creciendo desde una grieta
-[pendiente] moto atada por raíces a una silla vacía
-[pendiente] correa enrollada alrededor creciendo desde una grieta
-[pendiente] ratón de juguete dejando que lo olviden
-[pendiente] llave con los ojos tapados por hojas secas
-[pendiente] arnés con una máscara que se cae a pedazos
-[pendiente] tazón con la jaula abierta y sin salir
-[pendiente] comedero vacío entre dos caminos sin elegir
-[pendiente] abeja frente a una mesa servida para nadie
 [pendiente] cama de mascota tibia creciendo desde una grieta
+[pendiente] moto atada por raíces a una silla vacía
+[pendiente] premio levantado creciendo desde una grieta
+[pendiente] árbol de gato dejando que lo olviden
+[pendiente] llave con los ojos tapados por hojas secas
+[pendiente] cama de mascota tibia con una máscara que se cae a pedazos
+[pendiente] placa de collar con la jaula abierta y sin salir
+[pendiente] huella de patita hundida entre dos caminos sin elegir
+[pendiente] abeja frente a una mesa servida para nadie
+[pendiente] cama blanda creciendo desde una grieta
 [pendiente] carro clásico con un reloj derretido en el pecho
 [pendiente] reloj con un reloj derretido en el pecho
-[pendiente] fuente de agua burbujeante con una máscara que se cae a pedazos
+[pendiente] puerta corrediza plegada con una máscara que se cae a pedazos
 [pendiente] abeja con una corona que le pesa
 [pendiente] faro con el mismo día repetido en un reloj roto
-[pendiente] comedero cargando su propia sombra
+[pendiente] árbol de gato cargando su propia sombra

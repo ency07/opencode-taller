@@ -1,24 +1,24 @@
-[pendiente] bicicleta con balón de barrio
+[pendiente] bicicleta con local pequeño y martillo
 [pendiente] silla con guitarra y taza de café
-[pendiente] montaña con balón de barrio y casco
-[pendiente] mesa con reloj de bolsillo y luciérnagas
-[pendiente] conejo con ancla y capa
-[pendiente] equipo con micrófono y corona
-[pendiente] foto con tambor y corona
-[pendiente] tortuga con grupo
-[pendiente] mesa con gorro de lana
-[pendiente] equipo con casco y cámara de fotos
-[pendiente] silla con corona
-[pendiente] motociclista con foto y luna
-[pendiente] cuervo con balón de barrio y bastón
-[pendiente] local pequeño con brújula y mochila
-[pendiente] local pequeño con paraguas y casco
-[pendiente] mariposa con silla y paraguas
-[pendiente] balón de barrio con libro abierto
-[pendiente] dinosaurio con grupo y tambor
-[pendiente] pulpo con antorcha
-[pendiente] receta con bastón y hojas
-[pendiente] pulpo con equipo
-[pendiente] silla extra con llave vieja
-[pendiente] toro con tambor
-[pendiente] cámara con mesa y maleta
+[pendiente] montaña con local pequeño y linterna
+[pendiente] balón de barrio con brújula
+[pendiente] silla extra con paraguas y micrófono
+[pendiente] elefante con balón de barrio
+[pendiente] local pequeño con micrófono y telarañas
+[pendiente] caracol con local pequeño y llamas
+[pendiente] local pequeño con tambor y mapa
+[pendiente] balón de barrio con gafas de sol
+[pendiente] balón de barrio con pandereta y tambor
+[pendiente] ciervo con mesa y gafas de sol
+[pendiente] silla extra con corona
+[pendiente] local pequeño con casco y bastón
+[pendiente] mesa con brújula y mochila
+[pendiente] mesa con paraguas y casco
+[pendiente] mariposa con balón de barrio
+[pendiente] local pequeño con corona
+[pendiente] árbol con local pequeño y luciérnagas
+[pendiente] local pequeño con taza de café y martillo
+[pendiente] abeja con silla extra y luna
+[pendiente] mesa con taza de café y reloj de bolsillo
+[pendiente] silla con gafas de sol y flores
+[pendiente] computador con silla extra y antorcha

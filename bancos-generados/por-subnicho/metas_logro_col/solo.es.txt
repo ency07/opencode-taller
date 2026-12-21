@@ -1,12 +1,12 @@
-[pendiente] pared
-[pendiente] reloj
-[pendiente] meta escrita
-[pendiente] último intento
-[pendiente] bandera propia
-[pendiente] podio improvisado
-[pendiente] primera medalla guardada
-[pendiente] calendario
-[pendiente] podio
-[pendiente] medalla
-[pendiente] primer paso
-[pendiente] lista de metas
+[rechazado] pared
+[aprobado] reloj
+[rechazado] meta escrita
+[rechazado] último intento
+[aprobado] bandera propia
+[aprobado] podio improvisado
+[aprobado] primera medalla guardada
+[aprobado] calendario
+[aprobado] podio
+[aprobado] medalla
+[rechazado] primer paso
+[rechazado] lista de metas

@@ -1,12 +1,12 @@
-[pendiente] cesta todavía forrada
-[pendiente] vela encendida antes de
-[pendiente] listón
-[pendiente] zapato dejado
-[pendiente] caracola
-[pendiente] manija de cesta envuelta
-[pendiente] nido vacío
-[pendiente] cruz
-[pendiente] foto
-[pendiente] huevo de chocolate
-[pendiente] almohada
-[pendiente] cesta
+[aprobado] cesta forrada
+[aprobado] vela encendida
+[aprobado] listón
+[aprobado] zapato dejado
+[aprobado] caracola
+[aprobado] manija de cesta envuelta
+[aprobado] nido vacío
+[aprobado] cruz
+[rechazado] foto
+[aprobado] huevo de chocolate
+[aprobado] almohada
+[aprobado] cesta

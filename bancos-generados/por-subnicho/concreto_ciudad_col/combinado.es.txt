@@ -1,24 +1,24 @@
 [pendiente] edificio con paraguas y reloj de bolsillo
-[pendiente] piscina seca convertida con audífonos y corona
-[pendiente] pared con llave vieja y nubes
-[pendiente] casa con llave vieja
-[pendiente] tortuga con antena y bastón
-[pendiente] astronauta con piscina seca convertida y guitarra
-[pendiente] pared con casco y pandereta
-[pendiente] edificio con martillo y guitarra
-[pendiente] reja con martillo y mochila
-[pendiente] ballena con llave vieja
-[pendiente] abeja con skate y acordeón
-[pendiente] zorro con pared y plumas
-[pendiente] abeja con reja y grietas
-[pendiente] caballo con gorro de lana y gotas de lluvia
-[pendiente] ventana repetida con llave vieja
-[pendiente] bicicleta con ventana repetida
-[pendiente] ventana repetida con antorcha y humo
-[pendiente] vapor con bastón y cintas
-[pendiente] conejo con paraguas y casco
-[pendiente] abeja con brújula
+[pendiente] antena con audífonos y corona
+[pendiente] reja con llave vieja y nubes
+[pendiente] casa con reja
+[pendiente] cohete con edificio y grietas
+[pendiente] escalera eléctrica con micrófono y olas
+[pendiente] antena con sombrero
+[pendiente] tiburón con reja y flores
+[pendiente] reja con bastón y reloj de bolsillo
+[pendiente] reja con taza de café y luna
+[pendiente] bicicleta con reja
+[pendiente] mono con escalera eléctrica y acordeón
+[pendiente] zorro con edificio
+[pendiente] búho con reja y engranajes
+[pendiente] mono con reja y capa
+[pendiente] zorro con edificio y mochila
+[pendiente] reja con mapa y libro abierto
+[pendiente] camión con edificio y maleta
+[pendiente] búho con antena y gorro de lana
+[pendiente] escalera eléctrica con tambor y bastón
+[pendiente] conejo con antena
+[pendiente] oso con escalera eléctrica
 [pendiente] reja con reloj de bolsillo y estrellas
-[pendiente] mariposa con edificio y estrellas
-[pendiente] sombra con skate y casco
-[pendiente] antena con mochila y luciérnagas
+[pendiente] mariposa con escalera eléctrica y notas musicales

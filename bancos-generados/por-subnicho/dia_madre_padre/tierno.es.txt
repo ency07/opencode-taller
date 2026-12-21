@@ -1,16 +1,16 @@
-[pendiente] alce con un sombrero de paja y gorro de lana
-[pendiente] perro con una linterna de papel y un globo atado
-[pendiente] oso con carta hecha a mano y un globo atado
-[pendiente] serpiente con herramienta heredada y una linterna de papel
-[pendiente] caballo con un lazo y una carta con sello
-[pendiente] ballena con estrellitas y gorro de lana
-[pendiente] caracol con un globo atado y un lazo
-[pendiente] cuervo con mariposas alrededor y una galleta
-[pendiente] perro con madre y bufanda a rayas
-[pendiente] motociclista con madre y una linterna de papel
-[pendiente] toro con padre y un paraguas pequeño
-[pendiente] astronauta con carta hecha a mano y bufanda a rayas
-[pendiente] búho con mariposas alrededor y una galleta
-[pendiente] mono con una carta con sello y mariposas alrededor
-[pendiente] motociclista con abrazo largo y una manta tejida
-[pendiente] cuervo con carta hecha a mano y un paraguas pequeño
+[pendiente] alce con abrazo largo y un sombrero de paja
+[pendiente] serpiente con flores de jardín propio y un corazón diminuto
+[pendiente] perro con taza y bufanda a rayas
+[pendiente] perro con delantal y un corazón diminuto
+[pendiente] caballo con delantal y una carta con sello
+[pendiente] caballo con herramienta heredada y un lazo
+[pendiente] motociclista con abrazo largo y gorro de lana
+[pendiente] lobo con foto enmarcada y pantuflas
+[pendiente] perro con foto enmarcada y una linterna de papel
+[pendiente] tiburón con abrazo largo y una galleta
+[pendiente] cangrejo con carta hecha a mano y mariposas alrededor
+[pendiente] motociclista con delantal y una linterna de papel
+[pendiente] perro con foto enmarcada y pantuflas
+[pendiente] toro con flores de jardín propio y un sombrero de paja
+[pendiente] zorro con carta hecha a mano y flores en la cabeza
+[pendiente] kraken con taza y hojitas en el pelo

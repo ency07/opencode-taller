@@ -1,12 +1,12 @@
-[pendiente] pulsera puesta todavía después
-[pendiente] entrada doblada
-[pendiente] setlist pegado
-[pendiente] cuerda vieja guardada
-[pendiente] audífonos partidos
-[pendiente] letras escritas
-[pendiente] capo de guitarra dejado
-[pendiente] soporte de micrófono
-[pendiente] taburete de batería
-[pendiente] partitura
-[pendiente] caballete de platillo plegado
-[pendiente] banco de música
+[rechazado] pulsera puesta todavía después
+[aprobado] entrada doblada
+[aprobado] setlist pegado
+[aprobado] cuerda vieja guardada
+[aprobado] audífonos partidos
+[rechazado] letras escritas
+[aprobado] capo de guitarra dejado
+[aprobado] soporte de micrófono
+[aprobado] taburete de batería
+[aprobado] partitura
+[aprobado] caballete de platillo plegado
+[aprobado] banco de música

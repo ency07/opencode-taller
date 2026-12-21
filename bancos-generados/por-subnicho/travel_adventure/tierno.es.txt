@@ -1,16 +1,16 @@
 [pendiente] águila con etiqueta de equipaje y flores en la cabeza
-[pendiente] ballena con página y una galleta
-[pendiente] mariposa con mapa y una taza humeante
-[pendiente] ciervo con hojitas en el pelo y estrellitas
-[pendiente] rana con mapa y bufanda a rayas
-[pendiente] bombero con mapa desplegado y una manta tejida
-[pendiente] oso con maleta y una carta con sello
-[pendiente] zorro con imán de recuerdo y gorro de lana
-[pendiente] caballo con una manta tejida y flores en la cabeza
-[pendiente] lobo con maleta y bufanda a rayas
-[pendiente] gato con una manta tejida y un paraguas pequeño
-[pendiente] abeja con bufanda a rayas y hojitas en el pelo
-[pendiente] tiburón con bufanda a rayas y una linterna de papel
-[pendiente] ballena con almohada de viaje y una carta con sello
-[pendiente] cangrejo con brújula de bolsillo y una taza humeante
-[pendiente] zorro con mapa carretero marcado y un corazón diminuto
+[pendiente] ballena con mapa carretero marcado y bufanda a rayas
+[pendiente] bombero con almohada de viaje rellena y pantuflas
+[pendiente] pulpo con etiqueta de equipaje y gorro de lana
+[pendiente] motociclista con pasaporte y estrellitas
+[pendiente] rana con maleta y bufanda a rayas
+[pendiente] lobo con pasaporte y una taza humeante
+[pendiente] astronauta con etiqueta de equipaje y bufanda a rayas
+[pendiente] cangrejo con tarjeta de embarque doblada y mariposas alrededor
+[pendiente] zorro con maleta y gorro de lana
+[pendiente] gato con almohada de viaje rellena y bufanda a rayas
+[pendiente] búho con tarjeta de embarque doblada y gorro de lana
+[pendiente] zorro con almohada de viaje y bufanda a rayas
+[pendiente] caballo con almohada de viaje rellena y un paraguas pequeño
+[pendiente] abeja con almohada de viaje y bufanda a rayas
+[pendiente] caracol con etiqueta de equipaje y una linterna de papel

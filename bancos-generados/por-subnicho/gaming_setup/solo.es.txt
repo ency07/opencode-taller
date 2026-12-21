@@ -1,12 +1,12 @@
-[pendiente] audífonos
-[pendiente] control
-[pendiente] escritorio libre
-[pendiente] tira led sangrando color
-[pendiente] tecla sacada
-[pendiente] consola de stream
-[pendiente] cables trenzados
-[pendiente] alfombrilla pegada
-[pendiente] silla
-[pendiente] lámpara de escritorio
-[pendiente] soporte de control
-[pendiente] teclado
+[aprobado] audífonos
+[aprobado] control remoto
+[aprobado] escritorio libre
+[aprobado] tira led sangrando color
+[aprobado] tecla sacada
+[aprobado] consola de streaming
+[aprobado] cables trenzados
+[aprobado] alfombrilla pegada
+[aprobado] silla
+[aprobado] lámpara de escritorio
+[aprobado] soporte para mando
+[aprobado] teclado

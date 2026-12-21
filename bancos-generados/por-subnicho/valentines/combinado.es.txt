@@ -1,24 +1,24 @@
 [pendiente] corazón dibujado con corona y tambor
-[pendiente] vela con gafas de sol y grietas
-[pendiente] reloj con gafas de sol
-[pendiente] almohada de anillo con llave vieja
-[pendiente] almohada de anillo con micrófono y notas musicales
-[pendiente] almohada de anillo con sombrero
-[pendiente] ciervo con bastón y reloj de bolsillo
-[pendiente] cuadrado de chocolate con taza de café y acordeón
-[pendiente] elefante con cuadrado de chocolate y estrellas
-[pendiente] caballo con maleta
-[pendiente] camión con caramelito y nubes
-[pendiente] vela con bufanda y taza de café
-[pendiente] corazón de papel con skate
-[pendiente] bicicleta con listón atado y nubes
-[pendiente] segunda taza servida sin con linterna y ancla
-[pendiente] carta doblada con audífonos y paraguas
-[pendiente] dos entradas partidas con guitarra y luciérnagas
-[pendiente] serpiente con corazón dibujado
-[pendiente] dos entradas partidas con gafas de sol y ramas
-[pendiente] carta leída con corona y linterna
-[pendiente] dinosaurio con dos entradas partidas y mochila
-[pendiente] tira de fotos con martillo
-[pendiente] carta doblada con acordeón y espinas
-[pendiente] astronauta con corazón de papel y ancla
+[pendiente] corazón de papel con gafas de sol y grietas
+[pendiente] reloj con vela encendida y libro abierto
+[pendiente] tira de fotos con llave vieja
+[pendiente] tira de fotos con micrófono y notas musicales
+[pendiente] tira de fotos con sombrero
+[pendiente] ciervo con almohada de anillo y telarañas
+[pendiente] tiburón con vela encendida y luna
+[pendiente] árbol con almohada de anillo y audífonos
+[pendiente] zorro con carta doblada y tambor
+[pendiente] corazón de papel con taza de café
+[pendiente] caramelito con sombrero y tambor
+[pendiente] kraken con tira de fotos y telescopio
+[pendiente] vela encendida con ancla y engranajes
+[pendiente] listón atado con sombrero y olas
+[pendiente] carta doblada con ancla y espinas
+[pendiente] listón atado con taza de café y luna
+[pendiente] corazón dibujado con audífonos
+[pendiente] cuervo con corazón dibujado
+[pendiente] caramelito con gafas de sol y ramas
+[pendiente] almohada de anillo con corona y linterna
+[pendiente] dinosaurio con cuadrado de chocolate y olas
+[pendiente] elefante con corazón de papel
+[pendiente] conejo con dos anillos apilados

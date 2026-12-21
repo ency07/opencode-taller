@@ -1,16 +1,16 @@
-[pendiente] abeja con imán y flores en la cabeza
-[pendiente] zorro con estrellitas y una manta tejida
-[pendiente] jirafa con bandeja y un sombrero de paja
-[pendiente] tortuga con sartén ya lavada y bufanda a rayas
-[pendiente] tiburón con hojitas en el pelo y estrellitas
-[pendiente] dinosaurio con jardín y bufanda a rayas
-[pendiente] cuervo con jardín y una taza humeante
-[pendiente] caballo con pulsera y gorro de lana
-[pendiente] caracol con una galleta y un lazo
-[pendiente] calavera con tarjeta y un lazo
-[pendiente] búho con tarjeta y mariposas alrededor
-[pendiente] ave fénix con sartén ya lavada y un corazón diminuto
+[pendiente] abeja con foto enmarcada y flores en la cabeza
+[pendiente] pulpo con sartén ya lavada y bufanda a rayas
+[pendiente] caballo con desayuno y un paraguas pequeño
+[pendiente] bombero con foto enmarcada y mariposas alrededor
+[pendiente] oso con bandeja y estrellitas
+[pendiente] caballo con carta y estrellitas
+[pendiente] dinosaurio con desayuno y bufanda a rayas
+[pendiente] tiburón con foto enmarcada y pantuflas
+[pendiente] elefante con sartén ya lavada y un paraguas pequeño
+[pendiente] caracol con mandil colgado otra vez y una galleta
+[pendiente] ave fénix con carta y gorro de lana
+[pendiente] cuervo con foto enmarcada y bufanda a rayas
+[pendiente] tortuga con bandeja y bufanda a rayas
+[pendiente] búho con mandil colgado otra vez y bufanda a rayas
 [pendiente] alce con sartén ya lavada y estrellitas
-[pendiente] motociclista con una carta con sello y una manta tejida
-[pendiente] alce con desayuno y un sombrero de paja
-[pendiente] elefante con un corazón diminuto y flores en la cabeza
+[pendiente] búho con carta y mariposas alrededor

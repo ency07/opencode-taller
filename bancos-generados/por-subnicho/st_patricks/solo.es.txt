@@ -1,12 +1,12 @@
-[pendiente] zapato lustrado
-[pendiente] trébol de papel recortado
-[pendiente] cinta verde prendida
-[pendiente] mapa
-[pendiente] sombrero de duende
-[pendiente] botón de shamrock cosido
-[pendiente] marcador
-[pendiente] vela verde
-[pendiente] huella de duende
-[pendiente] guirnalda de shamrocks
-[pendiente] sombrero de irlandés
-[pendiente] placa de trébol
+[aprobado] zapato lustrado
+[aprobado] trébol de papel recortado
+[aprobado] cinta verde prendida
+[aprobado] mapa
+[aprobado] sombrero de duende
+[aprobado] botón de shamrock cosido
+[rechazado] marcador
+[aprobado] vela verde
+[aprobado] huella de duende
+[aprobado] guirnalda de shamrocks
+[aprobado] sombrero de irlandés
+[aprobado] placa de trébol

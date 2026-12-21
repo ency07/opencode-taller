@@ -1,12 +1,12 @@
-[pendiente] mapa
-[pendiente] mochila abierta
-[pendiente] kilómetro cero pintado
-[pendiente] brújula
-[pendiente] tanque lleno
-[pendiente] huellas de neumático
-[pendiente] postal enviada
-[pendiente] carretera
-[pendiente] sello
-[pendiente] acampar
-[pendiente] mochila
-[pendiente] campamento
+[aprobado] mapa
+[aprobado] mochila abierta
+[aprobado] kilómetro cero pintado
+[aprobado] brújula
+[aprobado] tanque de combustible lleno
+[aprobado] huellas de neumático
+[aprobado] postal enviada
+[aprobado] carretera
+[rechazado] sello
+[rechazado] acampar
+[aprobado] mochila
+[aprobado] tienda de campaña

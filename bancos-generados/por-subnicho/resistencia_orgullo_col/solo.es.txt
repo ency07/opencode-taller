@@ -1,6 +1,6 @@
-[pendiente] puño abierto
-[pendiente] sirenas
-[pendiente] candado
-[pendiente] barrio
-[pendiente] calle mojada
-[pendiente] zapatos gastados
+[aprobado] puño abierto
+[aprobado] sirenas
+[aprobado] candado
+[rechazado] barrio
+[rechazado] calle mojada
+[aprobado] zapatos gastados

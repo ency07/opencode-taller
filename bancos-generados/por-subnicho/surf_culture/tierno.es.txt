@@ -1,16 +1,16 @@
-[pendiente] robot con una manta tejida y bufanda a rayas
-[pendiente] rana con un lazo y una taza humeante
-[pendiente] serpiente con leash y estrellitas
-[pendiente] ciervo con toalla de playa colgada y hojitas en el pelo
-[pendiente] robot con un paraguas pequeño y un globo atado
-[pendiente] ballena con hojitas en el pelo y bufanda a rayas
-[pendiente] tiburón con estrellitas y un paraguas pequeño
-[pendiente] caracol con estrellitas y mariposas alrededor
-[pendiente] jirafa con espuma y gorro de lana
-[pendiente] búho con ola cerrándose y gorro de lana
-[pendiente] tiburón con toalla de playa colgada y una linterna de papel
-[pendiente] tortuga con estrellitas y un sombrero de paja
-[pendiente] mono con una manta tejida y una taza humeante
-[pendiente] oso con guía de mareas y un paraguas pequeño
-[pendiente] caballo con estrellitas y pantuflas
-[pendiente] búho con toalla de playa colgada y una linterna de papel
+[pendiente] robot con arena y una manta tejida
+[pendiente] rana con bolsa de tabla y hojitas en el pelo
+[pendiente] dragón con bolsa de tabla y una carta con sello
+[pendiente] cuervo con neoprene colgado y un corazón diminuto
+[pendiente] abeja con espuma y una linterna de papel
+[pendiente] robot con arena y un paraguas pequeño
+[pendiente] ave fénix con tabla clavada y flores en la cabeza
+[pendiente] oso con bolsa de tabla y un corazón diminuto
+[pendiente] cuervo con ducha de playa fría y un paraguas pequeño
+[pendiente] caracol con palma y estrellitas
+[pendiente] jirafa con bolsa de tabla y una manta tejida
+[pendiente] mono con sal seca blanca y flores en la cabeza
+[pendiente] alce con espuma y un corazón diminuto
+[pendiente] robot con sal seca blanca y gorro de lana
+[pendiente] mono con ducha de playa fría y un sombrero de paja
+[pendiente] mono con espuma y una manta tejida

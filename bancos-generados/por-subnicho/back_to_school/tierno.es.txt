@@ -1,16 +1,16 @@
-[pendiente] dragón con flores en la cabeza y mariposas alrededor
-[pendiente] pulpo con un sombrero de paja y un paraguas pequeño
-[pendiente] caracol con una linterna de papel y un paraguas pequeño
-[pendiente] zorro con una manta tejida y una carta con sello
-[pendiente] motociclista con una linterna de papel y un paraguas pequeño
-[pendiente] astronauta con nombre pegado y un globo atado
-[pendiente] oso con pantuflas y una carta con sello
-[pendiente] jirafa con nombre pegado y mariposas alrededor
-[pendiente] mariposa con tarjeta y flores en la cabeza
+[pendiente] dragón con tarjeta de bus y flores en la cabeza
+[pendiente] dinosaurio con mochila y una taza humeante
+[pendiente] rana con escritorio y pantuflas
+[pendiente] robot con lonchera y un paraguas pequeño
+[pendiente] abeja con lámpara de escritorio y una carta con sello
+[pendiente] motociclista con lonchera y una linterna de papel
+[pendiente] calavera con cuaderno y mariposas alrededor
+[pendiente] robot con mochila y bufanda a rayas
+[pendiente] mariposa con caja de crayones y un lazo
+[pendiente] tortuga con mochila y un corazón diminuto
+[pendiente] mariposa con tarjeta de bus y un sombrero de paja
 [pendiente] mono con mochila enorme y una carta con sello
-[pendiente] astronauta con lámpara de escritorio y gorro de lana
-[pendiente] abeja con mariposas alrededor y un corazón diminuto
-[pendiente] serpiente con lonchera y pantuflas
-[pendiente] rana con una carta con sello y un paraguas pequeño
-[pendiente] cangrejo con lámpara de escritorio y un sombrero de paja
-[pendiente] robot con lámpara de escritorio y una linterna de papel
+[pendiente] tiburón con cuaderno y un lazo
+[pendiente] tiburón con mochila y una galleta
+[pendiente] kraken con tarjeta de bus y una linterna de papel
+[pendiente] elefante con escritorio y un sombrero de paja

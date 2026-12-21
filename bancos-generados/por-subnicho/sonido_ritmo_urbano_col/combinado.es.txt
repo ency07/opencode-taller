@@ -1,24 +1,24 @@
-[pendiente] tortuga con ancla y sombrero
-[pendiente] cable enredado con llave vieja y ramas
-[pendiente] bocina con libro abierto y maleta
-[pendiente] cable enredado con antorcha y libro abierto
-[pendiente] freestyle aprendida con llave vieja y notas musicales
-[pendiente] beat con cámara de fotos
-[pendiente] bicicleta con bocina
-[pendiente] dragón con micrófono improvisado
-[pendiente] beat con guitarra
-[pendiente] bicicleta con beat
-[pendiente] beat con cámara de fotos y grietas
-[pendiente] caballo con micrófono improvisado y bufanda
-[pendiente] cable enredado con guitarra y llamas
-[pendiente] cable enredado con martillo y ramas
-[pendiente] camión con micrófono improvisado
-[pendiente] ave fénix con bocina
-[pendiente] robot con beat y sombrero
-[pendiente] jirafa con auriculares
-[pendiente] beat con casco y libro abierto
-[pendiente] beat con paraguas
-[pendiente] gato con micrófono improvisado y pandereta
-[pendiente] vinilo rayado con tambor y olas
-[pendiente] computador con micrófono improvisado
-[pendiente] bocina con taza de café
+[pendiente] tortuga con cable enredado
+[pendiente] vinilo rayado con taza de café y ancla
+[pendiente] auriculares con gafas de sol
+[pendiente] motociclista con auriculares y gorro de lana
+[pendiente] tiburón con vinilo rayado
+[pendiente] computador con bocina y guitarra
+[pendiente] cable enredado con skate y paraguas
+[pendiente] bocina con reloj de bolsillo y espinas
+[pendiente] micrófono improvisado con maleta y bufanda
+[pendiente] micrófono improvisado con libro abierto y estrellas
+[pendiente] micrófono improvisado con linterna y bufanda
+[pendiente] vinilo rayado con ancla y reloj de bolsillo
+[pendiente] vinilo rayado con libro abierto
+[pendiente] auriculares con bastón
+[pendiente] cable enredado con audífonos y maleta
+[pendiente] vinilo rayado con antorcha y llave vieja
+[pendiente] bocina con pandereta
+[pendiente] faro con auriculares y sombrero
+[pendiente] jirafa con vinilo rayado y reloj de bolsillo
+[pendiente] vinilo rayado con casco y libro abierto
+[pendiente] auriculares con paraguas
+[pendiente] gato con bocina
+[pendiente] micrófono improvisado con capa y reloj de bolsillo
+[pendiente] auriculares con llave vieja y hojas

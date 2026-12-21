@@ -1,12 +1,12 @@
-[pendiente] agujas alineadas
-[pendiente] copas de tinta
-[pendiente] flash chueco clavado
-[pendiente] papel de plantilla
-[pendiente] rosa
-[pendiente] manga a medias
-[pendiente] bálsamo abierto
-[pendiente] silla
-[pendiente] tabla magnética
-[pendiente] manguera de máquina enrollada
-[pendiente] flash
-[pendiente] marco de plantilla
+[aprobado] agujas alineadas
+[aprobado] copas de tinta
+[aprobado] flash chueco clavado
+[aprobado] papel de plantilla
+[aprobado] rosa
+[aprobado] manga a medias
+[aprobado] bálsamo abierto
+[rechazado] silla
+[rechazado] tabla magnética
+[aprobado] manguera de máquina enrollada
+[rechazado] flash
+[aprobado] marco de plantilla

@@ -1,6 +1,6 @@
-[pendiente] fiestas
-[pendiente] playa
-[pendiente] pescado frito
-[pendiente] silletero
-[pendiente] vuelta
-[pendiente] canoa
+[rechazado] fiestas
+[rechazado] playa
+[aprobado] pescado frito
+[aprobado] silletero
+[rechazado] vuelta
+[aprobado] canoa

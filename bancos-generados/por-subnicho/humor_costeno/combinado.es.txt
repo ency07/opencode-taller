@@ -1,24 +1,32 @@
-[pendiente] astronauta con llave vieja y gafas de sol
-[pendiente] picó con corona y capa
-[pendiente] ballena con picó y flores
-[pendiente] cantaleta con tambor y luciérnagas
-[pendiente] ventilador de techo con libro abierto y engranajes
-[pendiente] costeñol traducido a gesto con audífonos y luciérnagas
-[pendiente] lobo con skate y capa
-[pendiente] tiburón con audífonos y luciérnagas
-[pendiente] motociclista con picó y capa
-[pendiente] erda con antorcha y taza de café
-[pendiente] alce con picó y nubes
-[pendiente] carcajada con sombrero
-[pendiente] bochinche con reloj de bolsillo y mariposas
-[pendiente] cantaleta con acordeón y luna
-[pendiente] humor con llave vieja y olas
-[pendiente] costeñol traducido a gesto con martillo y casco
-[pendiente] cuadro con corona y estrellas
-[pendiente] tiburón con cantaleta y mariposas
-[pendiente] tortuga con mamadera de gallo y paraguas
-[pendiente] limonada de coco con mochila y bufanda
-[pendiente] conejo con cámara de fotos
-[pendiente] ventilador de techo con paraguas y micrófono
-[pendiente] picó con libro abierto
-[pendiente] eche con audífonos
+[pendiente] astronauta con picó
+[pendiente] limonada de coco con sombrero y luna
+[pendiente] picó con corona y gotas de lluvia
+[pendiente] ventilador de techo con gafas de sol y gorro de lana
+[pendiente] robot con ventilador de techo y humo
+[pendiente] picó con linterna y taza de café
+[pendiente] ventilador de techo con audífonos y mariposas
+[pendiente] costeñol traducido a gesto con capa y cámara de fotos
+[pendiente] hamaca con audífonos y luciérnagas
+[pendiente] motociclista con ventilador de techo y llamas
+[pendiente] kraken con limonada de coco
+[pendiente] picó con guitarra y sombrero
+[pendiente] hamaca con bufanda
+[pendiente] dragón con hamaca
+[pendiente] reloj con hamaca y capa
+[pendiente] calavera con hamaca y antorcha
+[pendiente] costeñol traducido a gesto con linterna y skate
+[pendiente] picó con micrófono y bufanda
+[pendiente] ballena con hamaca y notas musicales
+[pendiente] hamaca con mochila y bufanda
+[pendiente] ventilador de techo con audífonos y paraguas
+[pendiente] conejo con picó y telescopio
+[pendiente] hamaca con paraguas y micrófono
+[pendiente] ventilador de techo con libro abierto
+[aprobado] astronauta con llave vieja y gafas de sol
+[rechazado] picó con corona y capa
+[rechazado] ballena con picó y flores
+[rechazado] cantaleta con tambor y luciérnagas
+[aprobado] ventilador de techo con libro abierto y engranajes
+[rechazado] costeñol traducido a gesto con audífonos y luciérnagas
+[aprobado] lobo con skate y capa
+[aprobado] tiburón con audífonos y luciérnagas

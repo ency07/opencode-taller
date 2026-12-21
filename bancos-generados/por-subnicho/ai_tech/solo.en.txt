@@ -1,8 +1,8 @@
-[pendiente] neural nodes lit
-[pendiente] chip
-[pendiente] prompt typed
-[pendiente] data stream braided
-[pendiente] face made
-[pendiente] algorithm pruned
-[pendiente] gpu rack
-[pendiente] vector db
+[aprobado] neural nodes lit
+[aprobado] chip
+[rechazado] prompt typed
+[aprobado] data stream braided
+[rechazado] face made
+[rechazado] algorithm pruned
+[aprobado] gpu rack
+[rechazado] vector db

@@ -1,7 +1,7 @@
-[pendiente] novena
-[pendiente] pesebre
-[pendiente] aguinaldo
-[pendiente] año nuevo
-[pendiente] buñuelo
-[pendiente] diciembre
-[pendiente] abuela
+[rechazado] novena
+[aprobado] pesebre
+[rechazado] aguinaldo
+[rechazado] año nuevo
+[aprobado] buñuelo
+[rechazado] diciembre
+[rechazado] abuela

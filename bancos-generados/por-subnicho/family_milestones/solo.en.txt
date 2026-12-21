@@ -1,12 +1,12 @@
-[pendiente] graduation tassel kept
-[pendiente] recipe card
-[pendiente] birthday candle kept
-[pendiente] key holder made
-[pendiente] recipe card stained
-[pendiente] birth certificate framed
-[pendiente] grocery list folded
-[pendiente] height chart
-[pendiente] graduation cap
-[pendiente] first house key
-[pendiente] height marks
-[pendiente] graduation tassel
+[aprobado] graduation tassel kept
+[aprobado] recipe card
+[aprobado] birthday candle kept
+[aprobado] key holder made
+[aprobado] recipe card stained
+[aprobado] birth certificate framed
+[aprobado] grocery list folded
+[aprobado] height chart
+[aprobado] graduation cap
+[aprobado] first house key
+[aprobado] height marks
+[aprobado] graduation tassel

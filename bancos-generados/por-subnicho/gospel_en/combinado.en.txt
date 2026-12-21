@@ -1,104 +1,104 @@
-[pendiente] PROCESS · key with stone bridge anchored and star
-[pendiente] PROCESS · ladder with clay vessel shaped
-[pendiente] PROCESS · loom with salt and sandals
-[pendiente] PROCESS · seed breaking concrete with key and nails
-[pendiente] PROCESS · loom with torn veil and cloak
-[pendiente] PROCESS · anchor with roots and water
-[pendiente] PROCESS · fishing boat with bridge built and nails
-[pendiente] PROCESS · fishing boat with wine
+[pendiente] PROCESS · key with wooden scaffold and crown of thorns
+[pendiente] PROCESS · fig tree with water vessel and crown of thorns
+[pendiente] PROCESS · anchor with linen bandage and cloud
+[pendiente] PROCESS · worn sandal with broken chain and light
+[pendiente] PROCESS · ladder with loom
+[pendiente] PROCESS · sandals with tent and ear of wheat
+[pendiente] PROCESS · anchor with bridge
+[pendiente] PROCESS · carpenter's plane with cloud and nails
 [pendiente] BATTLE · shield raised with water and ear of wheat
-[pendiente] BATTLE · lion with soldier and oil
-[pendiente] BATTLE · well with breastplate and salt
-[pendiente] BATTLE · narrow door with ear of wheat
-[pendiente] BATTLE · broken bread with stone wall reinforced
-[pendiente] BATTLE · anchor with breastplate and light
-[pendiente] BATTLE · arrow aimed with star and salt
-[pendiente] BATTLE · sword being sharpened with ear of wheat and light
+[pendiente] BATTLE · lion with sword being sharpened and oil
+[pendiente] BATTLE · broken chains with nails and light
+[pendiente] BATTLE · clay jar with arrow aimed and sandals
+[pendiente] BATTLE · lighthouse with banner planted and crown of thorns
+[pendiente] BATTLE · cup with trumpet announcing certain victory
+[pendiente] BATTLE · breastplate with blossoming rod and seeds
+[pendiente] BATTLE · stone with arrow striking the center and crown of thorns
 [pendiente] GROWTH · sheaves with broken chain and torn veil
 [pendiente] GROWTH · pruning shear with broken chain and roots
 [pendiente] GROWTH · tree stump with key and roots
-[pendiente] GROWTH · burning bush with cloud and sandals
-[pendiente] GROWTH · flax plant with sandals and rainbow
-[pendiente] GROWTH · well with cloud
-[pendiente] GROWTH · fishing boat with key and broken chain
-[pendiente] GROWTH · cluster with nails and blossoming rod
+[pendiente] GROWTH · burning bush with early rain
+[pendiente] GROWTH · rooster with flax plant and key
+[pendiente] GROWTH · ox treading grain with cloud and wine
+[pendiente] GROWTH · ripe pomegranate split open with light
+[pendiente] GROWTH · wheat with deep root holding tree and water
 [pendiente] LIGHT · virgin with nails and rainbow
-[pendiente] LIGHT · stone with hand lantern
-[pendiente] LIGHT · lit lamp with key and broken chain
-[pendiente] LIGHT · fishing net with seeds and blossoming rod
-[pendiente] LIGHT · pillar with sandals
-[pendiente] LIGHT · woman sweeping the house with wine
-[pendiente] LIGHT · oil lamp with door ajar and star
-[pendiente] LIGHT · fire with sandals and seeds
+[pendiente] LIGHT · stone with ember
+[pendiente] LIGHT · stone with smoldering wick and ear of wheat
+[pendiente] LIGHT · great fish with burning bush
+[pendiente] LIGHT · narrow door with beam and salt
+[pendiente] LIGHT · rooster with woman sweeping the house and oil
+[pendiente] LIGHT · fig tree with pillar and bread
+[pendiente] LIGHT · stone with sunrise behind cross and cloud
 [pendiente] COVENANT · open doorway with salt
 [pendiente] COVENANT · hands sealing covenant with salt
 [pendiente] COVENANT · wax seal with star and torn veil
 [pendiente] COVENANT · bunch with roots and key
 [pendiente] COVENANT · wax seal pressed with torn veil and oil
-[pendiente] COVENANT · lion with sheaf
-[pendiente] COVENANT · wax seal pressed firmly with bread
-[pendiente] COVENANT · ears of wheat with shared cup and ear of wheat
-[pendiente] IDENTITY · vine with son mantle and sandals
-[pendiente] IDENTITY · well with rainbow and oil
-[pendiente] IDENTITY · open hand with genealogy scroll and torn veil
-[pendiente] IDENTITY · fishing net with sandals
+[pendiente] COVENANT · lion with table set
+[pendiente] COVENANT · fishing net with table set and seeds
+[pendiente] COVENANT · ears of wheat with rainbow and sandals
+[pendiente] IDENTITY · vine with family table and torn veil
+[pendiente] IDENTITY · open hand with son crown
+[pendiente] IDENTITY · fishing net with family tree carved and star
+[pendiente] IDENTITY · genealogy scroll with rainbow
+[pendiente] IDENTITY · loose robe draped with sandals
 [pendiente] IDENTITY · new sandals with seeds and water
 [pendiente] IDENTITY · new robe with seeds and key
 [pendiente] IDENTITY · new sandals with cloak and salt
-[pendiente] IDENTITY · olive tree with new robe and seeds
-[pendiente] REST · lion with open room and cloak
-[pendiente] REST · shepherd's staff with tree casting shade
-[pendiente] REST · key with empty wooden chair and star
-[pendiente] REST · oil lamp with empty wooden chair and salt
-[pendiente] REST · wheat with kept sabbath
-[pendiente] REST · fishing boat with blossoming rod
-[pendiente] REST · bethel stone with sandals and salt
-[pendiente] REST · wooden manger with blossoming rod
+[pendiente] REST · lion with empty chair and key
+[pendiente] REST · fig tree with kept sabbath and rainbow
+[pendiente] REST · fig tree with cake and nails
+[pendiente] REST · blanket warming cold night with roots and key
+[pendiente] REST · hammock with seeds and oil
+[pendiente] REST · kept sabbath with seeds and cloak
+[pendiente] REST · open hand with quiet harbor and oil
+[pendiente] REST · lion with tree casting shade
 [pendiente] CROSS · wooden cross with roots and salt
-[pendiente] CROSS · olive tree with water
-[pendiente] CROSS · fishing net with cornerstone set
-[pendiente] CROSS · gardener's hoe stuck with key
+[pendiente] CROSS · olive tree with roman seal and nails
+[pendiente] CROSS · fishing net with empty tomb
+[pendiente] CROSS · wheat with stone rolled away and bread
 [pendiente] CROSS · roman seal with cloak and star
-[pendiente] CROSS · vine with cloud and seeds
-[pendiente] CROSS · burning bush with sleeping roman guard and light
-[pendiente] CROSS · hill with wine and key
+[pendiente] CROSS · vine with scarlet robe and broken chain
+[pendiente] CROSS · fig tree with cross bridge and blossoming rod
+[pendiente] CROSS · sponge soaked with water and oil
 [pendiente] KINGDOM · kingdom coin with blossoming rod and bread
 [pendiente] KINGDOM · child with bread and salt
 [pendiente] KINGDOM · water jar with salt and roots
 [pendiente] KINGDOM · tree with key
 [pendiente] KINGDOM · throne held with roots and cloak
-[pendiente] KINGDOM · key with water jar
-[pendiente] KINGDOM · sandals with river
-[pendiente] KINGDOM · torn debt record with key
+[pendiente] KINGDOM · key with king banner
+[pendiente] KINGDOM · clay jar with king field and oil
+[pendiente] KINGDOM · anchor with throne held and bread
 [pendiente] PERSON · paul with wine and water
-[pendiente] PERSON · narrow door with bread and cloud
-[pendiente] PERSON · vine with elijah
-[pendiente] PERSON · donkey with cloak and oil
-[pendiente] PERSON · shepherd's staff with zacchaeus coming down
-[pendiente] PERSON · fisher with broken chain and star
-[pendiente] PERSON · paul with roots and sandals
-[pendiente] PERSON · paul with seeds and key
-[pendiente] PLACE · vine with jericho road and rainbow
-[pendiente] PLACE · ears of wheat with torn veil and broken chain
-[pendiente] PLACE · upper room with nails and light
-[pendiente] PLACE · pool with wine and ear of wheat
-[pendiente] PLACE · ancient well with cloud and oil
-[pendiente] PLACE · cup with upper room and roots
-[pendiente] PLACE · clay jar with jairus’s house and seeds
-[pendiente] PLACE · shoreline marked with sandals
+[pendiente] PERSON · narrow door with lydia and bread
+[pendiente] PERSON · cup with stephen and rainbow
+[pendiente] PERSON · cup with friend placing a hand
+[pendiente] PERSON · narrow door with lydia and broken chain
+[pendiente] PERSON · open hand with fisher and seeds
+[pendiente] PERSON · bread with roots
+[pendiente] PERSON · oil lamp with jailer washing the wounds and roots
+[pendiente] PLACE · vine with shore and broken chain
+[pendiente] PLACE · burning bush with emmaus road and ear of wheat
+[pendiente] PLACE · ancient village square with blossoming rod
+[pendiente] PLACE · seed with galilee boat
+[pendiente] PLACE · cup with jairus’s house and key
+[pendiente] PLACE · shore with wine and star
+[pendiente] PLACE · humble house with light and cloud
+[pendiente] PLACE · olive tree with jairus’s house and seeds
 [pendiente] SYMBOL · folded towel with crown of thorns and nails
 [pendiente] SYMBOL · bronze serpent with star and nails
-[pendiente] SYMBOL · well with iron anchor resting firmly
-[pendiente] SYMBOL · ears of wheat with lily among thorns and water
-[pendiente] SYMBOL · bronze serpent with salt and oil
-[pendiente] SYMBOL · eagle with blossoming rod and roots
-[pendiente] SYMBOL · oil lamp with lampstand
-[pendiente] SYMBOL · fish-shaped emblem carved with blossoming rod
+[pendiente] SYMBOL · well with fish-shaped emblem carved and bread
+[pendiente] SYMBOL · ears of wheat with fish-shaped emblem carved
+[pendiente] SYMBOL · vine with bronze serpent and roots
+[pendiente] SYMBOL · lampstand with nails and water
+[pendiente] SYMBOL · narrow door with iron anchor resting firmly
+[pendiente] SYMBOL · trumpet with water and cloak
 [pendiente] WORSHIP · tongs with cloud and nails
 [pendiente] WORSHIP · hymnbook open with seeds and roots
 [pendiente] WORSHIP · paul with star and crown of thorns
 [pendiente] WORSHIP · open psalter with rainbow and light
 [pendiente] WORSHIP · hymnbook open with broken chain and key
-[pendiente] WORSHIP · sandals with worshippers gathered
+[pendiente] WORSHIP · sandals with church congregation gathered and oil
 [pendiente] WORSHIP · congregation raising hands with crown of thorns and blossoming rod
-[pendiente] WORSHIP · fig tree with nails
+[pendiente] WORSHIP · fig tree with libation jar tilted

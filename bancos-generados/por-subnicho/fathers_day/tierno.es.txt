@@ -1,16 +1,16 @@
 [pendiente] ave fénix con cinta métrica guardada y un lazo
-[pendiente] tiburón con una manta tejida y un sombrero de paja
-[pendiente] robot con cartera abultada y mariposas alrededor
-[pendiente] oso con estrellitas y una galleta
-[pendiente] lobo con corbata guardada doblada y un corazón diminuto
-[pendiente] águila con cofre de herramientas y una linterna de papel
-[pendiente] serpiente con corbata guardada doblada y flores en la cabeza
-[pendiente] abeja con flores en la cabeza y un corazón diminuto
-[pendiente] mariposa con un sombrero de paja y un globo atado
-[pendiente] caracol con un paraguas pequeño y hojitas en el pelo
-[pendiente] motociclista con cartera abultada y gorro de lana
-[pendiente] motociclista con insignia y un paraguas pequeño
-[pendiente] zorro con un globo atado y un lazo
-[pendiente] zorro con estrellitas y una linterna de papel
-[pendiente] bombero con un corazón diminuto y mariposas alrededor
-[pendiente] jirafa con pantuflas y bufanda a rayas
+[pendiente] gato con caja de herramientas y una carta con sello
+[pendiente] dinosaurio con cofre de herramientas y una linterna de papel
+[pendiente] kraken con reloj y bufanda a rayas
+[pendiente] cuervo con llave y pantuflas
+[pendiente] lobo con caja de herramientas y una manta tejida
+[pendiente] águila con avión de modelo y una linterna de papel
+[pendiente] oso con cofre de herramientas y gorro de lana
+[pendiente] jirafa con sillón reclinado y una galleta
+[pendiente] búho con caja de herramientas y un paraguas pequeño
+[pendiente] abeja con sillón reclinado y un sombrero de paja
+[pendiente] serpiente con cofre de herramientas y gorro de lana
+[pendiente] motociclista con avión de modelo y hojitas en el pelo
+[pendiente] lobo con avión de modelo y bufanda a rayas
+[pendiente] ave fénix con avión de modelo y mariposas alrededor
+[pendiente] zorro con cartera abultada y un globo atado

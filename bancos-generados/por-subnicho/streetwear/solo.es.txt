@@ -1,12 +1,12 @@
-[pendiente] hoodie oversized
-[pendiente] pequeño estampado
-[pendiente] espalda impresa
-[pendiente] bolsillo cargo hondo
-[pendiente] gorro
-[pendiente] cadena
-[pendiente] chaleco utilitario
-[pendiente] hoodie
-[pendiente] mangas
-[pendiente] gorra
-[pendiente] zapato
-[pendiente] pantalón cargo
+[aprobado] hoodie oversized
+[rechazado] pequeño estampado
+[rechazado] espalda impresa
+[aprobado] bolsillo cargo hondo
+[aprobado] gorro
+[aprobado] cadena
+[aprobado] chaleco utilitario
+[aprobado] hoodie
+[rechazado] mangas
+[aprobado] gorra
+[aprobado] zapato
+[aprobado] pantalón cargo

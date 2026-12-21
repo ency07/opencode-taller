@@ -1,10 +1,10 @@
-[pendiente] shoe polished
-[pendiente] paper clover cut
-[pendiente] coin dropped
-[pendiente] leprechaun hat
-[pendiente] shamrock button sewn
-[pendiente] green candle
-[pendiente] leprechaun footprint
-[pendiente] shamrock garland
-[pendiente] clover patch
-[pendiente] parade drum
+[aprobado] shoe polished
+[aprobado] paper clover cut
+[aprobado] coin dropped
+[aprobado] leprechaun hat
+[aprobado] shamrock button sewn
+[aprobado] green candle
+[aprobado] leprechaun footprint
+[aprobado] shamrock garland
+[aprobado] clover patch
+[aprobado] parade drum

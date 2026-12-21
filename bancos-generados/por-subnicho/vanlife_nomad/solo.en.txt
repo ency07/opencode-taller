@@ -1,10 +1,10 @@
-[pendiente] van parked
-[pendiente] mountain road folded
-[pendiente] coffee pot blackened
-[pendiente] bedroll rolled
-[pendiente] galley drawer
-[pendiente] awning tied back
-[pendiente] cabinet door
-[pendiente] roof rack
-[pendiente] campfire small
-[pendiente] mountain road
+[aprobado] van parked
+[rechazado] mountain road folded
+[aprobado] coffee pot blackened
+[aprobado] bedroll rolled
+[aprobado] galley drawer
+[aprobado] awning tied back
+[aprobado] cabinet door
+[aprobado] roof rack
+[aprobado] campfire small
+[aprobado] mountain road

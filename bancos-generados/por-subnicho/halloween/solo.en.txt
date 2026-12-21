@@ -1,9 +1,9 @@
-[pendiente] pumpkin gutted
-[pendiente] cape made
-[pendiente] candy bar traded up
-[pendiente] ghost sheet
-[pendiente] pumpkin
-[pendiente] halloween lantern
-[pendiente] witches hat
-[pendiente] spooky soundtrack
-[pendiente] halloween mask
+[aprobado] pumpkin gutted
+[rechazado] cape made
+[rechazado] candy bar traded up
+[aprobado] ghost sheet
+[aprobado] pumpkin
+[aprobado] halloween lantern
+[aprobado] witches hat
+[rechazado] spooky soundtrack
+[aprobado] halloween mask

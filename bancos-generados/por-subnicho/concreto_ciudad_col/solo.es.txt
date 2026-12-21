@@ -1,9 +1,9 @@
-[pendiente] edificio
-[pendiente] sombra
-[pendiente] antena
-[pendiente] piscina seca convertida
-[pendiente] escalera eléctrica
-[pendiente] ventana repetida
-[pendiente] vapor
-[pendiente] reja
-[pendiente] pared
+[aprobado] edificio
+[rechazado] sombra
+[aprobado] antena
+[rechazado] piscina seca convertida
+[aprobado] escalera eléctrica
+[rechazado] ventana repetida
+[rechazado] vapor
+[aprobado] reja
+[rechazado] pared

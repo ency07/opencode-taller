@@ -1,16 +1,16 @@
 [pendiente] caballo creciendo desde una grieta
-[pendiente] llave privada escondida con la jaula abierta y sin salir
+[pendiente] billetera de hardware con la jaula abierta y sin salir
 [pendiente] calavera sosteniendo una balanza inclinada
-[pendiente] documento doblado con una corona que le pesa
-[pendiente] cofre con una corona que le pesa
+[pendiente] billetera fría con una corona que le pesa
 [pendiente] tarjeta fría con una corona que le pesa
-[pendiente] nodos de acuerdo con la boca cerrada con hilo dorado
-[pendiente] billetera fría con una máscara que se cae a pedazos
-[pendiente] documento doblado creciendo desde una grieta
-[pendiente] gráfica mirando una puerta que no se abre
+[pendiente] documento doblado con una corona que le pesa
+[pendiente] llave partida con la boca cerrada con hilo dorado
+[pendiente] bloque sellado con una máscara que se cae a pedazos
+[pendiente] moneda de circuitos creciendo desde una grieta
+[pendiente] billetera fría mirando una puerta que no se abre
 [pendiente] abeja rodeada de espejos rotos
-[pendiente] dirección guardada con un reloj derretido en el pecho
+[pendiente] documento doblado con un reloj derretido en el pecho
 [pendiente] caracol cargando su propia sombra
 [pendiente] bloque sellado entre dos caminos sin elegir
-[pendiente] bloque nuevo minándose sosteniendo una balanza inclinada
+[pendiente] gorro sosteniendo una balanza inclinada
 [pendiente] mono cargando su propia sombra

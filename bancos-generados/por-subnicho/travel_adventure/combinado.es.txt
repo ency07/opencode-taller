@@ -1,24 +1,24 @@
-[pendiente] tarjeta de embarque doblada con micrófono y corona
-[pendiente] tarjeta de embarque doblada con brújula
-[pendiente] mapa de metro arrugado con tambor y libro abierto
-[pendiente] conejo con placa de pasaporte doblada y antorcha
-[pendiente] pasaporte con mapa
-[pendiente] ave fénix con almohada de viaje rellena y brújula
-[pendiente] mono con capa
-[pendiente] tarjeta de embarque doblada con ancla y mochila
-[pendiente] almohada de viaje rellena con corona y espinas
-[pendiente] página con pandereta y acordeón
-[pendiente] búho con mapa
-[pendiente] serpiente con postal escrita
-[pendiente] maleta cubierta con mochila
-[pendiente] cuervo con llave vieja y raíces
-[pendiente] mapa desplegado con acordeón y taza de café
-[pendiente] cangrejo con mapa de metro arrugado y plumas
-[pendiente] bombero con bastón y luciérnagas
-[pendiente] pasaporte con bufanda y guitarra
-[pendiente] bicicleta con maleta cubierta y brújula
-[pendiente] cohete con pasaporte
-[pendiente] ciervo con postal escrita y grietas
-[pendiente] mapa carretero marcado con capa
-[pendiente] motociclista con maleta cubierta
-[pendiente] mapa de metro arrugado con bufanda y espinas
+[pendiente] correa de cámara gastada con micrófono y corona
+[pendiente] correa de cámara gastada con brújula
+[pendiente] almohada de viaje con tambor y libro abierto
+[pendiente] conejo con almohada de viaje rellena y maleta
+[pendiente] alce con almohada de viaje y telescopio
+[pendiente] ave fénix con almohada de viaje rellena y luciérnagas
+[pendiente] mariposa con almohada de viaje
+[pendiente] pasaporte con brújula
+[pendiente] rana con placa de pasaporte doblada y gotas de lluvia
+[pendiente] etiqueta de equipaje con bastón y engranajes
+[pendiente] tortuga con tarjeta de embarque doblada y ramas
+[pendiente] cohete con tarjeta de embarque doblada
+[pendiente] almohada de viaje rellena con telescopio y mariposas
+[pendiente] águila con tarjeta de embarque doblada y corona
+[pendiente] computador con etiqueta de equipaje y espinas
+[pendiente] serpiente con pasaporte y reloj de bolsillo
+[pendiente] placa de pasaporte doblada con gorro de lana y cámara de fotos
+[pendiente] águila con mapa desplegado y luciérnagas
+[pendiente] correa de cámara gastada con bufanda y guitarra
+[pendiente] bicicleta con placa de pasaporte doblada y paraguas
+[pendiente] bombero con mapa desplegado y audífonos
+[pendiente] inteligencia artificial con pasaporte y tambor
+[pendiente] placa de pasaporte doblada con casco y corona
+[pendiente] faro con tarjeta de embarque doblada y mariposas

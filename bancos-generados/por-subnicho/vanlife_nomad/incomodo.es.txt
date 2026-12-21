@@ -1,16 +1,16 @@
 [pendiente] lobo con una luz encendida en el pecho
 [pendiente] ciervo con las alas pesadas de ceniza
 [pendiente] inteligencia artificial con un reloj derretido en el pecho
-[pendiente] espejo lateral rodeado de espejos rotos
+[pendiente] pestillo magnético rodeado de espejos rotos
 [pendiente] caballo sosteniendo una balanza inclinada
-[pendiente] mapa con una luz encendida en el pecho
-[pendiente] cafetera ennegrecida frente a una mesa servida para nadie
-[pendiente] ventana condensada con la boca cerrada con hilo dorado
+[pendiente] carretera de montaña doblada con una luz encendida en el pecho
+[pendiente] carretera de montaña doblada frente a una mesa servida para nadie
+[pendiente] mapa con la boca cerrada con hilo dorado
 [pendiente] tiburón cargando su propia sombra
 [pendiente] robot con un reloj derretido en el pecho
-[pendiente] pestillo magnético frente a una mesa servida para nadie
-[pendiente] mesa plegable atada con huellas que se alejan
-[pendiente] saco de dormir enrollado dejando que lo olviden
+[pendiente] mapa frente a una mesa servida para nadie
+[pendiente] saco de dormir enrollado con huellas que se alejan
+[pendiente] luces de serie dejando que lo olviden
 [pendiente] alce con huellas que se alejan
 [pendiente] dragón mirando una puerta que no se abre
-[pendiente] taza de acero entre dos caminos sin elegir
+[pendiente] mesa plegable atada entre dos caminos sin elegir

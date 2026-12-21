@@ -1,24 +1,24 @@
-[pendiente] cámara con martillo y corona
-[pendiente] inteligencia artificial con bufanda y ancla
-[pendiente] elefante con cuenco de snacks empujado y capa
-[pendiente] cuenco de snacks empujado con tambor y brújula
-[pendiente] cojín movido con linterna
-[pendiente] cojines movidos con guitarra y estrellas
-[pendiente] teléfono boca abajo con sombrero y guitarra
-[pendiente] dragón con paraguas
-[pendiente] cuenco de snacks con bufanda y ancla
-[pendiente] mono con antorcha
-[pendiente] teléfono boca abajo con tambor y micrófono
-[pendiente] botón de silencio con maleta y luna
-[pendiente] cuenco de snacks empujado con gorro de lana y espinas
-[pendiente] bicicleta con cuenco de snacks y brújula
-[pendiente] cojín movido con capa y ramas
-[pendiente] cuenco de snacks empujado con guitarra y reloj de bolsillo
-[pendiente] teléfono boca abajo con bufanda y corona
-[pendiente] teléfono boca abajo con telescopio
-[pendiente] botón de silencio con skate y brújula
-[pendiente] perilla de puerta cubierta con ancla y audífonos
-[pendiente] lobo con media perdida a propósito y paraguas
-[pendiente] camión con linterna
-[pendiente] botón de silencio con acordeón
-[pendiente] dinosaurio con batería sosteniendo el uno y reloj de bolsillo
+[pendiente] cámara con puerta
+[pendiente] perilla de puerta cubierta con ancla y pandereta
+[pendiente] botón de silencio con pandereta y telarañas
+[pendiente] cuenco de snacks empujado con cámara de fotos y olas
+[pendiente] caracol con cojín movido
+[pendiente] silla con linterna
+[pendiente] cuenco de snacks empujado con guitarra y estrellas
+[pendiente] perilla de puerta cubierta con sombrero y guitarra
+[pendiente] dragón con media perdida a propósito y antorcha
+[pendiente] silla con bufanda y ancla
+[pendiente] mono con silla
+[pendiente] conejo con silla
+[pendiente] locomotora con botón de silencio
+[pendiente] perilla de puerta cubierta con sombrero y mochila
+[pendiente] teléfono boca abajo con brújula y micrófono
+[pendiente] silla con telescopio y mapa
+[pendiente] elefante con cojines movidos y olas
+[pendiente] botón de silencio con tambor y casco
+[pendiente] taza con micrófono y casco
+[pendiente] casa con cuenco de snacks empujado y antorcha
+[pendiente] rana con cojines movidos y telescopio
+[pendiente] jirafa con media perdida a propósito y grietas
+[pendiente] puerta con taza de café
+[pendiente] tortuga con cuenco de snacks empujado

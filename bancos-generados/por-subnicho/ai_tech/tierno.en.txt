@@ -1,16 +1,16 @@
-[pendiente] fox with a cookie and a tied balloon
-[pendiente] octopus with butterflies around it and wool beanie
-[pendiente] whale with little stars and a straw hat
-[pendiente] stag with a tiny heart and little stars
-[pendiente] stag with a tiny umbrella and a tied balloon
-[pendiente] stag with flowers on its head and a straw hat
-[pendiente] owl with a straw hat and a sealed letter
-[pendiente] owl with little stars and wool beanie
+[pendiente] fox with robot hand meeting human and a cookie
+[pendiente] crab with chip and wool beanie
+[pendiente] moose with gpu rack and flowers on its head
+[pendiente] raven with gpu rack and a straw hat
+[pendiente] bull with chip and little stars
+[pendiente] stag with neural nodes lit and a tiny umbrella
+[pendiente] skull with neural nodes lit and striped scarf
+[pendiente] dinosaur with robot hand meeting human and striped scarf
+[pendiente] dinosaur with robot hand meeting human and tiny leaves in its fur
+[pendiente] shark with data stream braided and wool beanie
 [pendiente] butterfly with neural nodes lit and a straw hat
-[pendiente] frog with a paper lantern and a tiny heart
-[pendiente] dinosaur with a sealed letter and little stars
-[pendiente] whale with a sealed letter and a steaming cup
-[pendiente] stag with face made and striped scarf
-[pendiente] robot with robot hand meeting human and a straw hat
-[pendiente] stag with vector db and flowers on its head
-[pendiente] dragon with face made and striped scarf
+[pendiente] octopus with data stream braided and slippers
+[pendiente] shark with gpu rack and a straw hat
+[pendiente] snake with data stream braided and tiny leaves in its fur
+[pendiente] rabbit with robot hand meeting human and a steaming cup
+[pendiente] stag with data stream braided and striped scarf

@@ -1,5 +1,5 @@
-[pendiente] marimonda
-[pendiente] monocuco
-[pendiente] cumbiamba
-[pendiente] carroza
-[pendiente] tambor
+[aprobado] marimonda
+[aprobado] monocuco
+[aprobado] cumbiamba
+[aprobado] carroza
+[aprobado] tambor

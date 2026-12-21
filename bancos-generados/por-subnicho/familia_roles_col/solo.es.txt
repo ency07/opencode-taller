@@ -1,12 +1,12 @@
-[pendiente] abuela costeña
-[pendiente] primo mayor
-[pendiente] compadre
-[pendiente] silla mecedora
-[pendiente] tía de tamal
-[pendiente] hermanos
-[pendiente] madre
-[pendiente] casa
-[pendiente] silla extra
-[pendiente] receta
-[pendiente] foto familiar
-[pendiente] abrazo de llegada
+[aprobado] abuela costeña
+[aprobado] primo mayor
+[aprobado] compadre
+[aprobado] silla mecedora
+[aprobado] tía de tamal
+[rechazado] hermanos
+[rechazado] madre
+[rechazado] casa
+[aprobado] silla extra
+[rechazado] receta
+[aprobado] foto familiar
+[rechazado] abrazo de llegada

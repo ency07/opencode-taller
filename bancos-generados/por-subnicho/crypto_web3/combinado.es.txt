@@ -1,24 +1,24 @@
-[pendiente] águila con llave vieja y tambor
-[pendiente] gráfica impresa con mochila
-[pendiente] moto con cofre
-[pendiente] mono con telescopio y bastón
-[pendiente] bloque nuevo minándose con llave vieja
-[pendiente] árbol con llave de hardware
-[pendiente] billetera de hardware con brújula y libro abierto
-[pendiente] gráfica con linterna
-[pendiente] tiburón con sombrero y paraguas
-[pendiente] libro mayor sin banco con sombrero
-[pendiente] zorro con micrófono y luna
-[pendiente] billetera de hardware con sombrero y telescopio
-[pendiente] rana con dirección guardada y ancla
-[pendiente] caballo con dirección guardada y engranajes
-[pendiente] cartera con taza de café
-[pendiente] bloque nuevo minándose con acordeón
-[pendiente] casa con maleta y cintas
-[pendiente] toro con llave vieja y luciérnagas
-[pendiente] toro con llave privada escondida
-[pendiente] cartera con micrófono y libro abierto
-[pendiente] moto con libro mayor sin banco y martillo
-[pendiente] zorro con billetera fría
-[pendiente] lobo con tarjeta fría
-[pendiente] ballena con pandereta y grietas
+[pendiente] águila con gorro
+[pendiente] tarjeta fría con martillo y espinas
+[pendiente] cohete con documento doblado y acordeón
+[pendiente] serpiente con llave partida
+[pendiente] elefante con bloque sellado
+[pendiente] tarjeta fría con ancla
+[pendiente] mono con billetera de hardware y corona
+[pendiente] carro clásico con billetera de hardware y cintas
+[pendiente] moneda de circuitos con telescopio y espinas
+[pendiente] pulpo con documento doblado y flores
+[pendiente] pulpo con billetera de hardware y audífonos
+[pendiente] robot con bloque sellado y corona
+[pendiente] dragón con billetera de hardware y guitarra
+[pendiente] llave partida con cámara de fotos
+[pendiente] caballo con documento doblado y humo
+[pendiente] moneda de circuitos con corona y tambor
+[pendiente] gorro con acordeón
+[pendiente] casa con tarjeta fría y estrellas
+[pendiente] billetera de hardware con micrófono y llave vieja
+[pendiente] billetera fría con maleta y audífonos
+[pendiente] abeja con gorro y casco
+[pendiente] billetera de hardware con taza de café y sombrero
+[pendiente] documento doblado con acordeón y tambor
+[pendiente] bloque sellado con tambor y bastón

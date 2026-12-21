@@ -1,16 +1,16 @@
 [pendiente] astronauta con carrito de compras y un sombrero de paja
-[pendiente] jirafa con un sombrero de paja y un lazo
-[pendiente] oso con carrito de compras y un lazo
-[pendiente] kraken con volante y mariposas alrededor
-[pendiente] abeja con una carta con sello y un sombrero de paja
-[pendiente] tortuga con gorro de lana y mariposas alrededor
-[pendiente] caracol con un globo atado y una linterna de papel
-[pendiente] cangrejo con bolsa cargada y una taza humeante
-[pendiente] conejo con fila marcada y flores en la cabeza
-[pendiente] cangrejo con pantuflas y un lazo
-[pendiente] mariposa con caza y un sombrero de paja
-[pendiente] jirafa con un paraguas pequeño y una galleta
-[pendiente] mariposa con caza y un globo atado
-[pendiente] mono con un lazo y una manta tejida
-[pendiente] abeja con cupón y un sombrero de paja
-[pendiente] zorro con una linterna de papel y mariposas alrededor
+[pendiente] ciervo con taza y hojitas en el pelo
+[pendiente] toro con etiqueta de precio y bufanda a rayas
+[pendiente] mono con bolsa cargada y mariposas alrededor
+[pendiente] tortuga con cartel de descuento y una taza humeante
+[pendiente] zorro con cupón y un sombrero de paja
+[pendiente] tortuga con cartel de descuento y gorro de lana
+[pendiente] elefante con cartel de descuento y un globo atado
+[pendiente] toro con cupón y mariposas alrededor
+[pendiente] caracol con bolsa cargada y un globo atado
+[pendiente] ballena con bolsa cargada y bufanda a rayas
+[pendiente] gato con cartel de descuento y un lazo
+[pendiente] mariposa con cartel de descuento y un sombrero de paja
+[pendiente] perro con etiqueta de precio y una taza humeante
+[pendiente] ave fénix con cupón y pantuflas
+[pendiente] perro con taza y gorro de lana

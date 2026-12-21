@@ -1,8 +1,7 @@
-[pendiente] freestyle aprendida con una luz encendida en el pecho
-[pendiente] auriculares con una corona que le pesa
+[pendiente] micrófono improvisado con una luz encendida en el pecho
+[pendiente] bocina con una corona que le pesa
 [pendiente] abeja mirando una puerta que no se abre
 [pendiente] auriculares entre dos caminos sin elegir
-[pendiente] micrófono improvisado con una luz encendida en el pecho
 [pendiente] cable enredado dejando que lo olviden
 [pendiente] árbol cargando su propia sombra
 [pendiente] vinilo rayado con las alas pesadas de ceniza
@@ -14,3 +13,4 @@
 [pendiente] astronauta creciendo desde una grieta
 [pendiente] calavera con el mismo día repetido en un reloj roto
 [pendiente] vinilo rayado con la boca cerrada con hilo dorado
+[pendiente] gato cargando su propia sombra

@@ -1,5 +1,5 @@
-[pendiente] desayuno sorpresa
-[pendiente] delantal
-[pendiente] taza
-[pendiente] madre
-[pendiente] padre
+[rechazado] desayuno sorpresa
+[aprobado] delantal
+[aprobado] taza
+[rechazado] madre
+[rechazado] padre

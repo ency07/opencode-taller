@@ -1,16 +1,16 @@
-[pendiente] rana con prompt antes tocando guitarra
-[pendiente] elefante con gorro de lana jugando dominó
-[pendiente] serpiente con servidor zumbando de noche jugando dominó
-[pendiente] oso con dataset guardado comiéndose un helado gigante
-[pendiente] motociclista con cable de red trenzado cantando en una ducha
-[pendiente] jirafa jugando dominó
-[pendiente] ave fénix con tensor apilado tocando guitarra
-[pendiente] caballo con pandereta jugando dominó
-[pendiente] jirafa con alerta de error tocando el acordeón
-[pendiente] perro haciendo malabares con frutas
-[pendiente] perro con bastón comiéndose un helado gigante
-[pendiente] motociclista con pandereta tocando el acordeón
-[pendiente] ciervo comiéndose un helado gigante
-[pendiente] astronauta con base vectorial cantando en una ducha
-[pendiente] ciervo con futuro tocando el acordeón
-[pendiente] astronauta manejando una bicicleta diminuta
+[pendiente] rana con chip tocando guitarra
+[pendiente] tortuga con rack de gpu tomando café con el meñique en alto
+[pendiente] cangrejo con neurona artificial dibujada comiéndose un helado gigante
+[pendiente] lobo con alerta de error durmiendo sobre una nube
+[pendiente] caracol con servidor zumbando de noche haciendo malabares con frutas
+[pendiente] rana con servidor zumbando de noche surfeando una ola
+[pendiente] motociclista con neurona artificial dibujada cantando en una ducha
+[pendiente] oso con rack de gpu patinando
+[pendiente] caracol con rack de gpu tocando el acordeón
+[pendiente] ave fénix con alerta de error tocando guitarra
+[pendiente] búho con rack de gpu durmiendo sobre una nube
+[pendiente] cangrejo con rack de gpu manejando una bicicleta diminuta
+[pendiente] calavera con rack de gpu haciendo yoga
+[pendiente] ave fénix con servidor zumbando de noche comiéndose un helado gigante
+[pendiente] mariposa con chip tocando el acordeón
+[pendiente] calavera con servidor zumbando de noche bailando con tacones

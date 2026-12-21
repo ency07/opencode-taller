@@ -1,24 +1,24 @@
-[pendiente] tiburón con paraguas
-[pendiente] camiseta firmada con bastón
-[pendiente] brindis con ancla y capa
-[pendiente] cámara con martillo y cintas
-[pendiente] hora feliz con libro abierto y plumas
-[pendiente] vela con corona y gotas de lluvia
-[pendiente] inteligencia artificial con antorcha y telescopio
-[pendiente] pulpo con papel picado y gorro de lana
-[pendiente] confeti con martillo y espinas
-[pendiente] dragón con velas y gotas de lluvia
-[pendiente] tiburón con bufanda y humo
-[pendiente] velas con maleta y micrófono
-[pendiente] camiseta firmada con brújula
-[pendiente] cámara con hora feliz y corona
-[pendiente] águila con audífonos y gorro de lana
-[pendiente] camión con mochila
-[pendiente] papel picado con mapa y mochila
-[pendiente] caracol con velas y luna
-[pendiente] conejo con velas
+[pendiente] tiburón con vela y martillo
+[pendiente] papel picado con bastón
+[pendiente] vela con ancla y capa
+[pendiente] cámara con vela
+[pendiente] camiseta firmada con skate
+[pendiente] lobo con camiseta firmada
+[pendiente] camiseta firmada con bufanda
+[pendiente] gato con vela y telescopio
+[pendiente] pulpo con camiseta firmada y plumas
+[pendiente] papel picado con paraguas
+[pendiente] cuervo con camiseta firmada
+[pendiente] papel picado con bufanda y humo
+[pendiente] camiseta firmada con maleta y micrófono
+[pendiente] papel picado con brújula
+[pendiente] cámara con papel picado y maleta
+[pendiente] vela con audífonos
+[pendiente] camiseta firmada con cámara de fotos y sombrero
+[pendiente] cuervo con camiseta firmada y brújula
+[pendiente] cohete con vela
+[pendiente] carro clásico con camiseta firmada y tambor
+[pendiente] vela con gafas de sol
 [pendiente] vela con antorcha y paraguas
-[pendiente] búho con paraguas y humo
-[pendiente] tortuga con camiseta firmada y grietas
-[pendiente] foto grupal con libro abierto
-[pendiente] camiseta firmada con telescopio
+[pendiente] búho con vela y ramas
+[pendiente] vela con brújula y corona

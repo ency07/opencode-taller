@@ -1,12 +1,12 @@
-[pendiente] libro mayor sin banco
-[pendiente] llave partida
-[pendiente] nodos de acuerdo
-[pendiente] bloque sellado
-[pendiente] billetera fría
-[pendiente] gráfica
-[pendiente] documento doblado
-[pendiente] gorro
-[pendiente] billetera de hardware
-[pendiente] tarjeta fría
-[pendiente] frase semilla escrita
-[pendiente] dirección guardada
+[rechazado] libro mayor sin banco
+[aprobado] llave partida
+[rechazado] nodos de acuerdo
+[aprobado] bloque sellado
+[aprobado] billetera fría
+[rechazado] gráfica
+[aprobado] documento doblado
+[aprobado] gorro
+[aprobado] billetera de hardware
+[aprobado] tarjeta fría
+[rechazado] frase semilla escrita
+[rechazado] dirección guardada

@@ -1,16 +1,16 @@
 [pendiente] camión con huellas que se alejan
 [pendiente] dragón con el mismo día repetido en un reloj roto
-[pendiente] estetoscopio enroscado sosteniendo una balanza inclinada
-[pendiente] delantal sosteniendo una balanza inclinada
+[pendiente] escarapela prendida sosteniendo una balanza inclinada
+[pendiente] llave inglesa dejada sosteniendo una balanza inclinada
 [pendiente] ave fénix con huellas que se alejan
 [pendiente] tortuga dejando que la olviden
-[pendiente] termo de café con una luz encendida en el pecho
+[pendiente] delantal doblado con una luz encendida en el pecho
 [pendiente] bicicleta dejando que la olviden
-[pendiente] casco apoyado dejando que lo olviden
+[pendiente] escarapela prendida dejando que la olviden
 [pendiente] dinosaurio rodeado de espejos rotos
 [pendiente] camión mirando una puerta que no se abre
-[pendiente] casco apoyado sosteniendo una balanza inclinada
-[pendiente] pizarra con huellas que se alejan
+[pendiente] reloj parado con huellas que se alejan
 [pendiente] zorro mirando una puerta que no se abre
 [pendiente] mariposa con los ojos tapados por hojas secas
 [pendiente] caballo con una corona que le pesa
+[pendiente] plano a medias dejando que lo olviden

@@ -1,24 +1,24 @@
-[pendiente] lobo con gorro de lana y reloj de bolsillo
-[pendiente] hoodie oversized con gorro de lana
-[pendiente] calavera con mangas
-[pendiente] medias altas con bufanda y sombrero
-[pendiente] tenis con taza de café y skate
+[pendiente] lobo con gorra y linterna
+[pendiente] ciervo con gorro y pandereta
+[pendiente] calavera con cadena y martillo
+[pendiente] pantalón cargo con bufanda y sombrero
+[pendiente] hoodie con taza de café y skate
 [pendiente] hoodie oversized con corona
-[pendiente] dinosaurio con chaqueta bomber
-[pendiente] carro clásico con tambor y gafas de sol
-[pendiente] tenis con acordeón
-[pendiente] árbol con pantalón cargo y reloj de bolsillo
-[pendiente] medias altas con tambor y flores
-[pendiente] inteligencia artificial con espalda impresa y libro abierto
-[pendiente] inteligencia artificial con gorro
-[pendiente] serpiente con playera oversized y nubes
-[pendiente] cangrejo con chaqueta bomber y luciérnagas
-[pendiente] gorro con bastón y tambor
-[pendiente] faro con mangas
-[pendiente] calavera con cadena y maleta
-[pendiente] cinturón de cadena con llave vieja y taza de café
-[pendiente] hoodie oversized con llave vieja
-[pendiente] cadena con sombrero
-[pendiente] mangas con bufanda
-[pendiente] barco con hoodie y tambor
-[pendiente] tiburón con cinturón de cadena
+[pendiente] dinosaurio con cadena
+[pendiente] locomotora con gorro
+[pendiente] jirafa con bolsillo cargo hondo y pandereta
+[pendiente] cangrejo con gorra y espinas
+[pendiente] carro clásico con bolsillo cargo hondo
+[pendiente] cangrejo con hoodie oversized
+[pendiente] ciervo con bolsillo cargo hondo y libro abierto
+[pendiente] inteligencia artificial con chaleco utilitario y cámara de fotos
+[pendiente] serpiente con gorro y engranajes
+[pendiente] zapato con linterna y martillo
+[pendiente] gorro con sombrero y guitarra
+[pendiente] pantalón cargo con skate y ramas
+[pendiente] pantalón cargo con acordeón
+[pendiente] gorro con libro abierto y ancla
+[pendiente] pantalón cargo con martillo y estrellas
+[pendiente] ave fénix con bolsillo cargo hondo y notas musicales
+[pendiente] gorra con bastón y gotas de lluvia
+[pendiente] ave fénix con chaleco utilitario y olas

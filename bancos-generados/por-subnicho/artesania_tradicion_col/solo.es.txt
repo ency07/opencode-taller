@@ -1,12 +1,12 @@
-[pendiente] totumo convertido
-[pendiente] artesanía costeña
-[pendiente] artesanía andina
-[pendiente] madera
-[pendiente] artesanía
-[pendiente] artesanía llanera
-[pendiente] semilla
-[pendiente] artesanía amazónica
-[pendiente] manos
-[pendiente] detalle artesanal
-[pendiente] artesanía colombiana
-[pendiente] objeto
+[aprobado] cuenco de totumo
+[rechazado] artesanía costeña
+[rechazado] artesanía andina
+[aprobado] madera
+[rechazado] artesanía
+[rechazado] artesanía llanera
+[aprobado] semilla
+[rechazado] artesanía amazónica
+[rechazado] manos
+[aprobado] detalle artesanal
+[aprobado] artesanía colombiana
+[rechazado] objeto

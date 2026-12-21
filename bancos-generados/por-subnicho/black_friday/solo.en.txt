@@ -1,6 +1,6 @@
-[pendiente] cart
-[pendiente] doorbuster line drawn
-[pendiente] bag carried
-[pendiente] alarm set an hour
-[pendiente] black friday flyer
-[pendiente] shopping cart
+[aprobado] cart
+[rechazado] doorbuster line drawn
+[aprobado] bag carried
+[aprobado] alarm clock set for one hour
+[aprobado] black friday flyer
+[aprobado] shopping cart

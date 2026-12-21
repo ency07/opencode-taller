@@ -1,24 +1,24 @@
-[pendiente] cámara con púa desgastada y plumas
-[pendiente] caja de sellos con gafas de sol
-[pendiente] libro de recortes abierto con mochila
-[pendiente] patineta con bufanda y gotas de lluvia
-[pendiente] búho con bufanda y gotas de lluvia
-[pendiente] faro con mapa
-[pendiente] águila con cuerda de guitarra y capa
-[pendiente] casa con tijeras de podar y maleta
-[pendiente] lápiz afilado con cámara de fotos y olas
-[pendiente] cuaderno abierto con antorcha y telescopio
-[pendiente] kraken con martillo
-[pendiente] caracol con maceta trasplantada y casco
-[pendiente] aguja de tejer con corona
-[pendiente] dragón con gafas de sol y espinas
-[pendiente] oso con linterna y luciérnagas
-[pendiente] moto con plectro atrapado y gotas de lluvia
+[pendiente] cámara con hilo tensado y grietas
+[pendiente] maceta trasplantada con telescopio y llave vieja
+[pendiente] cámara con plectro atrapado
+[pendiente] cuaderno abierto con bufanda y gotas de lluvia
+[pendiente] búho con pincel y luna
+[pendiente] pincel con linterna
+[pendiente] mariposa con plectro atrapado y gotas de lluvia
+[pendiente] bombero con cámara
+[pendiente] maceta trasplantada con corona y humo
+[pendiente] plectro atrapado con linterna y espinas
+[pendiente] maceta trasplantada con mapa
+[pendiente] kraken con cuaderno abierto
+[pendiente] mariposa con pincel todavía mojado y ramas
+[pendiente] pincel apoyado con reloj de bolsillo y hojas
+[pendiente] camión con lápiz afilado
+[pendiente] baqueta apoyada con llave vieja y bufanda
+[pendiente] mono con plectro atrapado
+[pendiente] serpiente con lápiz afilado y gotas de lluvia
 [pendiente] hilo tensado con gafas de sol y luna
-[pendiente] pincel todavía mojado con mochila y grietas
-[pendiente] plectro atrapado con llave vieja
-[pendiente] caja de sellos con brújula
-[pendiente] pincel de cerda dura con audífonos y casco
-[pendiente] aguja de tejer con gorro de lana y cámara de fotos
-[pendiente] pincel apoyado con ancla y telarañas
-[pendiente] llave con reloj de bolsillo y estrellas
+[pendiente] hilo tensado con mochila y grietas
+[pendiente] pincel todavía mojado con llave vieja
+[pendiente] pincel con brújula
+[pendiente] púa desgastada con audífonos y casco
+[pendiente] cámara con hilo tensado y ramas

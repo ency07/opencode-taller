@@ -1,12 +1,12 @@
-[pendiente] sendero ensanchado
-[pendiente] resina de pino pegada
-[pendiente] piedra de río guardada
-[pendiente] mapa doblado
-[pendiente] cuerda enrollada antes de
-[pendiente] neblina levantándose
-[pendiente] palo de tienda arrancado
-[pendiente] brújula
-[pendiente] hamaca tendida
-[pendiente] hornillo de campamento
-[pendiente] cuerda de pescar enrollada
-[pendiente] protector de tienda extendido
+[rechazado] sendero ensanchado
+[rechazado] resina de pino pegada
+[aprobado] piedra de río guardada
+[aprobado] mapa doblado
+[aprobado] cuerda enrollada
+[aprobado] neblina levantándose
+[aprobado] palo de tienda arrancado
+[aprobado] brújula
+[aprobado] hamaca tendida
+[aprobado] hornillo de campamento
+[aprobado] cuerda de pescar enrollada
+[aprobado] toldo de tienda extendido

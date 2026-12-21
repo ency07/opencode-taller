@@ -1,10 +1,10 @@
-[pendiente] grupo
-[pendiente] balón de barrio
-[pendiente] silla extra
-[pendiente] foto
-[pendiente] receta
-[pendiente] coro
-[pendiente] local pequeño
-[pendiente] mesa
-[pendiente] equipo
-[pendiente] silla
+[rechazado] grupo
+[aprobado] balón de barrio
+[aprobado] silla extra
+[rechazado] foto
+[rechazado] receta
+[rechazado] coro
+[aprobado] local pequeño
+[aprobado] mesa
+[rechazado] equipo
+[aprobado] silla

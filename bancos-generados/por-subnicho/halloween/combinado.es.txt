@@ -1,24 +1,24 @@
-[pendiente] ballena con foco y bastón
-[pendiente] ave fénix con linterna de halloween y hojas
-[pendiente] toro con sombrero de bruja y engranajes
-[pendiente] capa hecha con skate y pandereta
-[pendiente] abeja con dulce
-[pendiente] máscara de halloween con paraguas y mochila
-[pendiente] foco con bastón y brújula
-[pendiente] águila con sábana fantasma y martillo
-[pendiente] árbol con caramelo intercambiado y taza de café
-[pendiente] máscara de halloween con acordeón y gotas de lluvia
-[pendiente] trocito de vela quemándose con casco y bufanda
-[pendiente] kraken con corona y gorro de lana
-[pendiente] conejo con linterna y mochila
-[pendiente] dulce con pandereta
-[pendiente] linterna de halloween con martillo
-[pendiente] ciervo con dulce y tambor
-[pendiente] calabaza con cámara de fotos y micrófono
-[pendiente] calabaza con libro abierto y engranajes
-[pendiente] trocito de vela quemándose con sombrero y gotas de lluvia
-[pendiente] sombrero de bruja con linterna y libro abierto
-[pendiente] zorro con caramelo intercambiado
-[pendiente] foco con pandereta y notas musicales
-[pendiente] dulce con corona y paraguas
-[pendiente] linterna de halloween con taza de café
+[pendiente] ballena con foco y espinas
+[pendiente] bicicleta con calabaza y paraguas
+[pendiente] trocito de vela quemándose con maleta y cintas
+[pendiente] ballena con calabaza y paraguas
+[pendiente] alce con linterna de halloween
+[pendiente] sábana fantasma con martillo y brújula
+[pendiente] cuervo con linterna de halloween y cintas
+[pendiente] jirafa con sombrero de bruja y grietas
+[pendiente] kraken con trocito de vela quemándose
+[pendiente] árbol con linterna de halloween y plumas
+[pendiente] zorro con máscara de halloween
+[pendiente] foco con bufanda y notas musicales
+[pendiente] linterna de halloween con bufanda y tambor
+[pendiente] trocito de vela quemándose con taza de café y hojas
+[pendiente] toro con linterna de halloween y reloj de bolsillo
+[pendiente] máscara de halloween con corona y espinas
+[pendiente] llave con trocito de vela quemándose y corona
+[pendiente] faro con sábana fantasma y antorcha
+[pendiente] zorro con sábana fantasma y humo
+[pendiente] cuervo con trocito de vela quemándose y tambor
+[pendiente] sábana fantasma con maleta y telescopio
+[pendiente] calabaza con pandereta y luciérnagas
+[pendiente] sábana fantasma con bufanda y llamas
+[pendiente] gato con foco

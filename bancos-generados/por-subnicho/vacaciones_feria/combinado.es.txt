@@ -1,24 +1,24 @@
-[pendiente] jirafa con linterna
-[pendiente] búho con audífonos
-[pendiente] playa con micrófono y bufanda
-[pendiente] bus de vacaciones con ancla y espinas
-[pendiente] vacaciones de río con antorcha y maleta
-[pendiente] gato con skate y bastón
-[pendiente] playa con martillo
-[pendiente] serpiente con feria de las flores
-[pendiente] feria de pueblo con guitarra y engranajes
-[pendiente] vuelta con gorro de lana y guitarra
-[pendiente] bicicleta con tambor y telarañas
-[pendiente] motociclista con pescado frito y sombrero
-[pendiente] reloj con recreo largo y olas
-[pendiente] kraken con canoa y reloj de bolsillo
-[pendiente] vacaciones de río con casco y plumas
-[pendiente] vacaciones de río con reloj de bolsillo
-[pendiente] cangrejo con skate
-[pendiente] locomotora con playa y olas
-[pendiente] feria de las flores con guitarra
-[pendiente] feria de pueblo con ancla y gorro de lana
-[pendiente] vacaciones de finca con ancla y brújula
-[pendiente] recreo largo con guitarra y libro abierto
-[pendiente] vacaciones de finca con antorcha
-[pendiente] recuerdo de carretera con mapa y paraguas
+[pendiente] jirafa con polvo de sabana y acordeón
+[pendiente] búho con plan improvisado y taza de café
+[pendiente] atardecer de puerto con micrófono y bufanda
+[pendiente] recreo largo con ancla y espinas
+[pendiente] playa pacífica con antorcha y maleta
+[pendiente] gato con maleta lista y mochila
+[pendiente] zorro con playa pacífica
+[pendiente] inteligencia artificial con canoa y ramas
+[pendiente] perro con atardecer de puerto y nubes
+[pendiente] canoa con audífonos y espinas
+[pendiente] vacaciones de finca con bufanda
+[pendiente] búho con bus de vacaciones y llamas
+[pendiente] atardecer de puerto con brújula
+[pendiente] tiburón con recreo largo y olas
+[pendiente] kraken con atardecer de puerto y estrellas
+[pendiente] perro con vacaciones de finca y gotas de lluvia
+[pendiente] feria de las flores con acordeón
+[pendiente] árbol con feria ganadera
+[pendiente] llave con polvo de sabana y plumas
+[pendiente] pescado frito con capa y taza de café
+[pendiente] recreo largo con mapa y antorcha
+[pendiente] playa pacífica con skate y antorcha
+[pendiente] maleta lista con tambor
+[pendiente] feria de pueblo con maleta y antorcha

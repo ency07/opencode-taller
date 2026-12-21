@@ -1,24 +1,24 @@
-[pendiente] pulpo con paraguas y estrellas
-[pendiente] adorno navideño con mapa y ancla
-[pendiente] camión con pandereta y engranajes
-[pendiente] robot con sombrero y guitarra
-[pendiente] taza servida otra vez con mochila
-[pendiente] taza servida otra vez con antorcha y luciérnagas
-[pendiente] adorno con libro abierto y tambor
-[pendiente] adorno con brújula y plumas
-[pendiente] taza servida otra vez con ancla
-[pendiente] adorno con corona y skate
-[pendiente] zorro con luces
-[pendiente] calcetín con mapa
-[pendiente] kraken con luces navideñas
-[pendiente] astronauta con luces navideñas y notas musicales
-[pendiente] moto con llave vieja y casco
-[pendiente] adorno con skate y telarañas
-[pendiente] árbol con luces y mochila
-[pendiente] inteligencia artificial con antorcha y micrófono
+[pendiente] pulpo con calcetín y bufanda
+[pendiente] luces con mapa y linterna
+[pendiente] motociclista con árbol y cámara de fotos
+[pendiente] mono con adorno y martillo
+[pendiente] luces con casco y espinas
+[pendiente] árbol con luces navideñas y acordeón
+[pendiente] gato con calcetín y linterna
+[pendiente] árbol con calcetín y paraguas
+[pendiente] adorno navideño con casco y tambor
+[pendiente] alce con adorno y gorro de lana
+[pendiente] inteligencia artificial con calcetín y audífonos
+[pendiente] caballo con adorno y ancla
+[pendiente] kraken con adorno y skate
+[pendiente] astronauta con luces navideñas y linterna
+[pendiente] adorno con pandereta
+[pendiente] águila con adorno navideño
+[pendiente] adorno con maleta y acordeón
+[pendiente] luces navideñas con casco y brújula
+[pendiente] toro con árbol y micrófono
 [pendiente] adorno con gafas de sol y taza de café
-[pendiente] luces navideñas con sombrero y hojas
-[pendiente] adorno con pandereta y tambor
-[pendiente] camión con bastón
-[pendiente] locomotora con luces navideñas y telescopio
-[pendiente] luces con micrófono
+[pendiente] luces con sombrero y hojas
+[pendiente] calcetín con pandereta y tambor
+[pendiente] camión con calcetín y martillo
+[pendiente] locomotora con adorno y mariposas

@@ -1,6 +1,6 @@
-[pendiente] clock face
-[pendiente] resolution written
-[pendiente] door held wide open
-[pendiente] countdown clock
-[pendiente] balloon
-[pendiente] countdown fireworks
+[aprobado] clock face
+[rechazado] resolution written
+[aprobado] door held wide open
+[aprobado] countdown clock
+[aprobado] balloon
+[aprobado] countdown fireworks

@@ -1,24 +1,24 @@
-[pendiente] carpa desplegada con paraguas
-[pendiente] llave con neblina levantándose
-[pendiente] palo de tienda arrancado con corona y sombrero
+[pendiente] hamaca tendida con paraguas
+[pendiente] llave con piedra de río guardada y ancla
+[pendiente] neblina levantándose con corona y sombrero
 [pendiente] piedra de río guardada con cámara de fotos
-[pendiente] robot con piedra de río guardada
-[pendiente] mapa plegado con bastón y linterna
-[pendiente] palo de tienda arrancado con antorcha y martillo
-[pendiente] brújula con guitarra
-[pendiente] mono con resina de pino pegada y mochila
-[pendiente] bombero con reloj de bolsillo y plumas
-[pendiente] reloj con botella de agua y taza de café
-[pendiente] mariposa con sombrero de ala ancha
-[pendiente] mapa doblado con maleta y audífonos
-[pendiente] protector de tienda extendido con taza de café y guitarra
-[pendiente] protector de tienda extendido con gorro de lana y casco
-[pendiente] palo de tienda arrancado con skate
-[pendiente] dinosaurio con piedra de río apilada y casco
-[pendiente] águila con marcador de sendero y luciérnagas
-[pendiente] montaña con carpa desplegada y hojas
-[pendiente] faro con resina de pino pegada
-[pendiente] sendero ensanchado con micrófono
-[pendiente] dinosaurio con mapa plegado y luciérnagas
-[pendiente] elefante con micrófono y corona
-[pendiente] hornillo de campamento con audífonos
+[pendiente] robot con brújula y llave vieja
+[pendiente] cuerda de pescar enrollada con bastón y linterna
+[pendiente] neblina levantándose con antorcha y martillo
+[pendiente] neblina levantándose con guitarra
+[pendiente] mono con piedra de río guardada y gotas de lluvia
+[pendiente] reloj con piedra de río guardada y libro abierto
+[pendiente] piedra de río guardada con reloj de bolsillo y mariposas
+[pendiente] barco con brújula
+[pendiente] tiburón con hamaca tendida y llamas
+[pendiente] neblina levantándose con brújula y sombrero
+[pendiente] moto con palo de tienda arrancado y sombrero
+[pendiente] zorro con palo de tienda arrancado y grietas
+[pendiente] barco con hamaca tendida y linterna
+[pendiente] barco con palo de tienda arrancado y espinas
+[pendiente] astronauta con palo de tienda arrancado y llave vieja
+[pendiente] alce con hamaca tendida y hojas
+[pendiente] faro con brújula y taza de café
+[pendiente] piedra de río guardada con micrófono
+[pendiente] dinosaurio con palo de tienda arrancado
+[pendiente] mapa doblado con capa y taza de café

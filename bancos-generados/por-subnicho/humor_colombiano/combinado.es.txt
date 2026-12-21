@@ -1,24 +1,24 @@
-[pendiente] transmilenio con gorro de lana
-[pendiente] feria con martillo
-[pendiente] ballena con bus escalera cargando pueblo
-[pendiente] cuervo con recibo y humo
-[pendiente] caracol con arepa
-[pendiente] bus escalera cargando pueblo con tambor
-[pendiente] tinto con antorcha y mariposas
-[pendiente] bus escalera cargando pueblo con gafas de sol y humo
-[pendiente] recibo con linterna y mochila
-[pendiente] tinto con cámara de fotos y cintas
-[pendiente] bus escalera cargando pueblo con libro abierto y bufanda
-[pendiente] abeja con feria y brújula
+[pendiente] arepa con gorro de lana
+[pendiente] paraguas roto con martillo
+[pendiente] ballena con arepa
+[pendiente] inteligencia artificial con transmilenio y linterna
+[pendiente] oso con paraguas roto y humo
+[pendiente] paraguas roto con reloj de bolsillo y pandereta
+[pendiente] astronauta con transmilenio
+[pendiente] lobo con paraguas roto y humo
+[pendiente] tinto con skate y engranajes
+[pendiente] camión con tinto
+[pendiente] carro clásico con tinto
+[pendiente] transmilenio con mapa y tambor
+[pendiente] tinto con brújula
 [pendiente] tinto con paraguas y bufanda
-[pendiente] paraguas roto con audífonos y linterna
-[pendiente] transmilenio con linterna
-[pendiente] cangrejo con paraguas roto y sombrero
-[pendiente] feria con telescopio y hojas
-[pendiente] recibo con gorro de lana y capa
-[pendiente] tortuga con gorro de lana y gotas de lluvia
-[pendiente] recibo con ancla y libro abierto
-[pendiente] feria con gorro de lana y linterna
-[pendiente] computador con tinto y micrófono
-[pendiente] bus escalera cargando pueblo con libro abierto y engranajes
-[pendiente] ciervo con transmilenio y taza de café
+[pendiente] transmilenio con audífonos y linterna
+[pendiente] arepa con linterna
+[pendiente] cangrejo con tinto y gotas de lluvia
+[pendiente] kraken con paraguas roto
+[pendiente] tinto con skate y estrellas
+[pendiente] transmilenio con casco y pandereta
+[pendiente] tinto con bastón y mochila
+[pendiente] robot con tinto
+[pendiente] tinto con libro abierto y ancla
+[pendiente] arepa con mapa y espinas

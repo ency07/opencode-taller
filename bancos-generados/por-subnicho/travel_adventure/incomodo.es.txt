@@ -1,16 +1,16 @@
 [pendiente] cuervo con una luz encendida en el pecho
 [pendiente] ballena con huellas que se alejan
 [pendiente] ciervo frente a una mesa servida para nadie
-[pendiente] tarjeta de embarque doblada entre dos caminos sin elegir
-[pendiente] cinta de hotel rodeada de espejos rotos
-[pendiente] cinta de hotel con el mismo día repetido en un reloj roto
+[pendiente] correa de cámara gastada entre dos caminos sin elegir
+[pendiente] tarjeta de embarque doblada rodeada de espejos rotos
+[pendiente] tarjeta de embarque doblada con el mismo día repetido en un reloj roto
 [pendiente] zorro con una luz encendida en el pecho
-[pendiente] mapa de metro arrugado sosteniendo una balanza inclinada
+[pendiente] almohada de viaje sosteniendo una balanza inclinada
 [pendiente] bicicleta entre dos caminos sin elegir
 [pendiente] motociclista rodeado de espejos rotos
 [pendiente] mapa carretero marcado rodeado de espejos rotos
-[pendiente] placa de pasaporte doblada con los ojos tapados por hojas secas
+[pendiente] etiqueta de equipaje con los ojos tapados por hojas secas
 [pendiente] camión mirando una puerta que no se abre
 [pendiente] etiqueta de equipaje cargando su propia sombra
 [pendiente] etiqueta de equipaje con el mismo día repetido en un reloj roto
-[pendiente] tarjeta de embarque doblada hundiéndose sin dejar de sonreír
+[pendiente] correa de cámara gastada hundiéndose sin dejar de sonreír

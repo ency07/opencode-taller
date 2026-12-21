@@ -1,16 +1,16 @@
-[pendiente] caballo con un casco torcido
-[pendiente] toro con gorro de lana jugando dominó
-[pendiente] mono con lista de metas empujando un carrito de supermercado
-[pendiente] bombero empujando un carrito de supermercado
-[pendiente] gato con lista de metas tocando guitarra
-[pendiente] tiburón haciendo malabares con frutas
-[pendiente] pulpo con calendario haciendo yoga
-[pendiente] lobo con bandera propia disfrazado de su propio dueño
-[pendiente] mono con cámara de fotos con corbata y sin pantalones
-[pendiente] motociclista con corbata y sin pantalones
-[pendiente] alce con meta comiéndose un helado gigante
-[pendiente] elefante con reloj con un casco torcido
-[pendiente] jirafa comiéndose un helado gigante
-[pendiente] zorro con calendario tomando café con el meñique en alto
-[pendiente] ciervo con medalla comiéndose un helado gigante
-[pendiente] lobo con telescopio bailando con tacones
+[pendiente] caballo con reloj con un casco torcido
+[pendiente] robot con podio tomando café con el meñique en alto
+[pendiente] serpiente con medalla de picnic en un tejado
+[pendiente] ciervo con reloj tomando café con el meñique en alto
+[pendiente] calavera con podio tocando guitarra
+[pendiente] bombero con calendario empujando un carrito de supermercado
+[pendiente] bombero con calendario comiéndose un helado gigante
+[pendiente] serpiente con reloj durmiendo sobre una nube
+[pendiente] tiburón con reloj haciendo malabares con frutas
+[pendiente] robot con primera medalla guardada durmiendo sobre una nube
+[pendiente] mono con calendario comiéndose un helado gigante
+[pendiente] lobo con podio improvisado disfrazado de su propio dueño
+[pendiente] perro con primera medalla guardada durmiendo sobre una nube
+[pendiente] dinosaurio con calendario bailando con tacones
+[pendiente] astronauta con podio disfrazado de su propio dueño
+[pendiente] elefante con podio cantando en una ducha

@@ -1,12 +1,12 @@
-[pendiente] boarding pass torn cleanly
-[pendiente] suitcase covered
-[pendiente] window seat claimed well
-[pendiente] road map marked
-[pendiente] map unfolded
-[pendiente] bus ticket stub tucked
-[pendiente] travel pillow stuffed
-[pendiente] suitcase
-[pendiente] passport
-[pendiente] boarding pass folded
-[pendiente] travel pillow
-[pendiente] souvenir magnet
+[aprobado] boarding pass torn cleanly
+[aprobado] suitcase with a cover
+[rechazado] window seat claimed well
+[aprobado] road map marked
+[aprobado] map unfolded
+[aprobado] bus ticket stub tucked
+[aprobado] travel pillow stuffed
+[aprobado] suitcase
+[aprobado] passport
+[aprobado] boarding pass folded
+[aprobado] travel pillow
+[aprobado] souvenir magnet

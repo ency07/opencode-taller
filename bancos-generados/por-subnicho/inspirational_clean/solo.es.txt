@@ -1,12 +1,12 @@
-[pendiente] escalera apoyada
-[pendiente] sobre de semillas abierto
-[pendiente] página
-[pendiente] paso dibujado
-[pendiente] hilo traido
-[pendiente] bote pequeño empujado
-[pendiente] listón de escalera
-[pendiente] portada de diario
-[pendiente] alfeizar
-[pendiente] escalón
-[pendiente] sobre de semillas
-[pendiente] lápiz afilado
+[aprobado] escalera apoyada
+[aprobado] sobre de semillas abierto
+[rechazado] página
+[rechazado] paso dibujado
+[aprobado] hilo traido
+[aprobado] bote pequeño empujado
+[aprobado] listón de escalera
+[aprobado] portada de diario
+[rechazado] alfeizar
+[rechazado] escalón
+[aprobado] sobre de semillas
+[aprobado] lápiz afilado

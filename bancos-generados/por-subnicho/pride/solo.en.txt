@@ -1,8 +1,8 @@
-[pendiente] flag held open
-[pendiente] letter written
-[pendiente] bead strung tight
-[pendiente] flag
-[pendiente] rainbow flag
-[pendiente] pride pin
-[pendiente] parade float
-[pendiente] kiss the couple shares
+[aprobado] flag on a pole
+[aprobado] handwritten letter
+[aprobado] tight string of beads
+[aprobado] flag
+[aprobado] rainbow flag
+[aprobado] pride pin
+[aprobado] parade float
+[rechazado] kiss the couple shares

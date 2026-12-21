@@ -1,12 +1,12 @@
-[pendiente] thread wound tight
-[pendiente] brush still wet
-[pendiente] guitar pick caught
-[pendiente] plant repotted
-[pendiente] camera
-[pendiente] guitar pick worn smooth
-[pendiente] paintbrush
-[pendiente] skateboard
-[pendiente] yarn ball
-[pendiente] plant pot
-[pendiente] guitar pick
-[pendiente] plant
+[aprobado] thread wound tight
+[aprobado] brush still wet
+[rechazado] guitar pick caught
+[aprobado] plant repotted
+[aprobado] camera
+[aprobado] guitar pick worn smooth
+[aprobado] paintbrush
+[aprobado] skateboard
+[aprobado] yarn ball
+[aprobado] plant pot
+[aprobado] guitar pick
+[rechazado] plant

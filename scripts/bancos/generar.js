@@ -13,7 +13,12 @@ const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > -1 
 const OUT = path.join(L.ROOT, 'bancos-generados');
 
 const U = L.cargarUniverso();
-const todos = L.generarTodo(U, { semilla: arg('semilla', 'taller-pod-1') });
+/* Lo ya revisado (solos aprobados) manda: los combinados nuevos solo se arman con piezas aprobadas. */
+let previosRev = [];
+try { previosRev = JSON.parse(fs.readFileSync(path.join(OUT, 'maestro.json'), 'utf8')); } catch (e) { /* primera vez */ }
+const aprobadosSolos = new Set(previosRev.filter((r) => r.categoria === 'solo' && r.estado === 'aprobado' && !r.dominio).map((r) => r.subnicho + '|' + r.idioma + '|' + L.norm(r.texto)));
+const revision = aprobadosSolos.size ? { aprobados: aprobadosSolos } : null;
+const todos = L.generarTodo(U, { semilla: arg('semilla', 'taller-pod-1'), revision });
 const propios = todos.filter((r) => r.origen !== 'banco'); /* lo que ya está en el Taller no se duplica en el maestro */
 
 fs.mkdirSync(OUT, { recursive: true });

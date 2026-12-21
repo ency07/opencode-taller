@@ -1,12 +1,12 @@
-[pendiente] cassette rewound
-[pendiente] booth seat cracked
-[pendiente] coin returned
-[pendiente] dial tone
-[pendiente] polaroid camera
-[pendiente] typewriter key
-[pendiente] cassette tape
-[pendiente] radio
-[pendiente] polaroid photo
-[pendiente] rotary phone
-[pendiente] boombox
-[pendiente] arcade cabinet
+[aprobado] cassette rewound
+[aprobado] booth seat cracked
+[aprobado] coin returned
+[rechazado] dial tone
+[aprobado] polaroid camera
+[aprobado] typewriter key
+[aprobado] cassette tape
+[aprobado] radio
+[aprobado] polaroid photo
+[aprobado] rotary phone
+[aprobado] boombox
+[aprobado] arcade cabinet

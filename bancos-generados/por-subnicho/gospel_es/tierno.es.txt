@@ -1,65 +1,65 @@
 [pendiente] PROCESS · gallo con reloj y un lazo de lino
-[pendiente] PROCESS · burro con sandalia gastada y flores del campo
-[pendiente] PROCESS · ballena con cuerda de medir extendida y espigas
-[pendiente] PROCESS · ballena con espigas y flores del campo
-[pendiente] PROCESS · león con escalera apoyada y espigas
+[pendiente] PROCESS · león con andamio de madera y espigas
+[pendiente] PROCESS · cordero con vaso de agua y una estrella pequeña
+[pendiente] PROCESS · burro con vaso de agua y flores del campo
+[pendiente] PROCESS · cordero con vaso de agua y flores del campo
 [pendiente] BATTLE · ballena con hacha apoyada y flores del campo
-[pendiente] BATTLE · ballena con león de judá y un lazo de lino
-[pendiente] BATTLE · león con cadenas rotas y una manta de lana
-[pendiente] BATTLE · burro con arca y gotas de rocío
-[pendiente] BATTLE · ballena con espigas y flores del campo
+[pendiente] BATTLE · león con cuerno de carnero y una estrella pequeña
+[pendiente] BATTLE · cordero con yelmo y una estrella pequeña
+[pendiente] BATTLE · ballena con arco tensado y un lazo de lino
+[pendiente] BATTLE · ballena con honda de david y flores del campo
 [pendiente] GROWTH · león con vid verdadera y espigas
-[pendiente] GROWTH · ballena con una estrella pequeña y un lazo de lino
-[pendiente] GROWTH · cordero con raíz profunda y una luz tenue
-[pendiente] GROWTH · león con una luz tenue y una manta de lana
-[pendiente] GROWTH · ballena con una luz tenue y flores del campo
+[pendiente] GROWTH · cordero con tocón de árbol y flores del campo
+[pendiente] GROWTH · león con granada madura abierta y flores del campo
+[pendiente] GROWTH · cordero con vid verdadera y una estrella pequeña
+[pendiente] GROWTH · gallo con cedro y gotas de rocío
 [pendiente] LIGHT · león con puerta entreabierta y un lazo de lino
-[pendiente] LIGHT · cordero con espigas y hojas de olivo
-[pendiente] LIGHT · gallo con estrella y una estrella pequeña
-[pendiente] LIGHT · cordero con farola encendida y una estrella pequeña
-[pendiente] LIGHT · burro con hojas de olivo y un lazo de lino
-[pendiente] COVENANT · león con una luz tenue y espigas
-[pendiente] COVENANT · burro con mitra sacerdotal y una luz tenue
-[pendiente] COVENANT · burro con gotas de rocío y hojas de olivo
-[pendiente] COVENANT · ballena con una manta de lana y flores del campo
-[pendiente] COVENANT · león con anillo de pacto y espigas
+[pendiente] LIGHT · león con vela y espigas
+[pendiente] LIGHT · burro con rollo abierto y una estrella pequeña
+[pendiente] LIGHT · cordero con lámpara y hojas de olivo
+[pendiente] LIGHT · ballena con ciudad y un lazo de lino
+[pendiente] COVENANT · león con tablas guardadas y una luz tenue
+[pendiente] COVENANT · gallo con tablas guardadas y espigas
+[pendiente] COVENANT · león con piedra memorial y gotas de rocío
+[pendiente] COVENANT · burro con puerta marcada y gotas de rocío
+[pendiente] COVENANT · gallo con mar de bronce y flores del campo
 [pendiente] IDENTITY · gallo con espejo y una estrella pequeña
-[pendiente] IDENTITY · ballena con una manta de lana y una estrella pequeña
-[pendiente] IDENTITY · burro con una estrella pequeña y flores del campo
-[pendiente] IDENTITY · león con rollo genealógico y hojas de olivo
-[pendiente] IDENTITY · burro con oveja marcada y hojas de olivo
-[pendiente] REST · cordero con una luz tenue y hojas de olivo
-[pendiente] REST · burro con conejo de las peñas y una luz tenue
-[pendiente] REST · ballena con silla vacía y flores del campo
-[pendiente] REST · ballena con hojas de olivo y una estrella pequeña
-[pendiente] REST · cordero con yugo ligero y flores del campo
+[pendiente] IDENTITY · cordero con grillete abierto y una estrella pequeña
+[pendiente] IDENTITY · león con manto de hijo y un lazo de lino
+[pendiente] IDENTITY · león con espejo y espigas
+[pendiente] IDENTITY · burro con brazalete de heredero y espigas
+[pendiente] REST · cordero con lecho y una luz tenue
+[pendiente] REST · gallo con catre de madera y una manta de lana
+[pendiente] REST · cordero con piedra de betel y espigas
+[pendiente] REST · cordero con manta y flores del campo
+[pendiente] REST · ballena con sombra de almendro y hojas de olivo
 [pendiente] CROSS · ballena con piedra angular asentada y hojas de olivo
-[pendiente] CROSS · burro con espigas y una manta de lana
-[pendiente] CROSS · burro con una manta de lana y gotas de rocío
-[pendiente] CROSS · gallo con manos perforadas y una manta de lana
-[pendiente] CROSS · cordero con gotas de rocío y una luz tenue
+[pendiente] CROSS · cordero con lanza romana apoyada y una manta de lana
+[pendiente] CROSS · ballena con rama de olivo inclinada y gotas de rocío
+[pendiente] CROSS · ballena con lanza romana apoyada y espigas
+[pendiente] CROSS · león con rama de olivo inclinada y una luz tenue
 [pendiente] KINGDOM · ballena con camilla y una manta de lana
-[pendiente] KINGDOM · burro con espigas y flores del campo
-[pendiente] KINGDOM · gallo con una luz tenue y una estrella pequeña
-[pendiente] KINGDOM · ballena con una estrella pequeña y flores del campo
-[pendiente] KINGDOM · burro con gotas de rocío y una luz tenue
+[pendiente] KINGDOM · burro con campo y una estrella pequeña
+[pendiente] KINGDOM · cordero con árbol y una luz tenue
+[pendiente] KINGDOM · gallo con balanza justa y espigas
+[pendiente] KINGDOM · burro con ciudad y flores del campo
 [pendiente] PERSON · gallo con ana presentando niño y espigas
-[pendiente] PERSON · ballena con espigas y gotas de rocío
-[pendiente] PERSON · ballena con maestro y gotas de rocío
-[pendiente] PERSON · cordero con ana presentando niño y una luz tenue
-[pendiente] PERSON · burro con gotas de rocío y una luz tenue
-[pendiente] PLACE · cordero con una estrella pequeña y un lazo de lino
-[pendiente] PLACE · cordero con molino de piedra y gotas de rocío
-[pendiente] PLACE · cordero con monte y una manta de lana
-[pendiente] PLACE · león con espigas y hojas de olivo
-[pendiente] PLACE · cordero con huerto y un lazo de lino
-[pendiente] SYMBOL · gallo con gotas de rocío y una luz tenue
-[pendiente] SYMBOL · ballena con un lazo de lino y hojas de olivo
-[pendiente] SYMBOL · gallo con una estrella pequeña y gotas de rocío
-[pendiente] SYMBOL · cordero con toalla doblada y flores del campo
-[pendiente] SYMBOL · burro con ciervo inclinado y flores del campo
-[pendiente] WORSHIP · burro con espigas y una estrella pequeña
-[pendiente] WORSHIP · burro con palmas y una estrella pequeña
-[pendiente] WORSHIP · cordero con hojas de olivo y una estrella pequeña
-[pendiente] WORSHIP · león con rey david danzando delante y una luz tenue
-[pendiente] WORSHIP · cordero con manos levantadas y una luz tenue
+[pendiente] PERSON · cordero con rut recogiendo espigas detrás y espigas
+[pendiente] PERSON · ballena con rut recogiendo espigas detrás y flores del campo
+[pendiente] PERSON · burro con jardinero y un lazo de lino
+[pendiente] PERSON · ballena con pablo y espigas
+[pendiente] PLACE · cordero con azotea y una estrella pequeña
+[pendiente] PLACE · ballena con huerto y una luz tenue
+[pendiente] PLACE · burro con azotea y flores del campo
+[pendiente] PLACE · ballena con frasco de alabastro quebrado y espigas
+[pendiente] PLACE · león con taller de nazaret y espigas
+[pendiente] SYMBOL · gallo con pan partido y gotas de rocío
+[pendiente] SYMBOL · gallo con serpiente de bronce y un lazo de lino
+[pendiente] SYMBOL · gallo con arca y espigas
+[pendiente] SYMBOL · burro con candelero y espigas
+[pendiente] SYMBOL · gallo con vasija de aceite rebosante y gotas de rocío
+[pendiente] WORSHIP · burro con esteban de rodillas y espigas
+[pendiente] WORSHIP · ballena con pandero de miriam levantado y hojas de olivo
+[pendiente] WORSHIP · cordero con coro y una estrella pequeña
+[pendiente] WORSHIP · león con cuerdas musicales y una manta de lana
+[pendiente] WORSHIP · gallo con rey david danzando delante y flores del campo

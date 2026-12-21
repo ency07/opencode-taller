@@ -1,24 +1,24 @@
-[pendiente] inteligencia artificial con ancla y acordeón
-[pendiente] altar de piedra con guitarra y engranajes
-[pendiente] zorro con mompox
-[pendiente] semana santa de río con tambor
-[pendiente] ave fénix con micrófono y cintas
-[pendiente] motociclista con sombrero y plumas
-[pendiente] festival vallenato con audífonos y estrellas
-[pendiente] gato con maleta
-[pendiente] cofradía con audífonos y estrellas
-[pendiente] parranda con skate y acordeón
+[pendiente] inteligencia artificial con compositor de esquina
+[pendiente] compositor de esquina con bastón
+[pendiente] campana puntual con telescopio y telarañas
+[pendiente] zorro con altar de piedra y bufanda
+[pendiente] caracol con compositor de esquina y taza de café
+[pendiente] altar de piedra con brújula y capa
+[pendiente] pulpo con semana santa de río y cintas
+[pendiente] jirafa con campana puntual y libro abierto
+[pendiente] semana santa de río con maleta
+[pendiente] altar de piedra con audífonos y estrellas
+[pendiente] compositor de esquina con skate y acordeón
 [pendiente] festival vallenato con bastón
-[pendiente] abeja con festival vallenato y plumas
-[pendiente] altar de piedra con maleta y cintas
-[pendiente] mompox con guitarra y maleta
-[pendiente] reloj con popayán y taza de café
+[pendiente] abeja con campana puntual
+[pendiente] vela con linterna
+[pendiente] altar de piedra con bufanda y telescopio
+[pendiente] altar de piedra con tambor
+[pendiente] campana puntual con micrófono
 [pendiente] festival vallenato con gorro de lana y linterna
 [pendiente] festival vallenato con llave vieja
-[pendiente] pulpo con canto religioso y flores
-[pendiente] perro con canto religioso y gotas de lluvia
-[pendiente] pulpo con altar de piedra y engranajes
-[pendiente] canto religioso con corona y maleta
-[pendiente] canto religioso con skate
-[pendiente] búho con canto religioso y gotas de lluvia
-[pendiente] zorro con vela y telarañas
+[pendiente] pulpo con semana santa de río y llamas
+[pendiente] compositor de esquina con reloj de bolsillo y bastón
+[pendiente] altar de piedra con sombrero y grietas
+[pendiente] campana puntual con taza de café
+[pendiente] campana puntual con sombrero y micrófono

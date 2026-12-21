@@ -1,16 +1,16 @@
-[pendiente] rana con hora feliz y hojitas en el pelo
-[pendiente] ciervo con foto grupal y una galleta
-[pendiente] toro con vela y bufanda a rayas
-[pendiente] cangrejo con pantuflas y una galleta
-[pendiente] lobo con una manta tejida y una linterna de papel
-[pendiente] mariposa con velas y una linterna de papel
-[pendiente] rana con un sombrero de paja y un globo atado
-[pendiente] mono con bufanda a rayas y pantuflas
-[pendiente] caballo con vela y estrellitas
-[pendiente] mariposa con un globo atado y un lazo
-[pendiente] kraken con vela y una galleta
-[pendiente] serpiente con una manta tejida y una linterna de papel
-[pendiente] bombero con mariposas alrededor y pantuflas
-[pendiente] tiburón con una galleta y un globo atado
-[pendiente] conejo con flores en la cabeza y una linterna de papel
-[pendiente] gato con un sombrero de paja y un paraguas pequeño
+[pendiente] rana con vela y hojitas en el pelo
+[pendiente] alce con camiseta firmada y mariposas alrededor
+[pendiente] alce con camiseta firmada y un lazo
+[pendiente] oso con vela y mariposas alrededor
+[pendiente] dinosaurio con vela y una galleta
+[pendiente] perro con papel picado y una linterna de papel
+[pendiente] mariposa con camiseta firmada y una linterna de papel
+[pendiente] tortuga con papel picado y una galleta
+[pendiente] perro con papel picado y un lazo
+[pendiente] oso con vela y una galleta
+[pendiente] abeja con papel picado y estrellitas
+[pendiente] dragón con vela y bufanda a rayas
+[pendiente] mono con papel picado y mariposas alrededor
+[pendiente] ave fénix con vela y un globo atado
+[pendiente] cuervo con papel picado y una linterna de papel
+[pendiente] bombero con camiseta firmada y mariposas alrededor

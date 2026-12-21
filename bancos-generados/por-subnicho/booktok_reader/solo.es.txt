@@ -1,12 +1,12 @@
-[pendiente] libro abierto
-[pendiente] lomos ordenados
-[pendiente] rincón de ventana
-[pendiente] cerco de café
-[pendiente] pila pendiente más alta
-[pendiente] luz de lectura sujeta
-[pendiente] sillón de lectura
-[pendiente] cinta de marcapáginas atada
-[pendiente] pila de libros
-[pendiente] libro
-[pendiente] café frío olvidado
-[pendiente] gafas de lectura apoyadas
+[aprobado] libro abierto
+[aprobado] lomos ordenados
+[aprobado] rincón de ventana
+[rechazado] cerco de café
+[rechazado] pila pendiente más alta
+[aprobado] luz de lectura sujeta
+[aprobado] sillón de lectura
+[aprobado] cinta de marcapáginas atada
+[aprobado] pila de libros
+[aprobado] libro
+[aprobado] café frío olvidado
+[aprobado] gafas de lectura apoyadas

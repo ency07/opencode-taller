@@ -1,12 +1,12 @@
-[pendiente] corbata guardada doblada
-[pendiente] cartera abultada
-[pendiente] caja de herramientas
-[pendiente] sillón reclinado
-[pendiente] pila
-[pendiente] llave inglesa
-[pendiente] cinta métrica guardada
-[pendiente] avión de modelo
-[pendiente] reloj
-[pendiente] cofre de herramientas
-[pendiente] llave
-[pendiente] herramienta
+[aprobado] corbata doblada
+[aprobado] cartera abultada
+[aprobado] caja de herramientas
+[aprobado] sillón reclinado
+[rechazado] pila
+[aprobado] llave inglesa
+[aprobado] cinta métrica guardada
+[aprobado] avión de modelo
+[aprobado] reloj
+[aprobado] cofre de herramientas
+[aprobado] llave
+[rechazado] herramienta

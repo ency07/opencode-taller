@@ -1,16 +1,16 @@
-[pendiente] toro con sombra y una galleta
-[pendiente] mono con márgenes llenos de discusiones y hojitas en el pelo
-[pendiente] gato con sobrecubierta doblada de marcapáginas y una galleta
-[pendiente] ciervo con libro prestado y una galleta
-[pendiente] tortuga con mariposas alrededor y un sombrero de paja
-[pendiente] dragón con márgenes llenos de discusiones y gorro de lana
-[pendiente] caracol con sobrecubierta doblada de marcapáginas y hojitas en el pelo
-[pendiente] ciervo con un paraguas pequeño y bufanda a rayas
-[pendiente] caballo con bufanda a rayas y gorro de lana
-[pendiente] dragón con una taza humeante y una carta con sello
-[pendiente] pulpo con libro prestado y bufanda a rayas
-[pendiente] rana con luz de lectura sujeta y pantuflas
-[pendiente] oso con sobrecubierta doblada de marcapáginas y un sombrero de paja
-[pendiente] mariposa con un corazón diminuto y una manta tejida
-[pendiente] mono con una galleta y un corazón diminuto
-[pendiente] robot con una linterna de papel y una taza humeante
+[pendiente] toro con gafas de lectura apoyadas y una galleta
+[pendiente] dragón con cinta de marcapáginas atada y un corazón diminuto
+[pendiente] elefante con lomos ordenados y una taza humeante
+[pendiente] ave fénix con márgenes llenos de discusiones y una taza humeante
+[pendiente] bombero con gafas de lectura apoyadas y un sombrero de paja
+[pendiente] tortuga con libro abierto y mariposas alrededor
+[pendiente] mono con sobrecubierta doblada de marcapáginas y un corazón diminuto
+[pendiente] calavera con luz de lectura sujeta y pantuflas
+[pendiente] calavera con café frío olvidado y flores en la cabeza
+[pendiente] elefante con lomos ordenados y hojitas en el pelo
+[pendiente] caballo con lomos ordenados y gorro de lana
+[pendiente] dragón con libro abierto y una taza humeante
+[pendiente] astronauta con márgenes llenos de discusiones y una linterna de papel
+[pendiente] caracol con luz de lectura sujeta y un lazo
+[pendiente] caracol con café frío olvidado y hojitas en el pelo
+[pendiente] oso con márgenes llenos de discusiones y un sombrero de paja

@@ -1,24 +1,24 @@
-[pendiente] kraken con tarjeta y grietas
-[pendiente] águila con receta duplicada sin
-[pendiente] mariposa con gafas de sol y ancla
-[pendiente] mariposa con mochila
-[pendiente] águila con sartén ya lavada
-[pendiente] jirafa con mandil colgado otra vez y llamas
-[pendiente] flor cortada corta con tambor y luna
-[pendiente] llave con tambor y telarañas
-[pendiente] alce con casco y telarañas
-[pendiente] tarjeta con paraguas y llave vieja
-[pendiente] anillo con casco
-[pendiente] carta con reloj de bolsillo y taza de café
-[pendiente] mandil colgado otra vez con micrófono y llave vieja
-[pendiente] faro con capa y mochila
-[pendiente] serpiente con foto enmarcada y martillo
-[pendiente] llamada con gafas de sol y luciérnagas
-[pendiente] serpiente con maleta
-[pendiente] foto enmarcada con taza de café y ancla
-[pendiente] dinosaurio con gorro de lana y tambor
-[pendiente] llamada con casco y plumas
+[pendiente] kraken con bandeja y bufanda
+[pendiente] carta con micrófono y telarañas
+[pendiente] abeja con foto enmarcada
 [pendiente] sartén ya lavada con mapa
-[pendiente] bombero con receta duplicada sin
-[pendiente] alce con carta y raíces
-[pendiente] llamada con micrófono y humo
+[pendiente] bicicleta con desayuno y espinas
+[pendiente] imán con telescopio
+[pendiente] mandil colgado otra vez con audífonos y llamas
+[pendiente] mandil colgado otra vez con tambor y luna
+[pendiente] llave con pulsera
+[pendiente] imán con guitarra y mapa
+[pendiente] foto enmarcada con linterna y libro abierto
+[pendiente] sartén ya lavada con micrófono
+[pendiente] mandil colgado otra vez con capa
+[pendiente] llave con pulsera y raíces
+[pendiente] foto enmarcada con llave vieja y bastón
+[pendiente] desayuno con brújula y acordeón
+[pendiente] inteligencia artificial con bandeja y martillo
+[pendiente] imán con gafas de sol y luciérnagas
+[pendiente] serpiente con desayuno y skate
+[pendiente] bandeja con taza de café y ancla
+[pendiente] dinosaurio con carta y guitarra
+[pendiente] cuervo con imán y casco
+[pendiente] mandil colgado otra vez con paraguas y mapa
+[pendiente] bombero con sartén ya lavada y skate

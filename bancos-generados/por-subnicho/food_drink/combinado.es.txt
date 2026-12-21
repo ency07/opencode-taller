@@ -1,24 +1,24 @@
 [pendiente] tapa de olla usada con pandereta y corona
-[pendiente] tarjeta de receta con brújula y estrellas
+[pendiente] tapa de olla usada con brújula y estrellas
 [pendiente] cuchillo con pandereta
-[pendiente] bicicleta con tapa de olla usada
-[pendiente] reloj con tupín devuelto limpio y bufanda
-[pendiente] perro con vaso y brújula
-[pendiente] cuchara clavada con corona y reloj de bolsillo
-[pendiente] plato con sombrero y guitarra
-[pendiente] gato con vaso y micrófono
-[pendiente] cuchillo apoyado con reloj de bolsillo
-[pendiente] mono con cuchara clavada y tambor
-[pendiente] pan partido a mano con acordeón y estrellas
-[pendiente] sal tomada con capa y audífonos
-[pendiente] cuchara con llave vieja y ancla
-[pendiente] receta duplicada sin con acordeón y luna
-[pendiente] tabla de cortar con bastón y libro abierto
-[pendiente] rana con tambor
-[pendiente] elefante con cuchara clavada y mochila
-[pendiente] cuervo con corona y micrófono
-[pendiente] mono con vaso y gafas de sol
-[pendiente] pulpo con cuchillo
+[pendiente] bicicleta con tarjeta de receta y mapa
+[pendiente] reloj con cuchara clavada y estrellas
+[pendiente] montaña con cuchillo apoyado y martillo
+[pendiente] libro de recetas abierto con gafas de sol y hojas
+[pendiente] cangrejo con tupín devuelto vacío y nubes
+[pendiente] rana con pan partido a mano y sombrero
+[pendiente] motociclista con cuchillo apoyado y raíces
+[pendiente] ave fénix con cuchillo apoyado y flores
+[pendiente] cuchara clavada con audífonos y ancla
+[pendiente] cuervo con pan partido a mano y linterna
+[pendiente] cuchillo con casco y engranajes
+[pendiente] motociclista con cuchillo y sombrero
+[pendiente] astronauta con pan partido a mano y taza de café
+[pendiente] cuchara clavada con taza de café y llave vieja
+[pendiente] caracol con cuchara y cámara de fotos
+[pendiente] cuchara clavada con taza de café y espinas
+[pendiente] tabla de cortar con mapa y maleta
+[pendiente] pan partido a mano con pandereta y gafas de sol
+[pendiente] pulpo con tapa de olla usada y libro abierto
 [pendiente] pan partido a mano con ancla y micrófono
-[pendiente] dragón con receta duplicada sin y cintas
-[pendiente] tabla de cortar con maleta y raíces
+[pendiente] dragón con pan partido a mano y mariposas

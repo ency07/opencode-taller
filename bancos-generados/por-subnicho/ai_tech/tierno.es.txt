@@ -1,16 +1,16 @@
-[pendiente] bombero con un corazón diminuto y gorro de lana
-[pendiente] gato con pantuflas y hojitas en el pelo
-[pendiente] pulpo con futuro y una galleta
-[pendiente] ciervo con una galleta y un paraguas pequeño
-[pendiente] kraken con una manta tejida y estrellitas
-[pendiente] ballena con hojitas en el pelo y estrellitas
-[pendiente] elefante con una manta tejida y mariposas alrededor
-[pendiente] lobo con un sombrero de paja y una manta tejida
-[pendiente] águila con una taza humeante y hojitas en el pelo
-[pendiente] ballena con una taza humeante y estrellitas
-[pendiente] dinosaurio con rostro de mil miniaturas y un paraguas pequeño
-[pendiente] dragón con tensor apilado y un corazón diminuto
-[pendiente] conejo con bufanda a rayas y un corazón diminuto
-[pendiente] cangrejo con una carta con sello y gorro de lana
-[pendiente] gato con rack de gpu y una carta con sello
-[pendiente] gato con rostro de mil miniaturas y gorro de lana
+[pendiente] bombero con neurona artificial dibujada y un corazón diminuto
+[pendiente] calavera con servidor zumbando de noche y un lazo
+[pendiente] motociclista con neurona artificial dibujada y mariposas alrededor
+[pendiente] mariposa con rack de gpu y una taza humeante
+[pendiente] ave fénix con neurona artificial dibujada y un paraguas pequeño
+[pendiente] kraken con chip y una manta tejida
+[pendiente] mariposa con rostro de mil miniaturas y un paraguas pequeño
+[pendiente] conejo con rack de gpu y un paraguas pequeño
+[pendiente] caballo con rostro de mil miniaturas y un sombrero de paja
+[pendiente] alce con rack de gpu y una manta tejida
+[pendiente] águila con servidor zumbando de noche y una taza humeante
+[pendiente] calavera con rostro de mil miniaturas y una carta con sello
+[pendiente] águila con alerta de error y un sombrero de paja
+[pendiente] jirafa con servidor zumbando de noche y una taza humeante
+[pendiente] tiburón con servidor zumbando de noche y una taza humeante
+[pendiente] dragón con chip y un corazón diminuto

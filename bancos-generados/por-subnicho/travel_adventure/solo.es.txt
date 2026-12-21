@@ -1,12 +1,12 @@
-[pendiente] maleta cubierta
-[pendiente] página
-[pendiente] mapa carretero marcado
-[pendiente] etiqueta de equipaje
-[pendiente] placa de pasaporte doblada
-[pendiente] mapa desplegado
-[pendiente] almohada de viaje rellena
-[pendiente] correa de cámara gastada
-[pendiente] maleta
-[pendiente] pasaporte
-[pendiente] tarjeta de embarque doblada
-[pendiente] almohada de viaje
+[aprobado] maleta cubierta
+[rechazado] página
+[aprobado] mapa carretero marcado
+[aprobado] etiqueta de equipaje
+[aprobado] placa de pasaporte doblada
+[aprobado] mapa desplegado
+[aprobado] almohada de viaje rellena
+[aprobado] correa de cámara gastada
+[aprobado] maleta
+[aprobado] pasaporte
+[aprobado] tarjeta de embarque doblada
+[aprobado] almohada de viaje

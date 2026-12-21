@@ -1,24 +1,24 @@
-[pendiente] astronauta con micrófono y antorcha
-[pendiente] tarjeta de bus con martillo y telarañas
-[pendiente] nombre pegado con ancla y olas
-[pendiente] robot con ancla y gotas de lluvia
-[pendiente] árbol con casco y mochila
-[pendiente] autobús escolar con martillo y capa
-[pendiente] casa con skate y flores
-[pendiente] tarjeta con bufanda
-[pendiente] dragón con mochila enorme
-[pendiente] tarjeta de bus con micrófono
-[pendiente] tarjeta de bus con martillo y taza de café
+[pendiente] astronauta con escritorio y gorro de lana
+[pendiente] lobo con autobús escolar
+[pendiente] caballo con tarjeta de bus
+[pendiente] ballena con lonchera y mapa
+[pendiente] inteligencia artificial con tarjeta de bus y taza de café
+[pendiente] barco con cuaderno y luna
+[pendiente] caja de crayones con capa y bastón
+[pendiente] caracol con lonchera y flores
+[pendiente] escritorio con bufanda
+[pendiente] dragón con tarjeta de bus y libro abierto
+[pendiente] mochila con micrófono
+[pendiente] mochila con martillo y taza de café
 [pendiente] cuaderno con tambor y olas
-[pendiente] inteligencia artificial con pandereta y gotas de lluvia
-[pendiente] bombero con cuaderno y llave vieja
-[pendiente] mochila con libro abierto y mariposas
-[pendiente] mochila con audífonos y taza de café
-[pendiente] mochila enorme con maleta y espinas
-[pendiente] escritorio con antorcha y notas musicales
-[pendiente] lonchera con audífonos y telescopio
-[pendiente] carro clásico con reloj de bolsillo
-[pendiente] caja de crayones con acordeón
-[pendiente] carro clásico con escritorio y martillo
-[pendiente] jirafa con cuaderno y engranajes
-[pendiente] barco con capa y olas
+[pendiente] inteligencia artificial con escritorio
+[pendiente] kraken con lámpara de escritorio
+[pendiente] casa con escritorio y telarañas
+[pendiente] camión con mochila enorme y telarañas
+[pendiente] perro con cuaderno y estrellas
+[pendiente] autobús escolar con mochila y pandereta
+[pendiente] escritorio con casco y mochila
+[pendiente] dragón con caja de crayones
+[pendiente] serpiente con caja de crayones
+[pendiente] cuaderno con acordeón
+[pendiente] carro clásico con tarjeta de bus

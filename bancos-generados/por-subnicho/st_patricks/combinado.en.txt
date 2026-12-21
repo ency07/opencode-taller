@@ -1,18 +1,19 @@
 [pendiente] shamrock button sewn with drum and scarf
-[pendiente] firefighter with camera and butterflies
-[pendiente] leprechaun hat with sunglasses and butterflies
-[pendiente] clover patch with helmet
+[pendiente] firefighter with leprechaun footprint and fireflies
+[pendiente] paper clover cut with drum and roots
+[pendiente] paper clover cut with crown and accordion
 [pendiente] leprechaun footprint with suitcase and waves
-[pendiente] clock with clover patch and cracks
-[pendiente] whale with parade drum and waves
-[pendiente] house with clover patch and fireflies
-[pendiente] monkey with leprechaun hat and camera
-[pendiente] shamrock button sewn with map
+[pendiente] clock with leprechaun hat
+[pendiente] leprechaun hat with crown
+[pendiente] parade drum with lantern
+[pendiente] rabbit with clover patch and fireflies
+[pendiente] monkey with coin dropped and cracks
+[pendiente] raven with paper clover cut and coffee cup
 [pendiente] shamrock garland with headphones and cane
 [pendiente] leprechaun footprint with coffee cup and gears
 [pendiente] shamrock button sewn with camera and moon
 [pendiente] shoe polished with hat
-[pendiente] turtle with clover shaped bookmark
+[pendiente] turtle with leprechaun hat and hammer
 [pendiente] leprechaun hat with open book
 [pendiente] shoe polished with crown and tambourine
 [pendiente] clover patch with scarf and camera
@@ -20,5 +21,4 @@
 [pendiente] clover shaped bookmark with open book and music notes
 [pendiente] clover patch with map and hat
 [pendiente] leprechaun hat with hammer and moon
-[pendiente] tree with leprechaun footprint and crown
-[pendiente] camera with leprechaun hat and ribbons
+[pendiente] tree with shoe polished

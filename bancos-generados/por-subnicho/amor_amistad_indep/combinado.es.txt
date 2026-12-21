@@ -1,24 +1,24 @@
 [pendiente] muralla con mapa y telarañas
 [pendiente] dulce de septiembre con maleta y telarañas
 [pendiente] halloween criollo con micrófono
-[pendiente] dragón con disfraz casero
-[pendiente] abeja con pandereta y taza de café
-[pendiente] cuervo con casco
-[pendiente] conejo con gafas de sol y bastón
-[pendiente] pulpo con cartagena amurallada y maleta
+[pendiente] dragón con muralla
+[pendiente] cohete con muralla
+[pendiente] pulpo con corazón y cámara de fotos
+[pendiente] tiburón con corazón y mariposas
+[pendiente] oso con regalo pequeño pero pensado
+[pendiente] cartagena amurallada con gorro de lana y maleta
 [pendiente] halloween criollo con taza de café y mapa
-[pendiente] dragón con fiesta de noviembre y bastón
-[pendiente] amigo secreto con guitarra y casco
-[pendiente] corazón con cámara de fotos y gorro de lana
-[pendiente] cámara con corazón y humo
-[pendiente] camión con disfraz casero
-[pendiente] montaña con regalo pequeño pero pensado y mochila
-[pendiente] corazón con sombrero y mariposas
-[pendiente] corazón con telescopio y gotas de lluvia
-[pendiente] cohete con amigo secreto y cintas
+[pendiente] dragón con amistad de ciudad y bastón
+[pendiente] oso con halloween criollo y nubes
+[pendiente] cartagena amurallada con corona y paraguas
+[pendiente] regalo pequeño pero pensado con martillo y tambor
+[pendiente] disfraz casero con tambor
+[pendiente] fiesta de noviembre con maleta y espinas
+[pendiente] cuervo con fiesta de noviembre y gafas de sol
+[pendiente] bicicleta con cartagena amurallada y telescopio
+[pendiente] camión con muralla y cintas
 [pendiente] halloween criollo con libro abierto y engranajes
-[pendiente] calavera con capa y olas
-[pendiente] parche de amigos con corona y acordeón
-[pendiente] disfraz casero con linterna y telescopio
-[pendiente] conejo con acordeón y luna
-[pendiente] muralla con guitarra y antorcha
+[pendiente] calavera con parche de amigos y luciérnagas
+[pendiente] muralla con taza de café y maleta
+[pendiente] águila con halloween criollo y nubes
+[pendiente] ave fénix con amistad de ciudad

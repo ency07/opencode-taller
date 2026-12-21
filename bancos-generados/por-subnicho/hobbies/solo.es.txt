@@ -1,12 +1,12 @@
-[pendiente] hilo tensado
-[pendiente] pincel todavía mojado
-[pendiente] lápiz afilado
-[pendiente] plectro atrapado
-[pendiente] maceta trasplantada
-[pendiente] pincel apoyado
-[pendiente] baqueta apoyada
-[pendiente] cuaderno abierto
-[pendiente] bola de lana enrollada
-[pendiente] cámara
-[pendiente] púa desgastada
-[pendiente] pincel
+[aprobado] hilo tensado
+[aprobado] pincel todavía mojado
+[aprobado] lápiz afilado
+[aprobado] plectro atrapado
+[aprobado] maceta trasplantada
+[aprobado] pincel apoyado
+[aprobado] baqueta apoyada
+[aprobado] cuaderno abierto
+[aprobado] bola de lana enrollada
+[aprobado] cámara
+[aprobado] púa desgastada
+[aprobado] pincel

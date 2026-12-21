@@ -1,24 +1,24 @@
-[pendiente] gafas de lectura apoyadas con bufanda y brújula
-[pendiente] casa con bastón y raíces
-[pendiente] sombra con antorcha y libro abierto
-[pendiente] cinta de marcapáginas atada con telescopio y micrófono
-[pendiente] pila de novedades con brújula y gotas de lluvia
-[pendiente] sombra con mochila y hojas
-[pendiente] rincón de ventana con corona y martillo
-[pendiente] faro con acordeón y martillo
-[pendiente] mariposa con ancla y bastón
-[pendiente] sobrecubierta doblada de marcapáginas con gafas de sol
-[pendiente] marcapáginas de papel doblado con gorro de lana y brújula
-[pendiente] café frío olvidado con cámara de fotos
-[pendiente] sillón de lectura con acordeón y brújula
-[pendiente] barco con sobrecubierta doblada de marcapáginas
-[pendiente] casa con pila de novedades
-[pendiente] libro prestado con maleta y gafas de sol
-[pendiente] casa con gafas de sol
-[pendiente] cinta de marcapáginas atada con ancla
-[pendiente] libro con bufanda
-[pendiente] cohete con martillo y casco
-[pendiente] libro prestado con gafas de sol y mapa
-[pendiente] sillón de lectura con brújula y mapa
-[pendiente] robot con micrófono y gotas de lluvia
-[pendiente] cerco de café con casco
+[pendiente] pila de libros con bufanda y brújula
+[pendiente] casa con libro y sombrero
+[pendiente] rincón de ventana con brújula
+[pendiente] libro con capa y mapa
+[pendiente] pila de libros con pandereta y audífonos
+[pendiente] rincón de ventana con antorcha
+[pendiente] libro abierto con corona y plumas
+[pendiente] lomos ordenados con acordeón
+[pendiente] pulpo con café frío olvidado y martillo
+[pendiente] mariposa con libro
+[pendiente] pila de libros con paraguas y humo
+[pendiente] gato con pila de libros y maleta
+[pendiente] ballena con café frío olvidado y acordeón
+[pendiente] sobrecubierta doblada de marcapáginas con acordeón y brújula
+[pendiente] barco con márgenes llenos de discusiones y reloj de bolsillo
+[pendiente] casa con rincón de ventana
+[pendiente] perro con sillón de lectura y hojas
+[pendiente] café frío olvidado con llave vieja
+[pendiente] gafas de lectura apoyadas con bastón y antorcha
+[pendiente] águila con café frío olvidado y brújula
+[pendiente] cohete con marcapáginas de papel doblado
+[pendiente] sillón de lectura con reloj de bolsillo
+[pendiente] márgenes llenos de discusiones con guitarra y taza de café
+[pendiente] rana con cinta de marcapáginas atada y taza de café

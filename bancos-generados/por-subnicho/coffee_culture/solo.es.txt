@@ -1,12 +1,12 @@
-[pendiente] portafiltro girado
-[pendiente] chemex goteando lento
-[pendiente] tostadora tibia
-[pendiente] taza gruesa
-[pendiente] cold brew
-[pendiente] dripper de vertido
-[pendiente] prensa francesa
-[pendiente] molino
-[pendiente] vaso de cartón
-[pendiente] cuchara de medir
-[pendiente] filtro de papel
-[pendiente] jarra de leche
+[aprobado] portafiltro giratorio
+[aprobado] chemex goteando lento
+[aprobado] tostadora tibia
+[aprobado] taza gruesa
+[aprobado] cold brew
+[aprobado] dripper de vertido
+[aprobado] prensa francesa
+[aprobado] molino
+[aprobado] vaso de cartón
+[aprobado] cuchara de medir
+[aprobado] filtro de papel
+[aprobado] jarra de leche

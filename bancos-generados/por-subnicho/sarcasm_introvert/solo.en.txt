@@ -1,9 +1,9 @@
-[pendiente] curtain drawn
-[pendiente] chair saved
-[pendiente] airplane mode worn
-[pendiente] one sock missing entirely
-[pendiente] door knob covered
-[pendiente] phone face down
-[pendiente] door
-[pendiente] chair
-[pendiente] snack bowl
+[aprobado] curtain drawn
+[rechazado] chair saved
+[aprobado] phone with tiny airplane wings
+[aprobado] lonely single sock
+[aprobado] door knob covered
+[aprobado] phone face down
+[aprobado] door
+[aprobado] chair
+[aprobado] snack bowl

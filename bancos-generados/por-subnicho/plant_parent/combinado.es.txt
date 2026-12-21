@@ -1,24 +1,24 @@
-[pendiente] guantes de jardinería con gafas de sol y ramas
-[pendiente] etiqueta con micrófono y gafas de sol
-[pendiente] semillero con brújula y llamas
-[pendiente] regulador de luz con mapa y bastón
-[pendiente] regadera con ancla y engranajes
-[pendiente] regadera con libro abierto y luna
-[pendiente] computador con pandereta
-[pendiente] balde de riego con paraguas y acordeón
-[pendiente] guantes de jardinería con gorro de lana y plumas
-[pendiente] dinosaurio con gorro de lana
-[pendiente] oso con tambor y telescopio
-[pendiente] tierra oscura con mochila
-[pendiente] lobo con cámara de fotos y acordeón
-[pendiente] planta de cinturón con bastón y olas
-[pendiente] bandeja de humedad con cámara de fotos y cintas
-[pendiente] hoja con telescopio y bastón
-[pendiente] guantes de jardinería con tambor y antorcha
-[pendiente] maceta pintada a mano con taza de café
-[pendiente] tierra oscura con pandereta y luna
-[pendiente] guantes de jardinería con brújula y linterna
-[pendiente] bombero con capa y gorro de lana
-[pendiente] balde de riego con brújula
-[pendiente] maceta con paraguas y maleta
-[pendiente] regadera con casco y telescopio
+[pendiente] regulador de luz con gafas de sol y ramas
+[pendiente] guantes de jardinería con micrófono y gafas de sol
+[pendiente] tutor de musgo con brújula y llamas
+[pendiente] atomizador con mapa y bastón
+[pendiente] bandeja de humedad con ancla y engranajes
+[pendiente] bandeja de humedad con libro abierto y luna
+[pendiente] computador con guantes de jardinería
+[pendiente] dinosaurio con tierra oscura y luciérnagas
+[pendiente] zorro con semillero y paraguas
+[pendiente] regulador de luz con cámara de fotos y mariposas
+[pendiente] árbol con guantes de jardinería y pandereta
+[pendiente] hoja con capa y espinas
+[pendiente] cohete con tutor de musgo
+[pendiente] toro con atomizador y brújula
+[pendiente] atomizador con linterna y nubes
+[pendiente] regadera con paraguas y nubes
+[pendiente] regadera con paraguas y sombrero
+[pendiente] casa con regadera y linterna
+[pendiente] cangrejo con guantes de jardinería y micrófono
+[pendiente] regulador de luz con maleta y libro abierto
+[pendiente] cuervo con tutor de musgo y gotas de lluvia
+[pendiente] perro con tierra oscura y hojas
+[pendiente] dinosaurio con bandeja de humedad y pandereta
+[pendiente] regulador de luz con audífonos y paraguas

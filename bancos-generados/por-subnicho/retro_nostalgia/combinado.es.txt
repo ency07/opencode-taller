@@ -1,24 +1,24 @@
-[pendiente] sello de biblioteca con audífonos
-[pendiente] dinosaurio con ficha de archivo y paraguas
-[pendiente] cámara polaroid con pandereta
-[pendiente] motociclista con libro abierto y espinas
-[pendiente] revista con sombrero y ramas
-[pendiente] tocadiscos con taza de café y olas
-[pendiente] cinta de casete con bastón
-[pendiente] teléfono de disco con casco
-[pendiente] cinta vhs con antorcha
-[pendiente] tiburón con tono de llamada
-[pendiente] computador con bufanda y espinas
-[pendiente] astronauta con portada de vinilo abierta y nubes
-[pendiente] águila con polaroid revelándose caliente y mariposas
-[pendiente] carro clásico con tono de llamada y raíces
-[pendiente] máquina de arcade con reloj de bolsillo
-[pendiente] cámara polaroid con audífonos y flores
-[pendiente] faro con taza de café
-[pendiente] ave fénix con banca partida y luna
-[pendiente] ciervo con radio
-[pendiente] rana con mapa y capa
-[pendiente] tortuga con mapa y mariposas
-[pendiente] cinta de casete con guitarra y flores
-[pendiente] máquina de arcade con guitarra
-[pendiente] kraken con taza de café y micrófono
+[pendiente] radio con audífonos
+[pendiente] dinosaurio con cassette rebobinado
+[pendiente] portada de vinilo abierta con maleta
+[pendiente] caracol con cámara polaroid
+[pendiente] camión con banca partida y tambor
+[pendiente] pulpo con banca partida y audífonos
+[pendiente] moto con moneda devuelta y gafas de sol
+[pendiente] jirafa con cámara polaroid y taza de café
+[pendiente] teléfono de disco con telescopio y acordeón
+[pendiente] motociclista con antena de plástico torcida y grietas
+[pendiente] cangrejo con cinta de casete
+[pendiente] portada de vinilo abierta con acordeón y telarañas
+[pendiente] moneda devuelta con sombrero y espinas
+[pendiente] caballo con cassette rebobinado y acordeón
+[pendiente] elefante con banca partida y raíces
+[pendiente] portada de vinilo abierta con reloj de bolsillo
+[pendiente] moneda devuelta con audífonos y flores
+[pendiente] faro con radio y antorcha
+[pendiente] ave fénix con cámara polaroid y bufanda
+[pendiente] teléfono de disco con reloj de bolsillo y casco
+[pendiente] mariposa con radio
+[pendiente] mono con cinta de casete y telescopio
+[pendiente] bombero con cassette rebobinado y gafas de sol
+[pendiente] cassette rebobinado con guitarra y maleta

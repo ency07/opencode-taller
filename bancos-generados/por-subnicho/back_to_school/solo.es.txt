@@ -1,12 +1,12 @@
-[pendiente] mochila enorme
-[pendiente] nota
-[pendiente] nombre pegado
-[pendiente] tarjeta de bus
-[pendiente] mochila
-[pendiente] autobús escolar
-[pendiente] lámpara de escritorio
-[pendiente] lonchera
-[pendiente] cuaderno
-[pendiente] caja de crayones
-[pendiente] escritorio
-[pendiente] tarjeta
+[aprobado] mochila enorme
+[rechazado] nota
+[rechazado] nombre pegado
+[aprobado] tarjeta de bus
+[aprobado] mochila
+[aprobado] autobús escolar
+[aprobado] lámpara de escritorio
+[aprobado] lonchera
+[aprobado] cuaderno
+[aprobado] caja de crayones
+[aprobado] escritorio
+[rechazado] tarjeta

@@ -1,12 +1,12 @@
-[pendiente] acordeón
-[pendiente] picó
-[pendiente] gaita
-[pendiente] champeta
-[pendiente] porro
-[pendiente] tambor alegre
-[pendiente] vallenato
-[pendiente] cumbia
-[pendiente] porro sabanero
-[pendiente] vinilo rayado
-[pendiente] rock bogotano
-[pendiente] salsa
+[aprobado] acordeón
+[aprobado] picó
+[aprobado] gaita
+[rechazado] champeta
+[rechazado] porro
+[aprobado] tambor alegre
+[rechazado] vallenato
+[rechazado] cumbia
+[rechazado] porro sabanero
+[aprobado] vinilo rayado
+[rechazado] rock bogotano
+[aprobado] frasco de salsa

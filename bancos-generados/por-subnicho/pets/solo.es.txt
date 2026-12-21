@@ -1,12 +1,12 @@
-[pendiente] correa enrollada
-[pendiente] placa
-[pendiente] huella de patita hundida
-[pendiente] comedero vacío
-[pendiente] rincón
-[pendiente] cama blanda
-[pendiente] premio levantado
-[pendiente] árbol de gato
-[pendiente] leña de perro sostenida
-[pendiente] puerta corrediza plegada
-[pendiente] cama de mascota tibia
-[pendiente] placa de collar
+[aprobado] correa enrollada
+[rechazado] placa
+[aprobado] huella de patita hundida
+[aprobado] comedero vacío
+[rechazado] rincón
+[aprobado] cama blanda
+[aprobado] premio levantado
+[aprobado] árbol de gato
+[rechazado] leña de perro sostenida
+[aprobado] puerta corrediza plegada
+[aprobado] cama de mascota tibia
+[aprobado] placa de collar

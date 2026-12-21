@@ -1,24 +1,24 @@
-[pendiente] caballo con capa y mariposas
-[pendiente] puño abierto con martillo y espinas
-[pendiente] locomotora con sirenas
-[pendiente] zapatos gastados con audífonos y ancla
-[pendiente] zapatos gastados con casco y telarañas
-[pendiente] calle mojada con bastón y antorcha
-[pendiente] mono con zapatos gastados y engranajes
-[pendiente] conejo con zapatos gastados
-[pendiente] montaña con calle mojada y gorro de lana
-[pendiente] candado con reloj de bolsillo
-[pendiente] faro con maleta y cámara de fotos
-[pendiente] puño abierto con acordeón y tambor
-[pendiente] candado con audífonos y mariposas
-[pendiente] barrio con martillo y luciérnagas
-[pendiente] zapatos gastados con tambor y llave vieja
-[pendiente] calle mojada con micrófono y taza de café
+[pendiente] caballo con zapatos gastados y ramas
+[pendiente] sirenas con maleta
+[pendiente] cuervo con candado y corona
+[pendiente] zapatos gastados con acordeón y ramas
+[pendiente] zapatos gastados con llave vieja y notas musicales
+[pendiente] sirenas con pandereta y guitarra
+[pendiente] zapatos gastados con linterna
+[pendiente] zapatos gastados con maleta
+[pendiente] zapatos gastados con acordeón
+[pendiente] montaña con sirenas y estrellas
+[pendiente] sirenas con linterna
+[pendiente] moto con puño abierto
+[pendiente] sirenas con casco y guitarra
+[pendiente] tiburón con sirenas y telarañas
+[pendiente] puño abierto con corona y gotas de lluvia
+[pendiente] carro clásico con sirenas
+[pendiente] cangrejo con zapatos gastados y mapa
+[pendiente] sirenas con cámara de fotos
 [pendiente] zapatos gastados con casco y llamas
 [pendiente] zapatos gastados con audífonos y skate
-[pendiente] llave con gafas de sol
-[pendiente] sirenas con taza de café
-[pendiente] barrio con taza de café
-[pendiente] elefante con acordeón y corona
-[pendiente] sirenas con reloj de bolsillo y tambor
-[pendiente] abeja con reloj de bolsillo y antorcha
+[pendiente] llave con zapatos gastados y pandereta
+[pendiente] puño abierto con taza de café
+[pendiente] candado con taza de café
+[pendiente] elefante con zapatos gastados

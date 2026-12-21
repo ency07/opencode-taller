@@ -1,12 +1,12 @@
-[pendiente] leash coiled
-[pendiente] collar tag engraved
-[pendiente] paw print pressed
-[pendiente] empty bowl
-[pendiente] window perch
-[pendiente] soft bed shaped
-[pendiente] cat tree shaped
-[pendiente] dog leash held
-[pendiente] pet gate folded
-[pendiente] water bowl placed
-[pendiente] pet bed warm
-[pendiente] food bowl
+[aprobado] leash coiled
+[aprobado] collar tag engraved
+[aprobado] paw print pressed
+[aprobado] empty bowl
+[aprobado] window perch
+[aprobado] plush pet bed
+[aprobado] stylized cat tree
+[aprobado] dog leash held
+[aprobado] pet gate folded
+[aprobado] water bowl placed
+[aprobado] cozy pet bed
+[aprobado] food bowl

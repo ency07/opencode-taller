@@ -1,24 +1,24 @@
-[pendiente] silla con antorcha y bastón
-[pendiente] silla con tambor y luciérnagas
-[pendiente] robot con reloj de bolsillo y mochila
-[pendiente] manga a medias con telescopio y linterna
-[pendiente] locomotora con llave vieja
-[pendiente] mono con espejo y plumas
-[pendiente] bicicleta con linterna y gorro de lana
-[pendiente] ave fénix con manguera de máquina enrollada
-[pendiente] silla de tatuaje con corona y olas
-[pendiente] toro con bálsamo abierto y hojas
-[pendiente] copas de tinta con casco y luciérnagas
-[pendiente] lobo con bandeja de metal y telarañas
-[pendiente] silla ajustable con libro abierto
-[pendiente] espejo con bufanda y luciérnagas
-[pendiente] kraken con bufanda y mariposas
-[pendiente] toalla desechable con brújula
-[pendiente] bicicleta con silla y telescopio
-[pendiente] tabla magnética con pandereta y estrellas
-[pendiente] cuervo con tambor y gotas de lluvia
-[pendiente] espejo con sombrero
-[pendiente] copas de tinta con sombrero
-[pendiente] cámara con sombrero y ramas
-[pendiente] flash con tambor y casco
-[pendiente] ave fénix con rosa
+[pendiente] flash chueco clavado con antorcha y bastón
+[pendiente] flash chueco clavado con tambor y luciérnagas
+[pendiente] robot con manguera de máquina enrollada
+[pendiente] manga a medias con sombrero y mapa
+[pendiente] barco con bálsamo abierto y skate
+[pendiente] serpiente con papel de plantilla
+[pendiente] abeja con agujas alineadas
+[pendiente] elefante con papel de plantilla y gorro de lana
+[pendiente] ave fénix con papel de plantilla y pandereta
+[pendiente] bálsamo abierto con corona y olas
+[pendiente] toro con copas de tinta y maleta
+[pendiente] rosa con guitarra y bastón
+[pendiente] manguera de máquina enrollada con audífonos y libro abierto
+[pendiente] papel de plantilla con tambor y maleta
+[pendiente] tortuga con rosa y engranajes
+[pendiente] rosa con llave vieja
+[pendiente] copas de tinta con audífonos
+[pendiente] manga a medias con libro abierto y humo
+[pendiente] flash chueco clavado con pandereta y grietas
+[pendiente] cámara con agujas alineadas y espinas
+[pendiente] inteligencia artificial con copas de tinta y gorro de lana
+[pendiente] árbol con marco de plantilla y humo
+[pendiente] pulpo con rosa
+[pendiente] cangrejo con agujas alineadas y corona

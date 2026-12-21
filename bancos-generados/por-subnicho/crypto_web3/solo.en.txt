@@ -1,12 +1,12 @@
-[pendiente] ledger book
-[pendiente] key split
-[pendiente] block sealed
-[pendiente] chart
-[pendiente] contract
-[pendiente] coin stamped
-[pendiente] whitepaper folded
-[pendiente] full signal
-[pendiente] seed phrase hat
-[pendiente] hardware wallet
-[pendiente] cold card
-[pendiente] block explorer list
+[aprobado] ledger book
+[aprobado] key split
+[aprobado] block sealed
+[rechazado] chart
+[rechazado] contract
+[aprobado] coin stamped
+[aprobado] whitepaper folded
+[aprobado] full signal
+[rechazado] seed phrase hat
+[aprobado] hardware wallet
+[aprobado] cold card
+[rechazado] block explorer list

@@ -1,16 +1,16 @@
-[pendiente] gato con una galleta y un lazo
-[pendiente] tiburón con una manta tejida y un paraguas pequeño
-[pendiente] toro con pantuflas y una linterna de papel
-[pendiente] rana con martillo y un corazón diminuto
-[pendiente] zorro con casco y una galleta
-[pendiente] alce con termo de café y una manta tejida
-[pendiente] ave fénix con estetoscopio y un sombrero de paja
-[pendiente] elefante con nivel de burbuja y un paraguas pequeño
-[pendiente] mono con estetoscopio y una taza humeante
-[pendiente] zorro con un paraguas pequeño y un lazo
-[pendiente] mono con martillo y una taza humeante
-[pendiente] cuervo con llave inglesa dejada y una linterna de papel
-[pendiente] mariposa con taza de café dejada y una galleta
-[pendiente] tortuga con un sombrero de paja y estrellitas
-[pendiente] kraken con termo de café y una galleta
-[pendiente] cangrejo con flores en la cabeza y una manta tejida
+[pendiente] gato con plano a medias y una galleta
+[pendiente] mono con estetoscopio enroscado y un sombrero de paja
+[pendiente] elefante con llave inglesa dejada y una manta tejida
+[pendiente] mariposa con plano a medias y una linterna de papel
+[pendiente] jirafa con estetoscopio enroscado y estrellitas
+[pendiente] zorro con llave inglesa dejada y una galleta
+[pendiente] gato con martillo gastado y un sombrero de paja
+[pendiente] búho con arnés de herramientas y una galleta
+[pendiente] dinosaurio con escarapela prendida y mariposas alrededor
+[pendiente] calavera con delantal doblado y un corazón diminuto
+[pendiente] mono con llave inglesa dejada y una taza humeante
+[pendiente] cuervo con martillo gastado y una galleta
+[pendiente] mono con reloj parado y un lazo
+[pendiente] dragón con delantal doblado y mariposas alrededor
+[pendiente] tortuga con plano a medias y pantuflas
+[pendiente] mariposa con casco apoyado y una galleta

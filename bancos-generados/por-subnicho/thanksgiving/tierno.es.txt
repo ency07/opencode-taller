@@ -1,16 +1,16 @@
-[pendiente] perro con barco de gravy y estrellitas
-[pendiente] pulpo con silla traída y un paraguas pequeño
-[pendiente] astronauta con sobras y un paraguas pequeño
-[pendiente] oso con una taza humeante y una manta tejida
-[pendiente] calavera con un lazo y una carta con sello
-[pendiente] caballo con salsa de arándanos y flores en la cabeza
-[pendiente] zorro con mesa ampliada y estrellitas
-[pendiente] robot con sobras y una manta tejida
-[pendiente] gato con un paraguas pequeño y bufanda a rayas
-[pendiente] caballo con una carta con sello y un corazón diminuto
-[pendiente] cuervo con estrellitas y una galleta
-[pendiente] ballena con un globo atado y estrellitas
-[pendiente] elefante con gorro de lana y una manta tejida
-[pendiente] caballo con plato servido antes de y un lazo
-[pendiente] búho con sobras y bufanda a rayas
-[pendiente] jirafa con salsa de arándanos y estrellitas
+[pendiente] perro con salsa de arándanos y estrellitas
+[pendiente] oso con mesa y una taza humeante
+[pendiente] pulpo con mesa y un sombrero de paja
+[pendiente] elefante con cornucopia y un corazón diminuto
+[pendiente] ave fénix con mesa y una manta tejida
+[pendiente] calavera con cornucopia y un lazo
+[pendiente] motociclista con centro de mesa y pantuflas
+[pendiente] caballo con pavo y bufanda a rayas
+[pendiente] águila con salsa de arándanos y gorro de lana
+[pendiente] pulpo con cornucopia y una linterna de papel
+[pendiente] gato con centro de mesa y un paraguas pequeño
+[pendiente] caracol con centro de mesa y un sombrero de paja
+[pendiente] tiburón con barco de gravy y estrellitas
+[pendiente] águila con salsa de arándanos y pantuflas
+[pendiente] toro con centro de mesa y estrellitas
+[pendiente] elefante con cornucopia y gorro de lana

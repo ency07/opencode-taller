@@ -1,11 +1,11 @@
-[pendiente] tie kept folded
-[pendiente] toolbox
-[pendiente] chair reclined
-[pendiente] watch battery changed right
-[pendiente] wrench
-[pendiente] tape measure
-[pendiente] model plane
-[pendiente] watch
-[pendiente] fishing lure
-[pendiente] tool chest
-[pendiente] tool the dad sharpens
+[aprobado] tie kept folded
+[aprobado] toolbox
+[aprobado] chair reclined
+[aprobado] watch with fresh battery
+[aprobado] wrench
+[aprobado] tape measure
+[aprobado] model plane
+[aprobado] watch
+[aprobado] fishing lure
+[aprobado] tool chest
+[aprobado] dad's sharpening tool

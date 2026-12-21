@@ -6,11 +6,11 @@
 [pendiente] alce con los ojos tapados por hojas secas
 [pendiente] caracol rodeado de espejos rotos
 [pendiente] caracol con los ojos tapados por hojas secas
-[pendiente] puerta abierta de par rodeada de espejos rotos
-[pendiente] reloj de cuenta atrás con un reloj derretido en el pecho
-[pendiente] copas de champán creciendo desde una grieta
+[pendiente] globo rodeado de espejos rotos
+[pendiente] globo con un reloj derretido en el pecho
+[pendiente] reloj creciendo desde una grieta
 [pendiente] bombero cargando su propia sombra
-[pendiente] copas de champán sosteniendo una balanza inclinada
-[pendiente] humo de cohetes con una corona que le pesa
+[pendiente] reloj sosteniendo una balanza inclinada
+[pendiente] reloj de cuenta atrás con una corona que le pesa
 [pendiente] cuervo con los ojos tapados por hojas secas
 [pendiente] cohete con un reloj derretido en el pecho

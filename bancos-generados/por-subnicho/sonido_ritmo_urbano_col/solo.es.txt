@@ -1,7 +1,7 @@
-[pendiente] bocina
-[pendiente] auriculares
-[pendiente] beat
-[pendiente] vinilo rayado
-[pendiente] cable enredado
-[pendiente] freestyle aprendida
-[pendiente] micrófono improvisado
+[aprobado] bocina
+[aprobado] auriculares
+[rechazado] beat
+[aprobado] vinilo rayado
+[aprobado] cable enredado
+[rechazado] freestyle aprendida
+[aprobado] micrófono improvisado

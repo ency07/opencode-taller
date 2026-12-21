@@ -1,12 +1,12 @@
-[pendiente] name badge pinned
-[pendiente] stethoscope coiled
-[pendiente] apron stained
-[pendiente] coffee cup
-[pendiente] tool belt
-[pendiente] wrench left
-[pendiente] apron folded
-[pendiente] blueprint half drawn
-[pendiente] coffee mug left
-[pendiente] clock stopped
-[pendiente] hard hat
-[pendiente] apron
+[aprobado] name badge pinned
+[aprobado] stethoscope coiled
+[aprobado] apron stained
+[aprobado] coffee cup
+[aprobado] tool belt
+[aprobado] wrench pointing left
+[aprobado] apron folded
+[aprobado] blueprint half drawn
+[aprobado] coffee mug tilted left
+[aprobado] clock stopped
+[aprobado] hard hat
+[aprobado] apron

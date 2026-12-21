@@ -1,24 +1,24 @@
-[pendiente] nido vacío con mapa y taza de café
-[pendiente] moto con acordeón
-[pendiente] campana de iglesia con audífonos y gotas de lluvia
-[pendiente] foto con ancla y cintas
-[pendiente] huevo de chocolate con pandereta y cámara de fotos
-[pendiente] calavera con cesta todavía forrada y flores
-[pendiente] campana de iglesia con bufanda
-[pendiente] cesta de caza con mochila y luna
-[pendiente] gato con cesta de caza y humo
-[pendiente] dragón con pandereta y mariposas
-[pendiente] barco con cesta todavía forrada y tambor
-[pendiente] huevo de chocolate con libro abierto
-[pendiente] dragón con ancla y corona
-[pendiente] campana de iglesia con gafas de sol y micrófono
-[pendiente] cohete con caracola
-[pendiente] ciervo con caracola y audífonos
-[pendiente] almohada con reloj de bolsillo y taza de café
-[pendiente] ave fénix con cámara de fotos
-[pendiente] gato con tambor y pandereta
-[pendiente] cohete con cesta todavía forrada
-[pendiente] kraken con huevo de chocolate
-[pendiente] caracol con nido vacío y paraguas
-[pendiente] caracola con mapa y corona
-[pendiente] almohada con mochila
+[pendiente] manija de cesta envuelta con mapa y taza de café
+[pendiente] moto con huevo de chocolate
+[pendiente] kraken con listón y hojas
+[pendiente] caracola con gorro de lana
+[pendiente] conejo con cruz y telescopio
+[pendiente] cámara con almohada y cintas
+[pendiente] cruz con linterna
+[pendiente] zapato dejado con paraguas
+[pendiente] águila con zapato dejado
+[pendiente] almohada con pandereta y humo
+[pendiente] dragón con almohada
+[pendiente] listón con skate y guitarra
+[pendiente] manija de cesta envuelta con paraguas y gorro de lana
+[pendiente] árbol con caracola
+[pendiente] abeja con nido vacío y antorcha
+[pendiente] listón con cámara de fotos y capa
+[pendiente] tiburón con huevo de chocolate y hojas
+[pendiente] caballo con cruz y notas musicales
+[pendiente] tortuga con nido vacío
+[pendiente] ave fénix con huevo de chocolate y libro abierto
+[pendiente] gato con cruz
+[pendiente] cesta con cámara de fotos y guitarra
+[pendiente] almohada con bufanda y luciérnagas
+[pendiente] mariposa con almohada

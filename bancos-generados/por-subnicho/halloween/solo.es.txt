@@ -1,12 +1,12 @@
-[pendiente] calabaza destripada
-[pendiente] capa hecha
-[pendiente] trocito de vela quemándose
-[pendiente] caramelo intercambiado
-[pendiente] foco
-[pendiente] sábana fantasma
-[pendiente] calabaza
-[pendiente] linterna de halloween
-[pendiente] sombrero de bruja
-[pendiente] canción de terror
-[pendiente] máscara de halloween
-[pendiente] mascarilla
+[aprobado] calabaza destrozada
+[rechazado] capa hecha
+[aprobado] trocito de vela quemándose
+[rechazado] caramelo intercambiado
+[aprobado] foco
+[aprobado] sábana fantasma
+[aprobado] calabaza
+[aprobado] linterna de halloween
+[aprobado] sombrero de bruja
+[rechazado] canción de terror
+[aprobado] máscara de halloween
+[aprobado] mascarilla

@@ -1,24 +1,24 @@
-[pendiente] saco de alforjas con acordeón y nubes
-[pendiente] alce con maleta y acordeón
-[pendiente] espejo con cámara de fotos y acordeón
-[pendiente] cohete con interruptor trasero
-[pendiente] caracol con guantera y paraguas
-[pendiente] lata de aceite con tambor y sombrero
-[pendiente] saco de alforjas con pandereta y nubes
-[pendiente] pata abajo con paraguas y taza de café
-[pendiente] chaleco de cuero con casco
-[pendiente] bota de moto con gafas de sol
-[pendiente] saco de alforjas con taza de café y micrófono
-[pendiente] moto con mano de acelerador marcada y taza de café
-[pendiente] protector de cadena con maleta y corona
-[pendiente] cangrejo con guantera
-[pendiente] calcomanía de ruta con linterna y sombrero
-[pendiente] oso con tubo de escape y cámara de fotos
-[pendiente] tubo de escape con ancla
-[pendiente] ballena con espejo y llamas
-[pendiente] oso con llave vieja y gorro de lana
-[pendiente] cuervo con chaleco de cuero y llamas
-[pendiente] caballo con faro abriendo la noche y plumas
-[pendiente] cadena aceitada lista con martillo y luciérnagas
-[pendiente] búho con casco
-[pendiente] guantera con corona y acordeón
+[pendiente] faro abriendo la noche con acordeón y nubes
+[pendiente] alce con bota de moto y telarañas
+[pendiente] mono con pistón de pisapapeles y bufanda
+[pendiente] serpiente con casco y grietas
+[pendiente] camión con faro abriendo la noche y skate
+[pendiente] espejo con mapa y pandereta
+[pendiente] saco de alforjas con linterna y cámara de fotos
+[pendiente] chaleco de cuero con mochila y cintas
+[pendiente] protector de cadena con gafas de sol y llamas
+[pendiente] ballena con casco y mapa
+[pendiente] faro abriendo la noche con taza de café y micrófono
+[pendiente] moto con casco y audífonos
+[pendiente] perro con protector de cadena y casco
+[pendiente] faro abriendo la noche con capa
+[pendiente] serpiente con lata de aceite
+[pendiente] bota de moto con linterna y sombrero
+[pendiente] oso con casco y notas musicales
+[pendiente] zorro con pistón de pisapapeles
+[pendiente] cámara con chaleco de cuero y gorro de lana
+[pendiente] chaleco de cuero con gorro de lana y reloj de bolsillo
+[pendiente] toro con protector de cadena y linterna
+[pendiente] casco con skate y ancla
+[pendiente] chaleco de cuero con gafas de sol y estrellas
+[pendiente] árbol con pistón de pisapapeles

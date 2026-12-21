@@ -1,16 +1,16 @@
 [pendiente] caracol con las alas pesadas de ceniza
-[pendiente] esqueje con un reloj derretido en el pecho
+[pendiente] tierra oscura con un reloj derretido en el pecho
 [pendiente] cohete con la jaula abierta y sin salir
-[pendiente] tierra oscura con la jaula abierta y sin salir
-[pendiente] hoja frente a una mesa servida para nadie
-[pendiente] semillero atado por raíces a una silla vacía
-[pendiente] planta de cinturón con huellas que se alejan
+[pendiente] bandeja de humedad con la jaula abierta y sin salir
+[pendiente] regulador de luz frente a una mesa servida para nadie
+[pendiente] tutor de musgo atado por raíces a una silla vacía
+[pendiente] maceta con huellas que se alejan
 [pendiente] perro hundiéndose sin dejar de sonreír
-[pendiente] planta de cinturón atada por raíces a una silla vacía
+[pendiente] maceta atada por raíces a una silla vacía
 [pendiente] dinosaurio con una máscara que se cae a pedazos
 [pendiente] bicicleta frente a una mesa servida para nadie
 [pendiente] ciervo hundiéndose sin dejar de sonreír
-[pendiente] etiqueta con una máscara que se cae a pedazos
-[pendiente] tutor de musgo hundiéndose sin dejar de sonreír
+[pendiente] guantes de jardinería con una máscara que se cae a pedazos
+[pendiente] frascos de esquejes hundiéndose sin dejar de sonreír
 [pendiente] serpiente con una luz encendida en el pecho
-[pendiente] regadera con los ojos tapados por hojas secas
+[pendiente] bandeja de humedad con los ojos tapados por hojas secas

@@ -1,24 +1,24 @@
-[pendiente] computador con control
-[pendiente] mousepad con llave vieja y mochila
-[pendiente] tira led con sombrero y olas
-[pendiente] dragón con sombrero
-[pendiente] tiburón con silla y casco
-[pendiente] escritorio libre con telescopio
-[pendiente] casa con monitor y raíces
-[pendiente] alfombrilla pegada con mapa
-[pendiente] zorro con teclado y flores
-[pendiente] soporte de control con taza de café
-[pendiente] micrófono con ancla y brújula
-[pendiente] tecla sacada con audífonos
-[pendiente] computador con escritorio libre
-[pendiente] águila con mochila
-[pendiente] oso con cables trenzados
-[pendiente] tira led sangrando color con capa y mariposas
-[pendiente] cohete con bastón
-[pendiente] ventilador enfriando la torre con micrófono y ancla
-[pendiente] consola de stream con tambor y guitarra
-[pendiente] cámara con telescopio y libro abierto
-[pendiente] monitor con llave vieja
-[pendiente] silla con skate y raíces
-[pendiente] calavera con sombrero y guitarra
-[pendiente] tira led con gafas de sol
+[pendiente] computador con alfombrilla pegada y brújula
+[pendiente] lámpara de escritorio con llave vieja y mochila
+[pendiente] lámpara de escritorio con sombrero y olas
+[pendiente] dragón con silla y brújula
+[pendiente] tiburón con tecla sacada y mariposas
+[pendiente] tecla sacada con capa
+[pendiente] carro clásico con tira led sangrando color y bastón
+[pendiente] tira led sangrando color con bastón y bufanda
+[pendiente] cámara con escritorio libre y maleta
+[pendiente] audífonos con taza de café y mochila
+[pendiente] alce con ventilador enfriando la torre
+[pendiente] silla con audífonos y ramas
+[pendiente] ave fénix con tira led sangrando color y notas musicales
+[pendiente] casa con alfombrilla pegada
+[pendiente] lámpara de escritorio con gorro de lana y notas musicales
+[pendiente] teclado con bufanda
+[pendiente] cables trenzados con antorcha y raíces
+[pendiente] jirafa con tira led sangrando color
+[pendiente] robot con ventilador enfriando la torre y telarañas
+[pendiente] cangrejo con tecla sacada y cámara de fotos
+[pendiente] cangrejo con torre respirando tras vidrio
+[pendiente] silla con llave vieja
+[pendiente] cables trenzados con skate y raíces
+[pendiente] calavera con lámpara de escritorio y nubes

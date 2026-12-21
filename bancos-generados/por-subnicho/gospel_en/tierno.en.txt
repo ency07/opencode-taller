@@ -1,65 +1,65 @@
 [pendiente] PROCESS · lion with bridge built and a wool blanket
-[pendiente] PROCESS · donkey with olive leaves and wildflowers
-[pendiente] PROCESS · rooster with wildflowers and wheat ears
-[pendiente] PROCESS · lamb with a linen ribbon and a wool blanket
-[pendiente] PROCESS · great fish with long night and a soft light
+[pendiente] PROCESS · lamb with stone bridge anchored and a wool blanket
+[pendiente] PROCESS · lamb with loom and a soft light
+[pendiente] PROCESS · lamb with worn sandal and a wool blanket
+[pendiente] PROCESS · donkey with open journal and a wool blanket
 [pendiente] BATTLE · rooster with arrow striking the center and wildflowers
-[pendiente] BATTLE · lion with dewdrops and a wool blanket
-[pendiente] BATTLE · donkey with a linen ribbon and a soft light
-[pendiente] BATTLE · lion with a linen ribbon and olive leaves
-[pendiente] BATTLE · lion with broken chains and a linen ribbon
+[pendiente] BATTLE · donkey with soldier and wheat ears
+[pendiente] BATTLE · rooster with shield held and a wool blanket
+[pendiente] BATTLE · donkey with pillar and a linen ribbon
+[pendiente] BATTLE · donkey with banner planted and a small star
 [pendiente] GROWTH · lamb with pruning shear and olive leaves
-[pendiente] GROWTH · lamb with ox treading grain and olive leaves
-[pendiente] GROWTH · great fish with olive leaves and wildflowers
-[pendiente] GROWTH · great fish with dewdrops and a linen ribbon
-[pendiente] GROWTH · donkey with a soft light and olive leaves
-[pendiente] LIGHT · rooster with olive leaves and a wool blanket
-[pendiente] LIGHT · lamb with olive leaves and a wool blanket
-[pendiente] LIGHT · rooster with burning bush and wildflowers
-[pendiente] LIGHT · lamb with a wool blanket and wildflowers
-[pendiente] LIGHT · great fish with a soft light and a small star
-[pendiente] COVENANT · great fish with wheat ears and a small star
-[pendiente] COVENANT · great fish with a linen ribbon and a soft light
-[pendiente] COVENANT · donkey with altar and a soft light
-[pendiente] COVENANT · donkey with a linen ribbon and a small star
-[pendiente] COVENANT · donkey with dewdrops and a linen ribbon
+[pendiente] GROWTH · lamb with true vine and a linen ribbon
+[pendiente] GROWTH · lamb with full barn and wheat ears
+[pendiente] GROWTH · lion with field watered and a wool blanket
+[pendiente] GROWTH · donkey with basket and dewdrops
+[pendiente] LIGHT · rooster with smoldering wick and olive leaves
+[pendiente] LIGHT · donkey with lit lamp and wheat ears
+[pendiente] LIGHT · great fish with burning bush and wheat ears
+[pendiente] LIGHT · great fish with beam and wildflowers
+[pendiente] LIGHT · great fish with dawn breaking long night and dewdrops
+[pendiente] COVENANT · great fish with wax seal pressed and wheat ears
+[pendiente] COVENANT · great fish with bronze sea and a soft light
+[pendiente] COVENANT · rooster with book and a linen ribbon
+[pendiente] COVENANT · lamb with wax seal and a linen ribbon
+[pendiente] COVENANT · donkey with covenant key opening closed and a soft light
 [pendiente] IDENTITY · great fish with horn and a soft light
-[pendiente] IDENTITY · great fish with dewdrops and a soft light
-[pendiente] IDENTITY · rooster with a wool blanket and dewdrops
-[pendiente] IDENTITY · lamb with new name engraved and a soft light
-[pendiente] IDENTITY · lamb with genealogy scroll and wheat ears
-[pendiente] REST · lion with a small star and a soft light
-[pendiente] REST · donkey with bethel stone and a soft light
-[pendiente] REST · lamb with still water gathered and a soft light
-[pendiente] REST · rooster with wildflowers and dewdrops
-[pendiente] REST · lamb with olive leaves and a wool blanket
-[pendiente] CROSS · donkey with a small star and wheat ears
-[pendiente] CROSS · great fish with lamb and olive leaves
-[pendiente] CROSS · lion with dewdrops and a soft light
-[pendiente] CROSS · lamb with pierced hands holding fallen and a linen ribbon
-[pendiente] CROSS · great fish with a soft light and wheat ears
+[pendiente] IDENTITY · lion with new wineskin and a linen ribbon
+[pendiente] IDENTITY · rooster with new sandals and dewdrops
+[pendiente] IDENTITY · great fish with family table and wheat ears
+[pendiente] IDENTITY · lamb with belt fastened and a linen ribbon
+[pendiente] REST · lion with safe nest and a small star
+[pendiente] REST · great fish with work yoke laid down and a soft light
+[pendiente] REST · lamb with empty chair and dewdrops
+[pendiente] REST · rooster with blanket warming cold night and olive leaves
+[pendiente] REST · rooster with light yoke and dewdrops
+[pendiente] CROSS · donkey with open tomb carved and a small star
+[pendiente] CROSS · donkey with bowl and a small star
+[pendiente] CROSS · rooster with wooden cross and olive leaves
+[pendiente] CROSS · donkey with wine chalice and a wool blanket
+[pendiente] CROSS · lamb with open tomb carved and a small star
 [pendiente] KINGDOM · donkey with water jar and a wool blanket
-[pendiente] KINGDOM · rooster with a soft light and wildflowers
-[pendiente] KINGDOM · great fish with a linen ribbon and a small star
-[pendiente] KINGDOM · rooster with a wool blanket and olive leaves
-[pendiente] KINGDOM · lamb with a linen ribbon and olive leaves
+[pendiente] KINGDOM · lamb with dough and a soft light
+[pendiente] KINGDOM · rooster with water jar and a soft light
+[pendiente] KINGDOM · lamb with paralytic's pallet and dewdrops
+[pendiente] KINGDOM · great fish with king field and dewdrops
 [pendiente] PERSON · donkey with zacchaeus coming down and a linen ribbon
-[pendiente] PERSON · great fish with master washing dusty feet and a wool blanket
-[pendiente] PERSON · lion with carpenter and a linen ribbon
-[pendiente] PERSON · lamb with wildflowers and dewdrops
-[pendiente] PERSON · donkey with fisher casting a net and olive leaves
+[pendiente] PERSON · donkey with priscilla and wildflowers
+[pendiente] PERSON · lamb with fisher leaving nets and a linen ribbon
+[pendiente] PERSON · donkey with fisherman mending nets and wheat ears
+[pendiente] PERSON · lamb with friend placing a hand and wildflowers
 [pendiente] PLACE · lion with pool and wildflowers
-[pendiente] PLACE · great fish with stone mill and a small star
-[pendiente] PLACE · lion with wildflowers and a small star
-[pendiente] PLACE · lion with philippi jail and wildflowers
-[pendiente] PLACE · donkey with rocky mountain path marked and dewdrops
-[pendiente] SYMBOL · lamb with a linen ribbon and wheat ears
-[pendiente] SYMBOL · great fish with lampstand and wheat ears
-[pendiente] SYMBOL · rooster with broken bread and a soft light
-[pendiente] SYMBOL · great fish with a small star and wildflowers
-[pendiente] SYMBOL · great fish with wax seal pressed and a wool blanket
-[pendiente] WORSHIP · great fish with wheat ears and wildflowers
-[pendiente] WORSHIP · great fish with olive leaves and dewdrops
-[pendiente] WORSHIP · donkey with linen curtain and a soft light
-[pendiente] WORSHIP · donkey with bronze laver filled and a wool blanket
-[pendiente] WORSHIP · rooster with olive leaves and a wool blanket
+[pendiente] PLACE · lamb with philippi jail and wheat ears
+[pendiente] PLACE · lion with rooftop and olive leaves
+[pendiente] PLACE · lamb with emmaus road and wheat ears
+[pendiente] PLACE · great fish with olivet mount and olive leaves
+[pendiente] SYMBOL · lamb with vine and a linen ribbon
+[pendiente] SYMBOL · great fish with scarlet cord and olive leaves
+[pendiente] SYMBOL · lamb with iron anchor resting firmly and a soft light
+[pendiente] SYMBOL · rooster with lampstand and a linen ribbon
+[pendiente] SYMBOL · donkey with sheep and a small star
+[pendiente] WORSHIP · great fish with bronze laver filled and wheat ears
+[pendiente] WORSHIP · great fish with paul and a small star
+[pendiente] WORSHIP · donkey with tongs and a linen ribbon
+[pendiente] WORSHIP · rooster with libation jar tilted and wildflowers
+[pendiente] WORSHIP · rooster with stephen and dewdrops

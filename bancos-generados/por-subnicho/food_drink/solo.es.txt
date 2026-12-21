@@ -1,12 +1,12 @@
-[pendiente] molde partido
-[pendiente] cuchara clavada
-[pendiente] tupín devuelto limpio
-[pendiente] cuchillo
-[pendiente] receta duplicada sin
-[pendiente] sal tomada
-[pendiente] cuchillo apoyado
-[pendiente] tapa de olla usada
-[pendiente] tarjeta de receta
-[pendiente] tabla de cortar
-[pendiente] libro de recetas abierto
-[pendiente] cuchara
+[rechazado] molde partido
+[aprobado] cuchara clavada
+[rechazado] tupín devuelto limpio
+[aprobado] cuchillo
+[rechazado] receta duplicada sin
+[rechazado] sal tomada
+[aprobado] cuchillo apoyado
+[aprobado] tapa de olla usada
+[aprobado] tarjeta de receta
+[aprobado] tabla de cortar
+[aprobado] libro de recetas abierto
+[aprobado] cuchara

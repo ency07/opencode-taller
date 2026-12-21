@@ -1,12 +1,12 @@
-[pendiente] wristband still
-[pendiente] ticket stub folded
-[pendiente] old guitar string kept
-[pendiente] amplifier still warm
-[pendiente] drumstick thrown
-[pendiente] guitar capo left
-[pendiente] microphone stand
-[pendiente] drum stool
-[pendiente] sheet music
-[pendiente] cymbal stand folded
-[pendiente] music stand
-[pendiente] guitar pick
+[aprobado] wristband still
+[aprobado] ticket stub folded
+[aprobado] old guitar string kept
+[aprobado] amplifier still warm
+[aprobado] drumstick thrown
+[aprobado] guitar capo left
+[aprobado] microphone stand
+[aprobado] drum stool
+[aprobado] sheet music
+[aprobado] folded cymbal stand
+[aprobado] music stand
+[aprobado] guitar pick

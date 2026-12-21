@@ -1,12 +1,12 @@
-[pendiente] frascos de esquejes
-[pendiente] tutor de musgo
-[pendiente] semillero
-[pendiente] atomizador
-[pendiente] bandeja de humedad
-[pendiente] maceta
-[pendiente] regulador de luz
-[pendiente] regadera
-[pendiente] tierra oscura
-[pendiente] planta de cinturón
-[pendiente] hoja
-[pendiente] guantes de jardinería
+[aprobado] frascos de esquejes
+[aprobado] tutor de musgo
+[aprobado] semillero
+[aprobado] atomizador
+[aprobado] bandeja de humedad
+[aprobado] maceta
+[aprobado] regulador de luz
+[aprobado] regadera
+[aprobado] tierra oscura
+[rechazado] planta de cinturón
+[aprobado] hoja
+[aprobado] guantes de jardinería

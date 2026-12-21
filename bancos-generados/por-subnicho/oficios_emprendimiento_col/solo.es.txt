@@ -1,12 +1,12 @@
-[pendiente] mototaxi
-[pendiente] vendedor de plaza
-[pendiente] cocinera de fritanga
-[pendiente] palenquera
-[pendiente] pescador
-[pendiente] silletero
-[pendiente] taller
-[pendiente] mandil colgado
-[pendiente] herramientas ordenadas
-[pendiente] mesa de trabajo
-[pendiente] carnet gastado
-[pendiente] manos
+[aprobado] mototaxi
+[aprobado] vendedor de plaza
+[aprobado] cocinera de fritanga
+[aprobado] palenquera
+[aprobado] pescador
+[aprobado] silletero
+[rechazado] taller
+[aprobado] mandil colgado
+[aprobado] caja de herramientas
+[aprobado] mesa de trabajo
+[aprobado] carnet gastado
+[rechazado] manos

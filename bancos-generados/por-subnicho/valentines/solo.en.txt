@@ -1,12 +1,12 @@
-[pendiente] heart drawn
-[pendiente] two tickets torn
-[pendiente] ribbon tied
-[pendiente] letter folded
-[pendiente] two rings stacked
-[pendiente] chocolate square
-[pendiente] candle lit
-[pendiente] photo booth strip
-[pendiente] ring bearer pillow
-[pendiente] proposal note folded
-[pendiente] roses the color
-[pendiente] letter read aloud
+[aprobado] heart drawn
+[aprobado] two tickets torn
+[aprobado] ribbon tied
+[aprobado] letter folded
+[aprobado] two rings stacked
+[aprobado] chocolate square
+[aprobado] candle lit
+[aprobado] photo booth strip
+[aprobado] ring bearer pillow
+[aprobado] proposal note folded
+[aprobado] red rose
+[aprobado] letter read aloud

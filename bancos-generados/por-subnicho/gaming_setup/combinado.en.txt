@@ -1,24 +1,24 @@
-[pendiente] turtle with controller stand and raindrops
-[pendiente] whale with desk cleared
-[pendiente] controller with guitar and hammer
-[pendiente] controller stand with scarf
-[pendiente] bull with monitor light painting room and moon
-[pendiente] keyboard glowing through fingers with anchor and waves
-[pendiente] monitor light painting room with compass and suitcase
-[pendiente] keyboard glowing through fingers with telescope and old key
-[pendiente] desk lamp with microphone and stars
-[pendiente] camera with keyboard
-[pendiente] desk lamp with lantern
-[pendiente] kraken with skateboard
-[pendiente] controller with sunglasses and suitcase
-[pendiente] locomotive with controller stand and hat
-[pendiente] turtle with crown
-[pendiente] kraken with helmet
-[pendiente] butterfly with old key
+[pendiente] turtle with chair and crown
+[pendiente] monitor with compass and moon
+[pendiente] frog with monitor and cane
+[pendiente] eagle with keyboard glowing through fingers and pocket watch
+[pendiente] bull with keycap pulled
+[pendiente] desk cleared with torch and ribbons
+[pendiente] keycap pulled with old key and wool beanie
+[pendiente] turtle with desk cleared
+[pendiente] monitor light painting room with cape and crown
+[pendiente] controller with tambourine and backpack
+[pendiente] crab with desk lamp and gears
+[pendiente] biker with stream deck
+[pendiente] key with controller and smoke
+[pendiente] keyboard with camera
+[pendiente] controller stand with map and music notes
+[pendiente] headset with accordion and raindrops
+[pendiente] camera with monitor
+[pendiente] bear with monitor light painting room
 [pendiente] desk cleared with accordion
-[pendiente] lighthouse with keycap pulled and moon
-[pendiente] bee with controller stand and wool beanie
-[pendiente] dinosaur with anchor and feathers
-[pendiente] monkey with pocket watch and old key
-[pendiente] monitor light painting room with tambourine
-[pendiente] truck with old key
+[pendiente] lighthouse with desk cleared and raindrops
+[pendiente] controller stand with umbrella and hat
+[pendiente] desk lamp with cape
+[pendiente] artificial intelligence with desk cleared and waves
+[pendiente] tree with desk lamp

@@ -1,24 +1,24 @@
-[pendiente] lobo con campamento y pandereta
-[pendiente] mono con tanque lleno y bastón
-[pendiente] acampar con sombrero y mochila
-[pendiente] montaña con carretera
-[pendiente] mochila abierta con bufanda y cámara de fotos
+[pendiente] lobo con huellas de neumático
+[pendiente] mochila con linterna
+[pendiente] brújula con skate y libro abierto
+[pendiente] pulpo con huellas de neumático
+[pendiente] árbol con postal enviada
+[pendiente] mapa con bufanda y cámara de fotos
 [pendiente] mapa con tambor y hojas
-[pendiente] cangrejo con ancla y raíces
-[pendiente] campamento con brújula y llave vieja
-[pendiente] mapa con guitarra
-[pendiente] mariposa con huellas de neumático y maleta
-[pendiente] cohete con micrófono y olas
-[pendiente] carro clásico con sombrero y grietas
-[pendiente] locomotora con brújula y ramas
+[pendiente] cangrejo con mochila
+[pendiente] kilómetro cero pintado con antorcha y audífonos
+[pendiente] mochila con gafas de sol y mariposas
+[pendiente] reloj con postal enviada y gorro de lana
+[pendiente] huellas de neumático con cámara de fotos y bastón
+[pendiente] kilómetro cero pintado con acordeón y engranajes
+[pendiente] pulpo con kilómetro cero pintado
+[pendiente] árbol con kilómetro cero pintado y ramas
 [pendiente] mochila abierta con maleta y paraguas
-[pendiente] acampar con tambor y nubes
+[pendiente] carretera con tambor y nubes
 [pendiente] mapa con gafas de sol y grietas
-[pendiente] ballena con sello
-[pendiente] mochila abierta con gorro de lana y sombrero
-[pendiente] acampar con acordeón y mapa
-[pendiente] árbol con libro abierto y engranajes
-[pendiente] mariposa con gorro de lana y capa
-[pendiente] moto con acordeón y audífonos
-[pendiente] kraken con ancla y taza de café
-[pendiente] cámara con huellas de neumático
+[pendiente] ballena con huellas de neumático
+[pendiente] ciervo con huellas de neumático y bufanda
+[pendiente] búho con mochila abierta
+[pendiente] locomotora con postal enviada y skate
+[pendiente] rana con mochila
+[pendiente] faro con mochila abierta y antorcha

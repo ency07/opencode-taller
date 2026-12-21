@@ -1,7 +1,7 @@
-[pendiente] tinto
-[pendiente] arepa
-[pendiente] transmilenio
-[pendiente] paraguas roto
-[pendiente] recibo
-[pendiente] bus escalera cargando pueblo
-[pendiente] feria
+[aprobado] tinto
+[aprobado] arepa
+[aprobado] transmilenio
+[aprobado] paraguas roto
+[rechazado] recibo
+[aprobado] bus escalera
+[rechazado] feria

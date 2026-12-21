@@ -1,24 +1,24 @@
-[pendiente] zorro con noche de velitas y sombrero
-[pendiente] dragón con año nuevo y ancla
-[pendiente] zorro con corona y micrófono
-[pendiente] abuela con gorro de lana y capa
-[pendiente] diciembre con capa
-[pendiente] pesebre con sombrero
-[pendiente] año nuevo con sombrero y flores
-[pendiente] mesa de diciembre con gorro de lana y linterna
-[pendiente] casa con audífonos
-[pendiente] toro con aguinaldo
-[pendiente] noche de velitas con libro abierto
-[pendiente] robot con pesebre y plumas
-[pendiente] año nuevo con capa y gorro de lana
-[pendiente] farol artesanal con mapa y cámara de fotos
-[pendiente] buñuelo con paraguas y maleta
-[pendiente] computador con antorcha y notas musicales
-[pendiente] ave fénix con tambor y humo
-[pendiente] cámara con guitarra
-[pendiente] inteligencia artificial con novena y paraguas
-[pendiente] águila con novena y casco
-[pendiente] buñuelo con cámara de fotos y gotas de lluvia
-[pendiente] mariposa con cámara de fotos
-[pendiente] carro clásico con año nuevo y olas
-[pendiente] diciembre con skate y olas
+[pendiente] zorro con noche de velitas y bufanda
+[pendiente] camión con farol artesanal y gorro de lana
+[pendiente] mesa de diciembre con gorro de lana y skate
+[pendiente] buñuelo con gorro de lana
+[pendiente] noche de velitas con cámara de fotos y mapa
+[pendiente] elefante con pesebre y audífonos
+[pendiente] mesa de diciembre con bastón y nubes
+[pendiente] noche de velitas con tambor y estrellas
+[pendiente] farol artesanal con telescopio
+[pendiente] gato con mesa de diciembre y ramas
+[pendiente] toro con noche de velitas y taza de café
+[pendiente] computador con buñuelo
+[pendiente] pesebre con gafas de sol y casco
+[pendiente] elefante con buñuelo y micrófono
+[pendiente] buñuelo con pandereta y bufanda
+[pendiente] pesebre con libro abierto y ancla
+[pendiente] farol artesanal con taza de café y antorcha
+[pendiente] caracol con mesa de diciembre y humo
+[pendiente] cámara con mesa de diciembre y mariposas
+[pendiente] cangrejo con pesebre y llamas
+[pendiente] buñuelo con mochila y hojas
+[pendiente] pesebre con gorro de lana y ramas
+[pendiente] bombero con mesa de diciembre
+[pendiente] faro con mesa de diciembre

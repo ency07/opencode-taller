@@ -1,8 +1,8 @@
-[pendiente] spoon standing upright
-[pendiente] container returned home empty
-[pendiente] knife
-[pendiente] bread torn
-[pendiente] salt pinched
-[pendiente] recipe card
-[pendiente] cutting board
-[pendiente] spoon
+[aprobado] spoon standing upright
+[aprobado] empty container back home
+[aprobado] knife
+[aprobado] torn bread
+[aprobado] pinch of salt
+[aprobado] recipe card
+[aprobado] cutting board
+[aprobado] spoon

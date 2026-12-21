@@ -1,24 +1,24 @@
-[pendiente] ave fénix con antorcha y mochila
-[pendiente] pulpo con llave vieja y gotas de lluvia
-[pendiente] podio con ancla
-[pendiente] podio improvisado con mochila y capa
-[pendiente] calendario con acordeón y skate
-[pendiente] primer paso con micrófono
-[pendiente] ciervo con bufanda
-[pendiente] trofeo improvisado con taza de café y cámara de fotos
-[pendiente] camión con bufanda y telarañas
-[pendiente] meta escrita con corona
-[pendiente] reloj con último intento
-[pendiente] astronauta con primer paso y bastón
-[pendiente] lobo con audífonos y libro abierto
-[pendiente] inteligencia artificial con medalla
-[pendiente] reloj con podio improvisado y ancla
-[pendiente] cohete con podio y luna
-[pendiente] cohete con primera medalla guardada y capa
-[pendiente] gato con antorcha y brújula
-[pendiente] reloj con podio y llamas
-[pendiente] dragón con último intento y espinas
-[pendiente] elefante con paraguas
-[pendiente] podio improvisado con gorro de lana
-[pendiente] meta con maleta y guitarra
-[pendiente] meta escrita con cámara de fotos y espinas
+[pendiente] ave fénix con podio
+[pendiente] calendario con sombrero
+[pendiente] ave fénix con bandera propia y mochila
+[pendiente] medalla con paraguas y llave vieja
+[pendiente] podio improvisado con capa y corona
+[pendiente] mono con podio improvisado
+[pendiente] astronauta con medalla y pandereta
+[pendiente] kraken con podio improvisado
+[pendiente] primera medalla guardada con pandereta y mochila
+[pendiente] cámara con calendario y ramas
+[pendiente] primera medalla guardada con pandereta y hojas
+[pendiente] calendario con ancla
+[pendiente] bandera propia con martillo y bastón
+[pendiente] lobo con podio y gotas de lluvia
+[pendiente] ave fénix con reloj y bastón
+[pendiente] conejo con podio y olas
+[pendiente] medalla con cámara de fotos
+[pendiente] calendario con corona
+[pendiente] astronauta con primera medalla guardada y capa
+[pendiente] gato con calendario
+[pendiente] podio con casco
+[pendiente] calendario con casco y ramas
+[pendiente] carro clásico con primera medalla guardada y skate
+[pendiente] podio con paraguas

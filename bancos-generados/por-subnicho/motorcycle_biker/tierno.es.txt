@@ -1,16 +1,16 @@
-[pendiente] mono con espejo y una galleta
-[pendiente] abeja con guante de motociclista y flores en la cabeza
-[pendiente] alce con faro abriendo la noche y estrellitas
-[pendiente] alce con pantuflas y una galleta
-[pendiente] calavera con un paraguas pequeño y un lazo
-[pendiente] zorro con mano de acelerador marcada y una manta tejida
-[pendiente] ballena con una galleta y un globo atado
-[pendiente] elefante con gorro de lana y mariposas alrededor
+[pendiente] mono con saco de alforjas y una galleta
+[pendiente] tortuga con bota de moto y un sombrero de paja
+[pendiente] toro con faro abriendo la noche y gorro de lana
+[pendiente] cuervo con bota de moto y una taza humeante
+[pendiente] toro con bota de moto y una galleta
+[pendiente] calavera con espejo y un paraguas pequeño
+[pendiente] bombero con casco y mariposas alrededor
+[pendiente] serpiente con pistón de pisapapeles y un corazón diminuto
+[pendiente] abeja con faro abriendo la noche y una linterna de papel
+[pendiente] águila con casco y mariposas alrededor
 [pendiente] dragón con chaleco de cuero y un paraguas pequeño
-[pendiente] ave fénix con una carta con sello y bufanda a rayas
-[pendiente] cangrejo con una linterna de papel y un corazón diminuto
-[pendiente] robot con una carta con sello y un corazón diminuto
-[pendiente] búho con tanque de gasolina y hojitas en el pelo
-[pendiente] calavera con casco y hojitas en el pelo
-[pendiente] tortuga con tubo de escape y un sombrero de paja
-[pendiente] serpiente con calcomanía de ruta y un sombrero de paja
+[pendiente] dragón con bota de moto y mariposas alrededor
+[pendiente] oso con lata de aceite y una carta con sello
+[pendiente] robot con chaleco de cuero y pantuflas
+[pendiente] robot con lata de aceite y un corazón diminuto
+[pendiente] búho con espejo y hojitas en el pelo

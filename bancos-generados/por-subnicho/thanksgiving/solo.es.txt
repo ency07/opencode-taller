@@ -1,12 +1,12 @@
-[pendiente] mesa ampliada
-[pendiente] plato servido antes de
-[pendiente] borde de pay sellado
-[pendiente] sobras
-[pendiente] silla traída
-[pendiente] pavo
-[pendiente] mesa
-[pendiente] centro de mesa
-[pendiente] cornucopia
-[pendiente] bote de gratitud
-[pendiente] barco de gravy
-[pendiente] salsa de arándanos
+[rechazado] mesa ampliada
+[rechazado] plato servido antes de
+[rechazado] borde de pay sellado
+[rechazado] sobras
+[rechazado] silla traída
+[aprobado] pavo
+[aprobado] mesa
+[aprobado] centro de mesa
+[aprobado] cornucopia
+[rechazado] bote de gratitud
+[aprobado] barco de gravy
+[aprobado] salsa de arándanos

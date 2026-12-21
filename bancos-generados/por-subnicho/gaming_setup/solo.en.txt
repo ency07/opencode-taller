@@ -1,12 +1,12 @@
-[pendiente] controller
-[pendiente] desk cleared
-[pendiente] keycap pulled
-[pendiente] stream deck
-[pendiente] cables braided
-[pendiente] chair
-[pendiente] desk lamp
-[pendiente] controller stand
-[pendiente] keyboard
-[pendiente] headset
-[pendiente] monitor
-[pendiente] led strip
+[aprobado] controller
+[aprobado] desk cleared
+[aprobado] keycap pulled
+[aprobado] stream deck
+[aprobado] cables braided
+[aprobado] chair
+[aprobado] desk lamp
+[aprobado] controller stand
+[aprobado] keyboard
+[aprobado] headset
+[aprobado] monitor
+[aprobado] led strip

@@ -101,18 +101,18 @@ function construir(cat, lang, anchors, pools, r) {
   const tema = anchors.length ? pick(r, anchors) : pick(r, pools.acc);
   const dist = function (list, ...usados) { for (let i = 0; i < 12; i++) { const x = pick(r, list); if (usados.every(function (u) { return norm(u) !== norm(x) && norm(u).indexOf(norm(x)) === -1 && norm(x).indexOf(norm(u)) === -1; })) return x; } return pick(r, list); };
   if (cat === 'combinado') {
-    const B = esProt && r() < 0.6 ? dist(anchors.length ? anchors : pools.acc, A) : dist(pools.acc, A);
+    const B = esProt && anchors.length ? dist(anchors, A) : dist(pools.acc, A); /* si A no es del subnicho, B sí lo es */
     if (r() < 0.7) { const C = dist(pools.ext.concat(pools.acc), A, B); return A + ' ' + c.con + ' ' + B + ' ' + c.y + ' ' + C; }
     return A + ' ' + c.con + ' ' + B;
   }
   if (cat === 'tierno') {
     const T1 = dist(pools.tierno, A); const T2 = dist(pools.tierno, A, T1);
-    if (anchors.length && r() < 0.5) return A + ' ' + c.con + ' ' + tema + ' ' + c.y + ' ' + T1;
+    if (anchors.length) return A + ' ' + c.con + ' ' + tema + ' ' + c.y + ' ' + T1;
     return A + ' ' + c.con + ' ' + T1 + ' ' + c.y + ' ' + T2;
   }
   if (cat === 'divertido') {
     const D = pick(r, pools.div);
-    if (anchors.length && r() < 0.5) return A + ' ' + c.con + ' ' + tema + ' ' + D;
+    if (anchors.length) return A + ' ' + c.con + ' ' + tema + ' ' + D;
     if (r() < 0.4) { const B = dist(pools.acc, A, D); return A + ' ' + c.con + ' ' + B + ' ' + D; }
     return A + ' ' + D;
   }
@@ -147,6 +147,9 @@ function generarTodo(U, opciones) {
       const banco = sn[lang]; if (!banco.length) return;
       banco.forEach(function (t) { push({ subnicho: id, idioma: lang, categoria: 'solo', texto: t, origen: 'banco', estado: 'aprobado' }); });
       const anchors = uniq(banco.map(function (t) { return cabeza(t, lang); }).filter(Boolean));
+      /* Con revisión: los combinados solo usan piezas aprobadas (las del Taller o las que alguien aprobó); nunca las rechazadas ni las sin revisar. */
+      const bancoN = new Set(banco.map(norm)); const rev = opciones.revision;
+      const anchorsOk = rev ? anchors.filter(function (a) { return bancoN.has(norm(a)) || rev.aprobados.has(id + '|' + lang + '|' + norm(a)); }) : anchors;
       const pools = poolsDe(lang, false); const cupos = Object.assign({}, CUPOS.general, opciones.cupos || {});
       anchors.filter(function (a) { return !banco.some(function (b) { return norm(b) === norm(a); }); }).slice(0, cupos.solo)
         .forEach(function (a) { push({ subnicho: id, idioma: lang, categoria: 'solo', texto: a, origen: 'combinador' }); });
@@ -154,7 +157,7 @@ function generarTodo(U, opciones) {
         const r = rng(semilla + '|' + id + '|' + lang + '|' + cat); let n = 0; let intentos = 0;
         while (n < cupos[cat] && intentos < cupos[cat] * 30) {
           intentos++;
-          const t = construir(cat, lang, anchors, pools, r);
+          const t = construir(cat, lang, anchorsOk, pools, r);
           if (t && palabras(t) <= 16 && push({ subnicho: id, idioma: lang, categoria: cat, texto: t, origen: 'combinador' })) n++;
         }
       });
@@ -167,7 +170,8 @@ function generarTodo(U, opciones) {
     Object.keys(U.gospel[lang]).forEach(function (dom) {
       const d = U.gospel[lang][dom];
       d.objetos.forEach(function (t) { push({ subnicho: sid, dominio: dom, idioma: lang, categoria: 'solo', texto: t, origen: 'banco', estado: 'aprobado', doctrinal: true }); });
-      const anchors = uniq(d.objetos.map(function (t) { return cabeza(t, lang); }).filter(Boolean));
+      const PROHIBIDO_GOSPEL = /\b(cruz gigante|paloma|ángel|angel|dove|decreto|horóscopo|tarot|amuleto)\b/i; /* nunca como pieza de un combinado nuevo */
+      const anchors = uniq(d.objetos.map(function (t) { return cabeza(t, lang); }).filter(Boolean)).filter(function (a) { return !PROHIBIDO_GOSPEL.test(a); });
       /* Divertido e incómodo de Gospel: frases completas, repartidas SIN repetir entre dominios. */
       ['divertido', 'incomodo'].forEach(function (cat) {
         const lista = par(cat === 'divertido' ? S.G_DIV_FULL : S.G_INC_FULL, lang); const r = rng(semilla + '|' + sid + '|' + dom + '|' + cat + '|full'); let n = 0; let intentos = 0;

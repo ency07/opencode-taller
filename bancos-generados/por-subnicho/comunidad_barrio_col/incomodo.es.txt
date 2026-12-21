@@ -3,9 +3,9 @@
 [pendiente] ave fénix con un reloj derretido en el pecho
 [pendiente] silla con una máscara que se cae a pedazos
 [pendiente] toro con el mismo día repetido en un reloj roto
-[pendiente] equipo frente a una mesa servida para nadie
-[pendiente] foto con la boca cerrada con hilo dorado
-[pendiente] foto sosteniendo una balanza inclinada
+[pendiente] silla frente a una mesa servida para nadie
+[pendiente] silla extra con la boca cerrada con hilo dorado
+[pendiente] silla extra sosteniendo una balanza inclinada
 [pendiente] mariposa frente a una mesa servida para nadie
 [pendiente] oso mirando una puerta que no se abre
 [pendiente] mono entre dos caminos sin elegir
@@ -13,4 +13,4 @@
 [pendiente] perro con una luz encendida en el pecho
 [pendiente] zorro hundiéndose sin dejar de sonreír
 [pendiente] lobo con la jaula abierta y sin salir
-[pendiente] foto hundiéndose sin dejar de sonreír
+[pendiente] silla extra hundiéndose sin dejar de sonreír

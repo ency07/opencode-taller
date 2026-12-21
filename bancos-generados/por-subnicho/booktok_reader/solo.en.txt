@@ -1,8 +1,8 @@
-[pendiente] book cracked open
-[pendiente] spines lined
-[pendiente] window nook
-[pendiente] margins full
-[pendiente] reading chair
-[pendiente] bookmark ribbon tied
-[pendiente] book stack
-[pendiente] book cracked
+[aprobado] book cracked open
+[aprobado] row of lined book spines
+[aprobado] window nook
+[aprobado] page with full margins
+[aprobado] reading chair
+[aprobado] bookmark ribbon tied
+[aprobado] book stack
+[aprobado] book cracked

@@ -1,16 +1,16 @@
 [pendiente] hilo traido creciendo desde una grieta
 [pendiente] ave fénix cargando su propia sombra
-[pendiente] piedra pulida con huellas que se alejan
-[pendiente] paso dibujado con la boca cerrada con hilo dorado
-[pendiente] página con la jaula abierta y sin salir
-[pendiente] paso dibujado con un reloj derretido en el pecho
+[pendiente] lápiz afilado con huellas que se alejan
+[pendiente] sobre de semillas abierto con la boca cerrada con hilo dorado
+[pendiente] sobre de semillas abierto con la jaula abierta y sin salir
+[pendiente] sobre de semillas abierto con un reloj derretido en el pecho
 [pendiente] gato creciendo desde una grieta
 [pendiente] árbol con los ojos tapados por hojas secas
-[pendiente] bote pequeño empujado cargando su propia sombra
+[pendiente] hilo traido cargando su propia sombra
 [pendiente] caracol con la boca cerrada con hilo dorado
-[pendiente] lápiz afilado con una luz encendida en el pecho
+[pendiente] sobre de semillas con una luz encendida en el pecho
 [pendiente] conejo con la jaula abierta y sin salir
-[pendiente] piedra pulida con un reloj derretido en el pecho
+[pendiente] lápiz afilado con un reloj derretido en el pecho
 [pendiente] dinosaurio mirando una puerta que no se abre
 [pendiente] moto con huellas que se alejan
 [pendiente] sobre de semillas abierto hundiéndose sin dejar de sonreír

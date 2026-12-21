@@ -1,12 +1,12 @@
-[pendiente] tarjeta
-[pendiente] sartén ya lavada
-[pendiente] flor cortada corta
-[pendiente] mandil colgado otra vez
-[pendiente] receta duplicada sin
-[pendiente] llamada
-[pendiente] imán
-[pendiente] foto enmarcada
-[pendiente] bandeja
-[pendiente] pulsera
-[pendiente] carta
-[pendiente] desayuno
+[rechazado] tarjeta
+[aprobado] sartén ya lavada
+[aprobado] flor cortada
+[aprobado] mandil colgado otra vez
+[aprobado] receta duplicada
+[rechazado] llamada
+[aprobado] imán
+[aprobado] foto enmarcada
+[aprobado] bandeja
+[aprobado] pulsera
+[aprobado] carta
+[aprobado] desayuno

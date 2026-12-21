@@ -1,24 +1,24 @@
-[pendiente] unión magdalena con capa y mochila
-[pendiente] calavera con libro abierto y bastón
-[pendiente] bombero con cancha improvisada
-[pendiente] ciervo con deporte de río y engranajes
-[pendiente] tiburón con fútbol de vereda y paraguas
-[pendiente] bombero con patinaje y hojas
-[pendiente] millonarios embajador con linterna y estrellas
-[pendiente] montaña con medalla escolar y flores
-[pendiente] cancha de sabana con llave vieja y brújula
-[pendiente] cancha de pique con reloj de bolsillo y flores
-[pendiente] unión magdalena con libro abierto y linterna
-[pendiente] cohete con boxeo de esquina y luna
-[pendiente] perro con medellín poderoso y cintas
-[pendiente] balón gastado con llave vieja y telarañas
-[pendiente] tiburón con brújula
-[pendiente] balón de parque con acordeón y mariposas
-[pendiente] astronauta con cancha improvisada
-[pendiente] kilómetro de playa con sombrero y gafas de sol
-[pendiente] bombero con equipo de vereda y skate
-[pendiente] dragón con unión magdalena
-[pendiente] cohete con medellín poderoso y martillo
-[pendiente] camión con mochila y ramas
-[pendiente] deporte ecuestre de sabana con skate y cámara de fotos
-[pendiente] cancha de sabana con casco y nubes
+[pendiente] boxeo de esquina con capa y mochila
+[pendiente] calavera con béisbol llanero y mochila
+[pendiente] computador con balón y casco
+[pendiente] carro clásico con medellín poderoso y paraguas
+[pendiente] millonarios embajador con casco y engranajes
+[pendiente] perro con deporte de río y ancla
+[pendiente] ciclismo de montaña con corona y cintas
+[pendiente] ciclismo de montaña con gorro de lana
+[pendiente] motociclista con medalla escolar y flores
+[pendiente] equipo de vereda con llave vieja y brújula
+[pendiente] deporte ecuestre de sabana con reloj de bolsillo y flores
+[pendiente] béisbol de barrio con libro abierto y linterna
+[pendiente] cohete con balón y micrófono
+[pendiente] deporte de río con skate y luciérnagas
+[pendiente] conejo con grito de gol compartido y llave vieja
+[pendiente] millonarios embajador con casco y libro abierto
+[pendiente] árbol con nacional de corazón verde y martillo
+[pendiente] béisbol de barrio con micrófono y humo
+[pendiente] cangrejo con balón de parque y nubes
+[pendiente] patinaje de barrio con mapa
+[pendiente] equipo de vereda con reloj de bolsillo
+[pendiente] atletismo comunitario con gorro de lana
+[pendiente] cohete con deporte de río y ramas
+[pendiente] ave fénix con béisbol de barrio y espinas

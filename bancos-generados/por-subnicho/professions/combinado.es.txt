@@ -1,24 +1,24 @@
-[pendiente] delantal con brújula y mariposas
-[pendiente] ballena con reloj parado y plumas
-[pendiente] perro con casco y bastón
-[pendiente] cinta métrica enrollada con guitarra y audífonos
-[pendiente] búho con termo de café
-[pendiente] ave fénix con casco y cintas
-[pendiente] taza de café dejada con reloj de bolsillo y bufanda
-[pendiente] rana con cinta métrica enrollada y bastón
-[pendiente] ave fénix con arnés de herramientas y paraguas
-[pendiente] ciervo con delantal doblado y engranajes
+[pendiente] llave inglesa dejada con brújula y mariposas
+[pendiente] ballena con estetoscopio enroscado y micrófono
+[pendiente] taza de café dejada con mapa y notas musicales
+[pendiente] delantal doblado con acordeón y flores
+[pendiente] llave inglesa dejada con gafas de sol y bufanda
+[pendiente] reloj con casco apoyado y linterna
+[pendiente] arnés de herramientas con audífonos
+[pendiente] bombero con arnés de herramientas
+[pendiente] taza de café dejada con skate y llave vieja
+[pendiente] búho con delantal doblado y bufanda
+[pendiente] taza de café dejada con paraguas y engranajes
 [pendiente] martillo gastado con tambor
-[pendiente] abeja con llave vieja y skate
-[pendiente] guantes de trabajo con corona y bastón
-[pendiente] dinosaurio con delantal doblado y raíces
-[pendiente] búho con taza de café dejada
-[pendiente] estetoscopio enroscado con pandereta y linterna
-[pendiente] reloj parado con libro abierto y espinas
-[pendiente] plano a medias con casco y guitarra
-[pendiente] llave ajustable apoyada con capa y estrellas
-[pendiente] plano a medias con taza de café y pandereta
-[pendiente] taza de café dejada con ancla
-[pendiente] inteligencia artificial con termo de café y tambor
-[pendiente] taza de café dejada con bufanda y guitarra
-[pendiente] faro con nivel de burbuja y luciérnagas
+[pendiente] abeja con plano a medias
+[pendiente] plano a medias con tambor y hojas
+[pendiente] delantal doblado con capa y estrellas
+[pendiente] arnés de herramientas con acordeón y flores
+[pendiente] arnés de herramientas con casco y telescopio
+[pendiente] cohete con martillo gastado y espinas
+[pendiente] cohete con escarapela prendida y tambor
+[pendiente] arnés de herramientas con capa
+[pendiente] arnés de herramientas con gorro de lana y telarañas
+[pendiente] llave inglesa dejada con tambor y guitarra
+[pendiente] inteligencia artificial con llave inglesa dejada
+[pendiente] arnés de herramientas con casco

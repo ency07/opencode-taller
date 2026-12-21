@@ -1,24 +1,24 @@
-[pendiente] pestillo magnético con sombrero y llamas
-[pendiente] pulpo con cafetera ennegrecida y estrellas
-[pendiente] calavera con bufanda y bastón
-[pendiente] espejo lateral con mapa y raíces
-[pendiente] serpiente con gafas de sol y luciérnagas
-[pendiente] pestillo magnético con pandereta y humo
-[pendiente] faro con toldo atado
-[pendiente] toalla colgada con bastón y guitarra
-[pendiente] carretera de montaña doblada con bastón
-[pendiente] cafetera ennegrecida con telescopio y llave vieja
-[pendiente] ventana condensada con sombrero
-[pendiente] luces de serie con corona
-[pendiente] tortuga con tambor y taza de café
-[pendiente] toldo atado con linterna
-[pendiente] rana con guitarra y micrófono
-[pendiente] computador con toldo atado
-[pendiente] gato con fogata pequeña y llamas
-[pendiente] toldo atado con maleta
-[pendiente] extensiones enredadas con capa y martillo
-[pendiente] taza de acero con brújula y hojas
-[pendiente] pulpo con mapa
-[pendiente] placa solar con bastón y mariposas
-[pendiente] bicicleta con pestillo magnético
-[pendiente] astronauta con toldo atado y llamas
+[pendiente] mapa con sombrero y llamas
+[pendiente] pulpo con mapa y raíces
+[pendiente] saco de dormir enrollado con acordeón
+[pendiente] fogata pequeña con audífonos
+[pendiente] saco de dormir enrollado con audífonos
+[pendiente] motociclista con fogata pequeña y luciérnagas
+[pendiente] mapa con pandereta y humo
+[pendiente] faro con mapa y skate
+[pendiente] pestillo magnético con bastón y guitarra
+[pendiente] fogata pequeña con bastón
+[pendiente] carretera de montaña doblada con telescopio y llave vieja
+[pendiente] mapa con sombrero
+[pendiente] fogata pequeña con corona
+[pendiente] tortuga con cajón de cocina
+[pendiente] montaña con mapa y olas
+[pendiente] abeja con parrilla
+[pendiente] cafetera ennegrecida con llave vieja
+[pendiente] cafetera ennegrecida con tambor
+[pendiente] carretera de montaña doblada con gorro de lana y llamas
+[pendiente] cafetera ennegrecida con maleta
+[pendiente] toldo atado con capa y martillo
+[pendiente] mesa plegable atada con brújula y hojas
+[pendiente] pulpo con cajón de cocina y telescopio
+[pendiente] ventana condensada con bastón y mariposas

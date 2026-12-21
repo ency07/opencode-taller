@@ -1,16 +1,16 @@
-[pendiente] rana con un corazón diminuto y flores en la cabeza
-[pendiente] caracol con una manta tejida y gorro de lana
-[pendiente] cangrejo con flores en la cabeza y una galleta
-[pendiente] lobo con meta escrita y una manta tejida
-[pendiente] lobo con pantuflas y una taza humeante
-[pendiente] robot con flores en la cabeza y un globo atado
-[pendiente] dinosaurio con mariposas alrededor y estrellitas
-[pendiente] rana con un paraguas pequeño y una linterna de papel
-[pendiente] alce con reloj y una taza humeante
-[pendiente] caballo con flores en la cabeza y una carta con sello
-[pendiente] astronauta con calendario y una galleta
-[pendiente] perro con pared y una taza humeante
-[pendiente] caracol con pared y una manta tejida
-[pendiente] pulpo con trofeo improvisado y una galleta
-[pendiente] gato con estrellitas y una taza humeante
-[pendiente] lobo con gorro de lana y un paraguas pequeño
+[pendiente] rana con bandera propia y un corazón diminuto
+[pendiente] mono con medalla y una manta tejida
+[pendiente] toro con medalla y una taza humeante
+[pendiente] ave fénix con calendario y gorro de lana
+[pendiente] toro con medalla y gorro de lana
+[pendiente] mariposa con podio improvisado y pantuflas
+[pendiente] kraken con bandera propia y un globo atado
+[pendiente] dinosaurio con bandera propia y mariposas alrededor
+[pendiente] jirafa con calendario y un corazón diminuto
+[pendiente] robot con podio y gorro de lana
+[pendiente] dragón con calendario y estrellitas
+[pendiente] dinosaurio con reloj y una carta con sello
+[pendiente] astronauta con primera medalla guardada y una galleta
+[pendiente] cuervo con podio improvisado y gorro de lana
+[pendiente] zorro con primera medalla guardada y pantuflas
+[pendiente] águila con podio y un corazón diminuto

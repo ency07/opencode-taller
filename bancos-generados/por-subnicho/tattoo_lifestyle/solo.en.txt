@@ -1,12 +1,12 @@
-[pendiente] ink caps poured
-[pendiente] rose
-[pendiente] sleeve half finished
-[pendiente] aftercare balm open
-[pendiente] shop chair worn
-[pendiente] magnet mat
-[pendiente] tattoo machine cord wrapped
-[pendiente] flash sheet
-[pendiente] stencil frame
-[pendiente] ink bottle
-[pendiente] tattoo needle
-[pendiente] skin practice pad
+[aprobado] ink bottle pouring onto caps
+[aprobado] rose
+[aprobado] half‑finished shirt sleeve
+[aprobado] aftercare balm open
+[aprobado] shop chair worn
+[aprobado] magnet mat
+[aprobado] tattoo machine cord wrapped
+[aprobado] flash sheet
+[aprobado] stencil frame
+[aprobado] ink bottle
+[aprobado] tattoo needle
+[aprobado] skin practice pad
