@@ -22,3 +22,8 @@ Volver a correr el paso 1 no pierde nada de lo ya revisado.
 - `lib.js`: carga los mismos archivos que usa la página (63 subnichos, 10 mercados, 13 dominios Gospel) y arma las combinaciones.
 - Gospel usa solo símbolos bíblicos dibujables, sin cruz gigante, paloma, ángeles ni nada esotérico, y todo se marca para revisión doctrinal.
 - Solo objetos; las frases (`__phrase__`) no se generan aquí.
+
+## Cargar por defecto en el Taller (paso 5)
+Los bancos aprobados ya no hay que importarlos a mano: `node scripts/bancos/cargar.js` escribe `js/banco-generado.js`, que el Taller carga solo y suma a los objetos candidatos (capa de solo lectura; tu banco personal y el Editor de bancos no cambian).
+- Cada vez que se aprueben más líneas (por ejemplo las de Gospel): `node scripts/bancos/revisar.js aplicar` → `node scripts/bancos/cargar.js` → commit de `js/banco-generado.js`.
+- Gospel entra por dominio (BATTLE, REST...). Hasta que se aprueben, Gospel sigue con sus bancos propios.

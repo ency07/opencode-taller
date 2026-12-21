@@ -4,8 +4,325 @@
    Cada entrada: es / en / tags. Son ESCENAS completas de lámina (sujeto + luz + hora), no frases.
    Origen: lote generado por una IA económica, filtrado (sin marcas ni personajes con derechos, sin
    duplicados casi idénticos). Solo inspiración para elegir o variar el motivo: el motor NO lo
-   inserta en el prompt por su cuenta. fantasia_oscura: pendiente de lote. */
+   inserta en el prompt por su cuenta. fantasia_oscura: lote escrito a mano por Claude (35 escenas, un solo acento de color). */
 const DISPLATE_BANCO = {
+ "fantasia_oscura": [
+  {
+   "es": "Guerrero diminuto con farol ante un dragón dormido del tamaño de una montaña, niebla ámbar",
+   "en": "A tiny warrior with a lantern before a sleeping dragon the size of a mountain, amber fog",
+   "tags": [
+    "dragón",
+    "escala",
+    "farol"
+   ]
+  },
+  {
+   "es": "Ruinas de una catedral titánica cubiertas de raíces, una sola figura sube la escalinata",
+   "en": "Ruins of a titanic cathedral wrapped in roots, a lone figure climbs the stairway",
+   "tags": [
+    "ruinas",
+    "raíces",
+    "escalinata"
+   ]
+  },
+  {
+   "es": "Trono de piedra vacío en un salón colosal, rayo de luz carmesí desde una grieta del techo",
+   "en": "An empty stone throne in a colossal hall, a crimson shaft of light through a crack in the ceiling",
+   "tags": [
+    "trono",
+    "salón",
+    "luz"
+   ]
+  },
+  {
+   "es": "Caballero arrodillado ante un coloso de piedra que respira entre la bruma",
+   "en": "A knight kneeling before a stone colossus breathing in the mist",
+   "tags": [
+    "caballero",
+    "coloso",
+    "bruma"
+   ]
+  },
+  {
+   "es": "Bosque petrificado con árboles como columnas y un ciervo gigante de astas negras al fondo",
+   "en": "A petrified forest with trees like columns and a giant stag with black antlers in the distance",
+   "tags": [
+    "bosque",
+    "ciervo",
+    "columnas"
+   ]
+  },
+  {
+   "es": "Puente de piedra suspendido sobre un abismo de niebla, un viajero cruza hacia una torre rota",
+   "en": "A stone bridge hanging over an abyss of fog, a traveler crosses toward a broken tower",
+   "tags": [
+    "puente",
+    "abismo",
+    "torre"
+   ]
+  },
+  {
+   "es": "Serpiente marina gigante enroscada alrededor de un faro en ruinas bajo tormenta verde ácido",
+   "en": "A giant sea serpent coiled around a ruined lighthouse under an acid-green storm",
+   "tags": [
+    "serpiente",
+    "faro",
+    "tormenta"
+   ]
+  },
+  {
+   "es": "Ciudad en ruinas al pie de una criatura alada colosal posada sobre una torre",
+   "en": "A ruined city at the foot of a colossal winged creature perched on a tower",
+   "tags": [
+    "ciudad",
+    "criatura alada",
+    "torre"
+   ]
+  },
+  {
+   "es": "Mago encapuchado con báculo encendido frente a un portal de piedra agrietado",
+   "en": "A hooded mage with a lit staff before a cracked stone portal",
+   "tags": [
+    "mago",
+    "báculo",
+    "portal"
+   ]
+  },
+  {
+   "es": "Cementerio de armaduras gigantes hundidas en un pantano, una luciérnaga ámbar guía a un peregrino",
+   "en": "A graveyard of giant armors sunk in a swamp, an amber firefly guides a pilgrim",
+   "tags": [
+    "armaduras",
+    "pantano",
+    "peregrino"
+   ]
+  },
+  {
+   "es": "Lobo colosal de pelaje de ceniza aullando sobre un acantilado, guerrera diminuta a sus pies",
+   "en": "A colossal ash-furred wolf howling on a cliff, a tiny female warrior at its feet",
+   "tags": [
+    "lobo",
+    "acantilado",
+    "guerrera"
+   ]
+  },
+  {
+   "es": "Biblioteca en ruinas con estantes altos como montañas y un lector solitario con vela",
+   "en": "A ruined library with shelves tall as mountains and a lone reader with a candle",
+   "tags": [
+    "biblioteca",
+    "estantes",
+    "vela"
+   ]
+  },
+  {
+   "es": "Reino caído bajo un cielo de ceniza, estandartes rasgados ondean sobre una muralla rota",
+   "en": "A fallen kingdom under an ashen sky, torn banners wave over a broken wall",
+   "tags": [
+    "reino",
+    "muralla",
+    "estandartes"
+   ]
+  },
+  {
+   "es": "Gigante de roca dormido que forma una colina, con aldeanos diminutos y casas en su espalda",
+   "en": "A sleeping rock giant that forms a hill, with tiny villagers and houses on its back",
+   "tags": [
+    "gigante",
+    "colina",
+    "aldea"
+   ]
+  },
+  {
+   "es": "Dragón de hueso sobrevolando un valle de niebla, un arquero mira desde una roca",
+   "en": "A bone dragon flying over a fog valley, an archer watches from a rock",
+   "tags": [
+    "dragón",
+    "valle",
+    "arquero"
+   ]
+  },
+  {
+   "es": "Torre negra rodeada de cuervos al atardecer, un único ventanal encendido en verde ácido",
+   "en": "A black tower surrounded by crows at dusk, a single window glowing acid green",
+   "tags": [
+    "torre",
+    "cuervos",
+    "atardecer"
+   ]
+  },
+  {
+   "es": "Ermitaño con capa y farol atraviesa un desfiladero entre dos titanes de piedra",
+   "en": "A hermit in a cloak with a lantern crosses a gorge between two stone titans",
+   "tags": [
+    "ermitaño",
+    "desfiladero",
+    "titanes"
+   ]
+  },
+  {
+   "es": "Árbol colosal muerto con una corona de raíces y un caballo solitario a sus pies",
+   "en": "A colossal dead tree with a crown of roots and a lone horse at its feet",
+   "tags": [
+    "árbol",
+    "raíces",
+    "caballo"
+   ]
+  },
+  {
+   "es": "Kraken de tentáculos como torres emergiendo de un mar negro ante un barco diminuto",
+   "en": "A kraken with tentacles like towers rising from a black sea before a tiny ship",
+   "tags": [
+    "kraken",
+    "barco",
+    "mar"
+   ]
+  },
+  {
+   "es": "Cazador con capa al borde de un cráter donde duerme una bestia de escamas carmesí",
+   "en": "A hunter in a cape at the edge of a crater where a crimson-scaled beast sleeps",
+   "tags": [
+    "cazador",
+    "cráter",
+    "bestia"
+   ]
+  },
+  {
+   "es": "Escalera infinita tallada en una montaña, una figura sube hacia una puerta de luz ámbar",
+   "en": "An endless staircase carved into a mountain, a figure climbs toward an amber door of light",
+   "tags": [
+    "escalera",
+    "montaña",
+    "puerta"
+   ]
+  },
+  {
+   "es": "Espada clavada en la mano de una estatua gigante derrumbada entre la niebla",
+   "en": "A sword stuck in the hand of a giant fallen statue amid the mist",
+   "tags": [
+    "espada",
+    "estatua",
+    "niebla"
+   ]
+  },
+  {
+   "es": "Gárgola colosal con alas de piedra sobre una ciudad dormida bajo luna pálida",
+   "en": "A colossal gargoyle with stone wings above a sleeping city under a pale moon",
+   "tags": [
+    "gárgola",
+    "ciudad",
+    "luna"
+   ]
+  },
+  {
+   "es": "Viajera con un farol cruza un lago de espejo negro donde se refleja un castillo invertido",
+   "en": "A traveler with a lantern crosses a black mirror lake reflecting an inverted castle",
+   "tags": [
+    "viajera",
+    "lago",
+    "castillo"
+   ]
+  },
+  {
+   "es": "Ciervo de cuernos de ramas ardientes entre ruinas cubiertas de musgo al amanecer",
+   "en": "A stag with antlers of burning branches among moss-covered ruins at dawn",
+   "tags": [
+    "ciervo",
+    "ruinas",
+    "amanecer"
+   ]
+  },
+  {
+   "es": "Titán encadenado a un acantilado, olas gigantes y un bote diminuto acercándose",
+   "en": "A titan chained to a cliff, giant waves and a tiny boat approaching",
+   "tags": [
+    "titán",
+    "cadenas",
+    "bote"
+   ]
+  },
+  {
+   "es": "Mercader con carreta atraviesa un páramo bajo un esqueleto de dragón gigante",
+   "en": "A merchant with a cart crosses a wasteland beneath a giant dragon skeleton",
+   "tags": [
+    "mercader",
+    "páramo",
+    "esqueleto"
+   ]
+  },
+  {
+   "es": "Puerta de bronce enorme entreabierta en un muro de roca, luz carmesí y un caballero que la observa",
+   "en": "An enormous bronze door ajar in a rock wall, crimson light and a knight watching it",
+   "tags": [
+    "puerta",
+    "muro",
+    "caballero"
+   ]
+  },
+  {
+   "es": "Bruja de la niebla con farol caminando entre troncos gigantes de un bosque dormido",
+   "en": "A mist witch with a lantern walking among giant trunks of a sleeping forest",
+   "tags": [
+    "bruja",
+    "bosque",
+    "niebla"
+   ]
+  },
+  {
+   "es": "Águila colosal de plumas de ceniza sobre picos nevados con un jinete diminuto",
+   "en": "A colossal ash-feathered eagle above snowy peaks with a tiny rider",
+   "tags": [
+    "águila",
+    "picos",
+    "jinete"
+   ]
+  },
+  {
+   "es": "Monasterio en la cima de una columna de roca entre nubes, un monje sube por una cuerda",
+   "en": "A monastery atop a rock column among clouds, a monk climbs a rope",
+   "tags": [
+    "monasterio",
+    "columna",
+    "monje"
+   ]
+  },
+  {
+   "es": "Mar de espadas clavadas en un campo de batalla antiguo bajo un cielo verde ácido",
+   "en": "A sea of swords planted in an ancient battlefield under an acid-green sky",
+   "tags": [
+    "espadas",
+    "batalla",
+    "cielo"
+   ]
+  },
+  {
+   "es": "Búho gigante de ojos ámbar posado en una torre derruida, un explorador lo mira desde abajo",
+   "en": "A giant amber-eyed owl perched on a crumbled tower, an explorer looks up from below",
+   "tags": [
+    "búho",
+    "torre",
+    "explorador"
+   ]
+  },
+  {
+   "es": "Gigante de hielo dormido bajo una aurora, un trineo diminuto cruza su sombra",
+   "en": "A sleeping ice giant beneath an aurora, a tiny sled crosses its shadow",
+   "tags": [
+    "gigante",
+    "hielo",
+    "aurora"
+   ]
+  },
+  {
+   "es": "Guardián de piedra con escudo agrietado ante un valle de niebla carmesí",
+   "en": "A stone guardian with a cracked shield before a crimson fog valley",
+   "tags": [
+    "guardián",
+    "escudo",
+    "valle"
+   ]
+  }
+ ],
  "cosmico": [
   {
    "es": "Planeta azul ceñido por anillo de hielo sobre océano de nubes al alba",

@@ -1,0 +1,174 @@
+# GOSPEL — lista corta para tu aprobación final. [ ] = sin decidir, [x] = aprobar, [-] = rechazar. Puedes editar el texto después del último |
+[ ] c9a2ef298d1a | gospel_en:BATTLE · combinado | cup with trumpet announcing certain victory
+[ ] b6a163b3d6ac | gospel_en:BATTLE · combinado | lion with sword being sharpened and oil
+[ ] ccbb8459caca | gospel_en:BATTLE · combinado | shield raised with water and ear of wheat
+[ ] 0299e52891fb | gospel_en:BATTLE · divertido | oversized sandals on a dusty road
+[ ] d3f90e56643f | gospel_en:BATTLE · incomodo | broken bread feeding many
+[ ] 5eaefd97365c | gospel_en:BATTLE · incomodo | ladder leaning on nothing
+[ ] 0078b6d80f2b | gospel_en:BATTLE · tierno | donkey with banner planted and a small star
+[ ] 54aa2f65af2d | gospel_en:BATTLE · tierno | rooster with arrow striking the center and wildflowers
+[ ] 351d4c887002 | gospel_en:BATTLE · tierno | rooster with shield held and a wool blanket
+[ ] 78ea138ca060 | gospel_en:COVENANT · combinado | ears of wheat with rainbow and sandals
+[ ] f649a5c08bed | gospel_en:COVENANT · combinado | hands sealing covenant with salt
+[ ] fb3ffcb807cf | gospel_en:COVENANT · divertido | lions sleeping calmly beside a man
+[ ] e82461d4a611 | gospel_en:COVENANT · incomodo | cracked clay jar that still holds water
+[ ] eb4c2a8c9ef7 | gospel_en:COVENANT · incomodo | veil torn from top to bottom
+[ ] 71ae8fbfca27 | gospel_en:COVENANT · tierno | donkey with covenant key opening closed and a soft light
+[ ] 105f50729716 | gospel_en:COVENANT · tierno | lamb with wax seal and a linen ribbon
+[ ] a09fdab07d34 | gospel_en:COVENANT · tierno | rooster with book and a linen ribbon
+[ ] 5d9380ccee02 | gospel_en:CROSS · combinado | wheat with stone rolled away and bread
+[ ] 292947381030 | gospel_en:CROSS · incomodo | broken chain still hanging from the wrist
+[ ] 39cff3b7c6f2 | gospel_en:CROSS · incomodo | rooster silent at dawn
+[ ] 2c8f9b7e99d5 | gospel_en:CROSS · tierno | donkey with bowl and a small star
+[ ] d9626d06c6a7 | gospel_en:CROSS · tierno | donkey with open tomb carved and a small star
+[ ] 029fc6cb1343 | gospel_en:CROSS · tierno | lamb with open tomb carved and a small star
+[ ] 88d832ccc7e8 | gospel_en:GROWTH · combinado | burning bush with early rain
+[ ] 3ac68163d058 | gospel_en:GROWTH · combinado | ripe pomegranate split open with light
+[ ] da26439fbfbf | gospel_en:GROWTH · combinado | wheat with deep root holding tree and water
+[ ] 70f17d423cb5 | gospel_en:GROWTH · incomodo | closed door with light seeping under it
+[ ] 9cc508fde7f1 | gospel_en:GROWTH · incomodo | torn fishing net, still full
+[ ] 3dc21b7c45a3 | gospel_en:GROWTH · tierno | donkey with basket and dewdrops
+[ ] 6695fd9dccca | gospel_en:GROWTH · tierno | lamb with full barn and wheat ears
+[ ] 360ec6ea8e95 | gospel_en:GROWTH · tierno | lamb with pruning shear and olive leaves
+[ ] aae46da17b4e | gospel_en:GROWTH · tierno | lamb with true vine and a linen ribbon
+[ ] e377c3293047 | gospel_en:GROWTH · tierno | lion with field watered and a wool blanket
+[ ] 2fcef19d298e | gospel_en:IDENTITY · divertido | boat with one sail and ten oars
+[ ] 4c3a97b438f9 | gospel_en:IDENTITY · incomodo | bush that burns and is not consumed
+[ ] b0d7818d1150 | gospel_en:IDENTITY · incomodo | rolled stone before an empty tomb
+[ ] 749771693f7b | gospel_en:IDENTITY · tierno | lamb with belt fastened and a linen ribbon
+[ ] e1121b0c2ec5 | gospel_en:IDENTITY · tierno | lion with new wineskin and a linen ribbon
+[ ] 9b572ca82ccd | gospel_en:IDENTITY · tierno | rooster with new sandals and dewdrops
+[ ] 9366a2440b4c | gospel_en:KINGDOM · combinado | child with bread and salt
+[ ] 332e17f31624 | gospel_en:KINGDOM · divertido | lamb looking like it knows more than it says
+[ ] 85f3b049c751 | gospel_en:KINGDOM · incomodo | fruitless fig tree still being tended
+[ ] 340229b9420d | gospel_en:KINGDOM · incomodo | full cup before a trembling hand
+[ ] cacf6cddcc85 | gospel_en:KINGDOM · tierno | donkey with water jar and a wool blanket
+[ ] a0a4e7a1d275 | gospel_en:KINGDOM · tierno | lamb with dough and a soft light
+[ ] 9b6174153992 | gospel_en:KINGDOM · tierno | rooster with water jar and a soft light
+[ ] fa27fcda0029 | gospel_en:LIGHT · divertido | Zacchaeus up a sycamore tree with dangling legs
+[ ] 94be9cd56f50 | gospel_en:LIGHT · incomodo | dry well with a rope still going down
+[ ] b504706645f1 | gospel_en:LIGHT · incomodo | lit lamp in a windowless room
+[ ] 4781fbae939f | gospel_en:LIGHT · tierno | donkey with lit lamp and wheat ears
+[ ] bc0f0f6a57c6 | gospel_en:LIGHT · tierno | rooster with smoldering wick and olive leaves
+[ ] a0d5efc90eb1 | gospel_en:PERSON · divertido | smiling little donkey carrying its passenger
+[ ] edd8f5b9d7db | gospel_en:PERSON · incomodo | old olive tree with one green shoot
+[ ] 640583acc6a4 | gospel_en:PERSON · incomodo | trampled wheat that keeps growing
+[ ] f1f152d90411 | gospel_en:PERSON · tierno | donkey with fisherman mending nets and wheat ears
+[ ] 64ce066d2ec1 | gospel_en:PERSON · tierno | lamb with fisher leaving nets and a linen ribbon
+[ ] 2c6381bd9415 | gospel_en:PERSON · tierno | lamb with friend placing a hand and wildflowers
+[ ] 86798777fe6e | gospel_en:PLACE · divertido | fisherman with a full net and a sinking boat
+[ ] 110e1737425f | gospel_en:PLACE · incomodo | rusty key in a door that was already open
+[ ] f46b0e16fcd2 | gospel_en:PLACE · incomodo | worn sandals before an endless road
+[ ] 36af8aa84a56 | gospel_en:PLACE · tierno | lamb with emmaus road and wheat ears
+[ ] dd3eeeb09ea0 | gospel_en:PROCESS · divertido | rooster crowing at the wrong hour
+[ ] 4e390d89a8ca | gospel_en:PROCESS · incomodo | anchor sunk in a shoreless sea
+[ ] df6c502b49be | gospel_en:PROCESS · incomodo | wheat bent by the weight of grain
+[ ] 49815f53dd31 | gospel_en:PROCESS · tierno | lamb with loom and a soft light
+[ ] 6405b4632dc7 | gospel_en:PROCESS · tierno | lamb with stone bridge anchored and a wool blanket
+[ ] 10c5db3dfb3b | gospel_en:PROCESS · tierno | lamb with worn sandal and a wool blanket
+[ ] 7df8dc983627 | gospel_en:REST · incomodo | set table with an empty chair
+[ ] c383d23b4a7b | gospel_en:REST · incomodo | vine pruned almost to the root
+[ ] a10924f2e301 | gospel_en:REST · tierno | lamb with empty chair and dewdrops
+[ ] b1b6412d365c | gospel_en:REST · tierno | rooster with blanket warming cold night and olive leaves
+[ ] 81d601641b3a | gospel_en:REST · tierno | rooster with light yoke and dewdrops
+[ ] d17420c2cd82 | gospel_en:SYMBOL · divertido | lone olive branch on an empty boat
+[ ] 6917c3f37b54 | gospel_en:SYMBOL · incomodo | boat asleep in the middle of the storm
+[ ] 1868df9348f0 | gospel_en:SYMBOL · incomodo | shepherd's staff among sheep that do not follow
+[ ] afa7c61f91f6 | gospel_en:SYMBOL · tierno | donkey with sheep and a small star
+[ ] 9d29752f0fc4 | gospel_en:SYMBOL · tierno | lamb with iron anchor resting firmly and a soft light
+[ ] 8b73bf7894d0 | gospel_en:SYMBOL · tierno | lamb with vine and a linen ribbon
+[ ] 3beed127e2e8 | gospel_en:SYMBOL · tierno | rooster with lampstand and a linen ribbon
+[ ] d6efb54558ad | gospel_en:WORSHIP · divertido | shepherd counting sheep and losing count
+[ ] f1cddd57d389 | gospel_en:WORSHIP · incomodo | buried seed no one sees
+[ ] c28ba7a1bbb5 | gospel_en:WORSHIP · incomodo | empty open hands
+[ ] 4d21401cf64c | gospel_es:BATTLE · combinado | centinela despierto con manto
+[ ] ba03083fb7af | gospel_es:BATTLE · combinado | montaña firme con semillas
+[ ] 330a030cc8b8 | gospel_es:BATTLE · divertido | rama de olivo sola sobre una barca vacía
+[ ] 4e375e41b259 | gospel_es:BATTLE · incomodo | espigas dobladas por el peso del grano
+[ ] 6fc01c7e36ec | gospel_es:BATTLE · incomodo | sandalias gastadas frente a un camino sin fin
+[ ] c3c15ededcd6 | gospel_es:BATTLE · tierno | cordero con yelmo y una estrella pequeña
+[ ] 9055c439a231 | gospel_es:BATTLE · tierno | león con cuerno de carnero y una estrella pequeña
+[ ] 3d1ce9fdbd9f | gospel_es:COVENANT · combinado | cordero con mesa servida y luz
+[ ] 0b8d1e6db65b | gospel_es:COVENANT · combinado | pozo con manos sellando pacto
+[ ] bcd9e60fd7b5 | gospel_es:COVENANT · divertido | cordero con cara de saber más de lo que dice
+[ ] 767051172bd4 | gospel_es:COVENANT · incomodo | cadena rota todavía colgando de la muñeca
+[ ] 9bd36e9284fd | gospel_es:COVENANT · incomodo | cordero entre lobos, sin miedo
+[ ] f077e0a31029 | gospel_es:COVENANT · tierno | burro con puerta marcada y gotas de rocío
+[ ] 97a4722a641a | gospel_es:COVENANT · tierno | gallo con mar de bronce y flores del campo
+[ ] 549e85d8203e | gospel_es:COVENANT · tierno | gallo con tablas guardadas y espigas
+[ ] adec2403868f | gospel_es:COVENANT · tierno | león con piedra memorial y gotas de rocío
+[ ] e9bfeceaa01a | gospel_es:COVENANT · tierno | león con tablas guardadas y una luz tenue
+[ ] 95da7d28aeda | gospel_es:CROSS · combinado | rama de olivo inclinada con semillas
+[ ] 1ea766dac67b | gospel_es:CROSS · divertido | gallo cantando fuera de hora
+[ ] 555f5c92a848 | gospel_es:CROSS · incomodo | mesa servida con una silla vacía
+[ ] 25124cc792b3 | gospel_es:CROSS · incomodo | piedra rodada frente a un sepulcro vacío
+[ ] 7b8e1a020ded | gospel_es:CROSS · tierno | león con rama de olivo inclinada y una luz tenue
+[ ] fd8204ca67de | gospel_es:GROWTH · combinado | piedra con brote verde
+[ ] e3c2ca34f857 | gospel_es:GROWTH · incomodo | manos vacías y abiertas
+[ ] 210ae4e14d23 | gospel_es:GROWTH · incomodo | trigo pisado que sigue creciendo
+[ ] 4bf29a4e8ae6 | gospel_es:GROWTH · tierno | cordero con tocón de árbol y flores del campo
+[ ] 1ed8dbb5692c | gospel_es:GROWTH · tierno | cordero con vid verdadera y una estrella pequeña
+[ ] 2bdd8d38c43e | gospel_es:GROWTH · tierno | gallo con cedro y gotas de rocío
+[ ] fb34f672cf27 | gospel_es:GROWTH · tierno | león con granada madura abierta y flores del campo
+[ ] 098a810f234c | gospel_es:GROWTH · tierno | león con vid verdadera y espigas
+[ ] fd1821ccdd52 | gospel_es:IDENTITY · divertido | barca con una sola vela y diez remos
+[ ] fa8c0b0c8985 | gospel_es:IDENTITY · incomodo | pan partido para alimentar a muchos
+[ ] 5d90b73d2b25 | gospel_es:IDENTITY · incomodo | sombra larga detrás de un faro encendido
+[ ] 391fb404bcd6 | gospel_es:IDENTITY · tierno | burro con brazalete de heredero y espigas
+[ ] 4db7f844670f | gospel_es:IDENTITY · tierno | cordero con grillete abierto y una estrella pequeña
+[ ] 26a474a1d48a | gospel_es:IDENTITY · tierno | gallo con espejo y una estrella pequeña
+[ ] 0186d6c84a4e | gospel_es:IDENTITY · tierno | león con espejo y espigas
+[ ] bdb74e984699 | gospel_es:IDENTITY · tierno | león con manto de hijo y un lazo de lino
+[ ] b30e6dc64aa3 | gospel_es:KINGDOM · divertido | sandalias de otro número en un camino polvoriento
+[ ] 84eba51a069b | gospel_es:KINGDOM · incomodo | barca dormida en medio de la tormenta
+[ ] 8b87e3232c58 | gospel_es:KINGDOM · incomodo | velo rasgado de arriba abajo
+[ ] 74aaec865782 | gospel_es:KINGDOM · tierno | burro con campo y una estrella pequeña
+[ ] 504edff930df | gospel_es:KINGDOM · tierno | burro con ciudad y flores del campo
+[ ] ed2d230ce0e6 | gospel_es:KINGDOM · tierno | cordero con árbol y una luz tenue
+[ ] 1fcfb17baa43 | gospel_es:KINGDOM · tierno | gallo con balanza justa y espigas
+[ ] cc94e7107f16 | gospel_es:LIGHT · combinado | semilla con lámpara encendida
+[ ] 914cea208f8e | gospel_es:LIGHT · divertido | burrito sonriente cargando a su pasajero
+[ ] 350830aa658b | gospel_es:LIGHT · incomodo | red de pesca rota y aun así llena
+[ ] 5d5dc8a31a15 | gospel_es:LIGHT · incomodo | vasija de barro agrietada que aún sostiene agua
+[ ] 6e1e5b2130cf | gospel_es:LIGHT · tierno | burro con rollo abierto y una estrella pequeña
+[ ] 4810d231e73a | gospel_es:LIGHT · tierno | cordero con lámpara y hojas de olivo
+[ ] 48c87161c46c | gospel_es:LIGHT · tierno | león con puerta entreabierta y un lazo de lino
+[ ] 04a4abd13bb5 | gospel_es:LIGHT · tierno | león con vela y espigas
+[ ] 321de6d06f4d | gospel_es:PERSON · incomodo | higuera sin fruto que aún recibe cuidado
+[ ] f8c7fa205f94 | gospel_es:PERSON · incomodo | puerta cerrada con luz filtrándose por debajo
+[ ] 67f0a630a4eb | gospel_es:PERSON · tierno | burro con jardinero y un lazo de lino
+[ ] f2ca4ec228a8 | gospel_es:PERSON · tierno | cordero con rut recogiendo espigas detrás y espigas
+[ ] d973ca1677b7 | gospel_es:PLACE · divertido | pescador con la red llena y la barca hundiéndose
+[ ] e3cf8345eadd | gospel_es:PLACE · incomodo | gallo callado al amanecer
+[ ] d5796533c68d | gospel_es:PLACE · incomodo | zarza que arde y no se consume
+[ ] 7eb862db328a | gospel_es:PLACE · tierno | burro con azotea y flores del campo
+[ ] 413347632cf3 | gospel_es:PLACE · tierno | cordero con azotea y una estrella pequeña
+[ ] 1a07042d6f27 | gospel_es:PLACE · tierno | león con taller de nazaret y espigas
+[ ] 5a264075100c | gospel_es:PROCESS · divertido | Zaqueo trepado a una higuera con las piernas colgando
+[ ] 08e35a48b321 | gospel_es:PROCESS · incomodo | ancla hundida en un mar sin orilla
+[ ] de2d0c96555f | gospel_es:PROCESS · incomodo | llave oxidada en una puerta que ya estaba abierta
+[ ] d930b5303372 | gospel_es:PROCESS · tierno | burro con vaso de agua y flores del campo
+[ ] aa9f7c19d6e7 | gospel_es:PROCESS · tierno | cordero con vaso de agua y una estrella pequeña
+[ ] c5e423686d86 | gospel_es:PROCESS · tierno | gallo con reloj y un lazo de lino
+[ ] fd67f90997c8 | gospel_es:PROCESS · tierno | león con andamio de madera y espigas
+[ ] 4bb35834bd8a | gospel_es:REST · divertido | pastor contando ovejas y perdiendo la cuenta
+[ ] 604e3c202870 | gospel_es:REST · incomodo | lámpara encendida en una habitación sin ventanas
+[ ] b699319ba853 | gospel_es:REST · incomodo | semilla enterrada que nadie ve
+[ ] f874cb03707a | gospel_es:REST · tierno | cordero con lecho y una luz tenue
+[ ] 73f0bdde2904 | gospel_es:REST · tierno | cordero con manta y flores del campo
+[ ] f859fdc8d318 | gospel_es:REST · tierno | cordero con piedra de betel y espigas
+[ ] 692def38ef85 | gospel_es:REST · tierno | gallo con catre de madera y una manta de lana
+[ ] 3f7e9638b678 | gospel_es:SYMBOL · divertido | burro con alforjas demasiado grandes
+[ ] 90429e9a6e64 | gospel_es:SYMBOL · incomodo | copa llena frente a una mano temblorosa
+[ ] c0b9cc82cbf0 | gospel_es:SYMBOL · incomodo | vid podada casi hasta la raíz
+[ ] 91a9f14933eb | gospel_es:SYMBOL · tierno | burro con candelero y espigas
+[ ] 543766c7a312 | gospel_es:SYMBOL · tierno | gallo con arca y espigas
+[ ] 7cc6defe47ef | gospel_es:SYMBOL · tierno | gallo con pan partido y gotas de rocío
+[ ] 70146c8888ea | gospel_es:SYMBOL · tierno | gallo con serpiente de bronce y un lazo de lino
+[ ] 2e79b4e35616 | gospel_es:SYMBOL · tierno | gallo con vasija de aceite rebosante y gotas de rocío
+[ ] 7ef60ff193aa | gospel_es:WORSHIP · divertido | leones durmiendo mansos junto a un hombre
+[ ] 70bcf19390d4 | gospel_es:WORSHIP · incomodo | escalera apoyada en la nada
+[ ] 5888556c23e3 | gospel_es:WORSHIP · incomodo | olivo viejo con un solo brote verde
+[ ] 76da4fdfe596 | gospel_es:WORSHIP · tierno | cordero con coro y una estrella pequeña
+[ ] 4db3e9feaedb | gospel_es:WORSHIP · tierno | gallo con rey david danzando delante y flores del campo
+[ ] 477160d159bd | gospel_es:WORSHIP · tierno | león con cuerdas musicales y una manta de lana

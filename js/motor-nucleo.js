@@ -85,7 +85,12 @@ const _setLockValue = typeof setLockValue === 'function' ? setLockValue : functi
 const _loadPatternMemory = typeof loadPatternMemory === 'function' ? loadPatternMemory : function () { return []; };
 const _recordPattern = typeof recordPattern === 'function' ? recordPattern : function () { };
 const _findPatternConflicts = typeof findPatternConflicts === 'function' ? findPatternConflicts : function () { return { ok: true, conflicts: [], maxMatches: 0 }; };
-const _getPersonalObjects = typeof getPersonalObjects === 'function' ? getPersonalObjects : function () { return []; };
+/* Objetos candidatos = banco personal (editable) + bancos generados aprobados (capa de solo lectura, js/banco-generado.js). */
+const _getPersonalObjects = function (market, id) {
+  let out = typeof getPersonalObjects === 'function' ? (getPersonalObjects(market, id) || []) : [];
+  if (typeof getBancoGenerado === 'function') out = out.concat(getBancoGenerado(market, id) || []);
+  return out;
+};
 const _addUsedObjects = typeof addUsedObjects === 'function' ? addUsedObjects : function () { };
 const _makeUsedKey = typeof makeUsedKey === 'function' ? makeUsedKey : function () { return ''; };
 const _pickConceptFresh = typeof pickFresh === 'function' ? pickFresh : function (list) { return _pick(list); };
