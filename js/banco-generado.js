@@ -1999,6 +1999,235 @@ const BANCO_GENERADO = {
    "shopping cart"
   ]
  },
+ "gospel_es": {
+  "PROCESS": [
+   "Zaqueo trepado a una higuera con las piernas colgando",
+   "llave oxidada en una puerta que ya estaba abierta",
+   "ancla hundida en un mar sin orilla",
+   "gallo con reloj y un lazo de lino",
+   "león con andamio de madera y espigas",
+   "cordero con vaso de agua y una estrella pequeña",
+   "burro con vaso de agua y flores del campo"
+  ],
+  "BATTLE": [
+   "rama de olivo sola sobre una barca vacía",
+   "espigas dobladas por el peso del grano",
+   "sandalias gastadas frente a un camino sin fin",
+   "centinela despierto con manto",
+   "montaña firme con semillas",
+   "león con cuerno de carnero y una estrella pequeña",
+   "cordero con yelmo y una estrella pequeña"
+  ],
+  "GROWTH": [
+   "manos vacías y abiertas",
+   "trigo pisado que sigue creciendo",
+   "piedra con brote verde",
+   "león con vid verdadera y espigas",
+   "cordero con tocón de árbol y flores del campo",
+   "león con granada madura abierta y flores del campo",
+   "cordero con vid verdadera y una estrella pequeña",
+   "gallo con cedro y gotas de rocío"
+  ],
+  "LIGHT": [
+   "burrito sonriente cargando a su pasajero",
+   "vasija de barro agrietada que aún sostiene agua",
+   "red de pesca rota y aun así llena",
+   "semilla con lámpara encendida",
+   "león con puerta entreabierta y un lazo de lino",
+   "león con vela y espigas",
+   "burro con rollo abierto y una estrella pequeña",
+   "cordero con lámpara y hojas de olivo"
+  ],
+  "COVENANT": [
+   "cordero con cara de saber más de lo que dice",
+   "cadena rota todavía colgando de la muñeca",
+   "cordero entre lobos, sin miedo",
+   "pozo con manos sellando pacto",
+   "cordero con mesa servida y luz",
+   "león con tablas guardadas y una luz tenue",
+   "gallo con tablas guardadas y espigas",
+   "león con piedra memorial y gotas de rocío",
+   "burro con puerta marcada y gotas de rocío",
+   "gallo con mar de bronce y flores del campo"
+  ],
+  "IDENTITY": [
+   "barca con una sola vela y diez remos",
+   "pan partido para alimentar a muchos",
+   "sombra larga detrás de un faro encendido",
+   "gallo con espejo y una estrella pequeña",
+   "cordero con grillete abierto y una estrella pequeña",
+   "león con manto de hijo y un lazo de lino",
+   "león con espejo y espigas",
+   "burro con brazalete de heredero y espigas"
+  ],
+  "REST": [
+   "pastor contando ovejas y perdiendo la cuenta",
+   "semilla enterrada que nadie ve",
+   "lámpara encendida en una habitación sin ventanas",
+   "cordero con lecho y una luz tenue",
+   "gallo con catre de madera y una manta de lana",
+   "cordero con piedra de betel y espigas",
+   "cordero con manta y flores del campo"
+  ],
+  "CROSS": [
+   "gallo cantando fuera de hora",
+   "piedra rodada frente a un sepulcro vacío",
+   "mesa servida con una silla vacía",
+   "rama de olivo inclinada con semillas",
+   "león con rama de olivo inclinada y una luz tenue"
+  ],
+  "KINGDOM": [
+   "sandalias de otro número en un camino polvoriento",
+   "velo rasgado de arriba abajo",
+   "barca dormida en medio de la tormenta",
+   "burro con campo y una estrella pequeña",
+   "cordero con árbol y una luz tenue",
+   "gallo con balanza justa y espigas",
+   "burro con ciudad y flores del campo"
+  ],
+  "PERSON": [
+   "puerta cerrada con luz filtrándose por debajo",
+   "higuera sin fruto que aún recibe cuidado",
+   "cordero con rut recogiendo espigas detrás y espigas",
+   "burro con jardinero y un lazo de lino"
+  ],
+  "PLACE": [
+   "pescador con la red llena y la barca hundiéndose",
+   "gallo callado al amanecer",
+   "zarza que arde y no se consume",
+   "cordero con azotea y una estrella pequeña",
+   "burro con azotea y flores del campo",
+   "león con taller de nazaret y espigas"
+  ],
+  "SYMBOL": [
+   "burro con alforjas demasiado grandes",
+   "vid podada casi hasta la raíz",
+   "copa llena frente a una mano temblorosa",
+   "gallo con pan partido y gotas de rocío",
+   "gallo con serpiente de bronce y un lazo de lino",
+   "gallo con arca y espigas",
+   "burro con candelero y espigas",
+   "gallo con vasija de aceite rebosante y gotas de rocío"
+  ],
+  "WORSHIP": [
+   "leones durmiendo mansos junto a un hombre",
+   "escalera apoyada en la nada",
+   "olivo viejo con un solo brote verde",
+   "cordero con coro y una estrella pequeña",
+   "león con cuerdas musicales y una manta de lana",
+   "gallo con rey david danzando delante y flores del campo"
+  ]
+ },
+ "gospel_en": {
+  "PROCESS": [
+   "rooster crowing at the wrong hour",
+   "anchor sunk in a shoreless sea",
+   "wheat bent by the weight of grain",
+   "lamb with stone bridge anchored and a wool blanket",
+   "lamb with loom and a soft light",
+   "lamb with worn sandal and a wool blanket"
+  ],
+  "BATTLE": [
+   "oversized sandals on a dusty road",
+   "ladder leaning on nothing",
+   "broken bread feeding many",
+   "shield raised with water and ear of wheat",
+   "lion with sword being sharpened and oil",
+   "cup with trumpet announcing certain victory",
+   "rooster with arrow striking the center and wildflowers",
+   "rooster with shield held and a wool blanket",
+   "donkey with banner planted and a small star"
+  ],
+  "GROWTH": [
+   "torn fishing net, still full",
+   "closed door with light seeping under it",
+   "burning bush with early rain",
+   "ripe pomegranate split open with light",
+   "wheat with deep root holding tree and water",
+   "lamb with pruning shear and olive leaves",
+   "lamb with true vine and a linen ribbon",
+   "lamb with full barn and wheat ears",
+   "lion with field watered and a wool blanket",
+   "donkey with basket and dewdrops"
+  ],
+  "LIGHT": [
+   "Zacchaeus up a sycamore tree with dangling legs",
+   "lit lamp in a windowless room",
+   "dry well with a rope still going down",
+   "rooster with smoldering wick and olive leaves",
+   "donkey with lit lamp and wheat ears"
+  ],
+  "COVENANT": [
+   "lions sleeping calmly beside a man",
+   "cracked clay jar that still holds water",
+   "veil torn from top to bottom",
+   "hands sealing covenant with salt",
+   "ears of wheat with rainbow and sandals",
+   "rooster with book and a linen ribbon",
+   "lamb with wax seal and a linen ribbon",
+   "donkey with covenant key opening closed and a soft light"
+  ],
+  "IDENTITY": [
+   "boat with one sail and ten oars",
+   "bush that burns and is not consumed",
+   "rolled stone before an empty tomb",
+   "lion with new wineskin and a linen ribbon",
+   "rooster with new sandals and dewdrops",
+   "lamb with belt fastened and a linen ribbon"
+  ],
+  "REST": [
+   "vine pruned almost to the root",
+   "set table with an empty chair",
+   "lamb with empty chair and dewdrops",
+   "rooster with blanket warming cold night and olive leaves",
+   "rooster with light yoke and dewdrops"
+  ],
+  "CROSS": [
+   "broken chain still hanging from the wrist",
+   "rooster silent at dawn",
+   "wheat with stone rolled away and bread",
+   "donkey with open tomb carved and a small star",
+   "donkey with bowl and a small star",
+   "lamb with open tomb carved and a small star"
+  ],
+  "KINGDOM": [
+   "lamb looking like it knows more than it says",
+   "full cup before a trembling hand",
+   "fruitless fig tree still being tended",
+   "child with bread and salt",
+   "donkey with water jar and a wool blanket",
+   "lamb with dough and a soft light",
+   "rooster with water jar and a soft light"
+  ],
+  "PERSON": [
+   "smiling little donkey carrying its passenger",
+   "trampled wheat that keeps growing",
+   "old olive tree with one green shoot",
+   "lamb with fisher leaving nets and a linen ribbon",
+   "donkey with fisherman mending nets and wheat ears",
+   "lamb with friend placing a hand and wildflowers"
+  ],
+  "PLACE": [
+   "fisherman with a full net and a sinking boat",
+   "worn sandals before an endless road",
+   "rusty key in a door that was already open",
+   "lamb with emmaus road and wheat ears"
+  ],
+  "SYMBOL": [
+   "lone olive branch on an empty boat",
+   "shepherd's staff among sheep that do not follow",
+   "boat asleep in the middle of the storm",
+   "lamb with vine and a linen ribbon",
+   "lamb with iron anchor resting firmly and a soft light",
+   "rooster with lampstand and a linen ribbon",
+   "donkey with sheep and a small star"
+  ],
+  "WORSHIP": [
+   "shepherd counting sheep and losing count",
+   "buried seed no one sees",
+   "empty open hands"
+  ]
+ },
  "anglo": {
   "pets": [
    "leash coiled",

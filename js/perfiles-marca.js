@@ -15,6 +15,12 @@
    ============================================================ */
 const BRAND_PROFILES = {
   BERESHITH_CO: {
+    idioma: 'es',
+    mision: 'Evangelizar, exaltar y proclamar la soberanía del único y sabio Dios.',
+    proposito: 'Diseños que sirvan a esa misión; aquí vive también Gedox Design Studio.',
+    tono: 'Provocador, directo, sin rodeos.',
+    estetica: 'Variedad de estilos: todos valen si llevan el propósito. Colores intensos.',
+    vender: 'Vender sin perder la esencia: el diseño debe poder comprarse y también predicar.',
     label: 'BERESHITH CO.',
     doctrine: true,
     minSaturation: 0.30,
@@ -23,6 +29,12 @@ const BRAND_PROFILES = {
     markets: ['colombia', 'global_es', 'gospel_es', 'latam', 'spain', 'diaspora_col']
   },
   CrossLampCo: {
+    idioma: 'en',
+    mision: 'Evangelizar, exaltar y proclamar la soberanía del único y sabio Dios.',
+    proposito: 'Misma misión que BERESHITH, para el público en inglés.',
+    tono: 'Provocador, confrontacional, sobrio.',
+    estetica: 'Oscuro, estilo tatuaje (no todos los artes; la variedad de estilos sigue valiendo).',
+    vender: 'Vender sin perder la esencia.',
     label: 'Cross & Lamp Co.',
     doctrine: true,
     minSaturation: 0,
@@ -31,6 +43,12 @@ const BRAND_PROFILES = {
     markets: ['global_en', 'gospel_en', 'anglo']
   },
   TOBE_DEPT: {
+    idioma: 'es/en',
+    mision: '',
+    proposito: 'Hacer diseños que se vendan, sin olvidar la esencia. Marca laica.',
+    tono: 'Provocador.',
+    estetica: 'Oscuro, estilo tatuaje (misma línea que Cross & Lamp; no todos los artes).',
+    vender: 'Vender, vender y vender sin olvidar la esencia.',
     label: 'TO BE Dept.',
     doctrine: false,
     minSaturation: 0,
