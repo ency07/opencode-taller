@@ -374,35 +374,35 @@
         </div>
 
         <div class="panel">
-          <h2>2. Formato de salida solicitado</h2>
-          <h3>¿Qué tipo de propuestas necesitas?</h3>
+          <h2>2. ¿Qué quieres que te devuelva la IA?</h2>
+          <h3>Elige según lo que ya sepas: de «no sé qué hacer» (arriba) a «ya tengo el tema» (abajo).</h3>
           <div class="radio-group" id="outputFormatGroup">
             <label class="radio-item selected">
-              <input type="radio" name="outputFormat" value="ideas" checked>
+              <input type="radio" name="outputFormat" value="descubrir" checked>
               <div class="label-text">
-                <strong>Lista de ideas / conceptos variados</strong>
+                <strong>No sé qué tema usar (recomendado para empezar)</strong>
+                <small>El chat propone 3 series candidatas con 8 piezas cada una; eliges una y te da el bloque para el Taller.</small>
+              </div>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="outputFormat" value="ideas">
+              <div class="label-text">
+                <strong>Quiero ideas sueltas</strong>
                 <small>Propón múltiples conceptos independientes, cada uno con su frase clave, tensión emocional y aplicación visual.</small>
-              </div>
-            </label>
-            <label class="radio-item">
-              <input type="radio" name="outputFormat" value="series">
-              <div class="label-text">
-                <strong>Variantes / series estructuradas</strong>
-                <small>Crea 5 artes coordinados con hilo conductor, usando el formato de serie completa.</small>
-              </div>
-            </label>
-            <label class="radio-item">
-              <input type="radio" name="outputFormat" value="descubrir">
-              <div class="label-text">
-                <strong>¿Qué serie hago? (descubrir serie)</strong>
-                <small>No sabes qué tema usar: el chat propone 3 series candidatas con 8 piezas cada una; eliges una y te da el bloque para el Taller.</small>
               </div>
             </label>
             <label class="radio-item">
               <input type="radio" name="outputFormat" value="exploration">
               <div class="label-text">
-                <strong>Exploración por familias / bancos</strong>
+                <strong>Ideas desde mis bancos</strong>
                 <small>Propón ideas alineadas a las familias y bancos del mercado seleccionado.</small>
+              </div>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="outputFormat" value="series">
+              <div class="label-text">
+                <strong>Ya tengo tema: arma la serie</strong>
+                <small>Crea 5 artes coordinados con hilo conductor, usando el formato de serie completa.</small>
               </div>
             </label>
           </div>
@@ -2513,10 +2513,10 @@ function renderMarkets() {
 function renderOutputFormat() {
   const group = $('outputFormatGroup');
   const items = [
-    { value: 'ideas', label: 'Lista de ideas / conceptos variados', desc: 'Propón múltiples conceptos independientes, cada uno con su frase clave, tensión emocional y aplicación visual.' },
-    { value: 'series', label: 'Variantes / series estructuradas', desc: 'Crea 5 artes coordinados con hilo conductor, usando el formato de serie completa.' },
-    { value: 'descubrir', label: '¿Qué serie hago? (descubrir serie)', desc: 'No sabes qué tema usar: el chat propone 3 series candidatas con 8 piezas cada una; eliges una y te da el bloque para el Taller.' },
-    { value: 'exploration', label: 'Exploración por familias / bancos', desc: 'Propón ideas alineadas a las familias y bancos del mercado seleccionado.' }
+    { value: 'descubrir', label: 'No sé qué tema usar (recomendado para empezar)', desc: 'El chat propone 3 series candidatas con 8 piezas cada una; eliges una y te da el bloque para el Taller.' },
+    { value: 'ideas', label: 'Quiero ideas sueltas', desc: 'Propón múltiples conceptos independientes, cada uno con su frase clave, tensión emocional y aplicación visual.' },
+    { value: 'exploration', label: 'Ideas desde mis bancos', desc: 'Propón ideas alineadas a las familias y bancos del mercado seleccionado.' },
+    { value: 'series', label: 'Ya tengo tema: arma la serie', desc: 'Crea 5 artes coordinados con hilo conductor, usando el formato de serie completa.' }
   ];
   
   group.innerHTML = items.map((item, i) => `\n    <label class="radio-item ${i === 0 ? 'selected' : ''}">\n      <input type="radio" name="outputFormat" value="${escapeHtml(item.value)}" ${i === 0 ? 'checked' : ''}>\n      <div class="label-text">\n        <strong>${escapeHtml(item.label)}</strong>\n        <small>${escapeHtml(item.desc)}</small>\n      </div>\n    </label>\n  `).join('');
