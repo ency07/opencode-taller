@@ -1475,10 +1475,13 @@ function _motifExpressionDirective(key, concept) {
     const axes = (typeof _semanticAxesFor === 'function') ? _semanticAxesFor(conceptLower, _CONCEPT_MOTIF_AXES, 'concept') : [];
     const eje = (Array.isArray(axes) && axes.length) ? axes[0] : 'la identidad visual del concepto';
     const justificacion = 'El motivo se fija desde el eje editorial «' + eje + '» del concepto; debe expresar esa intención con una forma gráfica concreta y justificable, sin objetos físicos ni decoración ajena.';
+    const _w = conceptText.trim().split(/\s+/);
+    const ancla = _w.slice(0, 14).join(' ') + (_w.length > 14 ? '…' : '');
+    const ejeA = eje + '» (ancla: «' + ancla;
     const concretos = {
-      A: 'MOTIVO ÚNICO: expresar «' + eje + '» mediante una masa geométrica o tipográfica concreta derivada del concepto; justificar la relación semántica antes de ejecutar.',
-      B: 'MOTIVO ÚNICO: expresar «' + eje + '» mediante un único gesto gráfico abstracto, abierto y distinto de la masa de la ficha; justificar su relación semántica.',
-      C: 'MOTIVO ÚNICO: expresar «' + eje + '» mediante una estructura modular y contraformas de silueta distinta a las demás fichas; justificar su relación semántica.'
+      A: 'MOTIVO ÚNICO: expresar «' + ejeA + '») mediante una masa geométrica o tipográfica concreta derivada del concepto; justificar la relación semántica antes de ejecutar.',
+      B: 'MOTIVO ÚNICO: expresar «' + ejeA + '») mediante un único gesto gráfico abstracto, abierto y distinto de la masa de la ficha; justificar su relación semántica.',
+      C: 'MOTIVO ÚNICO: expresar «' + ejeA + '») mediante una estructura modular y contraformas de silueta distinta a las demás fichas; justificar su relación semántica.'
     };
     return concretos[key] || genericRoutes[key] || '';
   }
@@ -2317,7 +2320,7 @@ function _resolveContactIdentity(objectPool) {
 const _TEXT_COMPOSITION_BANK = [
   'TEXTO ARRIBA, motivo debajo; alineación izquierda irregular; franja horizontal y separación amplia.',
   'COLUMNA LATERAL izquierda; motivo al lado opuesto; líneas cortas y corredor de espacio negativo.',
-  'ARCO SUPERIOR abierto; motivo dentro del vacío; curva parcial, sin círculo ni emblema cerrado.',
+  'ARCO SUPERIOR abierto; motivo dentro del vacío; curva parcial: el emblema queda abierto por arriba, sin cerrar el anillo completo.',
   'BLOQUE INFERIOR desplazado a un lado; motivo arriba y fuera del eje central.',
   'DIAGONAL ascendente izquierda-derecha; cruza espacio negativo sin tapar la silueta.',
   'BANDA SUPERIOR estrecha y centrada; motivo debajo separado por un intervalo limpio.',
@@ -4612,6 +4615,55 @@ function _generationLocks(effectiveLocks, prevSet) {
 }
 
 
+
+/* Red team 2026-12-22: resuelve contradicciones internas del prompt ya armado (cada regla solo actúa si la contradicción existe). */
+function _resolverContradicciones(o) {
+  if (!o || typeof o !== 'string') return o;
+  // 1) producto «cero microtexto» vs capas con MICROTEXTO obligatorio
+  if (o.indexOf('MICROTEXTO (OBLIGATORIO') !== -1) o = o.replace(/^((?:PRODUCTO|CONTRATO TECNICO)[^\n]*cero microtexto[^\n]*)$/gm, '$1 [Prevalece el microtexto de la capa 3 indicado en TEXTOS QUE PROPONE LA IA; no hay otro microtexto.]');
+  // 2) tamaño mínimo de texto vs «microtexto una décima parte»
+  o = o.split('el microtexto una décima parte').join('el microtexto una décima parte de la palabra dominante, sin bajar del tamaño mínimo de texto');
+  // 3) todas las fichas en ESPALDA vs «pecho / FRONTAL por defecto»
+  if (o.indexOf('CARAS DEL SET: todas ESPALDA') !== -1) {
+    o = o.replace(/gráfico de pecho medio FRONTAL por defecto \(la espalda solo si la ficha la pide\)/g, 'gráfico de espalda media (todas las fichas piden ESPALDA)')
+         .replace(/pecho centrado medio(?: \(frente\)| por defecto)?; la espalda solo si la ficha la pide/g, 'espalda centrada media (todas las fichas piden ESPALDA)');
+  }
+  // 4) copy que propone la IA vs «NINGUNO; no imprimir texto»
+  if (o.indexOf('PROPÓN TÚ UNA SOLA FRASE') !== -1) {
+    o = o.split('mensaje literal «NINGUNO; no imprimir texto»').join('mensaje: la frase que propone la IA (ver COPY)')
+         .split('apoyo: NINGUNO; no imprimir ningún texto secundario').join('apoyo y microtexto: solo los que proponga la IA en TEXTOS (ningún otro texto)')
+         .split('mensaje principal literal «NINGUNO»').join('mensaje principal: lo propone la IA (ver COPY)');
+  }
+  // 4b) apoyo «NINGUNO» vs microtexto obligatorio de la capa 3
+  if (o.indexOf('MICROTEXTO (OBLIGATORIO') !== -1) o = o.split('apoyo: NINGUNO; no imprimir ningún texto secundario').join('apoyo: NINGUNO (sin texto secundario; el único texto extra es el microtexto de la capa 3)');
+  // 4c) tinta casi igual al fondo: avisar para que no se pierda al imprimir
+  o = o.split('\n### 01').map(function (sec) {
+    var m = sec.match(/fondo (#[0-9A-Fa-f]{6}) · dominante (#[0-9A-Fa-f]{6}) · acento (#[0-9A-Fa-f]{6}) · tinta (#[0-9A-Fa-f]{6})/);
+    if (!m) return sec;
+    var lum = function (h) { var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+    var cr = function (a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    var flojos = [m[2], m[3], m[4]].filter(function (c) { return cr(c, m[1]) < 1.5; });
+    if (!flojos.length) return sec;
+    return sec.replace(/(tinta #[0-9A-Fa-f]{6} \(modo: [^)]*\))/, '$1 · AVISO DE CONTRASTE: ' + flojos.join(', ') + ' casi no se distingue del fondo ' + m[1] + '; úsalo solo como relleno interno junto a un contorno oscuro, nunca como único trazo ni como texto.');
+  }).join('\n### 01');
+  // 5) arcos: la prohibición es de arcos de edificio, no del arco tipográfico o contenedor de la ficha
+  o = o.split('puentes o arcos arquitectónicos').join('puentes o arcos de edificio (el arco tipográfico o el contenedor indicado en la ficha sí valen)');
+  // 6) contenedor / sello descentrado vs «no se autorizan sellos, marcos…»
+  o = o.split('salvo que el mensaje los contenga literalmente.').join('salvo que el mensaje los contenga literalmente. EXCEPCIÓN (contenedor y layout de la ficha): el contenedor (escudo, arco, ventana) y el layout «Sello descentrado» indicados en la ficha sí se admiten tal como se describen.');
+  // 7) tipografía asignada (grotesca) vs «ninguno es una sans gruesa genérica»
+  o = o.split('ninguno es una sans gruesa genérica').join('ninguno es una sans gruesa genérica (la tipografía asignada a la ficha manda y se talla con el material del dibujo)');
+  // 8) riqueza sobria vs 3 a 5 elementos de apoyo (por ficha)
+  o = o.split('\n### 01').map(function (sec) {
+    return sec.indexOf('RIQUEZA: sobria') !== -1 ? sec.split('De 3 a 5 elementos de apoyo').join('De 1 a 3 elementos de apoyo (riqueza sobria)') : sec;
+  }).join('\n### 01');
+  // 9) «no añadas objetos nuevos» vs elementos de apoyo en capas; volumen/perspectiva vs estilos planos
+  o = o.split('no añadas objetos nuevos para enriquecerlo.').join('no añadas objetos nuevos para enriquecerlo (salvo los elementos de apoyo de la composición en capas, si aplica).');
+  o = o.split('(partes, proporciones, volumen, perspectiva)').join('(partes, proporciones; volumen y perspectiva solo si el estilo los usa: en estilos planos el detalle va en formas y tintas planas)');
+  // 10) «fondo liso» vs «lo del fondo apenas asoma»
+  o = o.split('lo del fondo apenas asoma').join('lo de atrás (elementos del propio dibujo, nunca escenario ni fondo ambiental) apenas asoma');
+  return o;
+}
+
 function formatPrompt(result) {
   if (!result || !result.set) return '';
   if (!_lastResultMatchesContext(result)) return '';
@@ -5308,7 +5360,7 @@ function formatPrompt(result) {
   });
 
   try { window._PROMPT_SIG = _promptSignature(); } catch (e) { /* sin DOM real */ }
-  return o;
+  return _resolverContradicciones(o);
 }
 
 /* ============================================================
