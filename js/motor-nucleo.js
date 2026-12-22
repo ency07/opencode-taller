@@ -164,6 +164,7 @@ let MOTOR_STATE = {
   designMode: 'contacto',
   repeatType: 'medio salto',
   fmtDense: true,
+  fmtCompacto: false,
   variationOptions: {
     simbolo: 'sustituir',
     textos: 'conservar_palabras',
@@ -4664,6 +4665,34 @@ function _resolverContradicciones(o) {
   return o;
 }
 
+/* FORMATO COMPACTO (opcional, apagado por defecto; se activa con MOTOR_STATE.fmtCompacto o con ?compacto=1 en la URL).
+   Las reglas idénticas en 01A, 01B y 01C se escriben UNA vez en «REGLAS COMUNES» y cada ficha solo las nombra.
+   _splitPrompt copia ese bloque a la parte 2 para que «Copiar parte 1/2» siga siendo autosuficiente. */
+function _compactoActivo() {
+  try { if (MOTOR_STATE && MOTOR_STATE.fmtCompacto) return true; } catch (e) { /* sin estado */ }
+  try { return typeof location !== 'undefined' && /[?&]compacto=1/.test(String(location.search || '')); } catch (e) { return false; }
+}
+function _compactarReglas(o) {
+  if (!o || o.indexOf('=== REGLAS COMUNES') !== -1) return o;
+  const secs = o.split('\n### 01');
+  if (secs.length !== 4) return o;
+  const lineasDe = function (sec) { return sec.split('\n').filter(function (l) { return l.length >= 300; }); };
+  const A = lineasDe(secs[1]), B = lineasDe(secs[2]), C = lineasDe(secs[3]);
+  const comunes = A.filter(function (l, i) { return A.indexOf(l) === i && B.indexOf(l) !== -1 && C.indexOf(l) !== -1; });
+  if (!comunes.length) return o;
+  const nombre = function (l) { const m = l.match(/^([A-ZÁÉÍÓÚÑ0-9 +\/()'«».,-]{6,60}?):/); return m ? m[1].trim() : l.slice(0, 30); };
+  const aviso = 'REGLAS COMUNES APLICABLES A ESTA FICHA (idénticas en 01A, 01B y 01C; ver bloque «REGLAS COMUNES» del encabezado): ' + comunes.map(nombre).join(' · ') + '.';
+  const bloque = '=== REGLAS COMUNES A 01A · 01B · 01C (valen igual en cada ficha) ===\n' + comunes.join('\n') + '\n=== FIN REGLAS COMUNES ===\n';
+  const limpia = function (sec) {
+    let puesto = false;
+    return sec.split('\n').map(function (l) {
+      if (comunes.indexOf(l) === -1) return l;
+      if (puesto) return null; puesto = true; return aviso;
+    }).filter(function (l) { return l !== null; }).join('\n');
+  };
+  return secs[0].replace(/\n*$/, '\n') + bloque + '\n### 01' + secs.slice(1).map(limpia).join('\n### 01');
+}
+
 function formatPrompt(result) {
   if (!result || !result.set) return '';
   if (!_lastResultMatchesContext(result)) return '';
@@ -5360,7 +5389,8 @@ function formatPrompt(result) {
   });
 
   try { window._PROMPT_SIG = _promptSignature(); } catch (e) { /* sin DOM real */ }
-  return _resolverContradicciones(o);
+  o = _resolverContradicciones(o);
+  return _compactoActivo() ? _compactarReglas(o) : o;
 }
 
 /* ============================================================
@@ -6286,7 +6316,11 @@ var _promptParteTexto = null;
 function _splitPrompt(texto) {
   if (!texto) return [];
   const i = texto.indexOf('### 01B');
-  if (i > 0 && i < texto.length) return [texto.slice(0, i), texto.slice(i)];
+  if (i > 0 && i < texto.length) {
+    const a = texto.indexOf('=== REGLAS COMUNES'), f = texto.indexOf('=== FIN REGLAS COMUNES ===');
+    const comun = (a >= 0 && f > a && a < i) ? texto.slice(a, f + '=== FIN REGLAS COMUNES ==='.length) + '\n' : '';
+    return [texto.slice(0, i), comun + texto.slice(i)];
+  }
   /* Sin «### 01B»: se corta en el salto de línea más cercano a la mitad
      (nunca a media frase) y se prefiere un salto de bloque (línea en blanco). */
   const mid = Math.ceil(texto.length / 2);

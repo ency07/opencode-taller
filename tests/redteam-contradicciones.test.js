@@ -75,5 +75,23 @@ CASOS.forEach(function (c, i) {
   ok(!(VERSO.split(/\s+/).length > 8 && /CONCEPTO: si se humillare/.test(p) && motivos.length), c[0] + ': concepto largo no queda en una sola palabra sin ancla');
   if (c[1].stampSide === 'espalda') ok(!/CARAS DEL SET: todas ESPALDA/.test(p) || !/pecho medio FRONTAL por defecto/.test(p), c[0] + ': espalda vs frontal por defecto');
 });
+
+/* ---- 3) formato compacto opcional ---- */
+(function () {
+  const full = gen({}, 0);
+  ok(!/=== REGLAS COMUNES/.test(full), 'compacto apagado por defecto: el prompt normal no cambia');
+  const sp = _splitPrompt(full); ok(sp[0] + sp[1] === full, 'dividir en partes no altera el prompt normal');
+  const c = _compactarReglas(full);
+  ok(c.length < full.length * 0.9, 'el compacto ahorra al menos 10% (' + full.length + ' → ' + c.length + ')');
+  ok((c.match(/=== REGLAS COMUNES A/g) || []).length === 1, 'bloque de reglas comunes una sola vez');
+  ok((c.match(/COMPOSICIÓN EN CAPAS: trabaja/g) || []).length === 1, 'la regla común larga aparece una sola vez');
+  ok((c.match(/REGLAS COMUNES APLICABLES A ESTA FICHA/g) || []).length === 3, 'cada ficha nombra las reglas comunes');
+  ok(_compactarReglas(c) === c, 'compactar dos veces no cambia nada');
+  const parts = _splitPrompt(c);
+  ok(/=== REGLAS COMUNES A/.test(parts[1]) && /### 01B/.test(parts[1]) && /### 01C/.test(parts[1]), 'la parte 2 trae las reglas comunes y las fichas 01B y 01C');
+  ok(/### 01A/.test(parts[0]) && !/### 01B/.test(parts[0]), 'la parte 1 trae 01A');
+  ['PISO DE IMPACTO', 'UNIDAD OBJETO + TEXTO', 'RESTRICCIÓN SEMÁNTICA'].forEach(function (k) { ok(c.indexOf(k) !== -1 && parts[1].indexOf(k) !== -1, 'regla «' + k + '» presente en ambas partes'); });
+  ok(['01A', '01B', '01C'].every(function (k) { return c.indexOf('### ' + k + ' · ') !== -1; }), 'las tres fichas siguen en el prompt compacto');
+})();
 if (failures.length) { console.error('FALLA redteam-contradicciones (' + failures.length + '/' + checks + ')\n - ' + failures.join('\n - ')); process.exit(1); }
 console.log('PASS redteam-contradicciones: ' + checks + ' comprobaciones');
