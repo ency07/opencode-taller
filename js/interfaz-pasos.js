@@ -22,15 +22,7 @@
   function panelDe(id) { var e = $(id); return e ? e.closest('section.panel, details.panel') : null; }
   function off(el, v) { if (el) el.classList.toggle('pp-off', !!v); }
 
-  var NOMBRES_PRESET = {
-    tatuaje_oscuro: 'Contorno grueso y mucho detalle', escena_libro: 'Un momento dibujado con profundidad',
-    lamina_displate: 'Pensada para póster Displate', emblema_retro: 'Estilo cartel antiguo',
-    letras_dibujo: 'Cada letra tiene su propio dibujo', palabra_monumental: 'Una palabra enorme con un objeto ancla',
-    frase_con_capas_pop: 'Color vivo, dos tintas', simbolo_limpio: 'Un solo símbolo, bien trabajado',
-    linea_y_acento: 'Trazo fino con un toque de color', patron_repetido: 'Un motivo que se repite',
-    frase_pura: 'Solo texto, bien compuesto', pregunta_o_ironia: 'Una frase corta que pega',
-    versiculo_literal: 'El texto bíblico tal cual'
-  };
+  var NOMBRES_PRESET = window.DESCRIPCION_PRESETS || {};
   var TIPOS = [
     ['objeto_escena', 'Objeto o escena', 'Un dibujo protagonista, como un tatuaje o cartel'],
     ['tipografia_capas', 'Letras protagonistas', 'El texto es el dibujo, con capas'],

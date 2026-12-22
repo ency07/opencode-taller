@@ -129,3 +129,14 @@ window.PRESETS_TALLER = PRESETS; window.ESTILOS_GRUPOS = G; window.LAYOUTS_PRESE
 window.TIPOS_DISENO = TIPOS_DISENO; window.estilosPermitidosPorTipo = estilosPermitidosPorTipo;
 window.presetPorId = presetPorId; window.aplicarPreset = aplicarPreset;
 })();
+
+/* Frase corta y sencilla por preset (la leen el selector de ideas cargadas y la página de 4 pasos). */
+if (typeof window !== 'undefined') window.DESCRIPCION_PRESETS = {
+  tatuaje_oscuro: 'Contorno grueso y mucho detalle', escena_libro: 'Un momento dibujado con profundidad',
+  lamina_displate: 'Pensada para póster Displate', emblema_retro: 'Estilo cartel antiguo',
+  letras_dibujo: 'Cada letra tiene su propio dibujo', palabra_monumental: 'Una palabra enorme con un objeto ancla',
+  frase_con_capas_pop: 'Color vivo, dos tintas', simbolo_limpio: 'Un solo símbolo, bien trabajado',
+  linea_y_acento: 'Trazo fino con un toque de color', patron_repetido: 'Un motivo que se repite',
+  frase_pura: 'Solo texto, bien compuesto', pregunta_o_ironia: 'Una frase corta que pega',
+  versiculo_literal: 'El texto bíblico tal cual'
+};

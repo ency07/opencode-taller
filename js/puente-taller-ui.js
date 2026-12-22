@@ -37,6 +37,39 @@
     e.style.color = malo ? '#eb5757' : '';
   }
 
+
+  /* Estilo de diseño (preset) para las ideas cargadas: lista con nombres claros, sin tener que conocer los presets.
+     Se aplica antes que la idea; si la idea trae sus propios ajustes, esos mandan. */
+  var presetSel = '';
+  var GRUPOS_PRESET = [['objeto_escena', 'Objeto o escena'], ['tipografia_capas', 'Letras protagonistas'], ['minimalista_capas', 'Limpio con símbolo'], ['tipografia_minimalista', 'Solo una frase']];
+  function listaPresets() { return (typeof window !== 'undefined' && window.PRESETS_TALLER || []).filter(function (x) { return x.tipo !== 'flujo'; }); }
+  function aplicarEstilo() {
+    if (!presetSel || typeof window.aplicarPreset !== 'function') return;
+    try { window.aplicarPreset(presetSel, document); } catch (e) { /* sin preset: la idea se carga igual */ }
+  }
+  function selectorEstilo() {
+    var lista = listaPresets(), desc = window.DESCRIPCION_PRESETS || {};
+    if (!lista.length || typeof window.aplicarPreset !== 'function') return null;
+    var caja = el('div', 'margin:6px 0 10px');
+    caja.appendChild(el('label', 'display:block;font-size:12px;font-weight:600;margin-bottom:3px', 'Estilo de diseño para estas ideas'));
+    var sel = document.createElement('select'); sel.id = 'puentePreset'; sel.style.cssText = 'width:100%';
+    var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Como lo pida cada idea (recomendado)'; sel.appendChild(o0);
+    GRUPOS_PRESET.forEach(function (g) {
+      var of = lista.filter(function (x) { return x.tipo === g[0]; });
+      if (!of.length) return;
+      var og = document.createElement('optgroup'); og.label = g[1];
+      of.forEach(function (x) { var o = document.createElement('option'); o.value = x.id; o.textContent = x.nombre + (desc[x.id] ? ' — ' + desc[x.id] : ''); og.appendChild(o); });
+      sel.appendChild(og);
+    });
+    sel.value = presetSel;
+    var ayuda = el('div', 'font-size:12px;opacity:.75;margin-top:3px');
+    function texto() { ayuda.textContent = presetSel ? 'Se aplica al cargar o generar cada idea. Lo que la idea traiga escrito en sus ajustes manda sobre el estilo.' : 'Sin estilo fijo: cada idea usa lo que trae el JSON y el Taller completa el resto.'; }
+    sel.onchange = function () { presetSel = sel.value; texto(); };
+    texto();
+    caja.appendChild(sel); caja.appendChild(ayuda);
+    return caja;
+  }
+
   function pintar() {
     var cont = $('puenteLista');
     if (!cont) return;
@@ -44,6 +77,7 @@
     if (!lectura || !lectura.ok) return;
     cont.appendChild(el('div', 'margin:8px 0 4px;font-size:12px;opacity:.75',
       'Serie «' + (lectura.serie || 'sin nombre') + '» · mercado ' + lectura.mercado + (lectura.producto ? ' · ' + lectura.producto : '') + ' · ' + lectura.ideas.length + ' idea(s)'));
+    var selEstilo = selectorEstilo(); if (selEstilo) cont.appendChild(selEstilo);
     lectura.ideas.forEach(function (idea) {
       var fila = el('div', 'padding:8px 10px;margin:6px 0;border:1px solid rgba(255,255,255,.14);border-radius:8px' + (cargada === idea.n ? ';border-color:#6fcf97' : ''));
       fila.appendChild(el('div', 'font-weight:600', idea.n + '. ' + idea.concepto));
@@ -136,6 +170,7 @@
        solo para esta generación y se devuelven a como estaban para no dejar un sesgo fijado. */
     var SESGOS = ['creativeTerritory', 'aestheticPreference', 'subniche'], previos = {};
     SESGOS.forEach(function (id) { var e = $(id); previos[id] = e ? e.value : null; });
+    aplicarEstilo();
     var r = P.aplicarIdea(idea, { mercado: lectura.mercado, producto: lectura.producto, marketplace: lectura.marketplace, serie: lectura.serie });
     cargada = idea.n;
     out.value = '';
@@ -200,6 +235,7 @@
   function cargar(idea) {
     var P = window.PuenteTaller;
     if (!P || !lectura) return;
+    aplicarEstilo();
     var r = P.aplicarIdea(idea, { mercado: lectura.mercado, producto: lectura.producto, marketplace: lectura.marketplace, serie: lectura.serie });
     cargada = idea.n;
     guardarCola();
