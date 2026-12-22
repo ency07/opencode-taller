@@ -15,3 +15,4 @@ body.inicio-activo .shell { display: none !important; }
 #inicioTaller .inicio-fila { display:flex; width:100%; text-align:left; gap:8px; padding:9px 12px; margin:5px 0; border-radius:8px; border:1px solid rgba(255,255,255,.14); background:transparent; color:inherit; font:inherit; font-size:13px; cursor:pointer; }
 #inicioTaller .inicio-fila:hover { border-color:#6fcf97; }
 #inicioTaller .inicio-directo { margin-top:18px; font-size:13px; }
+body:not(.inicio-activo) #inicioTaller { display:none !important; }
