@@ -153,29 +153,23 @@
   }
 
   /* ---------- 1) Vista Simple / Completa ---------- */
+  var PORDEFECTO = { decisionMode: 'assisted', creativeTerritory: 'auto', visualIdentity: '', coleccion: '' };
+
   function marcarAvanzados() {
-    var objetivos = [
-      ['decisionMode', '.field'],
-      ['creativeTerritory', '.field-group'],
-      ['coleccion', '.field'],
-      ['marketHelp', null]
-    ];
-    objetivos.forEach(function (par) {
-      var el = $(par[0]);
+    Object.keys(PORDEFECTO).forEach(function (id) {
+      var el = $(id);
       if (!el) return;
-      var caja = par[1] ? el.closest(par[1]) : el;
-      if (caja) caja.setAttribute('data-avanzado', par[0]);
+      var caja = el.closest('.field') || el.parentElement;
+      if (caja) caja.setAttribute('data-avanzado', id);
     });
   }
 
-  /* Un campo avanzado con valor propio (no Auto) se queda a la vista aunque la vista sea Simple. */
+  /* Un campo avanzado con valor propio (no el de por defecto) se queda a la vista aunque la vista sea Simple. */
   function refrescarAvanzados() {
-    var porDefecto = { decisionMode: 'assisted', creativeTerritory: 'auto', coleccion: '', visualIdentity: '' };
     document.querySelectorAll('[data-avanzado]').forEach(function (caja) {
       var id = caja.getAttribute('data-avanzado');
-      var ids = id === 'creativeTerritory' ? ['creativeTerritory', 'visualIdentity'] : [id];
-      var conValor = ids.some(function (i) { var e = $(i); return e && porDefecto[i] !== undefined && String(e.value || '') !== porDefecto[i]; });
-      caja.classList.toggle('con-valor', conValor);
+      var e = $(id);
+      caja.classList.toggle('con-valor', !!e && PORDEFECTO[id] !== undefined && String(e.value || '') !== PORDEFECTO[id]);
     });
   }
 
@@ -203,7 +197,7 @@
     col.insertBefore(barra, col.firstChild);
     bv.addEventListener('click', function () { fijarVista(!document.body.classList.contains('vista-simple')); });
     bi.addEventListener('click', function () { mostrarInicio(true); });
-    ['decisionMode', 'creativeTerritory', 'visualIdentity'].forEach(function (id) {
+    Object.keys(PORDEFECTO).forEach(function (id) {
       var e = $(id); if (e) { e.addEventListener('change', refrescarAvanzados); e.addEventListener('input', refrescarAvanzados); }
     });
   }
@@ -325,6 +319,7 @@
     var crear = $('btnDirector');
     if (crear) crear.addEventListener('click', guardarReciente);
     mostrarInicio(true);
+    setTimeout(function () { marcarAvanzados(); refrescarAvanzados(); }, 400);
   }
 
   window.InterfazSimple = {
