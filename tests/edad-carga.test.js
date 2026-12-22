@@ -56,7 +56,7 @@ function ficha(jerarquia, extra) {
 
 /* --- 0) Fuente --- */
 ok(motorSrc.includes('CARGA POR EDAD'), 'la línea CARGA POR EDAD existe en el motor');
-ok(motorSrc.includes("adulto: 'adulto → sobrio y de peso") && motorSrc.includes("joven: 'joven → impacto inmediato") && motorSrc.includes("infantil: 'infantil → simple y redondeada"),
+ok(motorSrc.includes("adulto: 'adulto → peso y oficio") && motorSrc.includes("joven: 'joven → impacto inmediato") && motorSrc.includes("infantil: 'infantil → redondeada y llamativa"),
   'las 3 variantes por edad existen en la fuente');
 ok(motorSrc.includes('La audiencia adapta el esqueleto a su perfil'),
   'la línea declara adaptación del esqueleto a la audiencia');
@@ -84,9 +84,9 @@ ok(AUD_PROFILES.infantil_col && AUD_PROFILES.infantil_col.edad === 'infantil', '
 
 const outMix = formatPrompt({ set: mixto });
 ok(count(outMix, 'CARGA POR EDAD:') === 3, 'exactamente una línea por ficha (hay ' + count(outMix, 'CARGA POR EDAD:') + ')');
-ok(bloqueDe(outMix, '01A').indexOf('CARGA POR EDAD: adulto → sobrio y de peso') !== -1, '01A (HEAVY) recibe la variante adulto');
+ok(bloqueDe(outMix, '01A').indexOf('CARGA POR EDAD: adulto → peso y oficio') !== -1, '01A (HEAVY) recibe la variante adulto');
 ok(bloqueDe(outMix, '01B').indexOf('CARGA POR EDAD: joven → impacto inmediato') !== -1, '01B recibe la variante joven');
-ok(bloqueDe(outMix, '01C').indexOf('CARGA POR EDAD: infantil → simple y redondeada') !== -1, '01C recibe la variante infantil');
+ok(bloqueDe(outMix, '01C').indexOf('CARGA POR EDAD: infantil → redondeada y llamativa') !== -1, '01C recibe la variante infantil');
 ok(bloqueDe(outMix, '01A').indexOf('joven →') === -1 && bloqueDe(outMix, '01B').indexOf('adulto →') === -1,
   'ninguna ficha mezcla variantes de otra edad');
 ok(count(outMix, 'La audiencia adapta el esqueleto a su perfil') === 3, 'el remate de adaptación va en las 3 fichas');

@@ -841,7 +841,7 @@ const GOSPEL_PERSONAS = {
     codigos: "familia, trabajo, perseverancia, paternidad, oración, servicio, fidelidad",
     rechaza: "estereotipos de masculinidad, promesas mágicas, confusión doctrinal, estética adolescente",
     contexto: "uso personal, iglesia, regalo para papá, grupo de hombres",
-    directiva: "Diseñar para hombre adulto creyente: sobrio, legible y con peso; ejecución según los CONTROLES POR AUDIENCIA; el concepto y el mensaje no cambian.",
+    directiva: "Diseñar para hombre adulto creyente: legible, con peso e impacto visual; ejecución según los CONTROLES POR AUDIENCIA; el concepto y el mensaje no cambian.",
     estilos: ["Grabado / Linóleo", "Vintage Desgastado", "Folk Popular", "Hand-Drawn", "Minimal Modern", "Vitral / Mosaico"] },
   gospel_mujer_joven: { de: "gospel_mujer", label: "Mujeres jóvenes en la fe (16–30)", genero: "femenino", edad: "16-30",
     perfil: "Joven cristiana: identidad, valor, propósito y comunidad; frescura sin infantilizar",
@@ -1630,15 +1630,15 @@ const AUD_VISUAL_DIALS = {
     secundarios: 'símbolos gráficos simples, de calle o de actualidad'
   },
   adulto: {
-    forma: 'serena y estable, con simetría o equilibrio; siluetas claras',
-    color: 'paleta contenida de 2 o 3 tintas, terrosa o sobria, con un solo acento',
-    ornamento: 'contenido y de oficio: filetes finos, marco discreto y mucho aire',
+    forma: 'estable y monumental, con silueta clara y un gesto marcado; presencia, no timidez',
+    color: '2 o 3 tintas de contraste fuerte con un acento que golpee',
+    ornamento: 'de oficio y con intención: detalle trabajado donde suma peso, sin relleno',
     tipografia: 'serif o humanista de peso medio, ceremonial y muy legible',
     secundarios: 'pocos y con significado (hoja, piedra, camino)'
   },
   joven_adulto: {
-    forma: 'equilibrio entre impacto y sobriedad; siluetas claras con un gesto marcado',
-    color: '3 tintas con un acento; contraste alto sin estridencia',
+    forma: 'impacto con claridad; siluetas fuertes con un gesto marcado',
+    color: '3 tintas con un acento; contraste alto',
     ornamento: 'moderado: un filete o marco y un detalle de oficio',
     tipografia: 'firme y legible, de peso medio a alto',
     secundarios: 'uno o dos elementos de apoyo con significado'
@@ -1654,7 +1654,7 @@ const AUD_VISUAL_DIALS = {
   pareja: {
     forma: 'dos elementos que se complementan o se enlazan; simetría o espejo (solo si el concepto lo admite)',
     color: 'dos tintas complementarias más una neutra',
-    ornamento: 'enlaces y líneas que unen ambos lados; nada recargado',
+    ornamento: 'enlaces y líneas que unen ambos lados con fuerza',
     tipografia: 'elegante, con contraste, dos pesos que dialogan',
     secundarios: 'pares (dos ramas, dos llamas, dos aves, dos manos) si el concepto lo admite'
   },

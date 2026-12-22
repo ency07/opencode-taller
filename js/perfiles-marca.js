@@ -36,7 +36,7 @@ const BRAND_PROFILES = {
     nivelDefecto: 'tatuador',
     mision: 'Evangelizar, exaltar y proclamar la soberanía del único y sabio Dios.',
     proposito: 'Misma misión que BERESHITH, para el público en inglés.',
-    tono: 'Provocador, confrontacional, sobrio.',
+    tono: 'Provocador, confrontacional, de alto impacto.',
     estetica: 'Oscuro, estilo tatuaje (no todos los artes; la variedad de estilos sigue valiendo).',
     vender: 'Vender sin perder la esencia.',
     label: 'Cross & Lamp Co.',
