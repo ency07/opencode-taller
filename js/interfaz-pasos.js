@@ -289,6 +289,7 @@
     var b = $('brand'); marcaSel = b ? b.value : 'auto';
     var td = $('tipoDiseno'); tipoSel = td && td.value !== 'auto' ? td.value : 'objeto_escena';
     pintarPaso1(); pintarPaso2(); aplicar();
+    document.body.classList.add('pp-listo');
     ['market', 'language', 'region'].forEach(function (i) { var e = $(i); if (e) e.addEventListener('change', pintarPaso1); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
