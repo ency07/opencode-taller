@@ -302,6 +302,7 @@
     bots.appendChild(boton('Cargar una serie', 'Pega el JSON de una serie, elige la pieza y crea.', abrirPuente));
     bots.appendChild(boton('Idea nueva', 'Empieza con marca, producto y concepto.', function () { poner('workflowMode', 'new'); irAlTaller('brand'); }));
     bots.appendChild(boton('Ir al Taller completo', 'Todos los ajustes a la vista.', function () { fijarVista(false); irAlTaller(null); }));
+    bots.appendChild(boton('Probar versión de 4 pasos', 'Interfaz nueva y ordenada (prueba).', function () { location.href = 'taller-pasos.html'; }));
     var listas = document.createElement('div'); listas.id = 'inicioListas';
     sec.appendChild(h1); sec.appendChild(sub); sec.appendChild(bots); sec.appendChild(listas);
     shell.parentNode.insertBefore(sec, shell);
