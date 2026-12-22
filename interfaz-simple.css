@@ -1,0 +1,17 @@
+/* Interfaz simple: vista Simple/Completa, nivel de arte y pantalla de inicio. */
+body.vista-simple [data-avanzado]:not(.con-valor) { display: none !important; }
+body.inicio-activo .shell { display: none !important; }
+#barraVista { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:0 0 10px; padding:8px 12px; border:1px solid rgba(255,255,255,.14); border-radius:10px; font-size:13px; }
+#barraVista button { font-size:12px; padding:5px 12px; }
+#inicioTaller { max-width: 920px; margin: 24px auto; padding: 8px 16px; }
+#inicioTaller h1 { font-size: 22px; margin: 0 0 4px; }
+#inicioTaller .inicio-sub { opacity:.75; margin:0 0 18px; font-size:14px; }
+#inicioTaller .inicio-botones { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+#inicioTaller .inicio-boton { text-align:left; padding:20px 18px; border-radius:14px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.04); cursor:pointer; color:inherit; font:inherit; }
+#inicioTaller .inicio-boton:hover, #inicioTaller .inicio-boton:focus-visible { border-color:#6fcf97; outline:none; }
+#inicioTaller .inicio-boton strong { display:block; font-size:17px; margin-bottom:6px; }
+#inicioTaller .inicio-boton span { font-size:13px; opacity:.8; }
+#inicioTaller h2 { font-size:15px; margin:22px 0 8px; }
+#inicioTaller .inicio-fila { display:flex; width:100%; text-align:left; gap:8px; padding:9px 12px; margin:5px 0; border-radius:8px; border:1px solid rgba(255,255,255,.14); background:transparent; color:inherit; font:inherit; font-size:13px; cursor:pointer; }
+#inicioTaller .inicio-fila:hover { border-color:#6fcf97; }
+#inicioTaller .inicio-directo { margin-top:18px; font-size:13px; }

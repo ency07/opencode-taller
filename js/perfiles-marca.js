@@ -16,6 +16,8 @@
 const BRAND_PROFILES = {
   BERESHITH_CO: {
     idioma: 'es',
+    mercadoDefecto: 'gospel_es',
+    nivelDefecto: 'ilustrador',
     mision: 'Evangelizar, exaltar y proclamar la soberanía del único y sabio Dios.',
     proposito: 'Diseños que sirvan a esa misión; aquí vive también Gedox Design Studio.',
     tono: 'Provocador, directo, sin rodeos.',
@@ -30,6 +32,8 @@ const BRAND_PROFILES = {
   },
   CrossLampCo: {
     idioma: 'en',
+    mercadoDefecto: 'gospel_en',
+    nivelDefecto: 'tatuador',
     mision: 'Evangelizar, exaltar y proclamar la soberanía del único y sabio Dios.',
     proposito: 'Misma misión que BERESHITH, para el público en inglés.',
     tono: 'Provocador, confrontacional, sobrio.',
@@ -44,6 +48,8 @@ const BRAND_PROFILES = {
   },
   TOBE_DEPT: {
     idioma: 'es/en',
+    mercadoDefecto: 'global_en',
+    nivelDefecto: 'tatuador',
     mision: '',
     proposito: 'Hacer diseños que se vendan, sin olvidar la esencia. Marca laica.',
     tono: 'Provocador.',
@@ -107,7 +113,15 @@ function brandMarketWarning(brandId, market) {
   return '';
 }
 
+/* Valores que la marca propone al elegirla (el usuario puede cambiarlos). */
+function getBrandDefaults(brandId) {
+  const p = getBrandProfile(brandId);
+  if (!p) return null;
+  return { mercado: p.mercadoDefecto || '', nivel: p.nivelDefecto || '' };
+}
+
 if (typeof window !== 'undefined') {
+  window.getBrandDefaults = getBrandDefaults;
   window.BRAND_PROFILES = BRAND_PROFILES;
   window.getBrandProfile = getBrandProfile;
   window.brandSchemeSaturation = brandSchemeSaturation;
