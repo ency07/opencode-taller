@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Constructor de Prompt — Taller POD</title>
+<title>Generador de ideas — Taller POD</title>
 <link rel="icon" href="data:," />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Spline+Sans:wght@400;500;600&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
@@ -265,6 +265,7 @@
   }
 </style>
 <link rel="stylesheet" href="pod-nav.css">
+<link rel="stylesheet" href="pasos-paginas.css">
   <link rel="stylesheet" href="tema-taller.css">
 </head>
 <body>
@@ -281,8 +282,8 @@
       <a href="editor-bancos.html">Editor de bancos</a>
       <a href="motor-lenguajes-visuales.html">Motor de lenguajes</a>
       <a href="sistema_matriz.html">Sistema matriz</a>
-      <a href="constructor-prompt.html" aria-current="page">Constructor de Prompt</a>
-      <a href="constructor-prompt-ia.html">Constructor de Prompt IA</a>
+      <a href="constructor-prompt.html" aria-current="page">Generador de ideas</a>
+      <a href="constructor-prompt-ia.html">Constructor de bancos</a>
     </nav>
     <div class="utilidades">
       <button type="button" id="btnRevisarIA" class="btn btn-ghost small">
@@ -304,7 +305,7 @@
       <div class="subheader-icon"><span class="material-symbols-outlined">edit_note</span></div>
       <div>
         <div class="subheader-title">
-          <h1>Constructor de Prompt</h1>
+          <h1>Generador de ideas</h1>
           <span id="modeBadge" class="mode-indicator mode-gospel">MODO GOSPEL</span>
         </div>
         <p class="subheader-desc">Configura mercado, reglas y genera el prompt. El modo cambia TODO: mercados, rol, formato de salida.</p>
@@ -4024,6 +4025,7 @@ renderHistorial();
 marketPanel.classList.add('gospel-mode');
 </script>
 <script src="js/pod-nav.js"></script>
+<script src="js/pasos-paginas.js"></script>
 <script>try{if(window.PODNav){window.PODNav.prefill();}}catch(e){}</script>
 <script src="js/secciones-paginas.js" defer></script>
 </body>

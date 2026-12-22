@@ -1,0 +1,21 @@
+/* Pasos para el Generador de ideas y el Constructor de bancos. Solo actúa con body.pp-pag-on
+   (lo pone el script cuando todo se armó bien); sin eso las páginas se ven como siempre. */
+.pp-pag{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.pp-pag button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--border,#2a2f3a);background:var(--bg-2,#171a21);color:var(--text-dim,#9aa3b2);font:inherit;font-size:13px;cursor:pointer}
+.pp-pag button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg-3,#1f232c);font-size:12px}
+.pp-pag button.on{color:var(--text,#e6e8ec);border-color:var(--pod-acento,#f66018);background:var(--bg-3,#1f232c)}
+.pp-pag button.on b{background:var(--pod-acento,#f66018);color:#fff}
+.pp-pag button.hecho b{background:#2f6f4f;color:#fff}
+.pp-pregunta{margin:4px 0 12px;font-size:15px;color:var(--text,#e6e8ec)}
+.pp-pregunta small{display:block;margin-top:2px;color:var(--text-dim,#9aa3b2);font-size:12.5px}
+.pp-barra{position:sticky;bottom:0;z-index:50;display:flex;align-items:center;gap:10px;justify-content:space-between;margin:16px 0 0;padding:10px 12px;background:var(--bg,#0f1115);border-top:1px solid var(--border,#2a2f3a)}
+.pp-barra .pp-info{flex:1;text-align:center;font-size:12.5px;color:var(--text-dim,#9aa3b2)}
+.pp-barra button{padding:9px 16px;border-radius:8px;border:1px solid var(--border,#2a2f3a);background:var(--bg-3,#1f232c);color:var(--text,#e6e8ec);font:inherit;cursor:pointer}
+.pp-barra button.pp-sig{background:var(--pod-acento,#f66018);border-color:transparent;color:#fff;font-weight:600}
+.pp-barra button[disabled]{opacity:.35;cursor:default}
+.pp-todo{background:none!important;border:none!important;color:var(--text-dim,#9aa3b2)!important;text-decoration:underline;font-size:12px!important;padding:4px 6px!important}
+/* Constructor de bancos: se muestra solo lo del paso actual */
+body.pp-pag-on[data-pp-paso] [data-pp]{display:none}
+body.pp-pag-on[data-pp-paso="1"] [data-pp~="1"],body.pp-pag-on[data-pp-paso="2"] [data-pp~="2"],
+body.pp-pag-on[data-pp-paso="3"] [data-pp~="3"],body.pp-pag-on[data-pp-paso="4"] [data-pp~="4"]{display:block}
+body.pp-pag-on .grid [data-pp]{grid-column:1/-1}

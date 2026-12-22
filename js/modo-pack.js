@@ -136,7 +136,7 @@
         var k = ($('packMotivo') || {}).value || 'A';
         var mot = ($('motivoVisualCustom' + k) || {}).value || '';
         var st = $('packEstado');
-        if (!limpia(mot)) { if (st) st.textContent = 'La idea ' + k + ' no tiene motivo escrito. Pega el JSON del Constructor o escribe el motivo en «Motivo visual principal».'; return; }
+        if (!limpia(mot)) { if (st) st.textContent = 'La idea ' + k + ' no tiene motivo escrito. Pega el JSON del Generador de ideas o escribe el motivo en «Motivo visual principal».'; return; }
         $('packElementos').value = elementosDesdeMotivo(mot).map(function (e) { return e.nombre + (e.tapado ? ' (tapado)' : ''); }).join('\n');
         if (st) st.textContent = 'Elementos tomados del motivo ' + k + '. Revísalos: borra, junta o añade antes de generar.';
       });

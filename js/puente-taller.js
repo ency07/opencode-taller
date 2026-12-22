@@ -283,7 +283,7 @@
       var o = _intentaJSON(cand[i].trim());
       if (o && typeof o === 'object' && o.format === FORMATO) return { obj: o, error: '' };
     }
-    return { obj: null, error: 'No encontré el bloque «' + FORMATO + '» en el texto. Pídele al chat que termine con el bloque JSON del Constructor.' };
+    return { obj: null, error: 'No encontré el bloque «' + FORMATO + '» en el texto. Pídele al chat que termine con el bloque JSON del Generador de ideas.' };
   }
 
   function _buscar(lista, valor, campos) {
