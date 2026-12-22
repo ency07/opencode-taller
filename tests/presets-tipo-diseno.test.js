@@ -67,3 +67,21 @@ const passed = failures.length === 0;
 console.log((passed ? 'PASS' : 'FAIL') + '  presets-tipo-diseno  (' + checks + ' aserciones, ' + failures.length + ' fallos)');
 failures.forEach(function (f) { console.log('  X ' + f); });
 process.exit(passed ? 0 : 1);
+
+/* --- Cierre de pendientes: riqueza media, motivos aprobados, jerarquía por tipo --- */
+(function () {
+  const fs = require('fs');
+  const src = fs.readFileSync(require('path').join(__dirname, '..', 'js', 'data-presets.js'), 'utf8');
+  const motor = fs.readFileSync(require('path').join(__dirname, '..', 'js', 'motor-nucleo.js'), 'utf8');
+  const html = fs.readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
+  const assert = require('assert');
+  ['simbolo_limpio','linea_y_acento','patron_repetido','frase_pura','pregunta_o_ironia','versiculo_literal'].forEach(function (id) {
+    const line = src.split('\n').filter(function (l) { return l.indexOf("id:'" + id + "'") !== -1; })[0];
+    assert(line && line.indexOf("richness:'media'") !== -1, 'preset minimalista sin riqueza media: ' + id);
+    assert(line.indexOf("richness:'sobria'") === -1, 'preset con riqueza sobria: ' + id);
+  });
+  assert(html.indexOf('id="motivoAprobado"') !== -1, 'falta el selector motivoAprobado');
+  assert(src.indexOf('MOTIVOS_APROBADOS') !== -1 && src.indexOf('calavera con rosas') !== -1, 'faltan motivos aprobados');
+  assert(motor.indexOf('_prefTipo') !== -1, 'el motor no usa preferencia de jerarquía por tipo');
+  console.log('OK cierre de pendientes (riqueza media, motivos, jerarquia)');
+})();

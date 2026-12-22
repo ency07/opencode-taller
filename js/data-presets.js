@@ -20,13 +20,13 @@ P({id:'letras_dibujo',tipo:'tipografia_capas',nombre:'Letras como dibujo',artist
 P({id:'palabra_monumental',tipo:'tipografia_capas',nombre:'Palabra monumental con objeto-ancla',artistHand:'grabador',richness:'media',container:'circulo',typoIntegration:'mixta',vectorMode:'5',paraphraseTone:'presente_libre',microTextMode:'estricto',capas:'media',jerarquia:'TEXTO_DOMINANTE',estilos:['FUERTE','MEDIO'],layouts:['sangrado','diagA','split'],territorios:['SACRED_EDITORIAL','THEOLOGICAL_ABSTRACTION','EVERYDAY_FAITH'],product:'HOODIE',marketplace:'redbubble',stampSide:'espalda',mercados:['gospel_es','gospel_en','spain']}),
 P({id:'frase_con_capas_pop',tipo:'tipografia_capas',nombre:'Frase pop a dos capas',artistHand:'auto',richness:'media',container:'libre',typoIntegration:'dibujo',vectorMode:'4',paraphraseTone:'pregunta',microTextMode:'auto',capas:'media',jerarquia:'TEXTO_DOMINANTE',estilos:['MEDIO','FUERTE'],layouts:['diagD','editorial','banda'],territorios:['SARCASM_HUMOR','HOBBY_MICRO'],product:'CAMISETA SOFT',marketplace:'teepublic',mercados:['colombia','diaspora_col','latam']}),
 // ---- TIPO 3: MINIMALISTA POR CAPAS ----
-P({id:'simbolo_limpio',tipo:'minimalista_capas',nombre:'Símbolo limpio',artistHand:'tinta',richness:'sobria',container:'libre',typoIntegration:'bloque',vectorMode:'2',paraphraseTone:'presente_libre',microTextMode:'ninguno',capas:'minima',jerarquia:'OBJETO_DOMINANTE',estilos:['SUAVE'],layouts:['sello','axial','tarjeta'],territorios:['MINIMAL_MODERN','THEOLOGICAL_ABSTRACTION','EVERYDAY_FAITH'],product:'CAMISETA SOFT',marketplace:'etsy',mercados:['gospel_es','gospel_en','global_en']}),
-P({id:'linea_y_acento',tipo:'minimalista_capas',nombre:'Línea y un acento',artistHand:'auto',richness:'sobria',container:'circulo',typoIntegration:'mixta',vectorMode:'2',paraphraseTone:'declaracion',microTextMode:'estricto',capas:'minima',jerarquia:'BALANCEADO',estilos:['SUAVE','MEDIO'],layouts:['emblema','columna','split'],territorios:['NATURE_ORGANIC','PET_LOVERS','LOCAL_FAITH_CULTURE'],product:'TOTE BAG',marketplace:'generic',mercados:['global_es','latam','spain']}),
-P({id:'patron_repetido',tipo:'minimalista_capas',nombre:'Patrón repetido',artistHand:'linoleo',richness:'sobria',container:'libre',typoIntegration:'bloque',vectorMode:'3',paraphraseTone:'auto',microTextMode:'ninguno',capas:'minima',jerarquia:'OBJETO_DOMINANTE',estilos:['MEDIO','SUAVE'],layouts:['aurea','tarjeta'],territorios:['BIBLICAL_BOTANICAL','NATURE_ORGANIC'],product:'CAMISETA SOFT',marketplace:'amazon',repeatType:['medio salto','rejilla','espejo'],mercados:['global_en','global_es']}),
+P({id:'simbolo_limpio',tipo:'minimalista_capas',nombre:'Símbolo limpio',artistHand:'tinta',richness:'media',container:'libre',typoIntegration:'bloque',vectorMode:'2',paraphraseTone:'presente_libre',microTextMode:'ninguno',capas:'minima',jerarquia:'OBJETO_DOMINANTE',estilos:['SUAVE'],layouts:['sello','axial','tarjeta'],territorios:['MINIMAL_MODERN','THEOLOGICAL_ABSTRACTION','EVERYDAY_FAITH'],product:'CAMISETA SOFT',marketplace:'etsy',mercados:['gospel_es','gospel_en','global_en']}),
+P({id:'linea_y_acento',tipo:'minimalista_capas',nombre:'Línea y un acento',artistHand:'auto',richness:'media',container:'circulo',typoIntegration:'mixta',vectorMode:'2',paraphraseTone:'declaracion',microTextMode:'estricto',capas:'minima',jerarquia:'BALANCEADO',estilos:['SUAVE','MEDIO'],layouts:['emblema','columna','split'],territorios:['NATURE_ORGANIC','PET_LOVERS','LOCAL_FAITH_CULTURE'],product:'TOTE BAG',marketplace:'generic',mercados:['global_es','latam','spain']}),
+P({id:'patron_repetido',tipo:'minimalista_capas',nombre:'Patrón repetido',artistHand:'linoleo',richness:'media',container:'libre',typoIntegration:'bloque',vectorMode:'3',paraphraseTone:'auto',microTextMode:'ninguno',capas:'minima',jerarquia:'OBJETO_DOMINANTE',estilos:['MEDIO','SUAVE'],layouts:['aurea','tarjeta'],territorios:['BIBLICAL_BOTANICAL','NATURE_ORGANIC'],product:'CAMISETA SOFT',marketplace:'amazon',repeatType:['medio salto','rejilla','espejo'],mercados:['global_en','global_es']}),
 // ---- TIPO 4: TIPOGRAFÍA MINIMALISTA ----
-P({id:'frase_pura',tipo:'tipografia_minimalista',nombre:'Frase pura',artistHand:'auto',richness:'sobria',container:'libre',typoIntegration:'bloque',vectorMode:'2',paraphraseTone:'declaracion',microTextMode:'ninguno',capas:'ninguna',jerarquia:'TEXTO_DOMINANTE',estilos:['SUAVE','MEDIO'],layouts:['axial','aurea','editorial'],territorios:['MINIMAL_MODERN','TECH_DIGITAL','SARCASM_HUMOR'],product:'CAMISETA SOFT',marketplace:'amazon',mercados:['global_en','global_es','anglo']}),
-P({id:'pregunta_o_ironia',tipo:'tipografia_minimalista',nombre:'Pregunta o ironía',artistHand:'auto',richness:'sobria',container:'rectangulo',typoIntegration:'bloque',vectorMode:'2',paraphraseTone:'pregunta',microTextMode:'ninguno',capas:'ninguna',jerarquia:'TEXTO_DOMINANTE',estilos:['MEDIO'],layouts:['banda','columna'],territorios:['SARCASM_HUMOR','PROFESSION_PRIDE','HOBBY_MICRO'],product:'CAMISETA SOFT',marketplace:'redbubble',stampSide:'espalda',mercados:['colombia','diaspora_col','latam']}),
-P({id:'versiculo_literal',tipo:'tipografia_minimalista',nombre:'Versículo literal',artistHand:'auto',richness:'sobria',container:'arco',typoIntegration:'bloque',vectorMode:'2',paraphraseTone:'literal_corto',microTextMode:'estricto',capas:'ninguna',jerarquia:'TEXTO_DOMINANTE',estilos:['SUAVE'],layouts:['axial','arco','tarjeta'],territorios:['EVERYDAY_FAITH','SACRED_EDITORIAL','CHRISTIAN_HERITAGE'],product:'CAMISETA SOFT',marketplace:'etsy',mercados:['gospel_es','gospel_en','custom']}),
+P({id:'frase_pura',tipo:'tipografia_minimalista',nombre:'Frase pura',artistHand:'auto',richness:'media',container:'libre',typoIntegration:'bloque',vectorMode:'2',paraphraseTone:'declaracion',microTextMode:'ninguno',capas:'ninguna',jerarquia:'TEXTO_DOMINANTE',estilos:['SUAVE','MEDIO'],layouts:['axial','aurea','editorial'],territorios:['MINIMAL_MODERN','TECH_DIGITAL','SARCASM_HUMOR'],product:'CAMISETA SOFT',marketplace:'amazon',mercados:['global_en','global_es','anglo']}),
+P({id:'pregunta_o_ironia',tipo:'tipografia_minimalista',nombre:'Pregunta o ironía',artistHand:'auto',richness:'media',container:'rectangulo',typoIntegration:'bloque',vectorMode:'2',paraphraseTone:'pregunta',microTextMode:'ninguno',capas:'ninguna',jerarquia:'TEXTO_DOMINANTE',estilos:['MEDIO'],layouts:['banda','columna'],territorios:['SARCASM_HUMOR','PROFESSION_PRIDE','HOBBY_MICRO'],product:'CAMISETA SOFT',marketplace:'redbubble',stampSide:'espalda',mercados:['colombia','diaspora_col','latam']}),
+P({id:'versiculo_literal',tipo:'tipografia_minimalista',nombre:'Versículo literal',artistHand:'auto',richness:'media',container:'arco',typoIntegration:'bloque',vectorMode:'2',paraphraseTone:'literal_corto',microTextMode:'estricto',capas:'ninguna',jerarquia:'TEXTO_DOMINANTE',estilos:['SUAVE'],layouts:['axial','arco','tarjeta'],territorios:['EVERYDAY_FAITH','SACRED_EDITORIAL','CHRISTIAN_HERITAGE'],product:'CAMISETA SOFT',marketplace:'etsy',mercados:['gospel_es','gospel_en','custom']}),
 // ---- FLUJOS ESPECIALES ----
 P({id:'sorprendeme',tipo:'flujo',nombre:'Sorpréndeme',artistHand:'rotar',richness:'rotar',container:'rotar',typoIntegration:'rotar',vectorMode:'auto',paraphraseTone:'auto',microTextMode:'auto',capas:'auto',jerarquia:'rotar',estilos:['FUERTE'],layouts:['orbita','diagA','escalinata','triptico'],territorios:['auto','CONTRAST_ART'],product:'CAMISETA SOFT',marketplace:'redbubble',workflowMode:'explore',decisionMode:'auto',mercados:['global_en']}),
 P({id:'variacion_imagen',tipo:'flujo',nombre:'Variación desde una imagen',artistHand:'auto',richness:'auto',container:'auto',typoIntegration:'auto',vectorMode:'auto',paraphraseTone:'auto',microTextMode:'auto',capas:'auto',jerarquia:'auto',estilos:['MEDIO'],layouts:[],territorios:['auto'],product:'CAMISETA SOFT',marketplace:'generic',workflowMode:'variation',decisionMode:'manual',mercados:['global_en','global_es']}),
@@ -65,6 +65,66 @@ function aplicarPreset(id, doc) {
   if (t && p.tipo && TIPOS_DISENO[p.tipo]) { t.value = p.tipo; cambiados.push('tipoDiseno'); }
   return cambiados;
 }
+
+/* Motivos aprobados por marca: UN objeto héroe, una acción y un detalle de apoyo (la IA de imagen suelta los detalles secundarios). */
+var MOTIVOS_APROBADOS = [
+  { id:'fuego_consumidor', grupo:'fe', ref:'Deuteronomio 4:24', mano:'tatuador', es:'una cruz de madera ardiendo en llamas vivas que derriten y consumen las cadenas y las espinas, brasas y chispas subiendo', en:'a wooden cross burning in living flames that melt and consume the chains and thorns, embers and sparks rising' },
+  { id:'casa_de_oracion', grupo:'fe', ref:'Mateo 21:12-13; Juan 2:15', mano:'cartelista', es:'una mesa de cambistas volcándose frente a la puerta de un templo, monedas saltando por el aire y un látigo de cuerdas en primer plano', en:'a money changers table flipping over in front of a temple door, coins flying through the air and a rope whip in the foreground' },
+  { id:'calavera_rosas', grupo:'fe', ref:'Romanos 6:11', mano:'tatuador', es:'una calavera con rosas y espinas que nacen de ella y se abren hacia la luz', en:'a skull with roses and thorns growing from it and opening toward the light' },
+  { id:'sepulcro_blanqueado', grupo:'fe', ref:'Mateo 23:27', mano:'grabador', es:'una tumba blanca perfecta que se agrieta y por dentro hay huesos y fuego', en:'a perfect whitewashed tomb cracking open with bones and fire inside' },
+  { id:'martillo_roca', grupo:'fe', ref:'Jeremías 23:29', mano:'linoleo', es:'un martillo que parte una roca con chispas y llamas', en:'a hammer splitting a rock with sparks and flames' },
+  { id:'espada_dos_filos', grupo:'fe', ref:'Hebreos 4:12', mano:'tatuador', es:'una espada de dos filos que parte una cadena de eslabones gruesos', en:'a double-edged sword cutting through a chain of heavy links' },
+  { id:'becerro_oro', grupo:'fe', ref:'Éxodo 32', mano:'pintor', es:'un becerro de oro que se funde y se derrama en metal ardiente', en:'a golden calf melting and pouring out as burning metal' },
+  { id:'horno_ardiente', grupo:'fe', ref:'Daniel 3', mano:'ilustrador_libro', es:'un horno ardiente con tres figuras de pie y una cuarta hecha de luz', en:'a blazing furnace with three figures standing and a fourth made of light' },
+  { id:'serpiente_aplastada', grupo:'fe', ref:'Génesis 3:15', mano:'tatuador', es:'una serpiente aplastada bajo un talón desnudo', en:'a serpent crushed under a bare heel' },
+  { id:'huesos_secos', grupo:'fe', ref:'Ezequiel 37', mano:'grabador', es:'huesos secos que se levantan y se cubren de vida', en:'dry bones rising and being covered with life' },
+  { id:'taza_tibia', grupo:'fe', ref:'Apocalipsis 3:15-16', mano:'cartelista', es:'una taza tibia que se rompe derramando su contenido', en:'a lukewarm cup shattering and spilling its contents' },
+  { id:'carbon_encendido', grupo:'fe', ref:'Isaías 6:6-7', mano:'ilustrador_libro', es:'un carbón encendido sostenido con tenazas que se acerca a unos labios', en:'a glowing coal held with tongs reaching toward lips' },
+  { id:'lampara_tapada', grupo:'fe', ref:'Mateo 5:15', mano:'tatuador', es:'una lámpara tapada con un cesto cuya luz se escapa por las grietas', en:'a lamp covered by a basket with its light escaping through the cracks' },
+  { id:'puerta_angosta', grupo:'fe', ref:'Mateo 7:13-14', mano:'grabador', es:'una puerta angosta con un solo rayo de luz y una multitud al otro lado', en:'a narrow door with a single ray of light and a crowd on the other side' },
+  { id:'lobo_ruinas', grupo:'laica', es:'un lobo aullando sobre ruinas', en:'a wolf howling on top of ruins', mano:'cartelista' },
+  { id:'concreto_roto', grupo:'laica', es:'un muro de concreto roto con varilla expuesta y una maleza que sale de la grieta', en:'a broken concrete wall with exposed rebar and a weed pushing through the crack', mano:'linoleo' },
+  { id:'rey_ajedrez', grupo:'laica', es:'un rey de ajedrez de pie entre piezas caídas', en:'a chess king standing among fallen pieces', mano:'tinta' },
+  { id:'yunque_martillo', grupo:'laica', es:'un yunque y un martillo con chispas', en:'an anvil and hammer throwing sparks', mano:'tatuador' },
+  { id:'espejo_roto', grupo:'laica', es:'un espejo roto que aún refleja una cara entera', en:'a shattered mirror that still reflects a whole face', mano:'grabador' },
+  { id:'mano_esqueleto_flor', grupo:'laica', es:'una mano de esqueleto que sostiene una flor viva', en:'a skeleton hand holding a living flower', mano:'tatuador' },
+  { id:'reloj_arena_sube', grupo:'laica', es:'un reloj de arena cuya arena sube', en:'an hourglass whose sand flows upward', mano:'ilustrador_libro' },
+  { id:'toro_astas_rotas', grupo:'laica', es:'un toro con las astas rotas, pero de pie', en:'a bull with broken horns, still standing', mano:'tatuador' },
+  { id:'engranaje_brote', grupo:'laica', es:'un engranaje oxidado con un brote verde', en:'a rusted gear with a green sprout', mano:'linoleo' },
+  { id:'boxeador', grupo:'laica', es:'un boxeador con guantes ensangrentados mirando de frente', en:'a boxer with bloodied gloves staring straight ahead', mano:'cartelista' }
+];
+function motivosParaMarca(brandId) { var laica = brandId === 'TOBE_DEPT'; return MOTIVOS_APROBADOS.filter(function (m) { return laica ? m.grupo === 'laica' : m.grupo === 'fe'; }); }
+function textoMotivo(m, brandId) { return brandId === 'BERESHITH_CO' ? m.es : m.en; }
+/* Llena el motivo visual personalizado de la ficha 01A (o de las 3) con un motivo aprobado. */
+function aplicarMotivoAprobado(id, alcance, doc) {
+  doc = doc || (typeof document !== 'undefined' ? document : null);
+  var m = MOTIVOS_APROBADOS.filter(function (x) { return x.id === id; })[0];
+  if (!m || !doc) return null;
+  var b = doc.getElementById('brand'); var brandId = b ? b.value : '';
+  var texto = textoMotivo(m, brandId);
+  (alcance === 'ABC' ? ['A', 'B', 'C'] : ['A']).forEach(function (k) {
+    var sel = doc.getElementById('motivoVisual' + k), inp = doc.getElementById('motivoVisualCustom' + k);
+    if (sel) sel.value = 'personalizar';
+    if (inp) inp.value = texto;
+  });
+  var h = doc.getElementById('artistHand'); if (h && m.mano) h.value = m.mano;
+  return texto;
+}
+function _llenarMotivosAprobados(doc) {
+  var sel = doc.getElementById('motivoAprobado'); var b = doc.getElementById('brand');
+  if (!sel) return;
+  var brandId = b ? b.value : '';
+  sel.innerHTML = '<option value="">Ninguno — el motor propone el motivo</option>' + motivosParaMarca(brandId).map(function (m) { return '<option value="' + m.id + '">' + textoMotivo(m, brandId).slice(0, 70) + (m.ref ? ' (' + m.ref + ')' : '') + '</option>'; }).join('');
+}
+if (typeof document !== 'undefined' && document.addEventListener && document.getElementById) {
+  document.addEventListener('DOMContentLoaded', function () {
+    _llenarMotivosAprobados(document);
+    var b = document.getElementById('brand'); if (b) b.addEventListener('change', function () { _llenarMotivosAprobados(document); });
+    var sel = document.getElementById('motivoAprobado');
+    if (sel) sel.addEventListener('change', function () { if (sel.value) { var al = document.getElementById('motivoAprobadoAlcance'); aplicarMotivoAprobado(sel.value, al ? al.value : 'A', document); } });
+  });
+}
+window.MOTIVOS_APROBADOS = MOTIVOS_APROBADOS; window.aplicarMotivoAprobado = aplicarMotivoAprobado; window.motivosParaMarca = motivosParaMarca;
 window.PRESETS_TALLER = PRESETS; window.ESTILOS_GRUPOS = G; window.LAYOUTS_PRESET = L;
 window.TIPOS_DISENO = TIPOS_DISENO; window.estilosPermitidosPorTipo = estilosPermitidosPorTipo;
 window.presetPorId = presetPorId; window.aplicarPreset = aplicarPreset;

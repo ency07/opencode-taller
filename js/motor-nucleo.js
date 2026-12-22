@@ -816,6 +816,19 @@ function resolveTextImageModes(estilos, audsPerKey, profileByKey) {
     // Preferencia del perfil estructural: +2 primera opción, +1 segunda, +0 tercera.
     const profileModes = (profileByKey && PROFILE_VISUAL_MODES[profileByKey[key]]) || null;
     (profileModes || []).forEach(function (x, i) { score[x] = (score[x] || 0) + (_PROFILE_MODE_BONUS[i] || 0); });
+    // Tipo de diseño: la tipografía manda con el texto; el objeto/escena manda con el objeto.
+    const _prefTipo = {
+      objeto_escena: ['OBJETO_DOMINANTE', 'BALANCEADO', 'TEXTO_DOMINANTE'],
+      tipografia_capas: ['TEXTO_DOMINANTE', 'SOLO_TEXTO', 'BALANCEADO'],
+      minimalista_capas: ['OBJETO_DOMINANTE', 'SOLO_OBJETO', 'BALANCEADO'],
+      tipografia_minimalista: ['SOLO_TEXTO', 'TEXTO_DOMINANTE', 'BALANCEADO']
+    }[MOTOR_STATE.tipoDiseno];
+    if (_prefTipo) {
+      Object.keys(score).forEach(function (m) {
+        const pos = _prefTipo.indexOf(m);
+        score[m] += pos === -1 ? -6 : (pos === 0 ? 4 : 3);
+      });
+    }
     // Rotación: un modo que este tratamiento acaba de usar baja; así salen los 5.
     const recent = (profileByKey && _HIER_RECENT[profileByKey[key]]) || [];
     recent.forEach(function (x) { score[x] = (score[x] || 0) - 0.8; });

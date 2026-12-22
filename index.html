@@ -507,6 +507,15 @@
           </div>
 
           <div class="field">
+            <label for="motivoAprobado">Motivo aprobado de la marca (atajo)</label>
+            <select id="motivoAprobado"><option value="">Ninguno — el motor propone el motivo</option></select>
+            <select id="motivoAprobadoAlcance">
+              <option value="A" selected>Solo en la ficha 01A</option>
+              <option value="ABC">En las 3 fichas</option>
+            </select>
+            <div class="hint">Al elegir uno se llena "Personalizar" con ese motivo (un objeto héroe, una acción y un detalle) y se sugiere la mano del artista. Puedes editar el texto después.</div>
+          </div>
+          <div class="field">
             <label for="motivoVisualA">Motivo visual principal — ficha 01A</label>
             <select id="motivoVisualA">
               <option value="auto" selected>Auto — el motor propone el motivo</option>
