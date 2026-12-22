@@ -337,6 +337,17 @@
                   <div class="hint">Impone un tamaño mínimo de letra real en milímetros para que no se pierda al imprimir o bordar.</div>
                 </div>
                 <div class="field">
+                  <label for="tipoDiseno">Tipo de diseño (grupo de estilos)</label>
+                  <select id="tipoDiseno">
+                    <option value="auto" selected>Auto — cualquier estilo</option>
+                    <option value="objeto_escena">Objeto o escena — estilos fuertes</option>
+                    <option value="tipografia_capas">Tipografía por capas — estilos fuertes</option>
+                    <option value="minimalista_capas">Minimalista por capas — limpio con impacto</option>
+                    <option value="tipografia_minimalista">Tipografía minimalista — limpio con impacto</option>
+                  </select>
+                  <div class="hint">Limita los estilos que salen por sorteo para que ningún diseño de impacto caiga en un estilo suave. En el tipo de objeto o tipografía por capas, la ficha 01A siempre usa un estilo fuerte.</div>
+                </div>
+                <div class="field">
                   <label for="capas">Composición en capas (objeto y texto)</label>
                   <select id="capas">
                     <option value="auto" selected>Auto — según producto (completa en prenda grande y Displate, mínima en gorra y funda)</option>
@@ -1029,6 +1040,7 @@
   <script src="js/banco-global.js" defer></script>
   <script src="js/dominios.js" defer></script>
   <script src="js/data-estilos.js" defer></script>
+  <script src="js/data-presets.js" defer></script>
   <script src="js/data-territorios.js" defer></script>
   <script src="js/data-productos.js" defer></script>
   <script src="js/banco-displate.js" defer></script>

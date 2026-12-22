@@ -172,7 +172,7 @@ let MOTOR_STATE = {
   },
   capApplication: 'auto',
   displateGenre: 'auto',
-  artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', microTextMode: 'auto', capas: 'auto',
+  artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', microTextMode: 'auto', capas: 'auto', tipoDiseno: 'auto',
   stampSide: 'auto',
   printMethod: 'auto',
   imageReference: null,
@@ -277,7 +277,7 @@ function readStateFromDOM() {
   MOTOR_STATE.variationOptions.esencia = (g('essence') ? g('essence').value : '').trim();
   MOTOR_STATE.capApplication = v('capApplication', 'auto');
   MOTOR_STATE.displateGenre = v('displateGenre', 'auto');
-  ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas', 'tonoPublico'].forEach(function (k) { MOTOR_STATE[k] = v(k, 'auto'); });
+  ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas', 'tonoPublico', 'tipoDiseno'].forEach(function (k) { MOTOR_STATE[k] = v(k, 'auto'); });
   MOTOR_STATE.stampSide = v('stampSide', 'auto');
   MOTOR_STATE.printMethod = v('printMethod', 'auto');
   const imageInput = g('imageUpload');
@@ -665,7 +665,9 @@ function resolveEstilos(audsPerKey) {
     const baseAud = audsPerKey[K[0]] || 'unisex_nacional';
     const basePref = (typeof AUD_STYLE_PREF !== 'undefined' ? AUD_STYLE_PREF[baseAud] : []) || [];
     const combinedPref = Array.from(new Set(basePref.concat(aestheticPreferred)));
-    const okBase = _sinProhibidos(candidates, baseAud);
+    const okBase = (typeof estilosPermitidosPorTipo === 'function' && MOTOR_STATE.tipoDiseno && MOTOR_STATE.tipoDiseno !== 'auto')
+      ? estilosPermitidosPorTipo(MOTOR_STATE.tipoDiseno, 'B', _sinProhibidos(candidates, baseAud))
+      : _sinProhibidos(candidates, baseAud);
     const weights = okBase.map(function (style) {
       return styleWeight(style, combinedPref.indexOf(_getStyleBase(style)) !== -1 ? 3 : 1);
     });
@@ -688,7 +690,9 @@ function resolveEstilos(audsPerKey) {
     const demographicPref = (typeof AUD_STYLE_PREF !== 'undefined' ? AUD_STYLE_PREF[aud] : []) || [];
     const pref = Array.from(new Set(demographicPref.concat(aestheticPreferred)));
     const isLast = idx === autoKeys.length - 1;
-    const candidates = _sinProhibidos(allCandidates, aud);
+    const candidates = (typeof estilosPermitidosPorTipo === 'function' && MOTOR_STATE.tipoDiseno && MOTOR_STATE.tipoDiseno !== 'auto')
+      ? estilosPermitidosPorTipo(MOTOR_STATE.tipoDiseno, k, _sinProhibidos(allCandidates, aud))
+      : _sinProhibidos(allCandidates, aud);
     const mustExplore = (quotaUsed < quotaNeeded) && (isLast || _stableUnit(stableBase + '|explore|' + k + '|' + aud) < 0.8);
     const biasPool = candidates.filter(function (e) {
       return pref.indexOf(_getStyleBase(e)) !== -1 && !used.has(e);
