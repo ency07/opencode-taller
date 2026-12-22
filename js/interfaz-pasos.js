@@ -143,13 +143,13 @@
       var esHerr = Object.keys(PANEL_HERR).some(function (k) { return $(PANEL_HERR[k]) === p; });
       if (tool) { off(p, p !== herr && !(tool === 'banco' && p === pBanco)); if (p === herr) p.open = true; }
       else if (esHerr || p === pBanco) off(p, true);
-      else if (p === pCtx) off(p, paso === 2 || paso === 4);
+      else if (p === pCtx) off(p, paso === 2 || paso === 4 || (paso === 1 && !ver.c1));
       else if (p === pIdea) off(p, paso !== 3);
       else if (p.id === 'ppPaso1' || p.id === 'ppPaso2') { /* se maneja abajo */ }
     });
     if (!tool) {
       if (paso === 1) {
-        P1.forEach(function (i) { off(caja(i), false); });
+        P1.forEach(function (i) { off(caja(i), true); });
         C1.forEach(function (i) { off(caja(i), !ver.c1); });
         ['concept', 'message', 'support'].concat(C3).forEach(function (i) { off(caja(i), true); });
         off($('direccionArteAvanzada'), true);
@@ -163,7 +163,7 @@
       if (paso === 3 || paso === 1) { if (pCtx) colapsarVacios(pCtx); if (pIdea && paso === 3) colapsarVacios(pIdea); }
     }
     off($('ppPaso1'), tool || paso !== 1); off($('ppPaso2'), tool || paso !== 2); off($('ppPaso3'), tool || paso !== 3);
-    off($('ppHerr'), !tool);
+    off($('ppHerr'), !tool); off($('ppMas3'), !!tool || paso !== 3); off($('ppMas4'), !!tool || paso !== 4);
     // lado derecho: solo paso 4
     if (der) {
       off(der, !!tool || paso !== 4);
@@ -274,6 +274,18 @@
 
   function iniciar() {
     construir();
+    // «Revisar con IA» de arriba: avisa a la vista y lleva al resultado si ya hay fichas
+    var bRev = $('btnRevisarIA');
+    if (bRev) bRev.addEventListener('click', function () {
+      setTimeout(function () {
+        var hay = $('cards') && $('cards').children.length;
+        if (hay) { if (paso !== 4 || tool) ir(4); return; }
+        var t = document.getElementById('ppToast');
+        if (!t) { t = document.createElement('div'); t.id = 'ppToast'; document.body.appendChild(t); }
+        t.textContent = 'Primero crea los 3 diseños (paso 3). Luego la IA los puede revisar.';
+        t.className = 'on'; clearTimeout(t._h); t._h = setTimeout(function () { t.className = ''; }, 4000);
+      }, 60);
+    }, true);
     var b = $('brand'); marcaSel = b ? b.value : 'auto';
     var td = $('tipoDiseno'); tipoSel = td && td.value !== 'auto' ? td.value : 'objeto_escena';
     pintarPaso1(); pintarPaso2(); aplicar();

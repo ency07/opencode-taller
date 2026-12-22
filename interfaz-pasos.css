@@ -3,7 +3,7 @@ body.pasos-on .shell{max-width:1040px;margin:0 auto}
 body.pasos-on .main-grid{display:block !important}
 body.pasos-on .left-col,body.pasos-on .right-col{width:100% !important;max-width:none !important;float:none !important}
 .pp-off{display:none !important}
-body.pasos-on .rail-footer,body.pasos-on .topbar-right .icon-btn,body.pasos-on .panel-title .step-num{display:none !important}
+body.pasos-on .rail-footer,body.pasos-on .topbar-right .icon-btn:not(#btnAI),body.pasos-on .panel-title .step-num{display:none !important}
 #ppBarra{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
 #ppBarra button{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line,#33363f);background:transparent;color:inherit;cursor:pointer;font:inherit}
 #ppBarra button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:12px}
@@ -28,7 +28,7 @@ body.pasos-on .rail-footer,body.pasos-on .topbar-right .icon-btn,body.pasos-on .
 #ppPie .info{opacity:.75;font-size:14px}
 #ppPie button{padding:11px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer;font:inherit}
 #ppPie button.go{background:#e8591a;border-color:#e8591a;color:#fff;font-weight:600}
-body.pasos-on .shell{padding-bottom:90px}
+body.pasos-on main .shell,body.pasos-on .shell:not(.app-topbar .shell){padding-bottom:90px}
 .pp-menu{position:relative;display:inline-block}
 .pp-menu>button{padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer;font:inherit}
 .pp-menu .pp-lista{position:absolute;right:0;top:42px;background:#1a1c21;border:1px solid #33363f;border-radius:10px;padding:6px;width:300px;z-index:30;display:none}
@@ -36,3 +36,18 @@ body.pasos-on .shell{padding-bottom:90px}
 .pp-lista button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit}
 .pp-lista button:hover{background:rgba(255,255,255,.08)}.pp-lista small{display:block;opacity:.65}
 .pp-lista hr{border:0;border-top:1px solid #33363f;margin:6px 0}
+
+/* barra superior compacta: una sola fila, sin hueco, no pegajosa */
+body.pasos-on .app-topbar{position:static !important}
+body.pasos-on .app-topbar .shell{max-width:1240px;padding-bottom:0 !important;padding-top:0}
+body.pasos-on .app-topbar .topbar{flex-wrap:nowrap !important;padding:6px 0 !important;min-height:0 !important;gap:10px}
+body.pasos-on .app-topbar .logo-sub{display:none}
+body.pasos-on .app-topbar .topbar-left{gap:12px;flex-wrap:nowrap}
+body.pasos-on .app-topbar .topbar-nav{flex-wrap:nowrap !important;gap:4px}
+body.pasos-on .app-topbar .topbar-nav a{padding:4px 9px !important;font-size:12px !important;white-space:nowrap}
+body.pasos-on .app-topbar .btn-revisar,body.pasos-on .app-topbar .pp-menu>button{padding:5px 10px !important;white-space:nowrap}
+
+#aiPanel{z-index:400 !important;max-height:calc(100vh - 90px) !important;overflow:auto}
+#aiBar{z-index:300 !important;bottom:70px !important}
+#ppToast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#e8590c;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:500;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#ppToast.on{display:block}
