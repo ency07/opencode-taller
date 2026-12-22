@@ -1,0 +1,38 @@
+/* Taller en 4 pasos (prueba). Solo cambia lo que se ve; no toca ids ni lógica del motor. */
+body.pasos-on .shell{max-width:1040px;margin:0 auto}
+body.pasos-on .main-grid{display:block !important}
+body.pasos-on .left-col,body.pasos-on .right-col{width:100% !important;max-width:none !important;float:none !important}
+.pp-off{display:none !important}
+body.pasos-on .rail-footer,body.pasos-on .topbar-right .icon-btn,body.pasos-on .panel-title .step-num{display:none !important}
+#ppBarra{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+#ppBarra button{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line,#33363f);background:transparent;color:inherit;cursor:pointer;font:inherit}
+#ppBarra button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:12px}
+#ppBarra button.on{background:rgba(232,89,26,.16);border-color:#e8591a}
+#ppBarra button.on i{background:#e8591a;color:#fff}
+#ppBarra button.done i{background:#6fd0a0;color:#0f1013}
+.pp-q{font-size:26px;margin:16px 0 4px}.pp-sub{opacity:.75;margin:0 0 14px}
+.pp-get{display:inline-block;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:3px 10px;font-size:13px;opacity:.85;margin-bottom:18px}
+.pp-h{font-size:13px;opacity:.7;margin:22px 0 10px;font-weight:600}
+.pp-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.pp-opt{display:block;text-align:left;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03);border-radius:12px;padding:13px;cursor:pointer;color:inherit;font:inherit}
+.pp-opt:hover{border-color:rgba(255,255,255,.4)}.pp-opt.sel{border-color:#e8591a;background:rgba(232,89,26,.14)}
+.pp-opt b{display:block;margin-bottom:2px}.pp-opt span{font-size:13px;opacity:.75}
+.pp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pp-chip{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;cursor:pointer;background:transparent;color:inherit;font:inherit}
+.pp-chip.sel{background:#e8591a;border-color:#e8591a;color:#fff}
+.pp-ok{margin-top:14px;padding:12px 14px;border:1px solid #6fd0a0;border-radius:10px;font-size:14px}
+.pp-nota{border-left:3px solid #6fd0a0;padding:8px 12px;opacity:.85;font-size:14px;margin:16px 0}
+.pp-ref{font-size:12px;opacity:.7;margin-top:6px}
+.pp-mas{margin:14px 0}.pp-mas button{background:transparent;border:0;color:#e8591a;cursor:pointer;font:inherit;padding:0;text-decoration:underline}
+#ppPie{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(15,16,19,.94);border-top:1px solid rgba(255,255,255,.16);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#ppPie .info{opacity:.75;font-size:14px}
+#ppPie button{padding:11px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer;font:inherit}
+#ppPie button.go{background:#e8591a;border-color:#e8591a;color:#fff;font-weight:600}
+body.pasos-on .shell{padding-bottom:90px}
+.pp-menu{position:relative;display:inline-block}
+.pp-menu>button{padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer;font:inherit}
+.pp-menu .pp-lista{position:absolute;right:0;top:42px;background:#1a1c21;border:1px solid #33363f;border-radius:10px;padding:6px;width:300px;z-index:30;display:none}
+.pp-menu.open .pp-lista{display:block}
+.pp-lista button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit}
+.pp-lista button:hover{background:rgba(255,255,255,.08)}.pp-lista small{display:block;opacity:.65}
+.pp-lista hr{border:0;border-top:1px solid #33363f;margin:6px 0}
