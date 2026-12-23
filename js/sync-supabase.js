@@ -245,6 +245,7 @@
     }
 
     status('Sincronización completada. Memoria fusionada.');
+    try { window.dispatchEvent(new Event('pod:sync-listo')); } catch (e) { /* sin evento: no pasa nada */ }
     return localMerged;
   }
 

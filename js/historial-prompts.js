@@ -6,7 +6,8 @@
 (function (root) {
   'use strict';
   var KEY = 'POD2|historial|prompts';
-  var MAX = 300;
+  var MAX = 150;          /* el valor guardado debe caber en el límite de sincronización (512 KB) */
+  var TAM_MAX = 380000;
   var TUMBA_DIAS = 30;
 
   /* ---- Campos que se guardan (solo se usan los que existan en la página) ---- */
@@ -58,7 +59,13 @@
       var sobran = vivos.sort(function (a, b) { return Date.parse(a.t) - Date.parse(b.t); }).slice(0, vivos.length - MAX).map(function (i) { return i.id; });
       o.items = o.items.filter(function (i) { return sobran.indexOf(i.id) === -1; });
     }
-    try { root.localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch (e) { return false; }
+    var txt = JSON.stringify(o);
+    while (txt.length > TAM_MAX) {   /* seguro extra: si pesa demasiado, se sueltan las fichas más viejas */
+      var v2 = o.items.filter(function (i) { return !i.bor; }).sort(function (a, b) { return Date.parse(a.t) - Date.parse(b.t); });
+      if (v2.length <= 1) break;
+      o.items = o.items.filter(function (i) { return i.id !== v2[0].id; }); txt = JSON.stringify(o);
+    }
+    try { root.localStorage.setItem(KEY, txt); return true; } catch (e) { return false; }
   }
   function lista() { return leer().items.filter(function (i) { return !i.bor; }).sort(function (a, b) { return Date.parse(b.t) - Date.parse(a.t); }); }
   function nuevoId() { return 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -93,7 +100,13 @@
     escribir(o);
   }
   function cambiar(id, fn) { var o = leer(), it = o.items.filter(function (i) { return i.id === id; })[0]; if (!it) return null; fn(it, o); escribir(o); return it; }
-  function borrar(id) { return cambiar(id, function (it) { it.bor = new Date().toISOString(); }); }
+  /* Borrar deja solo una «tumba» (id + fechas): pesa poco y la nube sabe que no debe devolver la ficha. */
+  function borrar(id) {
+    return cambiar(id, function (it) {
+      Object.keys(it).forEach(function (k) { if (k !== 'id' && k !== 't') delete it[k]; });
+      it.bor = new Date().toISOString();
+    });
+  }
   function duplicar(id) {
     var o = leer(), it = o.items.filter(function (i) { return i.id === id; })[0]; if (!it) return null;
     var c = JSON.parse(JSON.stringify(it)); c.id = nuevoId(); c.t = new Date().toISOString(); c.n = 1; c.nota = ((it.nota || '') + ' (copia)').trim(); delete c.bor;
@@ -124,6 +137,17 @@
   var SALIDA = ['out', 'output'];
   function porId(ids) { for (var i = 0; i < ids.length; i++) if ($(ids[i])) return $(ids[i]); return null; }
 
+  var NOMBRES_MARCA = { BERESHITH_CO: 'BERESHITH CO.', CrossLampCo: 'Cross & Lamp Co.', TOBE_DEPT: 'TO BE Dept.' };
+  /* Si la marca está en «auto», se muestra la que el Taller asigna según el mercado (misma regla del motor). */
+  function marcaResuelta(c, r) {
+    var b = c.brand && c.brand !== 'auto' ? c.brand : '';
+    if (!b) {
+      var m = c.market || r.market || '';
+      if (['colombia', 'global_es', 'gospel_es', 'latam', 'spain', 'diaspora_col'].indexOf(m) !== -1) b = 'BERESHITH_CO';
+      else if (['global_en', 'gospel_en', 'anglo'].indexOf(m) !== -1) b = 'CrossLampCo';
+    }
+    return NOMBRES_MARCA[b] || b || c.market || r.market || '';
+  }
   function foto() {
     var campos = {}, radios = {};
     CAMPOS.forEach(function (id) { var n = $(id); if (n && 'value' in n && n.value !== '') campos[id] = n.value; });
@@ -132,7 +156,7 @@
     var protag = ['A', 'B', 'C'].map(function (k) { return campos['motivoVisualCustom' + k] || ''; }).filter(Boolean);
     var ap = $('motivoAprobado') && $('motivoAprobado').value || '';
     return {
-      origen: origen, marca: campos.brand || radios.market || campos.market || '', producto: campos.product || '',
+      origen: origen, marca: marcaResuelta(campos, radios), producto: campos.product || '',
       concepto: campos.concept || '', frase: campos.message || '', protag: protag, aprobado: ap, campos: campos, radios: radios
     };
   }
@@ -206,6 +230,14 @@
     cab.appendChild(el('strong', 'flex:1', 'Historial de lo que ya generaste'));
     var x = el('button', 'cursor:pointer', 'Cerrar'); x.type = 'button'; x.onclick = cerrar; cab.appendChild(x);
     panel.appendChild(cab);
+    var nube = el('button', 'font-size:12px;margin-bottom:8px;cursor:pointer', '☁ Sincronizar con la nube'); nube.type = 'button';
+    nube.title = 'Abre el panel de nube: inicia sesión y pulsa «Sincronizar y fusionar». El historial viaja junto con tus bancos.';
+    nube.onclick = function () {
+      if (typeof root.openMemoryPanel === 'function') root.openMemoryPanel();
+      else root.open('index.html', '_blank');
+    };
+    if (typeof root.openMemoryPanel !== 'function') nube.textContent = '☁ Sincronizar (se hace desde el Taller)';
+    panel.appendChild(nube);
     var bus = el('input', 'width:100%;margin-bottom:8px'); bus.type = 'search'; bus.placeholder = 'Buscar por objeto, frase o marca…'; bus.value = panel._q || '';
     bus.oninput = function () { panel._q = bus.value; pintarLista(); };
     panel.appendChild(bus);
@@ -255,4 +287,6 @@
     pintarContador();
   }
   montar();
+  /* Al terminar una sincronización, el contador y la lista se actualizan solos. */
+  root.addEventListener('pod:sync-listo', function () { pintarContador(); });
 })(typeof window !== 'undefined' ? window : globalThis);

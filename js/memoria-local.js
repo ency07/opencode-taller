@@ -1728,6 +1728,25 @@
             return !item || !item.id || !deleted[item.id];
           }).slice(-300);
           out[k] = JSON.stringify({ items: activeItems, deleted: deleted });
+        } else if (k.indexOf('|historial|') > -1) {
+          // Historial de prompts: una ficha por id; gana la más reciente (edición o borrado).
+          // Una «tumba» (bor) empata a favor del borrado, así una copia vieja no la devuelve.
+          const aa = a && Array.isArray(a.items) ? a.items : [];
+          const bb = b && Array.isArray(b.items) ? b.items : [];
+          const porId = Object.create(null);
+          bb.concat(aa).forEach(function (it) {
+            if (!it || !it.id) return;
+            const id = String(it.id), cur = porId[id];
+            if (!cur) { porId[id] = it; return; }
+            const tc = Date.parse(cur.bor || cur.t || '') || 0, tn = Date.parse(it.bor || it.t || '') || 0;
+            if (tn > tc || (tn === tc && it.bor && !cur.bor)) porId[id] = it;
+          });
+          const todas = Object.keys(porId).map(function (id) { return porId[id]; });
+          const vivas = todas.filter(function (it) { return !it.bor; })
+            .sort(function (x, y) { return (Date.parse(y.t) || 0) - (Date.parse(x.t) || 0); }).slice(0, 150);
+          const limite = Date.now() - 30 * 864e5;
+          const tumbas = todas.filter(function (it) { return it.bor && (Date.parse(it.bor) || 0) > limite; });
+          out[k] = JSON.stringify({ v: 1, items: vivas.concat(tumbas) });
         } else if (k.indexOf('|patterns|') > -1) {
           out[k] = JSON.stringify((b || []).concat(a || []).slice(-80));
         } else if (k.indexOf('|creative|') > -1) {
