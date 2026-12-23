@@ -18,17 +18,8 @@ const src = fs.readFileSync(path.join(ROOT, 'js', 'sync-supabase.js'), 'utf8');
 
 ok(/var DEFAULT_CFG = \{/.test(src), 'falta DEFAULT_CFG en sync-supabase.js');
 ok(/url: 'https:\/\/[a-z0-9-]+\.supabase\.co'/.test(src), 'DEFAULT_CFG.url no es URL Supabase válida');
-const jm = src.match(/anonKey: '(eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)'/);
-ok(!!jm, 'DEFAULT_CFG.anonKey no es JWT');
-if (jm) {
-  try {
-    const payload = JSON.parse(Buffer.from(jm[1].split('.')[1], 'base64').toString('utf8'));
-    ok(payload.role === 'anon', 'el JWT por defecto no es rol anon (rol=' + payload.role + ')');
-    ok(payload.ref && src.indexOf(payload.ref) !== -1, 'el JWT no corresponde a la URL del proyecto');
-  } catch (e) {
-    ok(false, 'JWT por defecto no decodificable');
-  }
-}
+ok(/anonKey: 'sb_publishable_[A-Za-z0-9_-]{20,}'/.test(src), 'DEFAULT_CFG.anonKey no es una clave publishable');
+ok(!/sb_secret_/.test(src), 'hay una clave secreta en el código');
 ok(/saved\.url \|\| DEFAULT_CFG\.url/.test(src), 'getCfg no usa la URL por defecto como respaldo');
 ok(/saved\.anonKey \|\| DEFAULT_CFG\.anonKey/.test(src), 'getCfg no usa la anon key por defecto como respaldo');
 const allowedWarnings = ['NO usa service_role', 'Nunca uses service_role', 'No uses service_role'];

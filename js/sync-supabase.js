@@ -21,12 +21,13 @@
   var cloudUser = null;
   var libPromise = null;
 
-  /* Proyecto por defecto (clave anon PÚBLICA: diseñada para ir en frontend).
+  /* Proyecto por defecto: taller-pod (clave «publishable», PÚBLICA: diseñada para ir en frontend).
      El panel permite sobrescribirla por navegador; si se vacía, se vuelve aquí. */
   var DEFAULT_CFG = {
-    url: 'https://vlhidhlnarhbkygauobp.supabase.co',
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZsaGlkaGxuYXJoYmt5Z2F1b2JwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwMDczMjUsImV4cCI6MjEwNTU4MzMyNX0.NpYRgJA5YJl9T0RDXto_Hb2t63U61RtzbEKomMJ4hKI'
+    url: 'https://cvusqmuufbxaqckaiuxk.supabase.co',
+    anonKey: 'sb_publishable_J6uI7YPJxBPoFXlpecMg5w_WTkV4sgx'
   };
+  var PROYECTO_ANTERIOR = 'vlhidhlnarhbkygauobp';   /* ya no se usa: una configuración guardada que apunte ahí se ignora */
 
   /* --- Configuración --- */
   function getCfg() {
@@ -36,6 +37,7 @@
     } catch (e) {
       saved = {};
     }
+    if (String(saved.url || '').indexOf(PROYECTO_ANTERIOR) !== -1) saved = {};
     return {
       url: saved.url || DEFAULT_CFG.url,
       anonKey: saved.anonKey || DEFAULT_CFG.anonKey
