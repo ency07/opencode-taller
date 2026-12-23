@@ -178,7 +178,8 @@
     if (!b) {
       var m = c.market || r.market || '';
       if (['colombia', 'global_es', 'gospel_es', 'latam', 'spain', 'diaspora_col'].indexOf(m) !== -1) b = 'BERESHITH_CO';
-      else if (['global_en', 'gospel_en', 'anglo'].indexOf(m) !== -1) b = 'CrossLampCo';
+      else if (m === 'gospel_en') b = 'CrossLampCo';
+      else if (m === 'global_en' || m === 'anglo') b = 'TOBE_DEPT';
     }
     return NOMBRES_MARCA[b] || b || c.market || r.market || '';
   }

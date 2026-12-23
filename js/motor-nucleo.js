@@ -85,10 +85,34 @@ const _setLockValue = typeof setLockValue === 'function' ? setLockValue : functi
 const _loadPatternMemory = typeof loadPatternMemory === 'function' ? loadPatternMemory : function () { return []; };
 const _recordPattern = typeof recordPattern === 'function' ? recordPattern : function () { };
 const _findPatternConflicts = typeof findPatternConflicts === 'function' ? findPatternConflicts : function () { return { ok: true, conflicts: [], maxMatches: 0 }; };
+/* --- Objetos religiosos: fuera de Gospel el prompt prohíbe lo doctrinal, así que los bancos de fábrica
+   no deben proponerlo. Excepción: el subnicho Fe popular, salvo con la marca laica.
+   No toca lo que escribe el usuario ni su banco personal. --- */
+const _OBJETO_RELIGIOSO = /(^|[^a-z])(cross(?![a-z-])|church|tomb|altar|chapel|bible|angel(es)?|halo|rosary|cruz|cruces|iglesia|tumba vacia|capilla|biblia|aureola|virgen|santo|santos|divino nino|rosario|exvoto|milagr[a-z]+|procesion|romeria|senor de los milagros)(?![a-z])/;
+function _admiteReligioso(subId) {
+  if (isGospelMarket()) return true;
+  if (subId !== 'fe_popular_col') return false;
+  const p = typeof getBrandProfile === 'function' ? getBrandProfile(_activeBrandId()) : null;
+  return !(p && p.doctrine === false);
+}
+function _filtrarReligiosos(lista, subId) {
+  if (_admiteReligioso(subId)) return lista || [];
+  return (lista || []).filter(function (x) { return !_OBJETO_RELIGIOSO.test(_normalizeTxt(x)); });
+}
+/* --- fin objetos religiosos --- */
+/* En Fe popular (no laica) el prompt no puede prohibir lo que el propio banco propone. */
+function _devocionPopular() {
+  if (isGospelMarket()) return false;
+  return _admiteReligioso(subnicheForDominio(dominioEfectivo()) || effectiveSubniche());
+}
+
 /* Objetos candidatos = banco personal (editable) + bancos generados aprobados (capa de solo lectura, js/banco-generado.js). */
 const _getPersonalObjects = function (market, id) {
   let out = typeof getPersonalObjects === 'function' ? (getPersonalObjects(market, id) || []) : [];
-  if (typeof getBancoGenerado === 'function') out = out.concat(getBancoGenerado(market, id) || []);
+  if (typeof getBancoGenerado === 'function') {
+    const gen = getBancoGenerado(market, id) || [];
+    out = out.concat(typeof _filtrarReligiosos === 'function' ? _filtrarReligiosos(gen, id) : gen);
+  }
   return out;
 };
 const _addUsedObjects = typeof addUsedObjects === 'function' ? addUsedObjects : function () { };
@@ -216,7 +240,8 @@ function _activeBrandId() {
   if (selected === 'BERESHITH_CO' || selected === 'CrossLampCo' || selected === 'TOBE_DEPT') return selected;
   const market = String((MOTOR_STATE && MOTOR_STATE.market) || '').trim();
   if (['colombia', 'global_es', 'gospel_es', 'latam', 'spain', 'diaspora_col'].indexOf(market) !== -1) return 'BERESHITH_CO';
-  if (['global_en', 'gospel_en', 'anglo'].indexOf(market) !== -1) return 'CrossLampCo';
+  if (market === 'gospel_en') return 'CrossLampCo';
+  if (market === 'global_en' || market === 'anglo') return 'TOBE_DEPT';   /* inglés laico */
   return 'UNBRANDED';
 }
 
@@ -948,7 +973,7 @@ const _BANCO_DOBLE_LECTURA = Object.freeze([
   'lámpara de aceite en un camino oscuro (un paso a la vez)', 'roca que parte el agua (firmeza ante la tormenta)', 'vasija agrietada que se vuelve a armar (restauración)'
 ]);
 function _dobleLecturaDirectiva() {
-  if (isGospelMarket()) return '';
+  if (isGospelMarket() || _devocionPopular()) return '';
   return 'DOBLE LECTURA (mostrar sin mostrar): a primera vista el arte es un objeto o escena cotidiana y bella que cualquiera compraría; la segunda lectura la descubre quien conoce la idea. Sin cruces explícitas ni simbolismo doctrinal, y la segunda lectura nunca se explica ni se escribe. Recursos: (1) contraforma, el símbolo vive en el espacio vacío; (2) sombra, el objeto es normal y su sombra dice otra cosa; (3) objeto cotidiano con segunda lectura; (4) ausencia, lo que falta es lo que habla. Ejemplos que inspiran, sin copiarlos: ' + _BANCO_DOBLE_LECTURA.join('; ') + '.';
 }
 
@@ -961,6 +986,7 @@ function _tonoLatam() {
 }
 function _guardaLaica() {
   if (isGospelMarket()) return '';
+  if (_devocionPopular()) return _tonoLatam().slice(1) + ' ' + 'DEVOCIÓN POPULAR ADMITIDA: cruz, vírgenes, santos, velas, exvotos y altares populares como cultura viva y con respeto, sin burla y sin citas bíblicas transcritas. MISTERIO, NO TERROR: sin figuras satánicas, rituales, sangre ni gore.';
   return _tonoLatam().slice(1) + ' ' + 'LÍMITES DEL MERCADO LAICO: prohibido lo doctrinal explícito (cruz, halo o nimbo, texto bíblico, figura de Jesús, santos o ángeles con aureola). Admitidos como protagonista cuando el concepto o el motivo los nombran: caravelas, duendes, serpientes, sirenas, dragones, fénix y otras criaturas de cultura universal, tratadas con misterio y no con terror; la serpiente se lee como prudencia o sabiduría. MISTERIO, NO TERROR: sin pentagramas, cuernos demoníacos ni figuras satánicas, 666, rituales, invocaciones, sangre ni gore; calaveras, dragones y criaturas son fantasía o misterio, nunca culto ni ocultismo.\n';
 }
 
@@ -1260,13 +1286,14 @@ function getObjectPool() {
   const explicitExploreFamilyMissingBank = MOTOR_STATE.workflowMode === 'explore'
     && MOTOR_STATE.subniche && MOTOR_STATE.subniche !== 'auto'
     && !pool.length;
+  pool = _filtrarReligiosos(pool, sub);
   const personalObjs = _getPersonalObjects(MOTOR_STATE.market, sub || 'auto');
   pool = pool.concat(personalObjs);
   // Los bancos Gospel pueden especializarse por dominio además del subnicho general.
   if (dom && dom !== sub) pool = pool.concat(_getPersonalObjects(MOTOR_STATE.market, dom));
   // Banco común solo como complemento normal; nunca como fallback de una familia
   // manual que no dispone de banco compatible en el mercado activo.
-  if (!gospel && !explicitExploreFamilyMissingBank) pool = pool.concat(_commonBankForMarket());
+  if (!gospel && !explicitExploreFamilyMissingBank) pool = pool.concat(_filtrarReligiosos(_commonBankForMarket(), sub));
 
   return [...new Set(pool.filter(Boolean))];
 }
@@ -1282,7 +1309,7 @@ function _resolveExplorationBrief() {
   function addBank(id) {
     if (!id || typeof getBankForSubniche !== 'function') return [];
     try {
-      const bank = getBankForSubniche(id, MOTOR_STATE.region, MOTOR_STATE.market);
+      const bank = _filtrarReligiosos(getBankForSubniche(id, MOTOR_STATE.region, MOTOR_STATE.market), id);
       const personal = _getPersonalObjects(MOTOR_STATE.market, id);
       return [...new Set((Array.isArray(bank) ? bank : []).concat(personal || []).filter(function (x) { return typeof x === 'string' && x.trim(); }))];
     } catch (e) { return []; }

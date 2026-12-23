@@ -132,7 +132,8 @@
     if (MARCAS_VALIDAS.indexOf(b) !== -1) return b;
     var m = String(ctx.market || '').split('|')[0].trim();
     if (['colombia', 'global_es', 'gospel_es', 'latam', 'spain', 'diaspora_col'].indexOf(m) !== -1) return 'BERESHITH_CO';
-    if (['global_en', 'gospel_en', 'anglo'].indexOf(m) !== -1) return 'CrossLampCo';
+    if (m === 'gospel_en') return 'CrossLampCo';
+    if (m === 'global_en' || m === 'anglo') return 'TOBE_DEPT';
     return 'UNBRANDED';
   }
 

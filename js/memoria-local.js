@@ -118,7 +118,8 @@
   function _defaultBrandScopeForMarket(market) {
     const marketId = String(market || (typeof MOTOR_STATE !== 'undefined' && MOTOR_STATE.market) || '').split('|')[0].trim();
     if (['colombia', 'global_es', 'gospel_es', 'latam', 'spain', 'diaspora_col'].indexOf(marketId) !== -1) return 'BERESHITH_CO';
-    if (['global_en', 'gospel_en', 'anglo'].indexOf(marketId) !== -1) return 'CrossLampCo';
+    if (marketId === 'gospel_en') return 'CrossLampCo';
+    if (marketId === 'global_en' || marketId === 'anglo') return 'TOBE_DEPT';
     return 'UNBRANDED';
   }
 
