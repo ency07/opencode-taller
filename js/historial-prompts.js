@@ -7,7 +7,7 @@
   'use strict';
   var KEY = 'POD2|historial|prompts';
   var MAX = 150;          /* el valor guardado debe caber en el límite de sincronización (512 KB) */
-  var TAM_MAX = 380000;
+  var TAM_MAX = 480000;   /* bytes */
   var TUMBA_DIAS = 30;
 
   /* ---- Campos que se guardan (solo se usan los que existan en la página) ---- */
@@ -47,10 +47,12 @@
   function leer() {
     try {
       var o = JSON.parse(root.localStorage.getItem(KEY) || 'null');
-      if (o && Array.isArray(o.items)) return o;
+      if (o && Array.isArray(o.items)) { o.items = o.items.filter(function (i) { return i && typeof i === 'object' && i.id; }); return o; }
     } catch (e) { /* vacío o dañado: se parte de cero */ }
     return { v: 1, items: [] };
   }
+  /* Peso real en bytes UTF-8: una ñ pesa 2 y un emoji 4, no 1. */
+  function bytes(t) { var n = 0, i, c; for (i = 0; i < t.length; i++) { c = t.charCodeAt(i); n += c < 128 ? 1 : c < 2048 ? 2 : (c >= 0xD800 && c <= 0xDFFF) ? 2 : 3; } return n; }
   function escribir(o) {
     var limite = Date.now() - TUMBA_DIAS * 864e5;
     o.items = o.items.filter(function (i) { return !i.bor || Date.parse(i.bor) > limite; });
@@ -60,7 +62,7 @@
       o.items = o.items.filter(function (i) { return sobran.indexOf(i.id) === -1; });
     }
     var txt = JSON.stringify(o);
-    while (txt.length > TAM_MAX) {   /* seguro extra: si pesa demasiado, se sueltan las fichas más viejas */
+    while (bytes(txt) > TAM_MAX) {   /* seguro extra: si pesa demasiado, se sueltan las fichas más viejas */
       var v2 = o.items.filter(function (i) { return !i.bor; }).sort(function (a, b) { return Date.parse(a.t) - Date.parse(b.t); });
       if (v2.length <= 1) break;
       o.items = o.items.filter(function (i) { return i.id !== v2[0].id; }); txt = JSON.stringify(o);

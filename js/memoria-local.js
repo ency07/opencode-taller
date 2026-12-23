@@ -1507,6 +1507,45 @@
     summary.keysMerged = keys.length;
     return { ok: true, importedKeys: keys.length, summary: summary };
   }
+  // Historial de prompts: una ficha por id; gana la más reciente (edición o borrado).
+  // Una «tumba» (bor) empata a favor del borrado, así una copia vieja no la devuelve.
+  // Un lado dañado o ausente no cuenta: se usa el otro. Devuelve null si ninguno sirve.
+  function _fusionarHistorial(textoLocal, textoRemoto, desde) {
+    const leerLado = function (texto) {
+      const o = texto ? _safeParseJSON(texto).value : null;
+      return o && Array.isArray(o.items) ? o.items : null;
+    };
+    const aa = leerLado(textoLocal), bb = leerLado(textoRemoto);
+    if (!aa && !bb) return null;
+    const porId = Object.create(null);
+    (bb || []).concat(aa || []).forEach(function (it) {
+      if (!it || !it.id) return;
+      const tn = Date.parse(it.bor || it.t || '') || 0;
+      if (desde && tn <= desde) return;
+      const id = String(it.id), cur = porId[id];
+      if (!cur) { porId[id] = it; return; }
+      const tc = Date.parse(cur.bor || cur.t || '') || 0;
+      const gana = (tn > tc || (tn === tc && it.bor && !cur.bor)) ? it : cur;
+      if (gana.bor) { porId[id] = gana; return; }
+      const notas = Object.create(null);
+      (cur.minuta || []).concat(it.minuta || []).forEach(function (x) { if (x) notas[[x.t, x.e, x.x].join('#')] = x; });
+      const minuta = Object.keys(notas).map(function (n) { return notas[n]; })
+        .sort(function (x, y) { return (Date.parse(x.t) || 0) - (Date.parse(y.t) || 0); }).slice(-12);
+      porId[id] = minuta.length ? Object.assign({}, gana, { minuta: minuta }) : gana;
+    });
+    const todas = Object.keys(porId).map(function (id) { return porId[id]; });
+    const vivas = todas.filter(function (it) { return !it.bor; })
+      .sort(function (x, y) { return (Date.parse(y.t) || 0) - (Date.parse(x.t) || 0); }).slice(0, 150);
+    const limite = Date.now() - 30 * 864e5;
+    const tumbas = todas.filter(function (it) { return it.bor && (Date.parse(it.bor) || 0) > limite; });
+    let salida = JSON.stringify({ v: 1, items: vivas.concat(tumbas) });
+    while (vivas.length > 1 && _byteLength(salida) > 500000) {
+      vivas.pop();
+      salida = JSON.stringify({ v: 1, items: vivas.concat(tumbas) });
+    }
+    return salida;
+  }
+
   function mergeMemoryObjects(local, remote) {
     local = (local && typeof local === 'object' && !Array.isArray(local)) ? local : {};
     remote = (remote && typeof remote === 'object' && !Array.isArray(remote)) ? remote : {};
@@ -1534,6 +1573,7 @@
     const lc = validClear(localClear) ? localClear : null;
     const rc = validClear(remoteClear) ? remoteClear : null;
     const globalResolvedKeys = {};
+    let historialDesde = 0;   // borrado total: el historial pierde solo lo anterior a esa fecha
     if (lc || rc) {
       const latestClear = !lc ? rc : (!rc ? lc : (Date.parse(lc.deletedAt) >= Date.parse(rc.deletedAt) ? lc : rc));
       const preserved = {};
@@ -1549,8 +1589,11 @@
         deletedAt: latestClear.deletedAt,
         preservedKeys: preserved
       });
+      historialDesde = Date.parse(latestClear.deletedAt) || 0;
       Object.keys(out).forEach(function (key) {
         if (String(key).indexOf(MEM_PREFIX) !== 0 || key === GLOBAL_MEMORY_CLEAR_KEY) return;
+        // El historial trae fecha por ficha: se filtra ficha a ficha más abajo, no como bloque.
+        if (String(key).indexOf('|historial|') > -1) return;
         const clearEpoch = Date.parse(latestClear.deletedAt) || 0;
         const localWrite = !!(lc && (Date.parse((lc.preservedKeys || {})[key] || '') || 0) > clearEpoch);
         const remoteWrite = !!(rc && (Date.parse((rc.preservedKeys || {})[key] || '') || 0) > clearEpoch);
@@ -1571,6 +1614,12 @@
 
     Object.keys(out).forEach(function (k) {
       if (String(k).indexOf(MEM_PREFIX) !== 0 || k === GLOBAL_MEMORY_CLEAR_KEY || globalResolvedKeys[k]) return;
+
+      if (k.indexOf('|historial|') > -1) {
+        const unido = _fusionarHistorial(local[k], remote[k], historialDesde);
+        if (unido !== null) out[k] = unido;
+        return;
+      }
 
       try {
         const a = local[k] ? JSON.parse(local[k]) : null;
@@ -1728,25 +1777,6 @@
             return !item || !item.id || !deleted[item.id];
           }).slice(-300);
           out[k] = JSON.stringify({ items: activeItems, deleted: deleted });
-        } else if (k.indexOf('|historial|') > -1) {
-          // Historial de prompts: una ficha por id; gana la más reciente (edición o borrado).
-          // Una «tumba» (bor) empata a favor del borrado, así una copia vieja no la devuelve.
-          const aa = a && Array.isArray(a.items) ? a.items : [];
-          const bb = b && Array.isArray(b.items) ? b.items : [];
-          const porId = Object.create(null);
-          bb.concat(aa).forEach(function (it) {
-            if (!it || !it.id) return;
-            const id = String(it.id), cur = porId[id];
-            if (!cur) { porId[id] = it; return; }
-            const tc = Date.parse(cur.bor || cur.t || '') || 0, tn = Date.parse(it.bor || it.t || '') || 0;
-            if (tn > tc || (tn === tc && it.bor && !cur.bor)) porId[id] = it;
-          });
-          const todas = Object.keys(porId).map(function (id) { return porId[id]; });
-          const vivas = todas.filter(function (it) { return !it.bor; })
-            .sort(function (x, y) { return (Date.parse(y.t) || 0) - (Date.parse(x.t) || 0); }).slice(0, 150);
-          const limite = Date.now() - 30 * 864e5;
-          const tumbas = todas.filter(function (it) { return it.bor && (Date.parse(it.bor) || 0) > limite; });
-          out[k] = JSON.stringify({ v: 1, items: vivas.concat(tumbas) });
         } else if (k.indexOf('|patterns|') > -1) {
           out[k] = JSON.stringify((b || []).concat(a || []).slice(-80));
         } else if (k.indexOf('|creative|') > -1) {

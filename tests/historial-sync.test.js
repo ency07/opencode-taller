@@ -46,4 +46,29 @@ const campos = {}; vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'j
 ctx.HistorialPrompts._puro.CAMPOS.forEach(c => { campos[c] = 'valor largo de ejemplo para ' + c + ' '.repeat(10); });
 const pesadas = []; for (let i = 0; i < 150; i++) pesadas.push(it('p' + i, new Date(Date.UTC(2026, 11, 1) + i * 60000).toISOString(), { campos, concepto: 'x'.repeat(200), protag: ['y'.repeat(150), 'y'.repeat(150), 'y'.repeat(150)] }));
 ok(Buffer.byteLength(pack(pesadas)) < 512 * 1024, '150 fichas completas pesan menos de 512 KB (' + Buffer.byteLength(pack(pesadas)) + ' bytes)');
+
+/* Auditoría 1: con la marca de «borrado total» el historial posterior no se pierde y sigue juntándose */
+const G = 'POD2|__globalClear';
+const marca = JSON.stringify({ __podGlobalClear: true, deletedAt: '2026-12-10T00:00:00Z', preservedKeys: {} });
+m = ctx.mergeMemoryObjects({ [G]: marca, [K]: pack([it('a', '2026-12-20T10:00:00Z'), it('v', '2026-12-01T10:00:00Z')]) }, { [G]: marca, [K]: pack([it('b', '2026-12-21T10:00:00Z')]) });
+ok(ids(m) === 'a,b', 'tras un borrado total se juntan las fichas nuevas y solo caen las anteriores: ' + m[K]);
+/* y un historial que quedó marcado como borrado por el fallo anterior se recupera */
+m = ctx.mergeMemoryObjects({ [K]: pack([it('a', '2026-12-20T10:00:00Z')]) }, { [K]: JSON.stringify({ __podDeleted: true, deletedAt: '2026-12-10T00:00:00Z' }) });
+ok(ids(m) === 'a', 'una marca de borrado vieja en la nube no tapa el historial');
+/* Auditoría 2: historial local dañado -> se usa el de la nube */
+m = ctx.mergeMemoryObjects({ [K]: '{roto' }, { [K]: pack([it('a', '2026-12-20T10:00:00Z')]) });
+ok(ids(m) === 'a', 'un historial local dañado no reemplaza al de la nube');
+/* Auditoría 7: las minutas de los dos equipos se juntan */
+m = ctx.mergeMemoryObjects({ [K]: pack([it('a', '2026-12-22T10:00:00Z', { minuta: [{ t: '2026-12-22T10:00:00Z', e: 'imagen', x: 'pc' }] })]) },
+  { [K]: pack([it('a', '2026-12-21T10:00:00Z', { minuta: [{ t: '2026-12-21T10:00:00Z', e: 'vector', x: 'cel' }] })]) });
+ok(JSON.parse(m[K]).items[0].minuta.map(x => x.x).join(',') === 'cel,pc', 'minutas unidas en orden');
+/* Auditoría 8: el límite se mide en bytes */
+const anchas = []; for (let i = 0; i < 150; i++) anchas.push(it('w' + i, new Date(Date.UTC(2026, 11, 1) + i * 60000).toISOString(), { concepto: 'ñ🔥'.repeat(1500) }));
+m = ctx.mergeMemoryObjects({ [K]: pack(anchas) }, { [K]: pack([]) });
+ok(Buffer.byteLength(m[K]) <= 500000 && ids(m).indexOf('w149') !== -1, 'la fusión cabe en bytes: ' + Buffer.byteLength(m[K]));
+ctx.HistorialPrompts._puro.escribir({ v: 1, items: anchas.slice() });
+ok(Buffer.byteLength(store[K]) <= 500000, 'lo guardado cabe en bytes: ' + Buffer.byteLength(store[K]));
+/* Auditoría 9: fichas vacías no rompen nada */
+store[K] = JSON.stringify({ v: 1, items: [null, 5, it('a', '2026-12-20T10:00:00Z')] });
+ok(ctx.HistorialPrompts.lista().length === 1, 'las fichas vacías se ignoran');
 console.log('historial-sync OK (' + n + ' comprobaciones)');
