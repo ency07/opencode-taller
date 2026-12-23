@@ -56,3 +56,7 @@ html[data-pagina] .topbar-nav a:focus-visible { outline: 2px solid var(--pod-ace
   html[data-pagina] header.pod-nav > nav::-webkit-scrollbar,
   html[data-pagina] .topbar-nav::-webkit-scrollbar { display: none; }
 }
+
+/* herramienta-bancos no traía el diseño de la barra: se define aquí */
+html[data-pagina="herramienta-bancos"] nav.pod-nav { display: flex; gap: 8px; align-items: center; padding: 8px 12px; }
+html[data-pagina="herramienta-bancos"] main, html[data-pagina="herramienta-bancos"] main * { min-width: 0; box-sizing: border-box; }

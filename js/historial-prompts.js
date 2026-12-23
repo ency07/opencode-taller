@@ -386,6 +386,11 @@
     btn.onclick = function () { abierto ? cerrar() : abrir(null); };
     panel = el('div', 'display:none;position:fixed;left:14px;bottom:120px;z-index:451;width:min(400px,calc(100vw - 28px));max-height:60vh;overflow:auto;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#11141a;color:#e6e8ec;box-shadow:0 8px 30px rgba(0,0,0,.55)');
     panel.id = 'histPanel';
+    /* Celular: botón redondo pequeño para no tapar opciones; en la vista de 4 pasos va por encima de la barra de abajo. */
+    var css = el('style');
+    css.textContent = '@media (max-width:760px){#histBoton{width:40px;height:40px;padding:0 !important;left:8px !important;font-size:0 !important;opacity:.92}#histBoton::before{content:"\\1F558";font-size:18px}body.pasos-on #histBoton{bottom:124px !important}body.pasos-on #histPanel{bottom:172px !important}}';
+    D.head.appendChild(css);
+    btn.setAttribute('aria-label', 'Historial de prompts');
     D.body.appendChild(btn); D.body.appendChild(panel);
     pintarContador();
   }
