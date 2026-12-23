@@ -20,7 +20,7 @@
     'CAMISETA SOFT': { proporcion: '4:5', orientacion: 'vertical', minPx: '', sangrado: false },
     'CAMISETA APPAREL': { proporcion: '4:5', orientacion: 'vertical', minPx: '', sangrado: false },
     'HOODIE': { proporcion: '4:5', orientacion: 'vertical', minPx: '', sangrado: false },
-    'ILUSTRACION PREMIUM APPAREL': { proporcion: '4:5', orientacion: 'vertical', minPx: '', sangrado: false },
+    'ILUSTRACION PREMIUM APPAREL': { proporcion: '3:4', orientacion: 'vertical', minPx: '', sangrado: false },
     'GORRA': { proporcion: '2:1', orientacion: 'horizontal', minPx: '', sangrado: false },
     'MUG': { proporcion: '2:1', orientacion: 'horizontal', minPx: '', sangrado: false },
     'MOCHILA': { proporcion: '4:5', orientacion: 'vertical', minPx: '', sangrado: false },

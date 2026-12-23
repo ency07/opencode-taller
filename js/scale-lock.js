@@ -15,7 +15,7 @@ const OCCUPANCY_SPECS = {
   'CAMISETA APPAREL': { hMin: 0.60, hMax: 0.80, hMaxAbs: 0.90, vMin: 0.60, vMax: 0.80, vMaxAbs: 0.90 },
   'HOODIE': { hMin: 0.65, hMax: 0.85, hMaxAbs: 0.90, vMin: 0.65, vMax: 0.85, vMaxAbs: 0.90 },
   'GORRA': { hMin: 0.75, hMax: 0.95, hMaxAbs: 0.95, vMin: 0.75, vMax: 0.95, vMaxAbs: 0.95 },
-  'MUG': { hMin: 0.90, hMax: 1.00, hMaxAbs: 1.00, vMin: 0.90, vMax: 1.00, vMaxAbs: 1.00 },
+  'MUG': { hMin: 0.70, hMax: 0.85, hMaxAbs: 0.85, vMin: 0.75, vMax: 0.85, vMaxAbs: 0.85 },
   'DISPLATE': { hMin: 0.80, hMax: 0.95, hMaxAbs: 0.95, vMin: 0.80, vMax: 0.95, vMaxAbs: 0.95 },
   'STICKER INDIVIDUAL TROQUELADO': { hMin: 0.85, hMax: 0.95, hMaxAbs: 0.95, vMin: 0.85, vMax: 0.95, vMaxAbs: 0.95 },
   'STICKER SHEET': { hMin: 0.85, hMax: 0.95, hMaxAbs: 0.95, vMin: 0.85, vMax: 0.95, vMaxAbs: 0.95 },

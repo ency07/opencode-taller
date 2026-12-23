@@ -878,6 +878,12 @@ function resolveTextImageModes(estilos, audsPerKey, profileByKey) {
     }
   });
 
+  const _hayTextoEscrito = !!String((MOTOR_STATE.message || '') + (MOTOR_STATE.support || '') + (_microPermitido() ? (MOTOR_STATE.microtextos || '') : '')).trim();
+  if (_hayTextoEscrito) auto.forEach(function (k) {
+    const conTexto = allowedByKey[k].filter(function (m) { return m !== 'SOLO_OBJETO'; });
+    if (conTexto.length) allowedByKey[k] = conTexto;
+  });
+
   let bestTotal = -Infinity;
   let bestCombo = null;
   function enumerate(index, chosen, total, avoidLocked) {
@@ -1036,13 +1042,20 @@ const _PROPONER_APOYO = 'NO ESCRITO POR EL USUARIO: propón TÚ una frase de apo
 function _reglaBiblica() {
   return isGospelMarket() ? ' Sin citas ni versículos transcritos y sin referencias bíblicas que el concepto no nombre; si el concepto es un pasaje, deriva una frase propia breve de su idea, sin transcribirlo.' : '';
 }
+/* Piezas de pocos centímetros: la letra chica no se lee. No se exige ni se ofrece; lo que escriba el usuario se respeta. */
+const _SIN_LETRA_CHICA = ['GORRA', 'FUNDA MÓVIL', 'STICKER INDIVIDUAL TROQUELADO'];
+function _productoSinLetraChica() { return _SIN_LETRA_CHICA.indexOf(MOTOR_STATE.product) !== -1; }
 function _directivaTextosIA(hayMensaje, hayApoyo) {
   const partes = [];
   if (!hayMensaje) partes.push('FRASE PRINCIPAL: ' + _PROPONER_FRASE + '.' + _reglaBiblica());
+  const _apoyoUsuario = String(MOTOR_STATE.support || '').trim();
   if (!hayApoyo) partes.push('APOYO: ' + _PROPONER_APOYO + '.');
+  else if (_apoyoUsuario && !String(MOTOR_STATE.message || '').trim()) partes.push('APOYO ESCRITO POR EL USUARIO (literal, sin cambiar palabras): «' + _apoyoUsuario + '»; solo donde la jerarquía admita texto.');
   const _microUsuario = String(MOTOR_STATE.microtextos || '').trim();
   if (_microUsuario && _microPermitido()) {
     partes.push('MICROTEXTO ESCRITO POR EL USUARIO (literal, legible al tamaño mínimo, sin añadir otros): «' + _microUsuario.split('|').map(function (x) { return x.trim(); }).filter(Boolean).join('» · «') + '».');
+  } else if (_productoSinLetraChica()) {
+    partes.push('MICROTEXTO: ninguno (en este producto la pieza es pequeña y la letra chica no se lee).');
   } else if (_microPermitido() && typeof _nivelCapas === 'function' && (_nivelCapas() === 'completa' || _nivelCapas() === 'media')) {
     const _comp = _nivelCapas() === 'completa';
     partes.push('MICROTEXTO (OBLIGATORIO en este nivel de capas, no se omite): ' + (_comp ? 'incluye DOS líneas pequeñas' : 'incluye UNA línea pequeña') + ' sobre cinta o placa integrada al dibujo, ' + (_comp ? 'una con la referencia o el nombre de la serie y otra con un remate propuesto por ti de 3 a 5 palabras que cierre la idea' : 'con la referencia o un remate propuesto por ti de 3 a 5 palabras') + '; legibles al tamaño mínimo, sin cifras, fechas, URLs ni datos inventados. Esto prevalece sobre cualquier "cero microtexto" del producto.' + (_comp ? ' APOYO EN CAPAS: si el apoyo es solo una referencia, además propón una segunda línea de apoyo de 3 a 5 palabras para la capa del fondo.' : ''));
@@ -1224,6 +1237,8 @@ function subnicheForDominio(dom) {
    quede un valor residual del selector oculto de otro producto. */
 function _stampSideForProduct() {
   if (MOTOR_STATE.product === 'DISPLATE') return null;
+  if (MOTOR_STATE.product === 'FUNDA MÓVIL') return 'espalda';
+  if (['GORRA', 'MUG', 'STICKER INDIVIDUAL TROQUELADO', 'STICKER SHEET'].indexOf(MOTOR_STATE.product) !== -1) return 'frente';
   const sel = MOTOR_STATE.stampSide || 'auto';
   if (sel === 'frente' || sel === 'espalda') return sel;
   const pl = String(_PLACEMENT[MOTOR_STATE.product] || '').toLowerCase();
@@ -2988,6 +3003,21 @@ function _diversifyAxes(set, usedAxes, targetKey) {
 }
 
 
+/* Un estilo dibujado a mano no convive con una grotesca condensada de imprenta: se cambia la letra, no el estilo. */
+function _letraAcordeAlEstilo(set) {
+  if (!set) return set;
+  K.forEach(function (k) {
+    const v = set[k];
+    if (!v || v.estilo !== 'Hand-Drawn' || !/^Grotesca black/.test(v.tipografia || '')) return;
+    const usadas = K.map(function (x) { return set[x] && set[x].tipografia; });
+    const libre = ['Manuscrita', 'Lettering brush', 'Script', 'Rounded amable', 'Slab', 'Sans humanista']
+      .map(function (p) { return (_TIPOS || []).filter(function (t) { return t.indexOf(p) === 0; })[0]; })
+      .filter(function (t) { return t && usadas.indexOf(t) === -1; })[0];
+    if (libre) v.tipografia = libre;
+  });
+  return set;
+}
+
 function buildCandidate(audsPerKey, fixedIdentity, preservation) {
   const estilos = resolveEstilos(audsPerKey);
   // Pool de estilos realmente disponible para este contexto: con él se decide si
@@ -3513,7 +3543,7 @@ function buildCandidate(audsPerKey, fixedIdentity, preservation) {
      deben tomar esta misma salida como única evidencia. */
   set.creativeContractDiagnostics = _creativeCompatibilityDiagnostics(set);
 
-  return set;
+  return _letraAcordeAlEstilo(set);
 }
 
 /* --- Scoring y selección --- */
@@ -4662,10 +4692,33 @@ function _generationLocks(effectiveLocks, prevSet) {
 
 
 /* Red team 2026-12-22: resuelve contradicciones internas del prompt ya armado (cada regla solo actúa si la contradicción existe). */
+/* Nombre del libro en el idioma del mercado, solo cuando es una cita (libro + capítulo:versículo, o Salmo N). */
+const _LIBROS_ES_EN = [['Génesis','Genesis'],['Éxodo','Exodus'],['Levítico','Leviticus'],['Números','Numbers'],['Deuteronomio','Deuteronomy'],['Josué','Joshua'],['Jueces','Judges'],['Rut','Ruth'],['Samuel','Samuel'],['Reyes','Kings'],['Crónicas','Chronicles'],['Esdras','Ezra'],['Nehemías','Nehemiah'],['Ester','Esther'],['Job','Job'],['Salmos','Psalms'],['Salmo','Psalm'],['Proverbios','Proverbs'],['Eclesiastés','Ecclesiastes'],['Cantares','Song of Songs'],['Isaías','Isaiah'],['Jeremías','Jeremiah'],['Lamentaciones','Lamentations'],['Ezequiel','Ezekiel'],['Daniel','Daniel'],['Oseas','Hosea'],['Joel','Joel'],['Amós','Amos'],['Abdías','Obadiah'],['Jonás','Jonah'],['Miqueas','Micah'],['Nahúm','Nahum'],['Habacuc','Habakkuk'],['Sofonías','Zephaniah'],['Hageo','Haggai'],['Zacarías','Zechariah'],['Malaquías','Malachi'],['Mateo','Matthew'],['Marcos','Mark'],['Lucas','Luke'],['Juan','John'],['Hechos','Acts'],['Romanos','Romans'],['Corintios','Corinthians'],['Gálatas','Galatians'],['Efesios','Ephesians'],['Filipenses','Philippians'],['Colosenses','Colossians'],['Tesalonicenses','Thessalonians'],['Timoteo','Timothy'],['Tito','Titus'],['Filemón','Philemon'],['Hebreos','Hebrews'],['Santiago','James'],['Pedro','Peter'],['Judas','Jude'],['Apocalipsis','Revelation']];
+function _citasEnIdioma(o) {
+  let lang = MOTOR_STATE.language;
+  if (!lang || lang === 'auto') { try { lang = getMarket(MOTOR_STATE.market).language; } catch (e) { return o; } }
+  if (lang !== 'en' && lang !== 'es') return o;
+  const de = lang === 'en' ? 0 : 1, a = lang === 'en' ? 1 : 0;
+  const sinTilde = function (x) { return x.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  _LIBROS_ES_EN.forEach(function (par) {
+    if (par[de] === par[a]) return;
+    const formas = [par[de]]; if (sinTilde(par[de]) !== par[de]) formas.push(sinTilde(par[de]));
+    const salmo = /^(Salmos?|Psalms?)$/.test(par[de]);
+    const re = new RegExp('(^|[^A-Za-zÁÉÍÓÚÑáéíóúñ])(?:' + formas.join('|') + ')(?= +\\d{1,3}' + (salmo ? '' : ' *: *\\d') + ')', 'gi');
+    o = o.replace(re, function (m, antes) {
+      const nombre = m.slice(antes.length);
+      return antes + (nombre === nombre.toUpperCase() ? par[a].toUpperCase() : par[a]);
+    });
+  });
+  return o;
+}
+
 function _resolverContradicciones(o) {
   if (!o || typeof o !== 'string') return o;
   // 1) producto «cero microtexto» vs capas con MICROTEXTO obligatorio
-  if (o.indexOf('MICROTEXTO (OBLIGATORIO') !== -1) o = o.replace(/^((?:PRODUCTO|CONTRATO TECNICO)[^\n]*cero microtexto[^\n]*)$/gm, '$1 [Prevalece el microtexto de la capa 3 indicado en TEXTOS QUE PROPONE LA IA; no hay otro microtexto.]');
+  if (o.indexOf('MICROTEXTO (OBLIGATORIO') !== -1) o = o.replace(/^((?:PRODUCTO|CONTRATO TECNICO)[^\n]*cero microtexto[^\n]*)$/gm, '$1 [Prevalece el microtexto de la capa 3 indicado en TEXTOS QUE PROPONE LA IA; no hay otro microtexto. Aquí «cero microtexto» significa cero letra ilegible.]');
+  // 1b) texto pequeño escrito por el usuario en un producto pequeño: se declara como única excepción
+  if (_productoSinLetraChica() && o.indexOf('MICROTEXTO ESCRITO POR EL USUARIO') !== -1) o = o.replace(/^((?:PRODUCTO|CONTRATO TECNICO)[^\n]*(?:cero microtexto|texto mínimo o nulo|texto breve o nulo|evita microtexto|prohibido microtexto)[^\n]*)$/gm, '$1 [Única excepción: el texto pequeño que escribió el usuario, en tamaño legible; ningún otro.]');
   // 2) tamaño mínimo de texto vs «microtexto una décima parte»
   o = o.split('el microtexto una décima parte').join('el microtexto una décima parte de la palabra dominante, sin bajar del tamaño mínimo de texto');
   // 3) todas las fichas en ESPALDA vs «pecho / FRONTAL por defecto»
@@ -4673,6 +4726,9 @@ function _resolverContradicciones(o) {
     o = o.replace(/gráfico de pecho medio FRONTAL por defecto \(la espalda solo si la ficha la pide\)/g, 'gráfico de espalda media (todas las fichas piden ESPALDA)')
          .replace(/pecho centrado medio(?: \(frente\)| por defecto)?; la espalda solo si la ficha la pide/g, 'espalda centrada media (todas las fichas piden ESPALDA)');
   }
+  // 3b) hoodie: las vistas pedidas siguen a las caras del set
+  const _caras = o.match(/CARAS DEL SET: ([^\n]*?)\. La hoja/);
+  if (_caras) o = o.split('vista frontal y espalda').join(/espalda/i.test(_caras[1]) ? 'vista frontal y vista de espalda' : 'vista frontal');
   // 4) copy que propone la IA vs «NINGUNO; no imprimir texto»
   if (o.indexOf('PROPÓN TÚ UNA SOLA FRASE') !== -1) {
     o = o.split('mensaje literal «NINGUNO; no imprimir texto»').join('mensaje: la frase que propone la IA (ver COPY)')
@@ -5015,7 +5071,7 @@ function formatPrompt(result) {
     o += 'La frase no autoriza por sí sola a introducir objetos ni a alterar el concepto.\n';
   } else if (isSecular) {
     o += sharedDerivedCopy
-      ? 'COPY CANÓNICO SECULAR: «' + sharedDerivedCopy + '». Usar exactamente esta frase en A/B/C; no inventar versiones, apoyos, sellos, citas, cifras ni microtexto.\n'
+      ? 'COPY CANÓNICO SECULAR: «' + sharedDerivedCopy + '». Usar exactamente esta frase en A/B/C; ' + (contactSupportText ? 'como apoyo solo «' + contactSupportText + '», escrito por el usuario; ' : '') + 'no inventar versiones, apoyos, sellos, citas, cifras ni microtexto.\n'
       : (isExplore && typedMessage
         ? 'COPY: conserva literalmente el mensaje del usuario: «' + typedMessage + '». Único copy autorizado; idéntico en A/B/C; sin añadir apoyos, citas, cifras ni microtexto.\n'
         : 'COPY: ' + _PROPONER_FRASE + '.\n');
@@ -5030,7 +5086,10 @@ function formatPrompt(result) {
   /* El concepto es una idea para traducir a imagen; la IA de imagen no debe escribirlo. */
   const _conceptoTexto = String(MOTOR_STATE.concept || '').trim().replace(/\s+/g, ' ');
   if (_conceptoTexto) {
-    o += 'EL CONCEPTO NO ES TEXTO DEL ARTE: «' + _conceptoTexto + '» es la idea que se traduce a imagen (forma, símbolo, composición). No lo escribas, no lo parafrasees ni lo uses como rótulo, título o subtítulo dentro del arte ni de los mockups. El texto que puede aparecer en el arte es el del bloque COPY y, cuando el bloque TEXTOS lo indique, lo que propone la IA (frase, apoyo y microtexto).\n';
+    const _igual = function (x) { return _citasEnIdioma(String(x || '').trim()).toLowerCase(); };
+    const _citaPedida = [MOTOR_STATE.message, MOTOR_STATE.support].concat(_microPermitido() ? String(MOTOR_STATE.microtextos || '').split('|') : [])
+      .some(function (x) { return _igual(x) === _igual(_conceptoTexto); });
+    o += 'EL CONCEPTO NO ES TEXTO DEL ARTE' + (_citaPedida ? ' (única excepción: «' + _conceptoTexto + '», que el usuario pidió escribir; va una sola vez, donde lo indican los bloques COPY o TEXTOS)' : '') + ': «' + _conceptoTexto + '» es la idea que se traduce a imagen (forma, símbolo, composición). No lo escribas, no lo parafrasees ni lo uses como rótulo, título o subtítulo dentro del arte ni de los mockups. El texto que puede aparecer en el arte es el del bloque COPY y, cuando el bloque TEXTOS lo indique, lo que propone la IA (frase, apoyo y microtexto).\n';
   }
   o += 'SALIDA: produce solo el arte solicitado y los mockups indicados. No añadas paneles explicativos, objetos decorativos, logotipos, firmas ni texto no solicitado. Los adornos no solicitados cuentan como objetos inventados, aunque sean habituales en el estilo. Prohibido pintar códigos de ficha (01A/01B/01C), nombres de estilo, jerarquía, tratamiento o audiencia DENTRO de los dibujos, estampados y mockups: separa las tres direcciones solo con división limpia, sin cabeceras, banners ni etiquetas pintadas en el arte. Los rótulos de ficha viven solo en este texto y, en la hoja de presentación, únicamente como encabezados editoriales de columna (ver PRESENTACIÓN), nunca dentro de un estampado. ' + _fondoArteDirectiva() + ' Si la hoja completa no cabe en una sola imagen, entrega por prioridad: 1) los tres estampados frontales, 2) los mockups por columna, 3) los colores rotulados, 4) detalles de impresión y paleta; mejor un parcial limpio que columnas incompletas o texto deforme.\n';
   o += 'REGLAS INQUEBRANTABLES:\n';
@@ -5140,11 +5199,11 @@ function formatPrompt(result) {
       o += 'TEXTOS: conserva literalmente el mensaje principal «' + contactMainText + '». Si hay apoyo autorizado, consérvalo literalmente; si no lo hay, no inventes datos, fechas, cifras ni sellos. Legibilidad primero: letras grandes y correctas a escala real de ' + MOTOR_STATE.product + '.\n';
     } else if (isGospel) {
       o += sharedDerivedCopy
-        ? 'TEXTOS: COPY CANÓNICO ÚNICO «' + sharedDerivedCopy + '». Usar exactamente esta misma frase en A/B/C, sin reescribir, traducir ni añadir apoyos. SOLO_TEXTO usa el copy como arte tipográfico; SOLO_OBJETO no imprime ninguna letra.\n'
+        ? 'TEXTOS: COPY CANÓNICO ÚNICO «' + sharedDerivedCopy + '». Usar exactamente esta misma frase en A/B/C, sin reescribir, traducir ni inventar apoyos' + (contactSupportText ? ' (apoyo del usuario, literal: «' + contactSupportText + '»)' : '') + '. SOLO_TEXTO usa el copy como arte tipográfico; SOLO_OBJETO no imprime ninguna letra.\n'
         : _directivaTextosIA(false, !!contactSupportText);
     } else if (isSecular) {
       o += sharedDerivedCopy
-        ? 'TEXTOS: COPY CANÓNICO ÚNICO «' + sharedDerivedCopy + '». Usar literalmente la misma frase en A/B/C donde la jerarquía admita texto. No reescribir, traducir ni añadir apoyos. SOLO_OBJETO no imprime letras.\n'
+        ? 'TEXTOS: COPY CANÓNICO ÚNICO «' + sharedDerivedCopy + '». Usar literalmente la misma frase en A/B/C donde la jerarquía admita texto. No reescribir, traducir ni inventar apoyos' + (contactSupportText ? ' (apoyo del usuario, literal: «' + contactSupportText + '»)' : '') + '. SOLO_OBJETO no imprime letras.\n'
         : _directivaTextosIA(false, !!contactSupportText);
     } else {
       o += 'TEXTOS: no se proporcionó mensaje, pero NO se ha prohibido el copy. Propón para cada dirección una frase comercial original, concreta y nativa en el idioma del mercado; escribe el texto exacto final, no instrucciones ni placeholders. La jerarquía visual manda: TEXTO_DOMINANTE = frase protagonista; BALANCEADO = texto y símbolo equilibrados; OBJETO_DOMINANTE = símbolo protagonista y frase breve secundaria; SOLO_OBJETO = cero letras (sin copy). No inventes fechas, cifras, nombres propios ni afirmaciones factuales. Omite texto de apoyo si no aporta valor.\n';
@@ -5189,7 +5248,7 @@ function formatPrompt(result) {
     const _techPend = Array.isArray(_tech.pendiente) ? _tech.pendiente : [];
     const _techFileBlock = (_techFile.widthCm != null) ? ('dimensionesArchivo=' + _techFile.widthCm + 'x' + _techFile.heightCm + 'cm') : '';
     const _techSurfaceBlock = (_techSurface.widthCm != null) ? ('areaImprimible=' + _techSurface.widthCm + 'x' + _techSurface.heightCm + 'cm') : '';
-    const _techCompBlock = 'jerarquia=' + (((_techComp.hierarchy || []).length > 0) ? (_techComp.hierarchy || []).join('/') : 'PENDIENTE');
+    const _techCompBlock = 'jerarquia=la que declara cada ficha' + (((_techComp.hierarchy || []).length > 0) ? ' (preferidas del producto: ' + _techComp.hierarchy.join('/') + ')' : '');
     let _techPendBlock = '';
     if (_techPend.length > 0) _techPendBlock = 'pendientes=' + _techPend.join('; ');
     /* Las medidas sin verificar no se escriben (la IA de imagen leia "PENDIENTE" como dato). */
@@ -5276,7 +5335,14 @@ function formatPrompt(result) {
         : (audPerfil.genero === 'masculino'
           ? 'modelo hombre' + (audPerfil.edad === 'joven' ? ' joven' : audPerfil.edad === 'adulto' ? ' adulto' : '') + ' con corte y talla masculinos'
           : 'modelo acorde al perfil (edad y género del perfil) con el corte y la talla que le corresponden'));
-    o += 'AUDIENCIA DE LA FICHA: «' + (audPerfil.label || v.audiencia) + '» (' + (audPerfil.edad || 'edad del perfil') + ', ' + (audPerfil.genero || 'género del perfil') + '). Perfil: ' + (audPerfil.perfil || 'el declarado en el motor') + '. Contexto de uso: ' + (audPerfil.contexto || 'cotidiano') + '. Códigos que le hablan: ' + (audPerfil.codigos || 'los de la familia') + '. Evita: ' + (audPerfil.rechaza || 'lo ajeno al perfil') + '. Directiva: ' + (audPerfil.directiva || 'la del perfil') + '. OBLIGATORIO: el arte se siente hecho para esta persona y el mockup muestra ' + perfilMockup + '; un modelo adulto genérico invalida la ficha.\n';
+    const _superficie = typeof getProductSurface === 'function' ? getProductSurface(MOTOR_STATE.product) : 'prenda';
+    const _quien = audPerfil.edad === 'infantil' ? 'un niño o niña'
+      : (audPerfil.genero === 'femenino' ? 'una mujer' + (audPerfil.edad === 'joven' ? ' joven' : audPerfil.edad === 'adulto' ? ' adulta' : '')
+        : (audPerfil.genero === 'masculino' ? 'un hombre' + (audPerfil.edad === 'joven' ? ' joven' : audPerfil.edad === 'adulto' ? ' adulto' : '') : 'una persona acorde al perfil'));
+    const mockupFicha = _superficie === 'prenda' ? perfilMockup
+      : (_superficie === 'pared' ? 'la pieza en la pared de un espacio propio de ' + _quien + ', sin nadie llevándola puesta'
+        : 'el producto en uso o en el entorno de ' + _quien);
+    o += 'AUDIENCIA DE LA FICHA: «' + (audPerfil.label || v.audiencia) + '» (' + (audPerfil.edad || 'edad del perfil') + ', ' + (audPerfil.genero || 'género del perfil') + '). Perfil: ' + (audPerfil.perfil || 'el declarado en el motor') + '. Contexto de uso: ' + (audPerfil.contexto || 'cotidiano') + '. Códigos que le hablan: ' + (audPerfil.codigos || 'los de la familia') + '. Evita: ' + (audPerfil.rechaza || 'lo ajeno al perfil') + '. Directiva: ' + (audPerfil.directiva || 'la del perfil') + '. OBLIGATORIO: el arte se siente hecho para esta persona y el mockup muestra ' + mockupFicha + '; un modelo adulto genérico invalida la ficha.\n';
     o += 'ID DE VALIDACIÓN DE AUDIENCIA: ' + v.audiencia + '\n';
     const cargaEdad = {
       adulto: 'adulto → peso y oficio: composición contundente, jerarquía clara y detalle trabajado; la madurez está en el tema y el carácter, nunca en bajar el impacto ni dejar el arte vacío.',
@@ -5344,13 +5410,13 @@ function formatPrompt(result) {
         ? 'MENSAJE PRINCIPAL literal: «' + contactMainText + '» · APOYO: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : _PROPONER_APOYO) + ' · sin texto terciario · ' + v.tipografia
         : ((isGospel || isSecular) && !sharedDerivedCopy
           ? 'COPY A PROPONER: ' + _PROPONER_FRASE + ' · ' + v.tipografia
-          : 'COPY LITERAL (derivado del concepto): «' + sharedDerivedCopy + '»; usarlo exacto en las tres direcciones; apoyo: ' + _PROPONER_APOYO + '; microtexto: ' + (_microPermitido() ? 'hasta 2 líneas legibles si suman' : 'ninguno') + '; no inventar datos · ' + v.tipografia))
+          : 'COPY LITERAL (derivado del concepto): «' + sharedDerivedCopy + '»; usarlo exacto en las tres direcciones; apoyo: ' + (contactSupportText ? 'literal «' + contactSupportText + '»' : _PROPONER_APOYO) + '; microtexto: ' + (_microPermitido() ? 'hasta 2 líneas legibles si suman' : 'ninguno') + '; no inventar datos · ' + v.tipografia))
       : (isExplore
         ? (String(MOTOR_STATE.message || '').trim()
           ? 'COPY PRINCIPAL LITERAL: «' + String(MOTOR_STATE.message).trim() + '»; no modificar palabras. APOYO: ' + (String(MOTOR_STATE.support || '').trim() ? '«' + String(MOTOR_STATE.support).trim() + '»' : _PROPONER_APOYO) + '; tercer nivel solo con dato real; tipografía ' + v.tipografia
           : ((isGospel || isSecular) && !sharedExploreCopy
-            ? 'COPY A PROPONER: ' + _PROPONER_FRASE + '. Tipografía: ' + v.tipografia
-            : 'COPY LITERAL COMPARTIDO A/B/C (propuesto por el motor): «' + sharedExploreCopy + '»; usar exactamente este texto en las tres direcciones, sin modificar palabras, traducirlo ni sustituirlo. Apoyo: ' + _PROPONER_APOYO + '. Microtexto: ' + (_microPermitido() ? 'hasta 2 líneas legibles si suman' : 'ninguno') + '. Prohibidos placeholders; tercer nivel solo con dato real. Tipografía: ' + v.tipografia))
+            ? 'COPY A PROPONER: ' + _PROPONER_FRASE + (String(MOTOR_STATE.support || '').trim() ? '. APOYO literal del usuario: «' + String(MOTOR_STATE.support).trim() + '»' : '') + '. Tipografía: ' + v.tipografia
+            : 'COPY LITERAL COMPARTIDO A/B/C (propuesto por el motor): «' + sharedExploreCopy + '»; usar exactamente este texto en las tres direcciones, sin modificar palabras, traducirlo ni sustituirlo. Apoyo: ' + (String(MOTOR_STATE.support || '').trim() ? 'literal «' + String(MOTOR_STATE.support).trim() + '»' : _PROPONER_APOYO) + '. Microtexto: ' + (_microPermitido() ? 'hasta 2 líneas legibles si suman' : 'ninguno') + '. Prohibidos placeholders; tercer nivel solo con dato real. Tipografía: ' + v.tipografia))
         : v.textoPrincipal + ' / ' + v.textoApoyo + ' / ' + v.textoTerciario + ' · ' + v.tipografia);
     const namedHierarchy = {
       SOLO_TEXTO: 'SOLO_TEXTO: solo copy literal; 100% tipografía y cero imágenes, objetos o adornos independientes. ÚNICOS elementos permitidos: letras del copy literal. SOLO_TEXTO NO SIGNIFICA SIMPLE: crea un arte tipográfico impactante y con identidad artística. Usa las letras como forma visual principal mediante escala, ritmo, composición, cortes, contraformas, densidad, espacio negativo y textura integrada; elige una estrategia coherente y mantén legible el copy literal. No añadas objetos, ilustraciones, iconos, marcos ni adornos independientes.',
@@ -5433,7 +5499,7 @@ function formatPrompt(result) {
   });
 
   try { window._PROMPT_SIG = _promptSignature(); } catch (e) { /* sin DOM real */ }
-  o = _resolverContradicciones(o);
+  o = _resolverContradicciones(_citasEnIdioma(o));
   return _compactoActivo() ? _compactarReglas(o) : o;
 }
 

@@ -182,7 +182,7 @@ const LAYOUTS = [
 const TIPOS = [
   "Grotesca black condensada: ultra-bold, mayúsculas, tracking cerrado, puede desbordar el marco",
   "Serif clásica titulada: versalitas, interletra amplia, aire ceremonial",
-  "Serif moderna alto contraste: didona, contraste vertical extremo, filetes finos",
+  "Serif moderna alto contraste: didona, contraste vertical alto, remates reforzados para que no se pierdan al imprimir",
   "Lettering brush gestual: pincel seco, gesto visible, baseline variable",
   "Script de pluma: caligrafía con ligaduras, inclinación 15 grados",
   "Sans humanista limpia: caja alta y baja, tracking medio, legibilidad máxima",

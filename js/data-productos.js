@@ -130,7 +130,7 @@ const PRODUCT_BIAS = {
       "OBJETO_DOMINANTE",
       "BALANCEADO"
     ],
-    "scale": "ilustración amplia para lienzo completo 4:5; detalle legible pero viable en textil premium; más profundidad que camiseta soft; atmósfera controlada; jerarquía clara; no es póster de pared",
+    "scale": "ilustración amplia para lienzo completo 3:4; detalle legible pero viable en textil premium; más profundidad que camiseta soft; atmósfera controlada; jerarquía clara; no es póster de pared",
     "mockup": "prenda premium o presentación textil enmarcada",
     "safeMargin": "respetar márgenes de impresión textil amplia"
   },
@@ -250,7 +250,7 @@ const PRODUCT_BIAS = {
       "OBJETO_DOMINANTE",
       "BALANCEADO"
     ],
-    "scale": "composición de póster a lienzo completo rectangular; full-bleed permitido; margen de seguridad obligatorio para marco/montaje; detalle alto permitido; textura y color ricos (sin sol, nubes ni cielo); lectura fuerte a distancia variable; fondo completo si la obra lo pide; NO usar lógica de camiseta, pecho ni estampado textil",
+    "scale": "composición de póster a lienzo completo rectangular; full-bleed permitido; margen de seguridad obligatorio para marco/montaje; detalle alto permitido; textura y color ricos (sol, nubes y cielo solo si el concepto los pide); lectura fuerte a distancia variable; fondo completo si la obra lo pide; NO usar lógica de camiseta, pecho ni estampado textil",
     "mockup": "lámina metálica en pared (ambiente real) + vista frontal plana",
     "safeMargin": "mínimo 5% del lienzo libre en los cuatro bordes para montaje seguro"
   },
@@ -312,7 +312,7 @@ const PLACEMENT = {
   "CAMISETA APPAREL": "pecho izquierdo pequeño o espalda media editorial",
   "HOODIE": "pecho amplio o espalda oversized",
   "GORRA": "panel frontal de la gorra; composición compacta y centrada, respetando costuras, curva y visera",
-  "ILUSTRACION PREMIUM APPAREL": "lienzo completo 4:5 sobre textil premium",
+  "ILUSTRACION PREMIUM APPAREL": "lienzo completo 3:4 sobre textil premium",
   "MUG": "zona imprimible de taza; diseno legible de frente y separado del asa",
   "MOCHILA": "panel frontal o bolsillo delantero; composición contenida respetando cierres, costuras y correas",
   "TOTE BAG": "cara frontal centrada en área plana amplia; admite repetición en modelos de sublimación",
@@ -470,7 +470,7 @@ const PRODUCT_RULES = {
   "CAMISETA SOFT": "CAMISETA SOFT: pecho centrado medio por defecto; la espalda solo si la ficha la pide. Respeta costuras laterales, cuello y dobladillo. Lectura clara a distancia social; cero microtexto. No uses lógica de póster, mural ni composición de prendas oversize.",
   "CAMISETA APPAREL": "CAMISETA APPAREL: pecho izquierdo pequeño o espalda media editorial. Estética de marca, aire negativo y menos masa pesada. Respeta costuras y zona de etiqueta. No uses composiciones oversized de hoodie ni lógica de póster.",
   "HOODIE": "HOODIE: pecho amplio o espalda oversized. Masas visuales fuertes, alto contraste y lectura contundente. Respeta bolsillo canguro, capucha y costuras laterales. No uses delicadeza extrema ni detalle que se pierda en tela gruesa.",
-  "ILUSTRACION PREMIUM APPAREL": "ILUSTRACION PREMIUM APPAREL: lienzo completo 4:5 sobre textil premium. Más profundidad que camiseta soft, atmósfera controlada y jerarquía clara. No es póster de pared. Respeta los márgenes de impresión textil amplia.",
+  "ILUSTRACION PREMIUM APPAREL": "ILUSTRACION PREMIUM APPAREL: lienzo completo 3:4 sobre textil premium. Más profundidad que camiseta soft, atmósfera controlada y jerarquía clara. No es póster de pared. Respeta los márgenes de impresión textil amplia.",
   "GORRA": "GORRA: diseña dentro del panel frontal pequeño y ligeramente curvo. Usa un foco claro, silueta reconocible a tamaño reducido y texto breve; conserva legibilidad y evita microtexto. Ajusta el detalle a una aplicación viable para gorra (bordado, parche o impresión) según el estilo; no supongas que todos los acabados son bordado. No extiendas el arte sobre costuras, visera ni paneles laterales salvo que se pida explícitamente. En la lámina de presentación muestra gorras reales de frente y en vista tres cuartos, con un acercamiento del área impresa o bordada.",
   "MUG": "MUG: crea arte para taza con asa, no lamina plana. Mantén el foco principal en el area visible, evita texto indispensable sobre el asa y conserva lectura en la curvatura. No inventes medidas ni afirmes que la plantilla esta validada; varia segun proveedor.",
   "MOCHILA": "MOCHILA: diseña para panel frontal o bolsillo delantero, no lienzo libre. Un solo foco reconocible; no extiendas el arte sobre cierres, costuras, correas ni herrajes. Detalle medio viable en lona o poliéster. La plantilla exacta varía según proveedor y modelo.",
@@ -1955,7 +1955,7 @@ const PRODUCT_TECHNICAL = {
   "ILUSTRACION PREMIUM APPAREL": {
     "file": {
       "aspectRatio": {
-        "value": "4:5",
+        "value": "3:4",
         "measurementStatus": "official",
         "confidenceLevel": "high",
         "source": "Printful",
@@ -2604,7 +2604,7 @@ const PRODUCT_OCCUPANCY = {
   'CAMISETA APPAREL': { hMin: 0.60, hMax: 0.80, vMin: 0.60, vMax: 0.80 },
   'HOODIE': { hMin: 0.65, hMax: 0.85, vMin: 0.65, vMax: 0.85 },
   'GORRA': { hMin: 0.75, hMax: 0.95, vMin: 0.75, vMax: 0.95 },
-  'MUG': { hMin: 0.90, hMax: 1.00, vMin: 0.90, vMax: 1.00 },
+  'MUG': { hMin: 0.70, hMax: 0.85, vMin: 0.75, vMax: 0.85 },
   'DISPLATE': { hMin: 0.80, hMax: 0.95, vMin: 0.80, vMax: 0.95 },
   'STICKER INDIVIDUAL TROQUELADO': { hMin: 0.85, hMax: 0.95, vMin: 0.85, vMax: 0.95 },
   'STICKER SHEET': { hMin: 0.85, hMax: 0.95, vMin: 0.85, vMax: 0.95 },
