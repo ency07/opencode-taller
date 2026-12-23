@@ -282,7 +282,7 @@ function readStateFromDOM() {
   MOTOR_STATE.marketplace = v('marketplace', 'generic');
   MOTOR_STATE.subniche = v('subniche', 'auto');
   MOTOR_STATE.serie = v('serie', '');
-  MOTOR_STATE.concept = v('concept', '');
+  MOTOR_STATE.concept = String(v('concept', '')).slice(0, 1500);   /* un texto enorme congelaba la página */
   MOTOR_STATE.message = v('message', '');
   MOTOR_STATE.support = v('support', '');
   MOTOR_STATE.microtextos = v('microtextos', '');
@@ -1152,12 +1152,20 @@ function _normalizeTxt(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
+/* Cada palabra clave se prepara una sola vez: era la mitad del tiempo de una generación. */
+const _REGLAS_PALABRA = new Map();
 function _containsNormalizedKeyword(text, keyword) {
-  const term = _normalizeTxt(keyword).trim().replace(/\s+/g, ' ');
-  if (!term) return false;
-  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
-  return new RegExp('(^|[^a-z0-9])' + escaped + '($|[^a-z0-9])').test(text);
+  let regla = _REGLAS_PALABRA.get(keyword);
+  if (regla === undefined) {
+    const term = _normalizeTxt(keyword).trim().replace(/\s+/g, ' ');
+    regla = term ? new RegExp('(^|[^a-z0-9])' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+') + '($|[^a-z0-9])') : null;
+    _REGLAS_PALABRA.set(keyword, regla);
+  }
+  return !!regla && regla.test(text);
 }
+
+/* Último subnicho detectado: la misma idea se consultaba cientos de veces por generación. */
+let _ultimaDeteccion = { clave: null, valor: null };
 
 /* Subnicho elegido por el usuario, o detectado del concepto+mensaje
    RESTRINGIDO a los subnichos del mercado activo.
@@ -1173,6 +1181,9 @@ function effectiveSubniche() {
   const uniq = ids.filter(function (v, i) { return ids.indexOf(v) === i; });
   if (uniq.length === 1) return uniq[0];
 
+  const clave = JSON.stringify([ids, MOTOR_STATE.concept, MOTOR_STATE.message]);
+  if (_ultimaDeteccion.clave === clave) return _ultimaDeteccion.valor;
+
   const t = _normalizeTxt(MOTOR_STATE.concept) + ' ' + _normalizeTxt(MOTOR_STATE.message);
   if (!t.trim()) return null;
 
@@ -1187,7 +1198,8 @@ function effectiveSubniche() {
     kws.forEach(function (kw) { if (_containsNormalizedKeyword(t, kw)) score++; });
     if (score > bestScore) { bestScore = score; best = id; }
   });
-  return bestScore > 0 ? best : null;
+  _ultimaDeteccion = { clave: clave, valor: bestScore > 0 ? best : null };
+  return _ultimaDeteccion.valor;
 }
 
 /* Subnicho que corresponde a un dominio elegido, en el idioma/mercado activo.
@@ -3890,6 +3902,11 @@ function _findCreativeSimilarityConflicts(card) {
 }
 
 function generateSet() {
+  const ls = typeof window !== 'undefined' ? window.POD_LS : null;
+  return ls && ls.lote ? ls.lote(_generateSetInterno) : _generateSetInterno();
+}
+
+function _generateSetInterno() {
   readStateFromDOM();
   if (!_requireResolvedMarketEngine('generar diseños')) return null;
   MOTOR_STATE._generationCounter = (Number(MOTOR_STATE._generationCounter) || 0) + 1;

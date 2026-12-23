@@ -22,8 +22,32 @@
       ok = false;
     }
 
-    return {
+    /* Lote: mientras dura una generación, las lecturas y escrituras quedan en memoria y
+       se guardan una sola vez al final (antes eran unas 200.000 lecturas y 12.000 escrituras). */
+    let cache = null, cambios = null;
+    const tiene = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+
+    const api = {
+      lote: function (fn) {
+        if (cache) return fn();
+        cache = Object.create(null); cambios = Object.create(null);
+        try { return fn(); }
+        finally {
+          const valores = cache, pendientes = Object.keys(cambios);
+          cache = null; cambios = null;
+          pendientes.forEach(function (k) {
+            if (valores[k] === null) api.removeItem(k); else api.setItem(k, valores[k]);
+          });
+        }
+      },
       getItem: function (k) {
+        if (cache) {
+          if (!tiene(cache, k)) cache[k] = api.leer(k);
+          return cache[k];
+        }
+        return api.leer(k);
+      },
+      leer: function (k) {
         if (Object.prototype.hasOwnProperty.call(mem, k)) return mem[k];
         if (ok) {
           try {
@@ -35,6 +59,7 @@
         return null;
       },
       setItem: function (k, v) {
+        if (cache) { cache[k] = String(v); cambios[k] = true; return ok; }
         if (ok) {
           try {
             window.localStorage.setItem(k, v);
@@ -58,6 +83,7 @@
         return false;
       },
       removeItem: function (k) {
+        if (cache) { cache[k] = null; cambios[k] = true; return; }
         delete mem[k];
         if (ok) {
           try {
@@ -68,6 +94,13 @@
         }
       },
       keys: function () {
+        const reales = api.clavesGuardadas();
+        if (!cache) return reales;
+        const out = reales.filter(function (k) { return cache[k] !== null; });
+        Object.keys(cambios).forEach(function (k) { if (cache[k] !== null && out.indexOf(k) === -1) out.push(k); });
+        return out;
+      },
+      clavesGuardadas: function () {
         if (ok) {
           try {
             const ks = Object.keys(window.localStorage);
@@ -82,6 +115,7 @@
         return Object.keys(mem);
       }
     };
+    return api;
   })();
 
   function safeAsk(message) {
