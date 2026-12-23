@@ -1506,10 +1506,29 @@ function _motivoVisualDirectoriva(k) {
   }
   return _motifExpressionDirective(k, MOTOR_STATE.concept || '');
 }
+/* Concepto que es SOLO una cita bíblica («Salmo 23:1»): no es un objeto ni una
+   idea abstracta; lo que se dibuja es lo que narra el pasaje. */
+function _conceptoSoloCita(text) {
+  const s = String(text || '').trim();
+  const libros = [].concat.apply(['Salmo', 'Psalm', 'Cantares', 'Revelation'], _LIBROS_ES_EN);
+  const nombres = libros.map(function (n) { return String(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|');
+  return new RegExp('^(?:[1-3]\\s*)?(?:' + nombres + ')\\s*\\d{1,3}(?:\\s*[:.]\\s*\\d{1,3}(?:\\s*[-–]\\s*\\d{1,3})?)?$', 'i').test(s);
+}
+
+/* Un objeto del banco solo sustituye al concepto cuando el concepto ES ese
+   objeto (o un objeto compuesto con un único complemento, «cruz de madera con
+   ramas»); «un tinto junto a un metro» es una escena y se conserva entera. */
+function _conceptoEsSoloObjeto(concept, objeto) {
+  const vacias = /^(un|una|unos|unas|el|la|los|las|de|del|mi|con|a|an|the|of|my|with)$/;
+  const resto = (' ' + _normalizarMotivoCache(concept) + ' ').replace(' ' + _normalizarMotivoCache(objeto) + ' ', ' ');
+  const sobran = resto.split(/\s+/).filter(function (w) { return w && !vacias.test(w); }).length;
+  return sobran === 0 || (sobran === 1 && String(objeto).trim().indexOf(' ') !== -1);
+}
+
 function _motifExpressionDirective(key, concept) {
   const source = String(concept || '').toLowerCase();
   const walking = /\b(walk|walking|caminar|camino|andar|andando|paso|pasos|footstep|footsteps)\b/.test(source);
-  if (walking) {
+  if (walking && /\b(fe|faith|dios|god|cristo|christ|jes[uú]s|señor|lord)\b/.test(source)) {
     const walkingRoutes = {
       A: 'MOTIVO ÚNICO: progresión escalonada de 3–5 bloques tipográficos sólidos y desplazados hacia delante; la secuencia geométrica expresa avanzar con fe. No dibujar huellas, zapatos, escaleras físicas ni un camino paisajístico.',
       B: 'MOTIVO ÚNICO: un único trazo continuo, abierto y calibrado que cambia de dirección una vez para expresar avance sostenido; mantenerlo separado del texto y con mucho aire. No convertirlo en carretera, sendero, río ni paisaje.',
@@ -1517,10 +1536,18 @@ function _motifExpressionDirective(key, concept) {
     };
     return walkingRoutes[key] || '';
   }
+  if (typeof _conceptoSoloCita === 'function' && _conceptoSoloCita(concept)) {
+    const citaRoutes = {
+      A: 'MOTIVO ÚNICO: la escena o elemento central que narra el pasaje, como masa principal compacta.',
+      B: 'MOTIVO ÚNICO: otro momento, encuadre o elemento del mismo pasaje, resuelto en un solo gesto gráfico abierto y distinto de A; no añadir lo que el pasaje no nombra.',
+      C: 'MOTIVO ÚNICO: los elementos del pasaje construidos con estructura geométrica modular y contraformas, reconocibles y con silueta distinta a A y B.'
+    };
+    return citaRoutes[key] || '';
+  }
   const genericRoutes = {
-    A: 'MOTIVO ÚNICO: una masa tipográfica o geométrica compacta que exprese la idea central sin convertirla en un objeto físico ni construir una escena.',
-    B: 'MOTIVO ÚNICO: representar la relación o tensión principal del concepto mediante un solo gesto gráfico abstracto, abierto y distinto de la masa de A; no añadir objetos.',
-    C: 'MOTIVO ÚNICO: expresar el concepto mediante una estructura geométrica modular y contraformas de silueta distinta a A y B; sin objeto figurativo ni icono independiente.'
+    A: 'MOTIVO ÚNICO: si el concepto describe algo concreto (escena, personaje, animal u objeto), dibújalo completo como masa principal compacta; si es una idea abstracta, una masa tipográfica o geométrica compacta que la exprese, sin inventar objetos.',
+    B: 'MOTIVO ÚNICO: si el concepto describe algo concreto, dibújalo completo con un encuadre o momento distinto al de A; si es abstracto, un solo gesto gráfico abstracto y abierto que represente su tensión principal. En ambos casos no añadir objetos ajenos al concepto.',
+    C: 'MOTIVO ÚNICO: si el concepto describe algo concreto, constrúyelo completo y reconocible con estructura geométrica modular y contraformas; si es abstracto, una estructura geométrica modular y contraformas de silueta distinta a A y B, sin figuras inventadas.'
   };
   const conceptText = String(concept || '');
   const conceptLower = conceptText.toLowerCase();
@@ -1529,7 +1556,7 @@ function _motifExpressionDirective(key, concept) {
   if (isBroadConcept) {
     const axes = (typeof _semanticAxesFor === 'function') ? _semanticAxesFor(conceptLower, _CONCEPT_MOTIF_AXES, 'concept') : [];
     const eje = (Array.isArray(axes) && axes.length) ? axes[0] : 'la identidad visual del concepto';
-    const justificacion = 'El motivo se fija desde el eje editorial «' + eje + '» del concepto; debe expresar esa intención con una forma gráfica concreta y justificable, sin objetos físicos ni decoración ajena.';
+    const justificacion = 'El motivo se fija desde el eje editorial «' + eje + '» del concepto; debe expresar esa intención con una forma gráfica concreta y justificable, sin decoración ajena; si el concepto describe una escena, personaje u objeto, dibújalo completo.';
     const _w = conceptText.trim().split(/\s+/);
     const ancla = _w.slice(0, 14).join(' ') + (_w.length > 14 ? '…' : '');
     const ejeA = eje + '» (ancla: «' + ancla;
@@ -2238,10 +2265,13 @@ function _isVerseReference(text) {
 function _motifSceneFromMessage(concept, message) {
   const c = String(concept || '').trim();
   const m = String(message || '').trim();
+  if (_conceptoSoloCita(c)) {
+    return 'lo que narra el pasaje «' + c + '»: identifícalo y dibuja la escena, los objetos, animales o paisaje que su contenido nombra, sin motivos ajenos al pasaje';
+  }
   return 'símbolo derivado del mensaje'
     + (m ? ' literal «' + m + '»' : '')
     + (c ? ' y del concepto «' + c + '»' : '')
-    + ': no construyas una escena ni añadas objetos físicos por asociación libre; no inventes motivos ajenos al concepto ni añadas símbolos adicionales que el usuario no haya nombrado o autorizado; expresa solo el significado literal del concepto mediante una forma gráfica focal, un gesto abstracto o tipografía';
+    + ': si el concepto describe una escena, personaje u objeto concreto, dibújalo completo tal como está escrito, con todos sus elementos; si es una idea abstracta: no construyas una escena ni añadas objetos físicos por asociación libre; no inventes motivos ajenos al concepto ni añadas símbolos adicionales que el usuario no haya nombrado o autorizado; expresa solo el significado literal del concepto mediante una forma gráfica focal, un gesto abstracto o tipografía';
 }
 
 /* Plan de motivos de la SERIE (exploración). Se calcula UNA vez por set:
@@ -2301,7 +2331,7 @@ function _planExploreMotifs(familyObjs, objectPool, anchor, userConcept, userMes
   const userObj = (typeof _userNamedObject === 'function')
     ? _userNamedObject(sourceConcept, objectPool)
     : '';
-  if (userObj) return { list: [userObj], anchor: userObj, conflict: '' };
+  if (userObj && _conceptoEsSoloObjeto(sourceConcept, userObj)) return { list: [userObj], anchor: userObj, conflict: '' };
 
   const conceptText = sourceConcept;
   const messageText = String(userMessage || '').trim();
@@ -2336,9 +2366,10 @@ function _resolveContactIdentity(objectPool) {
   // Solo seleccionar un objeto del banco si el usuario lo nombró literalmente
   // dentro del concepto. Una palabra abstracta compartida (p. ej. «fidelidad»)
   // no autoriza a sustituir la idea por un motivo distinto del banco.
-  const namedObject = concept && typeof _userNamedObject === 'function'
+  const hallado = concept && typeof _userNamedObject === 'function'
     ? _userNamedObject(concept, pool)
     : '';
+  const namedObject = hallado && _conceptoEsSoloObjeto(concept, hallado) ? hallado : '';
   const symbol = namedObject || concept;
   const resolvedFromBank = !!namedObject;
   const physicalObjects = namedObject ? [namedObject] : [];
@@ -4145,7 +4176,10 @@ function _figureDirective(conceptText) {
   if (hasAny(FIGURE_GESTURE_WORDS)) {
     return 'FIGURAS HUMANAS: el concepto implica gesto facial (risa, llanto o canto): autorizado SOLO el rostro en gesto; prohibidos manos, brazos, cuerpo y cualquier otra persona. ' + QUALITY;
   }
-  return 'FIGURAS HUMANAS: el concepto no autoriza figuras humanas: prohibidos rostros, manos, personas y siluetas humanas.';
+  if (typeof MOTOR_STATE !== 'undefined' && _conceptoSoloCita(MOTOR_STATE.concept)) {
+    return 'FIGURAS HUMANAS: solo las que el pasaje citado nombre, sin añadir otras; si no nombra ninguna, prohibidos rostros, manos, personas y siluetas humanas. ' + QUALITY;
+  }
+  return 'FIGURAS HUMANAS: no autoriza figuras que el concepto no nombre. Dibuja solo las que nombre expresamente (persona, personaje, oficio o esqueleto); si no nombra ninguna, prohibidos rostros, manos, personas y siluetas humanas. ' + QUALITY;
 }
 
 /* --- Copy compartido para modo explore sin mensaje ---
@@ -5072,8 +5106,8 @@ function formatPrompt(result) {
   } else if (isSecular) {
     o += sharedDerivedCopy
       ? 'COPY CANÓNICO SECULAR: «' + sharedDerivedCopy + '». Usar exactamente esta frase en A/B/C; ' + (contactSupportText ? 'como apoyo solo «' + contactSupportText + '», escrito por el usuario; ' : '') + 'no inventar versiones, apoyos, sellos, citas, cifras ni microtexto.\n'
-      : (isExplore && typedMessage
-        ? 'COPY: conserva literalmente el mensaje del usuario: «' + typedMessage + '». Único copy autorizado; idéntico en A/B/C; sin añadir apoyos, citas, cifras ni microtexto.\n'
+      : (typedMessage
+        ? 'COPY: conserva literalmente el mensaje del usuario: «' + typedMessage + '». Única frase principal autorizada, idéntica en A/B/C; no la reescribas ni inventes otra. Apoyo y microtexto solo según TEXTOS; sin citas ni cifras inventadas.\n'
         : 'COPY: ' + _PROPONER_FRASE + '.\n');
     o += _directivaTextosIA(!!(typedMessage || sharedDerivedCopy), !!contactSupportText);
     o += 'La frase no autoriza por sí sola a introducir objetos ni a alterar el concepto.\n';
@@ -5107,6 +5141,10 @@ function formatPrompt(result) {
      al generador: es metadato interno que puede convertirse en un logo no pedido. */
   o += 'CONTEXTO DE MARCA: metadato interno únicamente. No representar nombres de marca, logotipos, wordmarks, firmas ni etiquetas comerciales salvo que formen parte literal del mensaje autorizado. Mantener aisladas la identidad visual, memoria, preferencias y territorios de cada marca.\n';
   if (langDir) o += 'IDIOMA: ' + langDir + '\n';
+  if (MOTOR_STATE.market === 'colombia' && !isGospel) o += 'CONTEXTO LOCAL (Costa Caribe colombiana, Barranquilla): humor costeño y mamadera de gallo; luz, color y ambiente caribeños, sin clichés turísticos ni objetos o texto añadidos; si propones frases, habla costeña natural y sin groserías.\n';
+  const conceptoEscrito = String(MOTOR_STATE.concept || '').trim();
+  if (_conceptoSoloCita(conceptoEscrito)) o += 'CONCEPTO BÍBLICO: «' + conceptoEscrito + '» es una referencia, no un objeto ni una frase para escribir: identifica el pasaje y dibuja lo que su contenido nombra (personas, animales, objetos, paisaje o símbolos), sin inventar hechos que no narra. La referencia no se escribe en el arte salvo que figure en COPY o TEXTOS. En las reglas que prohíben añadir elementos no nombrados, cuenta como nombrado lo que nombra el pasaje.\n';
+  else if (conceptoEscrito) o += 'CÓMO LEER EL CONCEPTO: si describe una escena, personaje, animal u objeto concreto, DIBÚJALO COMPLETO tal como está escrito, con todos sus elementos; si es una idea abstracta, exprésala con tipografía, geometría o ritmo sin añadir objetos.\n';
   if (cultDir) o += 'CULTURA: ' + cultDir + '\n';
   if (legalDir) o += 'LEGAL: ' + legalDir + '\n';
   if (productRule) o += 'PRODUCTO: ' + productRule + '\n';
@@ -5281,7 +5319,7 @@ function formatPrompt(result) {
       if (paletteFamilies.length) o += 'PALETA VINCULADA A IDENTIDAD: usa únicamente familias cromáticas compatibles con esta identidad: ' + paletteFamilies.join(' · ') + '. No introduzcas una familia ajena por preferencia del estilo o audiencia.\n';
       o += 'COHERENCIA DE IDENTIDAD: estilo, tratamiento y audiencia pueden adaptar la ejecución, pero no cambiar la identidad visual ni su lenguaje cromático. Si falta un dato cromático explícito, conserva la dirección de color descrita; no inventes una paleta opuesta.\n';
     }
-    o += 'FIDELIDAD DEL CONCEPTO: representa el concepto indicado sin convertir una idea abstracta en una escena literal. No añadas personajes, objetos, lugares, narrativas ni símbolos no solicitados. Si el concepto es abstracto, exprésalo con tipografía, geometría, ritmo, contraste o metáfora derivada directamente de sus palabras.\n';
+    o += 'FIDELIDAD DEL CONCEPTO: representa el concepto indicado tal como está escrito (una escena, personaje u objeto se dibuja completo) sin convertir una idea abstracta en una escena literal. No añadas personajes, objetos, lugares, narrativas ni símbolos no solicitados. Si el concepto es abstracto, exprésalo con tipografía, geometría, ritmo, contraste o metáfora derivada directamente de sus palabras.\n';
   }
   o += 'REGLAS DEL ARTE ESTAMPADO (solo el diseño impreso en la prenda; NO aplica al mockup comercial): ';
   o += 'CONTROL DE ELEMENTOS: no añadir elementos narrativos o decorativos fuera de este objeto/concepto; si un detalle no está nombrado ni es imprescindible para mostrar la acción, omitirlo. Prohibido añadir manos, brazos, personas, portadores o soportes humanos salvo que el concepto los nombre explícitamente; un verbo como «sostener» no autoriza dibujar manos. Esta prohibición se refiere exclusivamente al ARTE ESTAMPADO, no al modelo del mockup comercial.' + _excepcionCapas() + ' ';
