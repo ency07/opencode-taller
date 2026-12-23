@@ -109,7 +109,7 @@
       al.appendChild(b);
     });
     var cur = lista.filter(function (m) { return m.id === motivoSel; })[0];
-    $('ppRef').textContent = cur && cur.ref ? 'Inspirado en: ' + cur.ref : '';
+    $('ppRef').textContent = '';   /* la cita no se muestra: no está verificada y no entra al prompt */
   }
 
   /* ---- Mostrar / ocultar según paso ---- */

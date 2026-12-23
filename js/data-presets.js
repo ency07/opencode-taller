@@ -110,11 +110,12 @@ function aplicarMotivoAprobado(id, alcance, doc) {
   var h = doc.getElementById('artistHand'); if (h && m.mano) h.value = m.mano;
   return texto;
 }
+/* Nota: el campo ref de cada motivo es solo interno (no se muestra ni entra al prompt) porque las citas no están verificadas. */
 function _llenarMotivosAprobados(doc) {
   var sel = doc.getElementById('motivoAprobado'); var b = doc.getElementById('brand');
   if (!sel) return;
   var brandId = b ? b.value : '';
-  sel.innerHTML = '<option value="">Ninguno — el motor propone el motivo</option>' + motivosParaMarca(brandId).map(function (m) { return '<option value="' + m.id + '">' + textoMotivo(m, brandId).slice(0, 70) + (m.ref ? ' (' + m.ref + ')' : '') + '</option>'; }).join('');
+  sel.innerHTML = '<option value="">Ninguno — el motor propone el motivo</option>' + motivosParaMarca(brandId).map(function (m) { return '<option value="' + m.id + '">' + textoMotivo(m, brandId).slice(0, 70) + '</option>'; }).join('');
 }
 if (typeof document !== 'undefined' && document.addEventListener && document.getElementById) {
   document.addEventListener('DOMContentLoaded', function () {
