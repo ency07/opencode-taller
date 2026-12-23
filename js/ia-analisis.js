@@ -1047,7 +1047,7 @@
     }
     var phrases = getPersonalPhrases(market, subniche);
     if (!phrases.length) {
-      tell('<span class="info">No hay frases guardadas para este subnicho. Puedes agregarlas desde Editor de bancos.</span>');
+      tell('<span class="info">No hay frases guardadas para este subnicho. Puedes agregarlas desde Mis bancos.</span>');
       return;
     }
     var input = $('message');

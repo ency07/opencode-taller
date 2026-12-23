@@ -24,7 +24,7 @@
   feat/unified-banks, fix/debt-015-profile-governs, fix/redteam-prompt-engine
 
 ## 3. Archivos y carpetas clave
-- index.html — app principal (nav: Taller, Editor de bancos, Motor de lenguajes, Sistema matriz,
+- index.html — app principal (nav: Taller, Mis bancos (antes Editor de bancos), Motor de lenguajes, Sistema matriz,
   Constructor de Prompt, Constructor de Prompt IA)
 - styles.css — estilos
 - js/motor-nucleo.js — motor de orquestación (~232KB), NO datos. Referencias a POD_MARKETS,

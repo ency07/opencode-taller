@@ -13,7 +13,7 @@ Generan los bancos de objetos de **todos los subnichos de todos los mercados**, 
    - Se puede cortar y repetir: solo toca lo 'pendiente'. Útil: `--max 300`, `--categoria incomodo`, `--subnicho pets`.
    - `--proveedor simular` solo prueba que el tubo funciona (no revisa de verdad).
 3. Gospel queda en `por_revisar` (lo doctrinal lo decides tú): `npm run bancos:revisar -- sacar`, abres `bancos-generados/revision.txt`, marcas `[x]` sí / `[-]` no, y `npm run bancos:revisar -- aplicar`.
-4. `npm run bancos:exportar` — crea `bancos-generados/import/banco-personal-<mercado>.json`. En el Taller: **Editor de bancos → Importar** (un archivo por mercado). Solo exporta lo aprobado y NO repite lo que el Taller ya trae.
+4. `npm run bancos:exportar` — crea `bancos-generados/import/banco-personal-<mercado>.json`. En el Taller: **Mis bancos → Importar** (un archivo por mercado). Solo exporta lo aprobado y NO repite lo que el Taller ya trae.
 
 Volver a correr el paso 1 no pierde nada de lo ya revisado.
 
