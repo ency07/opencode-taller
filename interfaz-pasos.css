@@ -1,33 +1,51 @@
-/* Taller en 4 pasos (prueba). Solo cambia lo que se ve; no toca ids ni lógica del motor. */
+/* Taller paso a paso. Solo cambia lo que se ve; no toca ids ni lógica del motor. */
 body.pasos-on .shell{max-width:1040px;margin:0 auto}
-body.pasos-on .main-grid{display:block !important}
+body.pasos-on .main-grid{display:block !important;margin-top:0 !important;padding-top:0 !important}
 body.pasos-on .left-col,body.pasos-on .right-col{width:100% !important;max-width:none !important;float:none !important}
 .pp-off{display:none !important}
 body.pasos-on .rail-footer,body.pasos-on .topbar-right .icon-btn:not(#btnAI),body.pasos-on .panel-title .step-num{display:none !important}
-#ppBarra{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
-#ppBarra button{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line,#33363f);background:transparent;color:inherit;cursor:pointer;font:inherit}
-#ppBarra button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:12px}
-#ppBarra button.on{background:rgba(232,89,26,.16);border-color:#e8591a}
-#ppBarra button.on i{background:#e8591a;color:#fff}
-#ppBarra button.done i{background:#6fd0a0;color:#0f1013}
-.pp-q{font-size:26px;margin:16px 0 4px}.pp-sub{opacity:.75;margin:0 0 14px}
-.pp-get{display:inline-block;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:3px 10px;font-size:13px;opacity:.85;margin-bottom:18px}
-.pp-h{font-size:13px;opacity:.7;margin:22px 0 10px;font-weight:600}
-.pp-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.pp-opt{display:block;text-align:left;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03);border-radius:12px;padding:13px;cursor:pointer;color:inherit;font:inherit}
-.pp-opt:hover{border-color:rgba(255,255,255,.4)}.pp-opt.sel{border-color:#e8591a;background:rgba(232,89,26,.14)}
-.pp-opt b{display:block;margin-bottom:2px}.pp-opt span{font-size:13px;opacity:.75}
+#ppBarra{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0 20px}
+#ppBarra button{min-height:44px;padding:8px 0 0;border:0;border-top:3px solid #363a45;border-radius:0;background:transparent;color:#b7bbc6;font:inherit;font-size:13px;text-align:left;cursor:pointer;display:flex;gap:6px;align-items:flex-start}
+#ppBarra button i{font-style:normal}
+#ppBarra button.done{border-top-color:#f0631f}
+#ppBarra button.on{border-top-color:#f0631f;color:#fff;font-weight:600}
+#ppBarra button.salta{color:#8f94a1;border-top-style:dashed}
+#ppWrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start}
+body[data-paso="1"] #ppWrap{grid-template-columns:minmax(0,1fr)}
+#ppLado{background:#16181d;border:1px solid #2a2d36;border-radius:10px;padding:16px 16px 8px;position:sticky;top:12px}
+#ppLado h2{margin:0 0 8px;font-size:16px}
+.pp-fil{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;width:100%;min-height:40px;align-items:center;padding:4px 0;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.pp-fil span{color:#a9adb8}.pp-fil b{font-weight:600;overflow-wrap:anywhere}.pp-fil:hover b{text-decoration:underline}
+.pp-q{font-size:28px;line-height:1.2;margin:0 0 4px}.pp-q2{font-size:20px;margin:0 0 12px}
+.pp-sub{color:#b7bbc6;margin:0 0 20px;font-size:15px}
+.pp-h{font-size:15px;margin:24px 0 10px;font-weight:600}
+.pp-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.pp-dos{grid-template-columns:repeat(2,minmax(0,1fr))}#ppSigueOps{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.pp-opt{display:block;min-height:76px;text-align:left;border:1px solid #363a45;background:#1a1c22;border-radius:10px;padding:14px 16px;cursor:pointer;color:inherit;font:inherit;line-height:1.4}
+.pp-opt:hover{border-color:#6a7080}
+.pp-opt b{display:block;font-size:16px}.pp-opt span{display:block;margin-top:2px;font-size:14px;color:#b7bbc6}
+.pp-opt.sel,.pp-chip.sel{border-color:#f0631f;background:#2e1c14;box-shadow:inset 0 0 0 1px #f0631f}
 .pp-chips{display:flex;flex-wrap:wrap;gap:8px}
-.pp-chip{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;cursor:pointer;background:transparent;color:inherit;font:inherit}
-.pp-chip.sel{background:#e8591a;border-color:#e8591a;color:#fff}
-.pp-ok{margin-top:14px;padding:12px 14px;border:1px solid #6fd0a0;border-radius:10px;font-size:14px}
-.pp-nota{border-left:3px solid #6fd0a0;padding:8px 12px;opacity:.85;font-size:14px;margin:16px 0}
-.pp-ref{font-size:12px;opacity:.7;margin-top:6px}
-.pp-mas{margin:14px 0}.pp-mas button{background:transparent;border:0;color:#e8591a;cursor:pointer;font:inherit;padding:0;text-decoration:underline}
-#ppPie{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(15,16,19,.94);border-top:1px solid rgba(255,255,255,.16);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-#ppPie .info{opacity:.75;font-size:14px}
-#ppPie button{padding:11px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer;font:inherit}
-#ppPie button.go{background:#e8591a;border-color:#e8591a;color:#fff;font-weight:600}
+.pp-chip{min-height:44px;border:1px solid #363a45;border-radius:8px;padding:8px 14px;cursor:pointer;background:#1a1c22;color:inherit;font:inherit;font-size:14px}
+.pp-chip:hover{border-color:#6a7080}.pp-chip.sel{font-weight:600}
+.pp-fila{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}.pp-et{color:#a9adb8;font-size:14px}
+.pp-campos{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));align-items:start}
+.pp-campos>.field{margin:0}#direccionArteAvanzada .field{margin-top:16px}.pp-campos>details{grid-column:1/-1}
+#ppAutoCampos .hint,#ppTienda .hint{display:none}
+#ppTextos>.field{grid-column:1/-1}#ppTextos #conceptModeHelp{display:none}
+.pp-sep{margin-top:24px}#ppTienda{max-width:340px}
+.pp-paso .hint{color:#a9adb8;opacity:1}
+.pp-nota{border:1px solid #2a2d36;background:#16181d;border-radius:8px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+.pp-mas{margin:16px 0 10px}.pp-mas button{min-height:44px;background:transparent;border:0;color:#f58a54;cursor:pointer;font:inherit;padding:0;text-decoration:underline;text-underline-offset:3px}
+.pp-go,.pp-sec{min-height:48px;padding:10px 18px;border-radius:8px;font:inherit;cursor:pointer}
+.pp-go{background:#f0631f;border:1px solid #f0631f;color:#1b0b03;font-weight:700}.pp-sec{background:transparent;border:1px solid #4a4f5d;color:inherit}
+.pp-go:hover{background:#ff7a38}.pp-sec:hover{border-color:#8a90a0}
+#ppPaso6{margin-bottom:20px}#ppCartas{margin:18px 0 26px}#ppSigue{border-top:1px solid #2a2d36;padding-top:20px}
+#ppBarra button:focus-visible,.pp-opt:focus-visible,.pp-chip:focus-visible,.pp-fil:focus-visible,.pp-mas button:focus-visible,.pp-go:focus-visible,.pp-sec:focus-visible,#ppPie button:focus-visible{outline:2px solid #ffb48f;outline-offset:2px}
+#ppPie{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#16181d;border-top:1px solid #2a2d36;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#ppPie .info{color:#b7bbc6;font-size:14px}.pp-bot{display:flex;gap:10px}
+#ppPie button{min-height:46px;padding:10px 20px;border-radius:8px;border:1px solid #4a4f5d;background:transparent;color:inherit;cursor:pointer;font:inherit}
+#ppPie button.go{background:#f0631f;border-color:#f0631f;color:#1b0b03;font-weight:700}#ppPie button:disabled{opacity:.6;cursor:wait}
 body.pasos-on main .shell,body.pasos-on .shell:not(.app-topbar .shell){padding-bottom:90px}
 .pp-menu{position:relative;display:inline-block}
 .pp-menu>button{padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer;font:inherit}
@@ -35,6 +53,7 @@ body.pasos-on main .shell,body.pasos-on .shell:not(.app-topbar .shell){padding-b
 .pp-menu.open .pp-lista{display:block}
 .pp-lista button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit}
 .pp-lista button:hover{background:rgba(255,255,255,.08)}.pp-lista small{display:block;opacity:.65}
+.pp-lista a{display:block;padding:9px 10px;border-radius:8px;color:inherit;text-decoration:none}.pp-lista a:hover{background:rgba(255,255,255,.08)}.pp-paginas{display:none}
 .pp-lista hr{border:0;border-top:1px solid #33363f;margin:6px 0}
 
 /* barra superior compacta: una sola fila, sin hueco, no pegajosa */
@@ -48,11 +67,11 @@ body.pasos-on .app-topbar .topbar-nav a{padding:4px 9px !important;font-size:12p
 body.pasos-on .app-topbar .btn-revisar,body.pasos-on .app-topbar .pp-menu>button{padding:5px 10px !important;white-space:nowrap}
 
 #aiPanel{z-index:400 !important;max-height:calc(100vh - 90px) !important;overflow:auto}
-#aiBar{z-index:300 !important;bottom:70px !important}
-#ppToast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#e8590c;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:500;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#aiBar{display:none !important}   /* suelta al final de la página; aquí «Revisar con IA» y la configuración están arriba */
+#ppToast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 32px));background:#2e1c14;border:1px solid #f0631f;color:#fff;padding:12px 16px;border-radius:8px;font-size:15px;line-height:1.4;z-index:500;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 #ppToast.on{display:block}
 
-/* sin parpadeo: la interfaz de 4 pasos se muestra recién cuando está armada; si el script falla se revela a los 2.5 s */
+/* sin parpadeo: la interfaz por pasos se muestra recién cuando está armada; si el script falla se revela a los 2.5 s */
 body.pasos-on:not(.pp-listo) .main-grid{opacity:0;animation:ppReveal 0s linear 2.5s forwards}
 @keyframes ppReveal{to{opacity:1}}
 @media (max-width:760px){
@@ -60,4 +79,17 @@ body.pasos-on:not(.pp-listo) .main-grid{opacity:0;animation:ppReveal 0s linear 2
   body.pasos-on #btnRevisarIA{font-size:0 !important;gap:0 !important;padding:0 10px !important;height:36px;justify-content:center}
   body.pasos-on #btnRevisarIA svg,body.pasos-on #btnRevisarIA .count{display:none}
   body.pasos-on #btnRevisarIA::after{content:"Revisar IA";font-size:12px}
+  body.pasos-on .app-topbar .topbar-nav,body.pasos-on #histBoton{display:none !important}   /* están en el Menú */
+  .pp-paginas{display:block}.pp-menu .pp-lista{max-height:calc(100vh - 70px);overflow:auto}
+  .pp-dos{grid-template-columns:minmax(0,1fr)}
+  #ppToast{bottom:112px}
+  /* pasos: solo números y el nombre del paso actual en el pie */
+  #ppBarra{gap:6px;margin:10px 0 14px}
+  #ppBarra button{justify-content:center;font-size:13px}#ppBarra button span{display:none}
+  #ppWrap{grid-template-columns:minmax(0,1fr);gap:20px}#ppLado{position:static}
+  .pp-q{font-size:24px}.pp-sub{margin-bottom:16px}
+  .pp-opt{min-height:68px;padding:12px 14px}
+  .pp-fila{grid-template-columns:minmax(0,1fr);gap:6px}
+  #ppPie{padding:8px 16px 12px;flex-direction:column;align-items:stretch;gap:6px}#ppPie .info{font-size:13px}
+  .pp-bot button{flex:1;padding:10px 8px !important}.pp-bot #ppSig{flex:1.7}
 }

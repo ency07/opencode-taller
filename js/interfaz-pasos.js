@@ -1,34 +1,97 @@
-/* Taller en 4 pasos (página de prueba taller-pasos.html).
-   Solo cambia lo que se ve: cada tarjeta escribe en los mismos campos de siempre
-   (mismos ids), así el motor no se entera. Sin datos inventados: los atajos y
-   motivos salen de js/data-presets.js y los productos del propio <select>. */
+/* Taller paso a paso (taller-pasos.html).
+   Orden: 1 Empezar · 2 Para quién · 3 Producto · 4 Idea · 5 Estilo · 6 Resultado.
+   Solo cambia lo que se ve y en qué orden: cada tarjeta escribe en los mismos campos de siempre
+   (mismos ids; los campos se mueven de sitio, no se copian), así el motor no se entera.
+   Atajos y motivos salen de js/data-presets.js; marcas de js/perfiles-marca.js; productos del propio <select>. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var paso = 1, tool = null, ver = { c1: false, c3: false, t4: false };
+  var CLAVE = 'taller_pasos_ultimo';   /* sin prefijo POD2|: es de este navegador y no viaja a la nube */
 
-  /* ---- Qué campo se ve en cada paso (por id; se sube hasta su .field) ---- */
-  var P1 = ['brand', 'product'];
-  var C1 = ['market', 'language', 'marketplace', 'printMethod', 'stampSide', 'capApplication', 'displateGenre'];
-  var V3 = ['concept', 'message', 'support'];
-  var C3 = ['puenteIdeas', 'motivoAprobado', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC', 'microtextos', 'dominio', 'audienceSet', 'audienceMulti', 'aestheticPreference', 'region', 'subniche', 'creativeTerritory', 'workflowMode', 'serie', 'coleccion', 'visualIdentity'];
-  var PANEL_HERR = { variacion: 'varPanel', pack: 'packPanel', final: 'finalPanel', multi: 'mpPanel', mezclas: 'mixPanel' };
-
-  function caja(id) {
-    var e = $(id); if (!e) return null;
-    if (id === 'puenteIdeas') return e;
-    return e.closest('.field') || e.parentElement;
+  /* ---- Lógica pura (se prueba sin navegador) ---- */
+  var PASOS = ['Empezar', 'Para quién', 'Producto', 'Idea', 'Estilo', 'Resultado'];
+  var INICIOS = [
+    { id: 'nada', titulo: 'Con nada todavía', sub: 'Eliges un motivo listo o el Taller propone.', modo: 'explore' },
+    { id: 'idea', titulo: 'Con una idea o una frase', sub: 'La escribes y el Taller la desarrolla.', modo: 'new' },
+    { id: 'chat', titulo: 'Con ideas de un chat de IA', sub: 'Pegas la respuesta y trabajas la serie pieza por pieza.', modo: 'new' },
+    { id: 'imagen', titulo: 'Con una imagen', sub: 'Subes un diseño y sacas otras versiones.', modo: 'variation' }
+  ];
+  /* Con ideas de un chat, el producto y el estilo vienen en la respuesta: se saltan (se pueden abrir igual). */
+  function secuencia(inicio) { return inicio === 'chat' ? [1, 2, 4, 6] : [1, 2, 3, 4, 5, 6]; }
+  function vecino(inicio, paso, dir) {
+    var s = secuencia(inicio), i;
+    if (dir > 0) { for (i = 0; i < s.length; i++) if (s[i] > paso) return s[i]; return 6; }
+    for (i = s.length - 1; i >= 0; i--) if (s[i] < paso) return s[i];
+    return 1;
   }
-  function panelDe(id) { var e = $(id); return e ? e.closest('section.panel, details.panel') : null; }
-  function off(el, v) { if (el) el.classList.toggle('pp-off', !!v); }
+  function modoDe(inicio, concepto) {
+    if (inicio === 'imagen') return 'variation';
+    return String(concepto || '').trim() ? 'new' : 'explore';
+  }
+  /* Qué falta para poder crear. En Gospel el motor no inventa temas bíblicos: sin concepto,
+     las 3 fichas necesitan su motivo o salen como «propuesta pendiente». */
+  function queFalta(d) {
+    if (d.inicio === 'imagen') return '';
+    var concepto = String(d.concepto || '').trim();
+    if (d.inicio === 'chat' && !concepto) return 'Pega la respuesta del chat, pulsa «Leer ideas» y carga una.';
+    if (/^gospel/.test(d.mercado || '') && !concepto && (d.motivos || []).filter(Boolean).length < 3) {
+      return 'En las marcas de fe el Taller no inventa temas bíblicos: elige un motivo o escribe tu idea.';
+    }
+    return '';
+  }
+  function esLaico(marca, mercado) { return marca === 'TOBE_DEPT' || (marca === 'auto' && !/^gospel/.test(mercado || '')); }
+  function enEspanol(mercado, idioma) {
+    if (idioma === 'es') return true;
+    if (idioma === 'en') return false;
+    return !/_en$|^anglo$/.test(mercado || '');
+  }
+  /* Nivel de arte que propone cada marca: los mismos valores que NIVELES en js/interfaz-simple.js (una prueba lo vigila). */
+  var CAMPOS_NIVEL = ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'capas'];
+  var NIVELES = {
+    auto: { artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', capas: 'auto' },
+    ilustrador: { artistHand: 'ilustrador_libro', richness: 'media', container: 'libre', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'presente_libre', capas: 'media' },
+    tatuador: { artistHand: 'tatuador', richness: 'densa', container: 'libre', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'presente_libre', capas: 'completa' }
+  };
+  window.TallerPasos = { PASOS: PASOS, INICIOS: INICIOS, NIVELES: NIVELES, CAMPOS_NIVEL: CAMPOS_NIVEL, secuencia: secuencia, vecino: vecino, modoDe: modoDe, queFalta: queFalta, esLaico: esLaico, enEspanol: enEspanol };
 
-  var NOMBRES_PRESET = window.DESCRIPCION_PRESETS || {};
+  /* ---- Dónde va cada campo (por id; se mueve su .field completo) ---- */
+  var LUGAR = {
+    ppReales: ['brand', 'product', 'motivoAprobado'],
+    ppAutoCampos: ['market', 'language', 'region', 'subniche', 'audienceSet'],
+    ppMas2: ['audienceMulti', 'dominio', 'dominioHelp'],
+    ppTienda: ['marketplace'],
+    ppMas3: ['printMethod', 'stampSide', 'capApplication', 'displateGenre'],
+    ppTextos: ['concept', 'message'],
+    ppMas4: ['support', 'microtextos', 'serie', 'coleccion', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC'],
+    ppChat: ['puenteIdeas'],
+    ppImagen: ['varPanel'],
+    ppMas5: ['direccionArteAvanzada', 'aestheticPreference', 'creativeTerritory', 'visualIdentity', 'decisionMode', 'workflowMode']
+  };
+  var ENTEROS = { puenteIdeas: 1, varPanel: 1, direccionArteAvanzada: 1, dominioHelp: 1 };
+  var NOMBRE = {
+    market: 'Mercado', language: 'Idioma', region: 'Región', subniche: 'Tema', audienceSet: 'Público', audienceMulti: 'Explorar 3 públicos',
+    dominio: 'Familia del tema', marketplace: 'Tienda donde lo vendes', printMethod: 'Preparación de impresión', concept: 'Tu idea', message: 'Frase en el arte',
+    support: 'Frase de apoyo', microtextos: 'Textos pequeños (separados por |)', motivoVisualA: 'Qué dibujar en el diseño A', motivoVisualB: 'Qué dibujar en el diseño B', motivoVisualC: 'Qué dibujar en el diseño C',
+    aestheticPreference: 'Preferencia estética', workflowMode: 'Modo de trabajo (lo pone el paso 1)'
+  };
+  var PANEL_HERR = { pack: 'packPanel', final: 'finalPanel', multi: 'mpPanel', mezclas: 'mixPanel', banco: null };
+  var TITULO_HERR = { pack: 'Piezas sueltas', final: 'Arte final', multi: 'Varios productos e historial', mezclas: 'Mezclas y banco personal', banco: 'Importar candidatos de banco' };
   var TIPOS = [
     ['objeto_escena', 'Objeto o escena', 'Un dibujo protagonista, como un tatuaje o cartel'],
     ['tipografia_capas', 'Letras protagonistas', 'El texto es el dibujo, con capas'],
     ['minimalista_capas', 'Limpio con símbolo', 'Poco, pero con impacto'],
     ['tipografia_minimalista', 'Solo una frase', 'Tipografía limpia y fuerte']
   ];
+  var MARCAS = [
+    ['BERESHITH_CO', 'BERESHITH CO.', 'Fe, directa y fuerte. Gospel en español.'],
+    ['CrossLampCo', 'Cross & Lamp Co.', 'Fe, provocadora. Gospel en inglés.'],
+    ['TOBE_DEPT', 'TO BE Dept.', 'Para todos, sin doctrina. Global en inglés.'],
+    ['auto', 'No sé cuál', 'El Taller decide según el país y el idioma.']
+  ];
+  var FAMILIA_PROD = [
+    ['Ropa', /CAMISETA|HOODIE|GORRA|ILUSTRACION/], ['Accesorios', /MUG|MOCHILA|TOTE|FUNDA/], ['Láminas y stickers', /.*/]
+  ];
+  var PROD_CORTO = { 'CAMISETA SOFT': 'Camiseta soft', 'CAMISETA APPAREL': 'Camiseta apparel', 'HOODIE': 'Hoodie', 'GORRA': 'Gorra', 'MUG': 'Mug', 'MOCHILA': 'Mochila', 'TOTE BAG': 'Tote bag', 'FUNDA MÓVIL': 'Funda móvil', 'ILUSTRACION PREMIUM APPAREL': 'Ilustración premium', 'DISPLATE': 'Displate', 'STICKER INDIVIDUAL TROQUELADO': 'Sticker troquelado', 'STICKER SHEET': 'Hoja de stickers' };
   var MOTIVO_CORTO = {
     fuego_consumidor: 'Cruz ardiendo', casa_de_oracion: 'Mesa volteada en el templo', calavera_rosas: 'Calavera con rosas',
     sepulcro_blanqueado: 'Tumba blanca que se agrieta', martillo_roca: 'Martillo que parte la roca', espada_dos_filos: 'Espada que corta cadenas',
@@ -39,250 +102,422 @@
     espejo_roto: 'Espejo roto', mano_esqueleto_flor: 'Mano de esqueleto con flor', reloj_arena_sube: 'Reloj de arena que sube',
     toro_astas_rotas: 'Toro con astas rotas', engranaje_brote: 'Engranaje con brote', boxeador: 'Boxeador'
   };
-  var tipoSel = null, marcaSel = 'auto', presetSel = null, motivoSel = null, alcance = 'A';
 
+  var paso = 1, tool = null, inicio = 'nada', elegido = null, creando = false, restaurando = false;
+  var tipoSel = null, presetSel = null, motivoSel = null, alcance = 'ABC', conceptoAuto = '';
+
+  /* ---- Ayudas ---- */
+  function val(id) { var e = $(id); return e ? e.value : ''; }
   function cambiar(id, v) {
-    var e = $(id); if (!e) return;
+    var e = $(id); if (!e || e.value === v) return;
+    if (e.tagName === 'SELECT' && !Array.prototype.some.call(e.options, function (o) { return o.value === v; })) return;
     e.value = v;
-    e.dispatchEvent(new Event('change', { bubbles: true }));
+    e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true }));
   }
-  function textoOpcion(id) {
-    var s = $(id); return s && s.selectedOptions && s.selectedOptions[0] ? s.selectedOptions[0].textContent.split(' — ')[0].trim() : '';
-  }
+  function textoOpcion(id) { var s = $(id); return s && s.selectedOptions && s.selectedOptions[0] ? s.selectedOptions[0].textContent.split(' — ')[0].trim() : ''; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function off(e, v) { if (e) e.classList.toggle('pp-off', !!v); }
+  function boton(cls, txt, fn) { var b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
   function opcion(titulo, sub, sel, fn) {
-    var b = el('button', 'pp-opt' + (sel ? ' sel' : '')); b.type = 'button';
+    var b = boton('pp-opt' + (sel ? ' sel' : ''), null, fn); b.setAttribute('aria-pressed', sel ? 'true' : 'false');
     b.appendChild(el('b', null, titulo)); if (sub) b.appendChild(el('span', null, sub));
-    b.addEventListener('click', fn); return b;
+    return b;
+  }
+  function chip(txt, sel, fn) { var b = boton('pp-chip' + (sel ? ' sel' : ''), txt, fn); b.setAttribute('aria-pressed', sel ? 'true' : 'false'); return b; }
+  function caja(id) { var e = $(id); return !e ? null : (ENTEROS[id] ? e : (e.closest('.field') || e.parentElement)); }
+  function aviso(txt) {
+    var t = $('ppToast');
+    if (!t) { t = el('div'); t.id = 'ppToast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = txt; t.className = 'on'; clearTimeout(t._h); t._h = setTimeout(function () { t.className = ''; }, 5000);
+  }
+  function hayResultado() { return !!val('out').trim() && !!(window.V && window.V.A); }
+  function marcaTxt() { var m = MARCAS.filter(function (x) { return x[0] === val('brand'); })[0]; return m && m[0] !== 'auto' ? m[1] : 'La decide el Taller'; }
+  function ideaPropia() { var c = val('concept').trim(); return c && c === conceptoAuto ? '' : c; }   /* lo que escribió la persona, no lo que llenó un motivo */
+  function motivos() { return ['A', 'B', 'C'].map(function (k) { return val('motivoVisual' + k) === 'personalizar' ? val('motivoVisualCustom' + k).trim() : ''; }); }
+  function falta() { return queFalta({ inicio: inicio, mercado: val('market'), concepto: val('concept'), motivos: motivos() }); }
+
+  /* ---- Recordar lo elegido en este navegador ---- */
+  var RECORDAR = ['brand', 'market', 'language', 'region', 'subniche', 'audienceSet', 'product', 'marketplace'];
+  function guardar() {
+    if (restaurando) return;
+    var o = { inicio: inicio }; RECORDAR.forEach(function (i) { o[i] = val(i); });
+    try { window.localStorage.setItem(CLAVE, JSON.stringify(o)); } catch (e) { /* lleno o bloqueado: no rompe */ }
+  }
+  function restaurar() {
+    var o = null; try { o = JSON.parse(window.localStorage.getItem(CLAVE) || 'null'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') return;
+    restaurando = true;
+    if (INICIOS.some(function (x) { return x.id === o.inicio; })) inicio = o.inicio;
+    if (o.brand && o.brand !== val('brand')) { cambiar('brand', o.brand); aplicarMarca(); }
+    /* mismo orden en que dependen: cada uno puede cambiar las opciones del siguiente */
+    RECORDAR.slice(1).forEach(function (i) { if (o[i]) cambiar(i, o[i]); });
+    restaurando = false;
   }
 
-  /* ---- Paso 1: marca y producto ---- */
+  /* ---- La marca propone mercado y nivel (misma regla que el Taller completo) ---- */
+  function defectoMarca() { return typeof window.getBrandDefaults === 'function' ? window.getBrandDefaults(val('brand')) : null; }
+  function aplicarNivelMarca() {
+    var d = defectoMarca(), n = NIVELES[(d && d.nivel) || 'auto'] || NIVELES.auto;
+    CAMPOS_NIVEL.forEach(function (c) { cambiar(c, n[c]); });
+  }
+  function aplicarMarca() {
+    var d = defectoMarca();
+    if (d && d.mercado) cambiar('market', d.mercado);
+    if (d) cambiar('language', 'auto');
+    presetSel = null; tipoSel = null; cambiar('tipoDiseno', 'auto');
+    aplicarNivelMarca();
+    if (motivoSel) { if (listaMotivos().some(function (m) { return m.id === motivoSel; })) ponerMotivo(motivoSel); else quitarMotivo(); }
+  }
+  function elegirMarca(id) { cambiar('brand', id); aplicarMarca(); guardar(); pintar(); }
+
+  /* ---- Motivos ---- */
+  function listaMotivos() { return window.motivosParaMarca ? window.motivosParaMarca(esLaico(val('brand'), val('market')) ? 'TOBE_DEPT' : 'BERESHITH_CO') : []; }
+  function quitarMotivo() {
+    motivoSel = null;
+    if (conceptoAuto && val('concept').trim() === conceptoAuto) cambiar('concept', '');
+    conceptoAuto = '';
+    ['A', 'B', 'C'].forEach(function (k) { cambiar('motivoVisualCustom' + k, ''); cambiar('motivoVisual' + k, 'auto'); });
+    if (!presetSel) aplicarNivelMarca();
+  }
+  function ponerMotivo(id) {
+    var m = listaMotivos().filter(function (x) { return x.id === id; })[0]; if (!m || !window.aplicarMotivoAprobado) return;
+    ['A', 'B', 'C'].forEach(function (k) { cambiar('motivoVisualCustom' + k, ''); cambiar('motivoVisual' + k, 'auto'); });
+    motivoSel = id; window.aplicarMotivoAprobado(id, alcance, document);
+    /* el motivo va en el idioma del diseño, no en el de la marca */
+    var t = enEspanol(val('market'), val('language')) ? m.es : m.en;
+    (alcance === 'ABC' ? ['A', 'B', 'C'] : ['A']).forEach(function (k) { var i = $('motivoVisualCustom' + k); if (i) i.value = t; });
+    /* sin idea escrita, el motivo ES la idea: si no, el motor pone de concepto otra cosa (o «pendiente» en Gospel) y contradice el dibujo */
+    if (alcance === 'ABC' && !ideaPropia()) { conceptoAuto = t; cambiar('concept', t); }
+    else if (alcance !== 'ABC' && conceptoAuto && !ideaPropia()) { conceptoAuto = ''; cambiar('concept', ''); }
+  }
+  /* al recargar o reutilizar del historial, los campos ya traen el motivo: se reconoce por su texto */
+  function reconocerMotivo() {
+    var t = motivos(); if (!t[0]) { if (motivoSel) motivoSel = null; return; }
+    var m = (window.MOTIVOS_APROBADOS || []).filter(function (x) { return x.es === t[0] || x.en === t[0]; })[0];
+    motivoSel = m ? m.id : null; if (!m) return;
+    alcance = t[1] === t[0] && t[2] === t[0] ? 'ABC' : 'A';
+    if (val('concept').trim() === t[0]) conceptoAuto = t[0];
+  }
+
+  /* ---- Pintar cada paso ---- */
   function pintarPaso1() {
-    var c = $('ppMarca'); c.textContent = '';
-    [['auto', 'Que el Taller decida', 'Según tu mercado e idioma'], ['BERESHITH_CO', 'BERESHITH CO.', 'Español · fe, directa y fuerte'],
-     ['CrossLampCo', 'Cross & Lamp Co.', 'Inglés · fe, provocadora'], ['TOBE_DEPT', 'TO BE Dept.', 'Sin doctrina · para todos']].forEach(function (m) {
-      c.appendChild(opcion(m[1], m[2], marcaSel === m[0], function () { marcaSel = m[0]; cambiar('brand', m[0]); pintarPaso1(); pintarPaso2(); }));
-    });
-    var p = $('ppProducto'); p.textContent = '';
-    var sel = $('product');
-    if (sel) Array.prototype.forEach.call(sel.options, function (o) {
-      var b = el('button', 'pp-chip' + (sel.value === o.value ? ' sel' : ''), o.textContent.split(' — ')[0].trim()); b.type = 'button';
-      b.addEventListener('click', function () { cambiar('product', o.value); pintarPaso1(); });
-      p.appendChild(b);
-    });
-    var r = [textoOpcion('market'), textoOpcion('language'), textoOpcion('region')].filter(Boolean).join(' · ');
-    $('ppAuto').textContent = r ? 'Se ajusta solo: ' + r + '.' : 'Se ajusta solo según tu marca y mercado.';
+    var c = $('ppInicio'); c.textContent = '';
+    INICIOS.forEach(function (x) { c.appendChild(opcion(x.titulo, x.sub, inicio === x.id, function () { empezarCon(x.id); ir(2); })); });
   }
-
-  /* ---- Paso 2: tipo, atajos y motivos ---- */
+  function empezarCon(id) {
+    if ((id === 'imagen' || id === 'chat') && motivoSel) quitarMotivo();   /* ahí la idea sale de la imagen o de la respuesta */
+    inicio = id; cambiar('workflowMode', modoDe(id, val('concept'))); guardar(); }
   function pintarPaso2() {
-    var t = $('ppTipos'); t.textContent = '';
-    TIPOS.forEach(function (x) {
-      t.appendChild(opcion(x[1], x[2], tipoSel === x[0], function () { tipoSel = x[0]; presetSel = null; cambiar('tipoDiseno', x[0]); pintarPaso2(); }));
+    var c = $('ppMarca'); c.textContent = '';
+    MARCAS.forEach(function (m) { c.appendChild(opcion(m[1], m[2], val('brand') === m[0], function () { elegirMarca(m[0]); })); });
+    $('ppAutoTit').textContent = val('brand') === 'auto' ? 'Mercado y público' : 'Se llenó con tu marca. Puedes cambiarlo';
+    var au = $('audienceSet'); au = au && au.querySelector('option[value="Auto"]'); if (au) au.textContent = 'Uno distinto en cada diseño';
+    /* región y tema solo se muestran cuando hay algo que elegir */
+    ['region', 'subniche'].forEach(function (i) { var s = $(i); off(caja(i), !s || Array.prototype.filter.call(s.options, function (o) { return o.value !== 'auto'; }).length < 2); });
+  }
+  function pintarPaso3() {
+    var p = $('ppProducto'), s = $('product'); p.textContent = ''; if (!s) return;
+    var vistos = {};
+    FAMILIA_PROD.forEach(function (f) {
+      var fila = el('div', 'pp-fila'), ch = el('div', 'pp-chips'); fila.appendChild(el('span', 'pp-et', f[0]));
+      Array.prototype.forEach.call(s.options, function (o) {
+        var n = o.textContent.split(' — ')[0].trim(); if (vistos[o.value] || !f[1].test(n.toUpperCase())) return;
+        vistos[o.value] = 1;
+        ch.appendChild(chip(PROD_CORTO[n] || n, s.value === o.value, function () { cambiar('product', o.value); if (presetSel && !presetsDe(tipoSel).some(function (x) { return x.id === presetSel; })) decideTaller(); guardar(); pintar(); }));
+      });
+      if (ch.children.length) { fila.appendChild(ch); p.appendChild(fila); }
     });
-    var pr = $('ppPresets'); pr.textContent = '';
-    (window.PRESETS_TALLER || []).filter(function (p) { return p.tipo === tipoSel; }).forEach(function (p) {
-      pr.appendChild(opcion(p.nombre, NOMBRES_PRESET[p.id] || '', presetSel === p.id, function () {
-        presetSel = p.id; window.aplicarPreset && window.aplicarPreset(p.id, document);
-        var campos = ['artistHand', 'richness', 'capas', 'typoIntegration', 'vectorMode'].map(function (id) { return textoOpcion(id); }).filter(Boolean);
-        var ok = $('ppAplicado'); ok.classList.remove('pp-off');
-        ok.textContent = '«' + p.nombre + '» aplicado. El Taller rellenó por ti: ' + campos.join(' · ') + '. Puedes cambiarlo en «Ajustes finos» del paso 3.';
-        pintarPaso2();
+  }
+  function pintarPaso4() {
+    var chat = inicio === 'chat', img = inicio === 'imagen', gospel = /^gospel/.test(val('market'));
+    $('ppTit4').textContent = chat ? 'Pega las ideas y elige una pieza' : (img ? '¿Qué conservas y qué cambias?' : '¿Qué se ve y qué dice?');
+    $('ppSub4').textContent = chat ? 'El producto y el estilo vienen en cada idea.' : (img ? 'Cuando pegues el prompt en tu IA de imagen, adjunta también esta imagen.' :
+      (gospel ? 'En las marcas de fe el Taller no inventa temas bíblicos: elige un motivo o escribe tu idea.' : 'Todo es opcional: si lo dejas vacío, el Taller propone.'));
+    off($('ppChat'), !chat); off($('ppImagen'), !img); off($('ppMotivosCaja'), chat || img);
+    var pu = $('puenteIdeas'); if (pu && chat) pu.open = true;
+    var vp = $('varPanel'); if (vp && img) { vp.open = true; vp.style.display = ''; }
+    reconocerMotivo();
+    var lista = listaMotivos(), concepto = ideaPropia(), ms = $('ppMotivos'); ms.textContent = '';
+    if (!gospel || concepto) ms.appendChild(chip(concepto ? 'Que salga de mi idea' : 'Que el Taller decida', !motivoSel, function () { quitarMotivo(); pintar(); }));
+    lista.forEach(function (m) { ms.appendChild(chip(MOTIVO_CORTO[m.id] || m.es, motivoSel === m.id, function () { ponerMotivo(m.id); pintar(); })); });
+    /* sin idea escrita, en Gospel los 3 diseños necesitan el motivo */
+    var soloTres = gospel && !concepto;
+    if (soloTres && alcance !== 'ABC') { alcance = 'ABC'; if (motivoSel) ponerMotivo(motivoSel); }
+    var al = $('ppAlcance'); al.textContent = '';
+    off($('ppAlcanceCaja'), !motivoSel || soloTres);
+    [['ABC', 'En los 3 diseños'], ['A', 'Solo en el A']].forEach(function (a) { al.appendChild(chip(a[1], alcance === a[0], function () { alcance = a[0]; ponerMotivo(motivoSel); pintar(); })); });
+  }
+  function presetsDe(tipo) { return (window.PRESETS_TALLER || []).filter(function (p) { return p.tipo === tipo && (p.id !== 'lamina_displate' || val('product') === 'DISPLATE'); }); }
+  function decideTaller() { tipoSel = null; presetSel = null; cambiar('tipoDiseno', 'auto'); aplicarNivelMarca(); if (motivoSel) ponerMotivo(motivoSel); }
+  function pintarPaso5() {
+    var td = val('tipoDiseno'); if ((td || 'auto') !== (tipoSel || 'auto')) { tipoSel = td === 'auto' ? null : td; presetSel = null; }   /* p. ej. al reutilizar del historial */
+    var t = $('ppTipos'); t.textContent = '';
+    t.appendChild(opcion('Que el Taller decida', 'Según tu marca. Un estilo distinto en cada diseño.', !tipoSel, function () { decideTaller(); pintar(); }));
+    TIPOS.forEach(function (x) { t.appendChild(opcion(x[1], x[2], tipoSel === x[0], function () { tipoSel = x[0]; presetSel = null; cambiar('tipoDiseno', x[0]); pintar(); })); });
+    var pr = $('ppPresets'), desc = window.DESCRIPCION_PRESETS || {}, lista = tipoSel ? presetsDe(tipoSel) : []; pr.textContent = '';
+    off($('ppPresetsCaja'), !lista.length);
+    lista.forEach(function (p) {
+      pr.appendChild(opcion(p.nombre, desc[p.id] || '', presetSel === p.id, function () {
+        var marca = val('brand'), modo = val('decisionMode');
+        presetSel = p.id; if (window.aplicarPreset) window.aplicarPreset(p.id, document);
+        if (val('brand') !== marca) cambiar('brand', marca);
+        cambiar('workflowMode', modoDe(inicio, val('concept')));   /* el atajo no cambia con qué empezaste */
+        if (p.id === 'lamina_displate') cambiar('decisionMode', modo);
+        if (motivoSel) ponerMotivo(motivoSel);
+        pintar();
       }));
     });
-    if (!pr.children.length) pr.appendChild(el('p', 'pp-sub', 'Elige un tipo arriba para ver sus atajos.'));
-    var sor = (window.PRESETS_TALLER || []).filter(function (p) { return p.id === 'sorprendeme'; })[0];
-    var ms = $('ppMotivos'); ms.textContent = '';
-    var sin = el('button', 'pp-chip' + (motivoSel === null ? ' sel' : ''), 'Que el Taller decida'); sin.type = 'button';
-    sin.addEventListener('click', function () { motivoSel = null; ['A', 'B', 'C'].forEach(function (k) { cambiar('motivoVisual' + k, 'auto'); }); pintarPaso2(); });
-    ms.appendChild(sin);
-    var lista = (window.motivosParaMarca ? window.motivosParaMarca($('brand') ? $('brand').value : '') : []);
-    lista.forEach(function (m) {
-      var b = el('button', 'pp-chip' + (motivoSel === m.id ? ' sel' : ''), MOTIVO_CORTO[m.id] || m.es); b.type = 'button';
-      b.addEventListener('click', function () { motivoSel = m.id; window.aplicarMotivoAprobado(m.id, alcance, document); pintarPaso2(); });
-      ms.appendChild(b);
+  }
+  function cortar(t, n) { t = String(t || '').trim(); return t.length > n ? t.slice(0, n - 1).trim() + '…' : t; }
+  function pintarPaso6() {
+    var ok = hayResultado(), V = window.V || {};
+    $('ppTit6').textContent = ok ? 'Tus 3 diseños están listos' : 'Todavía no hay diseños';
+    $('ppSub6').textContent = ok ? 'Copia el prompt, pégalo en tu IA de imagen y vuelve aquí con el que más te guste.' : 'Completa los pasos y pulsa «Crear los 3 diseños».';
+    off($('ppAcc6'), !ok); off($('ppSigue'), !ok);
+    var c = $('ppCartas'); c.textContent = ''; off(c, !ok); if (!ok) return;
+    ['A', 'B', 'C'].forEach(function (k) {
+      var f = V[k]; if (!f) return;
+      var trat = String(f.tratamiento || '').split(':')[0].trim(); trat = trat.charAt(0) + trat.slice(1).toLowerCase();
+      var pub = typeof window.getAudienceLabel === 'function' ? window.getAudienceLabel(f.audiencia) : (typeof getAudienceLabel === 'function' ? getAudienceLabel(f.audiencia) : '');
+      c.appendChild(opcion(k + ' · ' + (f.estilo || ''), [trat, pub].filter(Boolean).join(' · '), elegido === k, function () {
+        elegido = elegido === k ? null : k;
+        if (elegido) { cambiar('finalFicha', k); cambiar('packMotivo', k); }
+        pintarPaso6();
+      }));
     });
-    var al = $('ppAlcance'); al.textContent = '';
-    [['A', 'Solo en la ficha A'], ['ABC', 'En las 3 fichas']].forEach(function (a) {
-      var b = el('button', 'pp-chip' + (alcance === a[0] ? ' sel' : ''), a[1]); b.type = 'button';
-      b.addEventListener('click', function () { alcance = a[0]; if (motivoSel) window.aplicarMotivoAprobado(motivoSel, alcance, document); pintarPaso2(); });
-      al.appendChild(b);
-    });
-    var cur = lista.filter(function (m) { return m.id === motivoSel; })[0];
-    $('ppRef').textContent = '';   /* la cita no se muestra: no está verificada y no entra al prompt */
+    $('ppTitSigue').textContent = elegido ? 'Sigue con el diseño ' + elegido : '¿Ya elegiste uno? Tócalo arriba y sigue con ese';
+    var s = $('ppSigueOps'); s.textContent = '';
+    [['Arte final', 'El elegido, en una sola lámina grande.', function () { abrirHerramienta('final'); }],
+     ['Otros productos', 'El mismo diseño en gorra, mug, displate…', function () { abrirHerramienta('multi'); }],
+     ['Piezas sueltas', 'Cada elemento por separado, para packs.', function () { abrirHerramienta('pack'); }],
+     ['Ficha de publicación', 'Título, etiquetas y descripción para la tienda.', function () { verFicha = true; aplicar(); var p = $('panelFicha'); if (p) p.scrollIntoView({ block: 'start' }); }]
+    ].concat($('puenteLista') && $('puenteLista').children.length ? [['Siguiente pieza de la serie', 'Vuelve a tu lista de ideas.', function () { inicio = 'chat'; guardar(); ir(4); }]] : [])
+     .concat([['Empezar otro', 'Conserva la marca y el producto.', empezarOtro]])
+     .forEach(function (x) { s.appendChild(opcion(x[0], x[1], false, x[2])); });
   }
 
-  /* ---- Mostrar / ocultar según paso ---- */
-  function colapsarVacios(raiz) {
-    var cont = Array.prototype.slice.call(raiz.querySelectorAll('.field-group, .field-row, section.panel, details.panel'));
-    cont.reverse().forEach(function (c) {
-      if (c.dataset.ppFijo) return;
-      var hay = Array.prototype.some.call(c.querySelectorAll('input,select,textarea,button,a.btn,pre,.out'), function (x) { return !x.closest('.pp-off'); });
-      c.classList.toggle('pp-off', !hay);
+  function ideaTxt() {
+    if (inicio === 'imagen') return 'Sale de tu imagen';
+    var c = ideaPropia(); if (c) return cortar(c, 60);
+    if (motivoSel) return MOTIVO_CORTO[motivoSel] || 'Motivo elegido';
+    if (motivos().some(Boolean)) return cortar(motivos().filter(Boolean)[0], 60);
+    return falta() ? 'Falta elegirla' : 'La propone el Taller';
+  }
+  function estiloTxt() {
+    if (inicio === 'chat') return 'Viene en la idea';
+    var p = (window.PRESETS_TALLER || []).filter(function (x) { return x.id === presetSel; })[0]; if (p) return p.nombre;
+    var t = TIPOS.filter(function (x) { return x[0] === tipoSel; })[0]; return t ? t[1] : 'Lo decide el Taller';
+  }
+  function pintarLado() {
+    var l = $('ppLadoLista'); l.textContent = '';
+    var prod = textoOpcion('product');
+    [['Empiezas', INICIOS.filter(function (x) { return x.id === inicio; })[0].titulo, 1], ['Marca', marcaTxt(), 2], ['Mercado', textoOpcion('market'), 2],
+     ['Producto', PROD_CORTO[prod] || prod, 3], ['Idea', ideaTxt(), 4], ['Estilo', estiloTxt(), 5]].forEach(function (r) {
+      var b = boton('pp-fil', null, function () { ir(r[2]); }); b.appendChild(el('span', null, r[0])); b.appendChild(el('b', null, r[1])); l.appendChild(b);
     });
   }
+  function pintar() {
+    pintarPaso1(); pintarPaso2(); pintarPaso3(); pintarPaso4(); pintarPaso5(); pintarPaso6(); pintarLado(); pintarPie();
+  }
+
+  /* ---- Mostrar / ocultar según el paso ---- */
+  var ver = {}, verFicha = false, verTec = false, verFichas = false;
   function aplicar() {
     document.body.setAttribute('data-paso', tool ? 'tool' : paso);
     var izq = document.querySelector('.left-col'), der = document.querySelector('.right-col');
-    // limpiar
-    document.querySelectorAll('.pp-off').forEach(function (e) { if (!e.dataset.ppFijo) e.classList.remove('pp-off'); });
-    var paneles = izq ? Array.prototype.slice.call(izq.children) : [];
-    var pIdea = panelDe('concept'), pCtx = panelDe('brand'), pBanco = panelDe('bankJsonInput');
-    paneles.forEach(function (p) { off(p, false); });
-    // pasos 1 y 3 usan los campos reales; el 2 y las herramientas ocultan lo demás
-    var herr = tool ? $(PANEL_HERR[tool]) : null;
-    paneles.forEach(function (p) {
-      var esHerr = Object.keys(PANEL_HERR).some(function (k) { return $(PANEL_HERR[k]) === p; });
-      if (tool) { off(p, p !== herr && !(tool === 'banco' && p === pBanco)); if (p === herr) p.open = true; }
-      else if (esHerr || p === pBanco) off(p, true);
-      else if (p === pCtx) off(p, paso === 2 || paso === 4 || (paso === 1 && !ver.c1));
-      else if (p === pIdea) off(p, paso !== 3);
-      else if (p.id === 'ppPaso1' || p.id === 'ppPaso2') { /* se maneja abajo */ }
-    });
-    if (!tool) {
-      if (paso === 1) {
-        P1.forEach(function (i) { off(caja(i), true); });
-        C1.forEach(function (i) { off(caja(i), !ver.c1); });
-        ['concept', 'message', 'support'].concat(C3).forEach(function (i) { off(caja(i), true); });
-        off($('direccionArteAvanzada'), true);
-      }
-      if (paso === 3) {
-        P1.concat(C1).forEach(function (i) { off(caja(i), true); });
-        V3.forEach(function (i) { off(caja(i), false); });
-        C3.forEach(function (i) { off(caja(i), !ver.c3); });
-        off($('direccionArteAvanzada'), false); off($('motivoAprobado') && caja('motivoAprobado'), true);
-      }
-      if (paso === 3 || paso === 1) { if (pCtx) colapsarVacios(pCtx); if (pIdea && paso === 3) colapsarVacios(pIdea); }
-    }
-    off($('ppPaso1'), tool || paso !== 1); off($('ppPaso2'), tool || paso !== 2); off($('ppPaso3'), tool || paso !== 3);
-    off($('ppHerr'), !tool); off($('ppMas3'), !!tool || paso !== 3); off($('ppMas4'), !!tool || paso !== 4);
-    // lado derecho: solo paso 4
+    off($('ppWrap'), !!tool || paso === 6); off(izq, !tool && paso === 6);
+    for (var i = 1; i <= 5; i++) { off($('ppPaso' + i), !!tool || paso !== i); var m = $('ppMas' + i); if (m) off(m, !ver[i]); }
+    off($('ppLado'), paso === 1);
+    var herr = tool ? $(PANEL_HERR[tool]) : null, banco = $('bankJsonInput') ? $('bankJsonInput').closest('.panel') : null;
+    Array.prototype.forEach.call(izq.children, function (p) { if (p.id === 'ppWrap') return; off(p, !tool || (p !== herr && !(tool === 'banco' && p === banco))); });
+    if (herr) { herr.style.display = ''; if (herr.tagName === 'DETAILS') herr.open = true; }
+    off($('ppHerr'), !tool); if (tool) $('ppHerr').textContent = TITULO_HERR[tool] + '. Cuando termines, pulsa «Volver a los pasos».';
     if (der) {
-      off(der, !!tool || paso !== 4);
+      off(der, !!tool || paso !== 6);
       Array.prototype.forEach.call(der.children, function (p) {
-        if (p.id === 'status' || p.id === 'colorAudit') return;
-        var t = (p.querySelector('.panel-title') || {}).textContent || '';
-        var clave = /Fichas 01A|Prompt final/.test(t);
-        off(p, !clave && !ver.t4);
+        if (p.id === 'ppPaso6') return;
+        if (p.id === 'status' || p.id === 'colorAudit') { off(p, !hayResultado()); return; }
+        var t = (p.querySelector('.panel-title') || {}).textContent || '', r = hayResultado();
+        if (/Prompt final/.test(t)) off(p, !r);
+        else if (/Fichas 01A/.test(t)) off(p, !r || !verFichas);
+        else if (p.id === 'panelFicha') off(p, !r || !(verFicha || verTec));
+        else off(p, !r || !verTec);
       });
     }
-    off($('status'), tool || paso < 3);
+    var sec = secuencia(inicio);
     document.querySelectorAll('#ppBarra button').forEach(function (b) {
       var n = +b.dataset.p; b.classList.toggle('on', !tool && n === paso); b.classList.toggle('done', !tool && n < paso);
+      b.classList.toggle('salta', sec.indexOf(n) === -1); b.title = sec.indexOf(n) === -1 ? 'Viene en la idea que pegaste. Puedes abrirlo si quieres cambiarlo.' : '';
+      if (!tool && n === paso) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
     pintarPie();
   }
-
-  var INFO = ['Paso 1 de 4 · elige marca y producto', 'Paso 2 de 4 · elige cómo quieres que se vea', 'Paso 3 de 4 · escribe tu idea', 'Paso 4 de 4 · copia tu favorita'];
   function pintarPie() {
-    $('ppInfo').textContent = tool ? 'Herramienta: ' + (tool) : INFO[paso - 1];
-    $('ppAtras').style.visibility = (!tool && paso === 1) ? 'hidden' : 'visible';
-    var s = $('ppSig');
-    s.textContent = tool ? 'Volver a los 4 pasos' : (paso === 3 ? 'Crear los 3 diseños' : (paso === 4 ? 'Empezar otro' : 'Siguiente →'));
-    s.classList.toggle('go', tool || paso === 3);
+    var a = $('ppAtras'), y = $('ppYa'), s = $('ppSig'), f = falta(), sig = vecino(inicio, paso, 1);
+    off(a, !tool && paso === 1); a.textContent = 'Atrás'; off(a, !!tool || paso === 1);
+    var ultimo = sig === 6 && paso < 6;
+    off(y, !!tool || paso < 3 || paso > 4 || ultimo || !!f); 
+    $('ppInfo').textContent = tool ? TITULO_HERR[tool] : 'Paso ' + paso + ' de 6 · ' + PASOS[paso - 1];
+    s.disabled = creando;
+    s.textContent = tool ? 'Volver a los pasos' : (creando ? 'Creando…' : (paso === 6 ? (hayResultado() ? 'Copiar el prompt' : 'Volver a la idea') : (ultimo ? 'Crear los 3 diseños' : 'Siguiente: ' + PASOS[sig - 1].toLowerCase())));
   }
-  function ir(n) { tool = null; paso = n; aplicar(); window.scrollTo(0, 0); }
+  function ir(n) { var t = $('ppToast'); if (t) t.className = ''; tool = null; paso = n; if (n !== 6) { verFicha = false; } pintar(); aplicar(); window.scrollTo(0, 0); }
+
+  /* ---- Acciones ---- */
   function generar() {
-    var wm = $('workflowMode'), c = $('concept');
-    if (wm && (wm.value === 'explore' || wm.value === 'new')) cambiar('workflowMode', c && c.value.trim() ? 'new' : 'explore');
-    var b = $('btnDirector'); if (b) b.click();
-    motivoSel = null; presetSel = null; pintarPaso2();
-    ir(4);
+    var f = falta();
+    if (f) { if (paso !== 4) ir(4); aviso(f); return; }
+    cambiar('workflowMode', modoDe(inicio, val('concept')));
+    creando = true; pintarPie();
+    /* deja que se vea «Creando…» antes del cálculo */
+    setTimeout(function () {
+      var o = $('out'), antes = val('out'); if (o) o.value = '';
+      var b = $('btnDirector'); if (b) b.click();
+      creando = false; elegido = null; verFichas = false; verTec = false;
+      if (!hayResultado()) { if (o && antes) o.value = antes; pintarPie(); aviso('No se pudieron crear. ' + cortar(($('status') || {}).textContent, 160)); return; }
+      ir(6);
+    }, 40);
+  }
+  function copiar() {
+    var b = $('btnCopy'); if (!b) return; b.click();
+    aviso('Prompt copiado. Pégalo en tu IA de imagen' + (inicio === 'imagen' ? ' y adjunta tu imagen.' : '.'));
+  }
+  function empezarOtro() {
+    ['concept', 'message', 'support', 'microtextos'].forEach(function (i) { cambiar(i, ''); });
+    quitarMotivo(); decideTaller(); elegido = null; alcance = 'ABC';
+    ir(1);
   }
   function siguiente() {
-    if (tool) return ir(1);
-    if (paso === 3) return generar();
-    if (paso === 4) return ir(1);
-    ir(paso + 1);
+    if (tool) return volver();
+    if (paso === 6) return hayResultado() ? copiar() : ir(4);
+    var s = vecino(inicio, paso, 1);
+    if (paso === 4) { var f = falta(); if (f) { aviso(f); return; } }
+    if (s === 6) return generar();
+    ir(s);
   }
   function abrirHerramienta(k) {
     tool = k;
-    var mapa = { variacion: 'variation', pack: 'pack', final: 'final' };
-    if (mapa[k]) cambiar('workflowMode', mapa[k]);
+    if (k === 'pack' || k === 'final') cambiar('workflowMode', k);
     aplicar(); window.scrollTo(0, 0);
-    if (k === 'historial') { var h = $('mpHistorialWrap'); if (h) h.scrollIntoView(); }
   }
+  /* al salir de una herramienta se devuelve el modo con el que se empezó: si no, el siguiente diseño salía como «arte final» o «pack» */
+  function volver() { cambiar('workflowMode', modoDe(inicio, val('concept'))); ir(paso); }
+  function abrirHistorial() { var h = $('histBoton'); if (h) return h.click(); abrirHerramienta('multi'); var w = $('mpHistorialWrap'); if (w) w.scrollIntoView(); }
 
-  /* ---- Construcción de la pantalla ---- */
+  /* ---- Construcción ---- */
+  function seccion(n, html) { var s = el('section', 'pp-paso'); s.id = 'ppPaso' + n; s.innerHTML = html; return s; }
+  function mas(n, texto) {
+    var d = $('ppMas' + n); if (!d) return;
+    var w = el('div', 'pp-mas'), b = boton(null, texto, function () { ver[n] = !ver[n]; b.setAttribute('aria-expanded', ver[n] ? 'true' : 'false'); aplicar(); });
+    b.setAttribute('aria-expanded', 'false'); w.appendChild(b); d.parentNode.insertBefore(w, d);
+  }
   function construir() {
-    var izq = document.querySelector('.left-col'); if (!izq) return;
-    var shell = document.querySelector('.shell');
-    var barra = el('div'); barra.id = 'ppBarra';
-    ['Marca y producto', 'Tipo de diseño', 'Tu idea', 'Resultado'].forEach(function (t, i) {
-      var b = el('button'); b.type = 'button'; b.dataset.p = i + 1; b.appendChild(el('i', null, String(i + 1))); b.appendChild(document.createTextNode(t));
-      b.addEventListener('click', function () { ir(i + 1); }); barra.appendChild(b);
-    });
-    var rejilla = document.querySelector('.main-grid'); if (rejilla) rejilla.parentNode.insertBefore(barra, rejilla); else shell.insertBefore(barra, shell.firstChild);
+    var izq = document.querySelector('.left-col'), der = document.querySelector('.right-col'); if (!izq || !der) return false;
+    var pCtx = $('brand').closest('.panel'), pIdea = $('concept').closest('.panel');
+    var barra = el('div'); barra.id = 'ppBarra'; barra.setAttribute('role', 'group'); barra.setAttribute('aria-label', 'Pasos');
+    PASOS.forEach(function (t, i) { var b = boton(null, null, function () { ir(i + 1); }); b.dataset.p = i + 1; b.setAttribute('aria-label', 'Paso ' + (i + 1) + ': ' + t); b.appendChild(el('i', null, String(i + 1))); b.appendChild(el('span', null, t)); barra.appendChild(b); });
+    var rejilla = document.querySelector('.main-grid'); rejilla.parentNode.insertBefore(barra, rejilla);
+    var h = el('div', 'pp-nota'); h.id = 'ppHerr'; rejilla.parentNode.insertBefore(h, rejilla);
 
-    var p1 = el('section'); p1.id = 'ppPaso1';
-    p1.innerHTML = '<h1 class="pp-q">¿Para qué marca y qué producto?</h1><p class="pp-sub">Solo dos elecciones. Lo demás se ajusta solo.</p><span class="pp-get">Al terminar obtienes: el tono y el idioma correctos para tu diseño</span><div class="pp-h">Marca</div><div id="ppMarca" class="pp-grid"></div><div class="pp-h">Producto</div><div id="ppProducto" class="pp-chips"></div><div class="pp-nota" id="ppAuto"></div><div class="pp-mas"><button type="button" id="ppVerC1">Ver o cambiar mercado, idioma y preparación</button></div>';
-    var p2 = el('section'); p2.id = 'ppPaso2';
-    p2.innerHTML = '<h1 class="pp-q">¿Cómo quieres que se vea?</h1><p class="pp-sub">Elige un tipo. Abajo aparecen atajos listos: un clic y el Taller rellena todo por ti.</p><span class="pp-get">Al terminar obtienes: estilo, detalle y composición ya configurados</span><div class="pp-h">1 · Tipo de diseño</div><div id="ppTipos" class="pp-grid"></div><div class="pp-h">2 · Atajos listos (un clic los aplica)</div><div id="ppPresets" class="pp-grid"></div><div id="ppAplicado" class="pp-ok pp-off" data-pp-fijo="1"></div><div class="pp-h">3 · Qué dibujar (opcional)</div><div id="ppMotivos" class="pp-chips"></div><div class="pp-h">Dónde aplicarlo</div><div id="ppAlcance" class="pp-chips"></div><div class="pp-ref" id="ppRef"></div>';
-    var p3 = el('section'); p3.id = 'ppPaso3';
-    p3.innerHTML = '<h1 class="pp-q">¿Cuál es tu idea?</h1><p class="pp-sub">Escribe lo que quieras decir. Si lo dejas vacío, el Taller propone ideas.</p><span class="pp-get">Al terminar obtienes: 3 propuestas (A, B y C) listas para copiar a tu IA de imagen</span>';
-    var p3b = el('div', 'pp-mas'); p3b.innerHTML = '<button type="button" id="ppVerC3">Más opciones de la idea, público y región</button>';
-    izq.insertBefore(p1, izq.firstChild); izq.insertBefore(p2, p1.nextSibling); izq.insertBefore(p3, p2.nextSibling);
-    var pIdea = panelDe('concept'); if (pIdea) pIdea.parentNode.insertBefore(p3b, pIdea.nextSibling);
-    p3b.id = 'ppMas3';
+    var wrap = el('div'), col = el('div'), lado = el('aside'); wrap.id = 'ppWrap'; col.id = 'ppCol'; lado.id = 'ppLado'; lado.setAttribute('aria-label', 'Tu diseño hasta ahora');
+    lado.innerHTML = '<h2>Tu diseño hasta ahora</h2><div id="ppLadoLista"></div>';
+    col.appendChild(seccion(1, '<h1 class="pp-q">¿Con qué empiezas?</h1><p class="pp-sub">Según lo que elijas, el Taller te muestra solo los pasos que necesitas.</p><div id="ppInicio" class="pp-grid pp-dos"></div><h2 class="pp-h">¿Ya tienes un diseño aprobado?</h2><div id="ppAprobado" class="pp-chips"></div>'));
+    col.appendChild(seccion(2, '<h1 class="pp-q">¿Para quién es?</h1><p class="pp-sub">Elige la marca. Lo de abajo se llena solo y lo puedes cambiar.</p><h2 class="pp-h">Marca</h2><div id="ppMarca" class="pp-grid pp-dos"></div><div id="ppAvisoMarca"></div><h2 class="pp-h" id="ppAutoTit"></h2><div id="ppAutoCampos" class="pp-campos"></div><div id="ppMas2" class="pp-campos"></div>'));
+    col.appendChild(seccion(3, '<h1 class="pp-q">¿En qué producto y dónde lo vendes?</h1><p class="pp-sub">El Taller adapta el tamaño, las tintas y la composición.</p><h2 class="pp-h">Producto</h2><div id="ppProducto"></div><div id="ppTienda" class="pp-campos pp-sep"></div><div id="ppMas3" class="pp-campos"></div>'));
+    col.appendChild(seccion(4, '<h1 class="pp-q" id="ppTit4"></h1><p class="pp-sub" id="ppSub4"></p><div id="ppChat"></div><div id="ppImagen"></div><div id="ppMotivosCaja"><h2 class="pp-h">Qué dibujar</h2><div id="ppMotivos" class="pp-chips"></div><div id="ppAlcanceCaja"><h2 class="pp-h">Dónde usarlo</h2><div id="ppAlcance" class="pp-chips"></div></div></div><div id="ppTextos" class="pp-campos pp-sep"></div><div id="ppMas4" class="pp-campos"></div>'));
+    col.appendChild(seccion(5, '<h1 class="pp-q">¿Cómo quieres que se vea?</h1><p class="pp-sub">Si no tocas nada, decide el Taller.</p><div id="ppTipos" class="pp-grid"></div><div id="ppPresetsCaja"><h2 class="pp-h">Atajos listos para este tipo</h2><div id="ppPresets" class="pp-grid"></div></div><div id="ppMas5" class="pp-campos"></div>'));
+    var reales = el('div', 'pp-off'); reales.id = 'ppReales'; col.appendChild(reales);
+    wrap.appendChild(col); wrap.appendChild(lado); izq.insertBefore(wrap, izq.firstChild);
+
+    var bw = $('brandWarn');
+    Object.keys(LUGAR).forEach(function (l) { LUGAR[l].forEach(function (id) { var c = caja(id); if (c) $(l).appendChild(c); }); });
+    if (bw) $('ppAvisoMarca').appendChild(bw);
+    /* lo que queda en esos dos paneles son títulos y textos: todos sus campos ya tienen paso (se guardan ocultos, no se borran) */
+    if (pCtx) reales.appendChild(pCtx); if (pIdea && pIdea !== pCtx) reales.appendChild(pIdea);
+    Object.keys(NOMBRE).forEach(function (id) { var c = caja(id), l = c && c.querySelector('label'); if (l) l.textContent = NOMBRE[id]; });
+    var g = $('marketplace') && $('marketplace').querySelector('option[value="generic"]'); if (g) g.textContent = 'Cualquier tienda';
+    var con = $('concept'); if (con) con.placeholder = 'Ej: el templo no es un mercado'; var men = $('message'); if (men) men.placeholder = 'Vacía: la propone la IA de imagen';
+    [['btnUseBankPhrase', 'Usar una frase guardada'], ['btnUseBankConcept', 'Usar un concepto guardado'], ['btnSugerirCopy', 'Proponer frase con IA']].forEach(function (x) { var b = $(x[0]); if (b) b.textContent = x[1]; });
+    mas(2, 'Más opciones de público y tema'); mas(3, 'Impresión y detalles del producto'); mas(4, 'Frase de apoyo, textos pequeños, serie y dibujo por diseño'); mas(5, 'Ajustes finos de estilo');
+    [['Hacer el arte final', function () { abrirHerramienta('final'); }], ['Llevarlo a otros productos', function () { abrirHerramienta('multi'); }], ['Separarlo en piezas', function () { abrirHerramienta('pack'); }], ['Repetir uno del historial', abrirHistorial]]
+      .forEach(function (x) { $('ppAprobado').appendChild(chip(x[0], false, x[1])); });
+
+    var p6 = seccion(6, '<h1 class="pp-q" id="ppTit6"></h1><p class="pp-sub" id="ppSub6"></p><div id="ppAcc6" class="pp-chips"></div><div id="ppCartas" class="pp-grid"></div><div id="ppSigue"><h2 class="pp-q2" id="ppTitSigue"></h2><div id="ppSigueOps" class="pp-grid"></div></div>');
+    der.insertBefore(p6, der.firstChild);
+    var acc = $('ppAcc6'), bf, bt;
+    acc.appendChild(boton('pp-go', 'Copiar el prompt', copiar));
+    acc.appendChild(boton('pp-sec', 'Revisar con IA', function () { var b = $('btnRevisarIA'); if (b) b.click(); }));
+    acc.appendChild(boton('pp-sec', 'Crear otros 3', generar));
+    acc.appendChild(bf = boton('pp-sec', 'Ajustar las fichas', function () { verFichas = !verFichas; bf.setAttribute('aria-expanded', String(verFichas)); aplicar(); if (verFichas) { var c = $('cards'); if (c) c.closest('.panel').scrollIntoView({ block: 'start' }); } }));
+    acc.appendChild(bt = boton('pp-sec', 'Revisión técnica', function () { verTec = !verTec; bt.setAttribute('aria-expanded', String(verTec)); aplicar(); }));
 
     var pie = el('div'); pie.id = 'ppPie';
-    pie.innerHTML = '<div class="info" id="ppInfo"></div><div><button type="button" id="ppAtras">Atrás</button> <button type="button" id="ppSig"></button></div>';
-    document.body.appendChild(pie);
-    $('ppAtras').addEventListener('click', function () { if (tool) ir(1); else ir(Math.max(1, paso - 1)); });
-    $('ppSig').addEventListener('click', siguiente);
-    $('ppVerC1').addEventListener('click', function () { ver.c1 = !ver.c1; aplicar(); });
-    $('ppVerC3').addEventListener('click', function () { ver.c3 = !ver.c3; aplicar(); });
-    var t4 = el('div', 'pp-mas'); t4.id = 'ppMas4'; t4.innerHTML = '<button type="button" id="ppVerT4">Ver u ocultar la revisión técnica (calidad, árbitro, matriz, publicación)</button>';
-    var der = document.querySelector('.right-col'); if (der) der.insertBefore(t4, der.firstChild);
-    $('ppVerT4').addEventListener('click', function () { ver.t4 = !ver.t4; aplicar(); });
-
-    // Herramientas y ajustes en la cabecera
-    var h = el('div'); h.id = 'ppHerr'; h.className = 'pp-nota'; h.textContent = 'Estás en una herramienta aparte. Termina y pulsa «Volver a los 4 pasos».';
-    barra.parentNode.insertBefore(h, barra.nextSibling);
-    var der2 = document.querySelector('.topbar-right');
-    if (der2) {
-      var m = el('div', 'pp-menu'); var mb = el('button', null, 'Menú ▾'); mb.type = 'button';
-      var l = el('div', 'pp-lista');
-      function it(t, s, fn) { var b = el('button'); b.type = 'button'; b.appendChild(document.createTextNode(t)); if (s) b.appendChild(el('small', null, s)); b.addEventListener('click', function () { m.classList.remove('open'); fn(); }); l.appendChild(b); }
-      it('Variación desde una imagen', 'Ya tengo un diseño y quiero otra versión', function () { abrirHerramienta('variacion'); });
-      it('Pack de piezas sueltas', 'Separar un diseño en elementos', function () { abrirHerramienta('pack'); });
-      it('Arte final', 'Una sola lámina grande y lista', function () { abrirHerramienta('final'); });
-      it('Varios productos a la vez', 'Mismo diseño en camiseta, hoodie…', function () { abrirHerramienta('multi'); });
-      it('Mezclas y banco personal', 'Guardar y reutilizar tus ideas', function () { abrirHerramienta('mezclas'); });
-      it('Importar candidatos de banco', 'Pegar lo que te dio tu IA', function () { abrirHerramienta('banco'); });
-      l.appendChild(document.createElement('hr'));
-      it('Historial', 'Lo que generaste antes', function () { abrirHerramienta('multi'); setTimeout(function () { var w = $('mpHistorialWrap'); if (w) w.scrollIntoView(); }, 50); });
-      it('Sincronizar y guardar', 'Tus datos en otros dispositivos', function () { var b = $('btnMemory'); if (b) b.click(); });
-      it('Configurar IA', 'Tu clave y el modelo', function () { var b = $('btnAI'); if (b) b.click(); });
-      l.appendChild(document.createElement('hr'));
-      it('Validar set actual', '', function () { var b = $('btnBuild'); if (b) b.click(); });
-      it('Limpiar fichas', '', function () { var b = $('btnNewSet'); if (b) b.click(); });
-      it('Borrar memoria', 'Pide confirmación', function () { var b = $('btnReset'); if (b) b.click(); });
-      m.appendChild(mb); m.appendChild(l); der2.appendChild(m);
-      mb.addEventListener('click', function () { m.classList.toggle('open'); });
-      document.addEventListener('click', function (e) { if (!m.contains(e.target)) m.classList.remove('open'); });
-    }
+    pie.innerHTML = '<div class="info" id="ppInfo"></div><div class="pp-bot"></div>'; document.body.appendChild(pie);
+    var bot = pie.lastChild, x;
+    x = boton(null, 'Atrás', function () { ir(vecino(inicio, paso, -1)); }); x.id = 'ppAtras'; bot.appendChild(x);
+    x = boton(null, 'Crear ya', generar); x.id = 'ppYa'; x.title = 'Crea los 3 diseños con lo que llevas; el resto lo decide el Taller.'; bot.appendChild(x);
+    x = boton('go', '', siguiente); x.id = 'ppSig'; bot.appendChild(x);
+    construirMenu();
+    return true;
+  }
+  function construirMenu() {
+    var der = document.querySelector('.topbar-right'); if (!der) return;
+    var m = el('div', 'pp-menu'), l = el('div', 'pp-lista'), mb = boton(null, 'Menú ▾', function () { m.classList.toggle('open'); });
+    function it(t, s, fn) { var b = boton(null, t, function () { m.classList.remove('open'); fn(); }); if (s) b.appendChild(el('small', null, s)); l.appendChild(b); }
+    function pulsar(id) { return function () { var b = $(id); if (b) b.click(); }; }
+    it('Variación desde una imagen', 'Ya tengo un diseño y quiero otra versión', function () { empezarCon('imagen'); ir(4); });
+    it('Arte final', 'Una sola lámina grande y lista', function () { abrirHerramienta('final'); });
+    it('Varios productos a la vez', 'Mismo diseño en camiseta, hoodie…', function () { abrirHerramienta('multi'); });
+    it('Pack de piezas sueltas', 'Separar un diseño en elementos', function () { abrirHerramienta('pack'); });
+    it('Mezclas y banco personal', 'Guardar y reutilizar tus ideas', function () { abrirHerramienta('mezclas'); });
+    it('Importar candidatos de banco', 'Pegar lo que te dio tu IA', function () { abrirHerramienta('banco'); });
+    l.appendChild(el('hr'));
+    it('Historial', 'Lo que generaste antes', abrirHistorial);
+    it('Lotes guardados', 'Varios productos que guardaste', function () { abrirHerramienta('multi'); setTimeout(function () { var w = $('mpHistorialWrap'); if (w) w.scrollIntoView(); }, 50); });
+    it('Sincronizar y guardar', 'Tus datos en otros dispositivos', pulsar('btnMemory'));
+    it('Configurar IA', 'Tu clave y el modelo', pulsar('btnAI'));
+    l.appendChild(el('hr'));
+    it('Validar set actual', '', pulsar('btnBuild')); it('Limpiar fichas', '', pulsar('btnNewSet')); it('Borrar memoria', 'Pide confirmación', pulsar('btnReset'));
+    /* en celular la fila de páginas no cabe arriba: va aquí */
+    var pg = el('div', 'pp-paginas'); pg.appendChild(el('hr'));
+    document.querySelectorAll('.topbar-nav a').forEach(function (a) { var c = el('a', null, a.getAttribute('href') === 'index.html' ? 'Taller completo' : a.textContent.trim()); c.href = a.getAttribute('href'); pg.appendChild(c); });
+    l.appendChild(pg);
+    m.appendChild(mb); m.appendChild(l); der.appendChild(m);
+    document.addEventListener('click', function (e) { if (!m.contains(e.target)) m.classList.remove('open'); });
   }
 
   function iniciar() {
-    construir();
-    // «Revisar con IA» de arriba: avisa a la vista y lleva al resultado si ya hay fichas
+    if (!construir()) { document.body.classList.add('pp-listo'); return; }
     var bRev = $('btnRevisarIA');
-    if (bRev) bRev.addEventListener('click', function () {
-      setTimeout(function () {
-        var hay = $('cards') && $('cards').children.length;
-        if (hay) { if (paso !== 4 || tool) ir(4); return; }
-        var t = document.getElementById('ppToast');
-        if (!t) { t = document.createElement('div'); t.id = 'ppToast'; document.body.appendChild(t); }
-        t.textContent = 'Primero crea los 3 diseños (paso 3). Luego la IA los puede revisar.';
-        t.className = 'on'; clearTimeout(t._h); t._h = setTimeout(function () { t.className = ''; }, 4000);
-      }, 60);
-    }, true);
-    var b = $('brand'); marcaSel = b ? b.value : 'auto';
-    var td = $('tipoDiseno'); tipoSel = td && td.value !== 'auto' ? td.value : 'objeto_escena';
-    pintarPaso1(); pintarPaso2(); aplicar();
+    if (bRev) bRev.addEventListener('click', function () { if (!hayResultado()) aviso('Primero crea los 3 diseños. Luego la IA los puede revisar.'); else if (paso !== 6 || tool) ir(6); }, true);
+    restaurar();
+    /* la idea sí se guarda pero el motivo no: si la idea guardada era un motivo, se vuelve a poner */
+    var guardada = val('concept').trim(), era = guardada && !motivos().some(Boolean) && listaMotivos().filter(function (m) { return m.es === guardada || m.en === guardada; })[0];
+    if (era) { conceptoAuto = guardada; ponerMotivo(era.id); }
+    cambiar('workflowMode', modoDe(inicio, val('concept')));
+    var td = val('tipoDiseno'); tipoSel = td && td !== 'auto' ? td : null;
+    RECORDAR.concat(['concept', 'message']).forEach(function (i) {
+      var e = $(i); if (!e) return;
+      e.addEventListener('change', function () { if (restaurando) return; guardar(); if ((i === 'market' || i === 'language') && motivoSel) { if (listaMotivos().some(function (m) { return m.id === motivoSel; })) ponerMotivo(motivoSel); else quitarMotivo(); } if (!creando) pintar(); });
+    });
+    var wm = $('workflowMode'); if (wm) wm.addEventListener('change', function () {
+      if (wm.value === 'variation' && inicio !== 'imagen') inicio = 'imagen'; else if ((wm.value === 'explore' || wm.value === 'new') && inicio === 'imagen') inicio = wm.value === 'new' ? 'idea' : 'nada'; else return;
+      guardar(); if (!tool) { pintar(); aplicar(); }
+    });
+    var c = $('concept'); if (c) c.addEventListener('input', function () { pintarLado(); pintarPie(); });
+    var pl = $('puenteLista'); if (pl) pl.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-puente-idea],[data-puente-gen]')) return;
+      motivoSel = null; pintar();
+      if (e.target.closest('[data-puente-gen]') && hayResultado()) { elegido = null; aviso('Listas. Copia el prompt aquí mismo o mira el paso 6, Resultado.'); }
+    });
+    /* reutilizar del historial llena los campos: se lleva a la idea para que se vea qué se cargó */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('#histPanel button'); if (!b || !/^(Reutilizar|↺)/.test(b.textContent.trim())) return;
+      setTimeout(function () { if (inicio === 'chat') inicio = 'idea'; guardar(); ir(4); aviso('Cargué ese diseño del historial. Cámbialo o pulsa «Crear ya».'); }, 400);
+    });
+    pintar(); aplicar();
     document.body.classList.add('pp-listo');
-    ['market', 'language', 'region'].forEach(function (i) { var e = $(i); if (e) e.addEventListener('change', pintarPaso1); });
   }
+  if (typeof document === 'undefined' || !document.addEventListener) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
