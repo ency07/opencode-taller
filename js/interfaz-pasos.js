@@ -221,7 +221,7 @@
     var out = (ia.length ? ia.concat(ideasIA.pide ? [] : bancos.filter(function (x) { return ia.indexOf(x) === -1; })).slice(0, 10) : bancos.slice());
     out.forEach(function (x) { if (sugVistas.lista.indexOf(x) === -1) sugVistas.lista.push(x); });
     if (sugSel && out.indexOf(sugSel) === -1) out.unshift(sugSel);
-    out.citas = Object.assign({}, ideasIA.idea === idea ? ideasIA.citas : {}); pag.forEach(function (x) { if (x.cita) out.citas[x.texto] = x.cita; });
+    out.citas = Object.assign({}, ideasIA.idea === idea ? ideasIA.citas : {}); out.origenes = {}; pag.forEach(function (x) { out.origenes[x.texto] = x.origen; if (x.cita) out.citas[x.texto] = x.cita; });
     if (sugSel && !out.citas[sugSel] && window.Biblia) out.citas[sugSel] = window.Biblia.citaAnotada(sugSel);
     out.paginas = pag.paginas || 1; out.ultima = (pag.pagina || 0) === out.paginas - 1; out.total = pag.total || 0;
     return out;
@@ -238,6 +238,8 @@
     if (!fe) return bibliaFallo && /^gospel/.test(val('market')) ? 'No pude cargar la Biblia. Revisa tu conexión y recarga la página.' : (sug.length ? 'Salen de tu idea y de tus bancos. Elige una o deja «Que salga de mi idea».' : 'Tus bancos no tienen nada parecido. Sigue con tu idea o pide ideas a la IA.');
     var ref = B.referencia(idea);
     if (!sug.length) return ref ? B.etiqueta(ref, enEspanol(val('market'), val('language')) ? 'es' : 'en') + ' casi no nombra cosas para dibujar. «Proponer con IA» lee el pasaje y saca ideas de su texto.' : 'No encontré versículos con esas palabras. Prueba con una cita, como «Habacuc 3», o con otra palabra.';
+    if (sug.some(function (t) { return !sug.citas[t]; })) return 'Debajo de cada una dice de dónde sale: el versículo o tus bancos.';
+    if (sug.some(function (t) { return sug.origenes[t] === 'propio'; })) return 'Tu idea dentro de escenas de la Biblia; debajo va el versículo.';
     return ref ? 'Salen del propio pasaje; debajo va el versículo.' : 'Salen de versículos que hablan de eso; debajo va la cita.';
   }
   function pedirIdeasIA(idea, btn) {
@@ -311,7 +313,8 @@
     sug.forEach(function (t) { var ch = chip(t.charAt(0).toUpperCase() + t.slice(1), sugSel === t, function () {
       var ci = (sug.citas || {})[t]; if (ci) { window.Biblia.anotar(t, ci); if (ideasIA.lista.indexOf(t) === -1) window.IdeasDibujo.guardarIA(val('market'), [t], (function (o) { o[t] = ci; return o; })({}), window.IdeasDibujo.BANCO_BIBLIA); }   /* la elegida queda en tu banco con su versículo */
       ponerSugerencia(t); if (ideasIA.lista.indexOf(t) !== -1 && window.addPersonalObjects) window.addPersonalObjects(val('market'), null, [t]);   /* elegirla es aprobarla: entra al banco que usa el motor */
-      pintar(); }); if ((sug.citas || {})[t]) { ch.classList.add('con-cita'); ch.appendChild(el('span', 'pp-cita', sug.citas[t])); } ms.appendChild(ch); });
+      pintar(); }); if ((sug.citas || {})[t]) { ch.classList.add('con-cita'); ch.appendChild(el('span', 'pp-cita', sug.citas[t])); }
+      else if (gospel && !buscando) { ch.classList.add('con-cita'); ch.appendChild(el('span', 'pp-cita pp-otro', ideasIA.idea === concepto && ideasIA.lista.indexOf(t) !== -1 ? 'Idea de la IA' : sug.origenes[t] === 'aprobado' ? 'Motivo aprobado' : 'De tus bancos')); } ms.appendChild(ch); });
     $('ppIdeasMsg').textContent = !concepto ? '' : (ideasMsg || (buscando ? 'Buscando en la Biblia…' : mensajeIdeas(sug, concepto)));
     off(acc, !concepto || chat || img); off(ls, !concepto || !listosAbiertos);
     if (concepto && !chat && !img) {

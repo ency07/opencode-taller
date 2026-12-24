@@ -41,7 +41,8 @@
     { l: ['2 corintios', '2 corinthians', 'ii corintios'], c: 4, k: /vasos de barro|jars of clay/, es: ['una vasija de barro agrietada con luz que sale por las grietas', 'un tesoro guardado en una olla rota', 'una vasija golpeada que no se quiebra'], en: ['a cracked clay jar with light coming through the cracks', 'a treasure kept in a broken pot', 'a beaten vessel that does not shatter'] },
     { l: ['efesios', 'ephesians'], c: 6, k: /armadura de dios|armor of god/, es: ['un casco, un escudo y una espada apoyados y listos', 'un escudo que apaga flechas encendidas', 'un guerrero de rodillas con la armadura puesta'], en: ['a helmet, a shield and a sword leaning and ready', 'a shield putting out flaming arrows', 'a warrior on his knees in full armor'] },
     { l: ['apocalipsis', 'revelation'], c: 5, k: /leon de juda|lion of judah/, es: ['un león cuya sombra es un cordero', 'un rollo con siete sellos', 'un cordero de pie con marcas de sacrificio'], en: ['a lion whose shadow is a lamb', 'a scroll with seven seals', 'a lamb standing with the marks of sacrifice'] },
-    { l: ['apocalipsis', 'revelation'], c: 19, k: /caballo blanco|white horse/, es: ['un caballo blanco que embiste de frente', 'muchas coronas sobre una sola cabeza en sombra', 'una espada afilada que sale de la boca del jinete'], en: ['a white horse charging head-on', 'many crowns on a single shadowed head', 'a sharp sword coming out of the mouth of the rider'] }
+    { l: ['apocalipsis', 'revelation'], c: 19, k: /caballo blanco|white horse/, es: ['un caballo blanco que embiste de frente', 'muchas coronas sobre una sola cabeza en sombra', 'una espada afilada que sale de la boca del jinete'], en: ['a white horse charging head-on', 'many crowns on a single shadowed head', 'a sharp sword coming out of the mouth of the rider'] },
+    { l: ['mateo', 'matthew'], c: 3, k: /espiritu santo|holy spirit|bautismo de jesus|baptism of jesus/, es: ['una paloma que baja mientras el cielo se abre', 'una paloma que desciende sobre un hombre que sale del agua', 'el cielo abierto en dos sobre el agua'], en: ['a dove descending while the heavens open', 'a dove descending on a man coming up from the water', 'the heavens split open over the water'] }
   ];
   /* Ideas con choque, en el mismo orden que PASAJES: algo está pasando, no una estampa quieta. Son las primeras que se ofrecen. */
   var FUERTES = [
@@ -114,17 +115,42 @@
     [["un león de frente con un cordero reflejado en los ojos", "un cordero herido, de pie, con sombra de león", "un rollo cuyo último sello está reventando"],
      ["a lion head-on with a lamb reflected in its eyes", "a wounded lamb standing, casting a lion shadow", "a scroll whose last seal is bursting"]],
     [["un caballo blanco que rompe el cielo de frente", "un jinete con ojos de fuego y muchas coronas", "una túnica teñida en sangre que ondea como bandera"],
-     ["a white horse breaking through the sky head-on", "a rider with eyes of fire and many crowns", "a robe dipped in blood waving like a flag"]]
+     ["a white horse breaking through the sky head-on", "a rider with eyes of fire and many crowns", "a robe dipped in blood waving like a flag"]],
+    [['una paloma enorme que rompe el cielo en dos al bajar', 'el cielo rajado de lado a lado con una paloma que sale de la grieta', 'una paloma con las alas abiertas más grandes que el cielo'], ['a huge dove tearing the heavens in two as it descends', 'the heavens split from side to side with a dove coming out of the crack', 'a dove with open wings bigger than the heavens']]
   ];
   PASAJES.forEach(function (p, i) { p.fes = FUERTES[i][0]; p.fen = FUERTES[i][1]; });
   /* Objetos que el pasaje no nombra pero una palabra suya los sostiene: [cosa, palabra en español, palabra en inglés] */
   var AGREGA = {0: [['corona', 'aceite', 'oil']], 1: [['torre', 'protegera', 'refuge'], ['escudo', 'escudara', 'shield']], 12: [['libro', 'palabra', 'word']], 13: [['tijera', 'esquilada', 'shearers']], 16: [['cuerda', 'atados', 'bound']], 18: [['hueso', 'vientre', 'belly']], 22: [['moneda', 'cambistas', 'money']], 28: [['tijera', 'poda', 'prunes']], 32: [['libro', 'palabra', 'word']] };
   Object.keys(AGREGA).forEach(function (i) { PASAJES[i].agrega = AGREGA[i].reduce(function (s, a) { return s.concat([{ cosa: a[0], por: a[1] }, { cosa: a[0], por: a[2] }]); }, []); });
+  /* Escenas de la Biblia donde cabe cualquier protagonista que traiga la persona (un panda, su perro…). {o} concuerda en género y número.
+     cria = primero si es un cachorro o bebé; todo = sirve también para objetos. */
+  var ESCENAS_PARA = [
+    { de: "ala", cita: "Salmo 91:4", es: "escondid{o} bajo unas alas enormes", en: "hiding under huge wings", cria: 1, todo: 1 },
+    { de: "oveja", cita: "Isaías 40:11", es: "cargad{o} en brazos como un cordero", en: "carried in the arms like a lamb", cria: 1 },
+    { de: "mano", cita: "Isaías 49:16", es: "en la palma de una mano enorme", en: "in the palm of a huge hand", cria: 1, todo: 1 },
+    { de: "arca", cita: "Génesis 8:6", es: "asomad{o} a la ventana del arca", en: "peeking out of the ark window", cria: 1 },
+    { de: "leon", cita: "Isaías 11:6", es: "echad{o} entre un león y un cordero", en: "lying between a lion and a lamb", cria: 1 },
+    { de: "hierba", cita: "Salmo 23:2", es: "echad{o} en verdes pastos junto a una corriente tranquila", en: "lying in green pastures beside still waters", cria: 1 },
+    { de: "flor", cita: "Mateo 6:28", es: "perdid{o} entre las flores del campo", en: "lost among the lilies of the field", cria: 1 },
+    { de: "agua", cita: "Isaías 43:2", es: "cruzando un río que no l{o} arrastra", en: "crossing a river that cannot sweep it away", todo: 1 },
+    { de: "fuego", cita: "Isaías 43:2", es: "en medio de las llamas, sin quemarse", en: "in the middle of the flames, unburned", todo: 1 },
+    { de: "barco", cita: "Marcos 4:37", es: "tranquil{o} en una barca que las olas golpean", en: "calm in a boat battered by the waves" },
+    { de: "escudo", cita: "Efesios 6:16", es: "detrás de un escudo lleno de dardos encendidos", en: "behind a shield full of fiery darts", todo: 1 },
+    { de: "trampa", cita: "Salmo 124:7", es: "junto a una trampa hecha pedazos", en: "beside a snare broken to pieces" },
+    { de: "cadena", cita: "Hechos 12:7", es: "con las cadenas rotas a sus pies", en: "with broken chains at its feet" },
+    { de: "mesa", cita: "Salmo 23:5", es: "sentad{o} a un banquete frente a sus enemigos", en: "sitting at a table in front of its enemies" },
+    { de: "roca", cita: "Salmo 27:5", es: "a salvo en lo alto de una roca", en: "safe on top of a rock", todo: 1 },
+    { de: "higuera", cita: "Miqueas 4:4", es: "a la sombra de una higuera, sin miedo", en: "in the shade of a fig tree, unafraid" },
+    { de: "lampara", cita: "Salmo 119:105", es: "con una lámpara que le abre camino", en: "with a lamp lighting its path", todo: 1 },
+    { de: "pastor", cita: "Juan 10:11", es: "pegad{o} a las piernas del buen pastor", en: "pressed against the legs of the good shepherd" }
+  ];
   var VACIAS = /^(para|como|donde|cuando|sobre|entre|desde|hacia|hasta|pero|porque|esta|este|esto|ella|ellos|todo|toda|todos|todas|cada|mismo|misma|tiene|tener|hace|hacer|quiero|diseno|dibujo|idea|frase|camiseta|with|from|that|this|into|over|under|your|have|every|about|where|when|their|there|design|shirt|drawing|unos|unas|solo|sola|gran|muy|mas|mitad|medio|very|more|some)$/;
 
   function llano(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim(); }
   function raiz(p) { return p.length > 5 && /es$/.test(p) ? p.slice(0, -2) : (p.length > 4 && /s$/.test(p) ? p.slice(0, -1) : p); }
-  function palabras(s) { var v = {}; return llano(s).split(' ').filter(function (p) { return p.length > 3 && !VACIAS.test(p); }).map(raiz).filter(function (p) { return v[p] ? false : (v[p] = 1); }); }
+  /* «bebé» (cría) no es «bebe» (de beber): la tilde se pierde al comparar, así que se cambia antes */
+  function conTilde(s) { return String(s || '').replace(/\bbebe(s?)(?![a-zñáéíóú])(?!\s+(agua|de|del|la|el|vino|leche)\b)/gi, 'bebé$1'); }
+  function palabras(s) { var v = {}; return llano(String(s || '').replace(/bebés?/gi, 'criatura')).split(' ').filter(function (p) { return p.length > 3 && !VACIAS.test(p); }).map(raiz).filter(function (p) { return v[p] ? false : (v[p] = 1); }); }
 
   function pasajeDe(idea) {
     var t = ' ' + llano(idea) + ' ';
@@ -141,11 +167,44 @@
   function refsDePasaje(p) { return [].concat(p.c).map(function (c) { return window.Biblia.referencia(p.l[0] + ' ' + c); }).filter(Boolean); }
   function refsDe(idea) { return pasajeDe(idea).reduce(function (s, p) { return s.concat(refsDePasaje(p)); }, []); }
   function versosDe(p, l) { return refsDePasaje(p).reduce(function (s, r) { return s.concat(window.Biblia.versiculos(r, l)); }, []); }
+  /* ¿La persona trae su propio protagonista? «un panda bebé bajo las alas del salmo 91» → { sujeto: 'un panda bebé', … }. Un tema («miedo», «la esperanza») no lo es. */
+  var PERSONA = /(^|\s)(niñ[oa]s?|hombres?|mujer|mujeres|joven|jóvenes|muchach[oa]s?|abuel[oa]s?|hij[oa]s?|padre|madre|papá|mamá|herman[oa]s?|espos[oa]s?|ancian[oa]s?|familia|boys?|girls?|man|men|woman|women|kids?|father|mother|dad|mom|son|daughter|brother|sister|wife|husband|grandpa|grandma|family)(\s|$)/i;
+  function propio(idea, l) {
+    var B = window.Biblia, t = conTilde(B.sinCita(idea)).replace(/[.;:!?¿¡«»"“”]/g, ' ').replace(/\s+/g, ' ').trim(); if (!t) return null;
+    if (/\b(jes[uú]s|cristo|dios|jehov[aá]|esp[ií]ritu|se[nñ]or|mes[ií]as|christ|god|lord|yahweh|spirit|messiah)(?![a-zñáéíóú])/i.test(t)) return null;   /* a Dios no se le pone de personaje en una escena prestada */
+    /* se queda con el protagonista y lo que trae encima («que abraza un bambú», «con una honda») si es corto; el lugar lo pone la escena */
+    var lugar = l === 'en' ? /\s(?:under|on|in|beside|inside|at|over|between|from|near|next)\s.*$|,.*$/i : /\s(?:mientras|bajo|sobre|en|junto|entre|dentro|detrás|frente|al|a|por|sin)\s.*$|,.*$/i;
+    var extra = l === 'en' ? /\s(?:that|who|with|of|wearing|holding|\w+ing)\s.*$/i : /\s(?:que|con|de|del)\s.*$/i;
+    var suj = t.replace(lugar, '').trim(); if (suj.split(' ').length > 8) suj = suj.replace(extra, '').trim();
+    var w = suj.split(' '), coma = extra.test(suj);
+    if (l === 'es' && !coma) while (w.length > 2 && /^(dormid|sentad|echad|parad|acostad|escondid|arrodillad|recostad|abrazad|cargad|metid|subid|tirad)[oa]s?$/i.test(w[w.length - 1])) w.pop();   /* la postura la pone la escena */
+    if (w.length > 8 || !w[0]) return null; suj = w.join(' ');
+    var art = l === 'en' ? /^(a|an|the|my|two|three|some)$/i : /^(un|una|unos|unas|mi|mis|dos|tres|el|la|los|las)$/i, indef = l === 'en' ? /^(a|an|my|two|three)$/i : /^(un|una|unos|unas|mi|mis|dos|tres)$/i;
+    var ids = B.conceptos(suj, l), vivo = ids.some(function (x) { return B.TIPO[x] === 'vivo'; }) || /\b(animal|animales|cachorro|cachorros|cría|crías|mascota|puppy|pet|cub|niñ[oa]s?|bebés?|hombres?|mujer|mujeres|jóvenes|joven|muchach[oa]s?|abuel[oa]s?|hij[oa]s?|padre|madre|papá|mamá|herman[oa]s?|espos[oa]s?|familia|ancian[oa]s?|soldados?|campesin[oa]s?|boy|girl|man|men|woman|women|kid|baby|father|mother|son|daughter|grandpa|grandma)(?![a-zñáéíóú])/i.test(suj);
+    if (!vivo && !(indef.test(w[0]) && w.length > 1)) return null;
+    var nom = art.test(w[0]) ? w[1] || '' : w[0], plural = l === 'es' ? /^(unos|unas|mis|dos|tres|los|las)$/i.test(w[0]) || (!art.test(w[0]) && /[^aeiouáéíóú]?s$/i.test(nom)) : false;
+    var fem = l === 'es' && (/^(una|unas|la|las)$/i.test(w[0]) || (!/^(un|unos|el|los)$/i.test(w[0]) && /as?$/i.test(nom) && !/^(panda|koala|puma|gorila|samurai|pirata)s?$/i.test(nom)));
+    var dos = /\s(y|and)\s/i.test(suj); if (dos && l === 'es') { plural = true; fem = /^(una|unas|la|las)$/i.test(w[0]) && /\sy\s(una|unas|la|las)\s/i.test(suj); }
+    if (!art.test(w[0])) suj = (l === 'en' ? (/^[aeiou]/i.test(w[0]) ? 'an ' : 'a ') : plural ? (fem ? 'unas ' : 'unos ') : (fem ? 'una ' : 'un ')) + suj;
+    suj = suj.charAt(0).toLowerCase() + suj.slice(1);
+    return { sujeto: suj, ids: ids, vivo: vivo, cria: /bebé|cachorr|cría|recién nacid|gatito|perrito|\b(baby|cub|puppy|kitten|newborn)\b/i.test(suj), fin: (fem ? 'a' : 'o') + (plural ? 's' : ''), texto: B.sinCita(idea), coma: coma, persona: PERSONA.test(suj), adj: l === 'es' && w.length > 2 && !/^(bebés?|pug|bulldog)$/i.test(w[w.length - 1]) };
+  }
+  function escenasPara(yo, l, versos) {
+    var B = window.Biblia, L = ESCENAS_PARA.filter(function (e) { return (yo.vivo || e.todo) && yo.ids.indexOf(e.de) === -1 && !(yo.coma && /^(con|with) /.test(e[l])); });
+    if (versos) L = L.filter(function (e) { return !/^(roca|mano|flor|leon)$/.test(e.de) || versos.some(function (v) { return v.cita === B.etiqueta(B.referencia(e.cita), l); }); }).filter(function (e) { return versos.some(function (v) { return B.conceptos(v.t, l).indexOf(e.de) !== -1; }) && B.respaldo(e[l], versos, l).ok; });
+    else L = L.slice().sort(function (a, b) { return yo.cria ? (b.cria || 0) - (a.cria || 0) : (a.cria || 0) - (b.cria || 0); });
+    return L.map(function (e) { var f = e[l].replace(/\{o\}/g, yo.fin), su = B.etiqueta(B.referencia(e.cita), l); return { texto: yo.sujeto + (yo.coma || (yo.adj && /^\S+\{o\}/.test(e[l])) ? ', ' : ' ') + f, cita: versos && !versos.some(function (v) { return v.cita === su; }) ? B.citaDe(f, versos, l) : su }; });
+  }
   /* De dónde bebe una idea: el pasaje citado (o conocido por su nombre) o, si es un tema, los versículos que hablan de él. */
   function fuente(o) {
     var B = window.Biblia, l = lengua(o.espanol), r = B.referencia(o.idea), refs = r ? [r] : refsDe(o.idea);
     if (refs.length) return { pasaje: true, versos: refs.reduce(function (s, x) { return s.concat(B.versiculos({ libro: x.libro, cap: x.cap }, l)); }, []), pedidos: r && r.v1 ? B.versiculos(r, l).map(function (v) { return v.cita; }) : [] };
-    var e = B.porTema(o.idea, l); return { pasaje: false, versos: e.map(function (x) { return x.v; }), escenas: e, pedidos: [] };
+    var e = B.porTema(o.idea, l), yo = propio(o.idea, l);
+    /* con una persona suya («mi hijo») nada de versículos de sacrificios ni de sangre */
+    if (yo && yo.persona) e = e.filter(function (x) { return !/sacrific|quem[oóaá]|cráneo|degoll|asesin|mat[oóaá]|muert|cortar|espada|burn|slain|slay|kill|skull|sword|dead/i.test(x.v.t); });
+    var vs = e.map(function (x) { return x.v; });
+    if (yo) vs = escenasPara(yo, l).reduce(function (s, x) { return s.concat(B.versiculos(B.referencia(x.cita), l)); }, vs.slice(0, 6)).filter(function (v, i, a) { return a.findIndex(function (y) { return y.cita === v.cita; }) === i; });
+    return { pasaje: false, versos: vs, escenas: e, pedidos: [] };
   }
 
   /* Todo lo dibujable del mercado: bancos aprobados (solos y combinados), costeño, dominios de fe y los personales. */
@@ -168,14 +227,21 @@
     /* dos frases que cuentan casi lo mismo no son dos ideas */
     function parecida(t) { var w = palabras(t); return w.length > 2 && lista.some(function (x) { var y = palabras(x.texto), n = w.filter(function (p) { return y.indexOf(p) !== -1; }).length; return n / Math.min(w.length, y.length) > 0.6; }); }
     function mete(t, origen, puntos) { var c = llano(t); if (!c || vistos[c] || c === llano(idea) || (origen === 'pasaje' && parecida(t))) return; vistos[c] = 1; lista.push({ texto: t, origen: origen, p: puntos }); }
-    var pas = pasajeDe(idea), pal = palabras(idea);
+    var pas = pasajeDe(idea), pal = palabras(conTilde(idea));
     var B = conBiblia(o) ? window.Biblia : null, l = lengua(o.espanol), src = B ? fuente(o) : null;
     pas.forEach(function (p) {
       var vs = B ? versosDe(p, l) : [], con = function (t, n) { var antes = lista.length; mete(t, 'pasaje', n); if (B && lista.length > antes) lista[antes].cita = B.citaDe(t, vs, l) || (vs[0] ? vs[0].cita.split(':')[0] : ''); };
       (o.espanol ? p.fes : p.fen).forEach(function (t) { con(t, 200); }); (o.espanol ? p.es : p.en).forEach(function (t) { con(t, 160); });
     });
+    /* si la persona trae su protagonista, primero él dentro de la escena bíblica */
+    var yo = src ? propio(idea, l) : null;
+    if (yo) {
+      var conEl = escenasPara(yo, l, src.pasaje ? src.versos : null);
+      if (src.pasaje) lista.filter(function (x) { return x.origen === 'pasaje' && (l === 'en' ? /^(a|an|some) /i : /^(un|una|unos|unas) /i).test(x.texto); }).slice(0, 5).forEach(function (x) { conEl.push({ texto: yo.sujeto + (yo.coma ? ',' : '') + (l === 'en' ? ' next to ' : ' junto a ') + x.texto, cita: x.cita }); });
+      conEl.forEach(function (x, i) { var antes = lista.length; mete(x.texto, 'propio', (src.pasaje || yo.persona ? 400 : 80) - i); if (lista.length > antes) lista[antes].cita = x.cita; });
+    }
     /* cualquier otro pasaje o tema: escenas del propio texto; el versículo pedido va primero */
-    if (src) (src.escenas || B.escenas(src.versos, l)).slice(0, 36).forEach(function (e, i) { var antes = lista.length; mete(e.texto, 'biblia', src.pedidos.indexOf(e.cita) !== -1 ? 300 : 100 - i); if (lista.length > antes) lista[antes].cita = e.cita; });
+    if (src) (src.escenas || B.escenas(src.versos, l)).slice(0, 36).forEach(function (e, i) { var antes = lista.length; mete(e.texto, 'biblia', src.pedidos.indexOf(e.cita) !== -1 ? 300 : (yo && !src.pasaje && i > 11 ? 50 : 100) - i); if (lista.length > antes) lista[antes].cita = e.cita; });
     function puntua(t) { var w = palabras(t); return pal.reduce(function (s, p) { return s + (w.indexOf(p) !== -1 ? 1 : 0); }, 0); }
     /* con un pasaje reconocido, el nombre del libro no sirve para buscar en los bancos */
     var ref = src && window.Biblia.referencia(idea);
@@ -187,7 +253,7 @@
     }
     lista.sort(function (a, b) { return b.p - a.p; });
     var paginas = Math.max(1, Math.ceil(lista.length / max)), v = (o.vuelta || 0) % paginas, out = lista.slice(v * max, v * max + max);
-    out.forEach(function (x) { if (x.cita) window.Biblia.anotar(x.texto, x.cita); });
+    out.forEach(function (x) { if (B && !x.cita) x.cita = B.citaAnotada(x.texto) || undefined; if (x.cita) window.Biblia.anotar(x.texto, x.cita); });
     out.paginas = paginas; out.pagina = v; out.total = lista.length;
     return out;
   }
@@ -208,17 +274,17 @@
     return { pasaje: f.pasaje, todos: f.versos, dados: f.versos.filter(function (v) { return toma[v.cita]; }) };
   }
   function promptIA(o) {
-    var fe = /^gospel/.test(o.mercado), base = conBiblia(o) ? versosIA(o) : null; if (base && !base.dados.length) base = null;
+    var fe = /^gospel/.test(o.mercado), base = conBiblia(o) ? versosIA(o) : null; if (base && !base.dados.length) base = null; var yo = base ? propio(o.idea, lengua(o.espanol)) : null;
     return 'Eres director de arte de camisetas. Idea del cliente: «' + String(o.idea).slice(0, 200) + '». Propón ' + (base ? 8 : 6) + ' cosas distintas para DIBUJAR que la expresen sin leer texto. ' +
       'Cada idea lleva un choque: algo se rompe, resiste, invierte su papel, está a punto de pasar o no debería estar ahí. Nada de estampas quietas ni de lo primero que se le ocurre a cualquiera (lo que ya venden todas las tiendas del tema). ' +
       (o.vistas && o.vistas.length ? 'Ideas ya vistas, no las repitas ni las reformules: ' + o.vistas.slice(0, 24).join('; ') + '. ' : '') +
       'Cada una: un protagonista concreto y, si ayuda, uno o dos elementos que actúan con él; una sola frase de 5 a 14 palabras, sin nombrar estilos ni colores. ' +
-      (base ? 'Es una marca cristiana y NO se inventa nada. Tu única fuente es este texto:\n' + base.dados.map(function (v) { return v.cita + ' ' + v.t; }).join('\n') + '\nCada idea se apoya en algo que un versículo nombra. Puedes exagerarlo, cambiarle la escala, enfrentar dos cosas del texto o mostrar lo que una palabra significa (muerte → calavera). Prohibido añadir personajes, animales o hechos que el texto no trae. Sin santos, ángeles como centro ni esoterismo. ' : fe ? 'Es una marca cristiana: si la idea es un pasaje, usa solo lo que el pasaje nombra. Sin santos, ángeles como centro ni esoterismo. ' : 'Es una marca laica: sin símbolos religiosos. ') +
+      (base ? 'Es una marca cristiana y NO se inventa nada. Tu única fuente es este texto:\n' + base.dados.map(function (v) { return v.cita + ' ' + v.t; }).join('\n') + '\nCada idea se apoya en algo que un versículo nombra. Puedes exagerarlo, cambiarle la escala, enfrentar dos cosas del texto o mostrar lo que una palabra significa (muerte → calavera). ' + (yo ? 'El cliente pidió «' + yo.texto + '»: eso manda y aparece en todas las ideas aunque el texto no lo nombre; el texto pone lo demás. ' : '') + 'Prohibido añadir ' + (yo ? 'otros ' : '') + 'personajes, animales o hechos que el texto no trae. Sin santos, ángeles como centro ni esoterismo. ' : fe ? 'Es una marca cristiana: si la idea es un pasaje, usa solo lo que el pasaje nombra. Sin santos, ángeles como centro ni esoterismo. ' : 'Es una marca laica: sin símbolos religiosos. ') +
       'Sin marcas, personajes, equipos ni famosos. Escribe en ' + (o.espanol ? 'español' : 'inglés') + '. Responde SOLO este JSON: ' + (base ? '{"ideas":[{"idea":"...","cita":"Libro 0:0","palabras":["..."],"agrega":[{"cosa":"...","por":"..."}]}]}. «palabras»: de 1 a 3 palabras copiadas tal cual de ese versículo. «agrega»: solo si dibujas un objeto que el texto no nombra; di cuál y qué palabra del versículo lo justifica; si no, déjalo vacío.' : '{"ideas":["...","...","...","...","...","..."]}');
   }
   /* Lo que devuelve la IA solo pasa si su versículo existe, las palabras están en él y no aparecen seres ni cosas ajenas. */
   function leerConBase(texto, idea, mercado, espanol) {
-    var B = window.Biblia, o = { idea: idea, mercado: mercado, espanol: espanol }, l = lengua(espanol), src = versosIA(o), j = null, buenas = [], fuera = 0, vistas = {};
+    var B = window.Biblia, o = { idea: idea, mercado: mercado, espanol: espanol }, l = lengua(espanol), src = versosIA(o), mio = conTilde(B.sinCita(idea)), j = null, buenas = [], fuera = 0, vistas = {};
     try { j = (window.IAClient && window.IAClient.pJSON ? window.IAClient.pJSON(texto) : null) || JSON.parse(String(texto).replace(/```(json)?/gi, '').trim()); } catch (e) { j = null; }
     (j && Array.isArray(j.ideas) ? j.ideas : []).forEach(function (x) {
       var t = String((x && typeof x === 'object' ? x.idea : x) || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().replace(/\.$/, ''), k = llano(t); if (t.length < 8 || t.length > 130 || vistas[k]) return; vistas[k] = 1;
@@ -229,7 +295,7 @@
       else if (!v) { fuera++; return; }
       var esta = function (w, vs) { var q = B.tokens(w)[0] || '#', z = ' ' + vs.map(function (y) { return B.tokens(y.t).join(' '); }).join(' '); return z.indexOf(' ' + (q.length > 5 ? q.slice(0, -2) : q)) !== -1; };
       if (v && !((x.palabras || []).length && x.palabras.some(function (w) { return esta(w, [v]); }) && x.palabras.every(function (w) { return esta(w, cerca); }))) { fuera++; return; }
-      if (!B.respaldo(t, cerca, l, x && x.agrega).ok || B.desconocidas(t, cerca, l, x && x.agrega).length) { fuera++; return; }
+      if (!B.respaldo(t, cerca, l, x && x.agrega, mio).ok || B.desconocidas(t, cerca, l, x && x.agrega, mio).length) { fuera++; return; }
       buenas.push({ texto: t, cita: v ? v.cita : B.citaDe(t, cerca, l) });
     });
     return { buenas: buenas, fuera: fuera };
@@ -266,5 +332,5 @@
     var S = window.PODSync; if (!S) return Promise.resolve(false);
     return S.sesion().then(function (u) { return u ? S.ahora().then(function () { return true; }) : false; }).catch(function () { return false; });
   }
-  window.IdeasDibujo = { PASAJES: PASAJES, BANCO_IA: BANCO_IA, BANCO_BIBLIA: BANCO_BIBLIA, refsDe: refsDe, versosDe: versosDe, leerConBase: leerConBase, conBiblia: conBiblia, proponer: proponer, leerRespuesta: leerRespuesta, promptIA: promptIA, pedirIA: pedirIA, guardarIA: guardarIA, hayClave: function () { return claves().length > 0; } };
+  window.IdeasDibujo = { PASAJES: PASAJES, BANCO_IA: BANCO_IA, BANCO_BIBLIA: BANCO_BIBLIA, refsDe: refsDe, ESCENAS_PARA: ESCENAS_PARA, propio: propio, versosDe: versosDe, leerConBase: leerConBase, conBiblia: conBiblia, proponer: proponer, leerRespuesta: leerRespuesta, promptIA: promptIA, pedirIA: pedirIA, guardarIA: guardarIA, hayClave: function () { return claves().length > 0; } };
 })();
