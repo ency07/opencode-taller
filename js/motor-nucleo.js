@@ -197,7 +197,7 @@ let MOTOR_STATE = {
   },
   capApplication: 'auto',
   displateGenre: 'auto',
-  artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', microTextMode: 'auto', capas: 'auto', tipoDiseno: 'auto',
+  artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', microTextMode: 'auto', capas: 'auto', tipoDiseno: 'auto', presetTaller: '',
   stampSide: 'auto',
   stampSize: 'estandar',
   printMethod: 'auto',
@@ -305,6 +305,12 @@ function readStateFromDOM() {
   MOTOR_STATE.capApplication = v('capApplication', 'auto');
   MOTOR_STATE.displateGenre = v('displateGenre', 'auto');
   ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas', 'tonoPublico', 'tipoDiseno'].forEach(function (k) { MOTOR_STATE[k] = v(k, 'auto'); });
+  MOTOR_STATE.presetTaller = v('presetTaller', '');
+  /* «Patrón repetido» enciende el patrón; al quitarlo se vuelve a las fichas. */
+  const _conPatron = !!(_presetActivo() || {}).patron;
+  if (_conPatron) MOTOR_STATE.designMode = 'patron';
+  else if (MOTOR_STATE._patronPorPreset) MOTOR_STATE.designMode = 'contacto';
+  MOTOR_STATE._patronPorPreset = _conPatron;
   MOTOR_STATE.stampSide = v('stampSide', 'auto');
   MOTOR_STATE.stampSize = v('stampSize', 'estandar');
   MOTOR_STATE.printMethod = v('printMethod', 'auto');
@@ -1606,14 +1612,14 @@ function _vocabularioCosteno() {
     + lista.map(function (x) { return '«' + x.es + '» = ' + x.significado; }).join(' · ')
     + '. Así suena: «Cule vaina jopo», «Qué vaina barra», «¡Hey, barro!». No uses jerga de otras regiones («parche», «parce», «sumercé», «chimba»).\n';
 }
+/* Regla fija del usuario (24-12-2026): nada se dibuja sin mano de artista, en ningún producto. */
+function _reglaManoArtista() {
+  return 'MANO DEL ARTISTA (regla fija de todo el set y de todos los productos): todo lo que aparece en el arte (personas, animales, objetos, plantas, paisajes, frases y letras, figuras abstractas, fondos, patrones y microtextos) sale de la mano de autor indicada en cada ficha. Se nota en el trazo con intención, el peso de las masas, los vacíos decididos y el detalle trabajado donde mira el ojo. Las letras también se dibujan: nunca una tipografía de computador escrita encima. Prohibido lo genérico: icono de banco de imágenes, clip-art, vector plano sin carácter, silueta vacía o dibujo de relleno. Que se lea fácil no significa que sea simple. La mano no cambia el concepto, el estilo, la paleta ni los límites de impresión de la ficha.\n';
+}
 /* Jesús como lo dibujaría un artista de autor, no como imagen devocional. */
 function _reglaFiguraJesus() {
   if (!/^gospel/.test(String(MOTOR_STATE.market || ''))) return '';
-  const mano = String(MOTOR_STATE.artistHand || 'auto') === 'auto'
-    ? 'MANO DEL ARTISTA para esta figura: 01A linograbado (masas cortadas a gubia), 01B tatuador (contorno grueso y relleno negro), 01C cartelista (silueta plana y rotunda)'
-    : 'usa la MANO DEL ARTISTA elegida en cada ficha';
-  return 'FIGURA DE JESÚS (solo si aparece; vale también para otros personajes bíblicos): es un gráfico para ropa, no una lámina de libro ni una estampita. ' + mano
-    + '. Resuélvelo de preferencia en SILUETA: una figura grande hecha con masas sólidas, de alto contraste, con 1 a 3 tintas, donde la luz recortada sugiere rostro, manos y tela sin dibujarlos línea a línea; se reconoce a 3 metros. La figura llena el alto del arte y se funde con las letras (las letras la recortan, la atraviesan o viven dentro de su manto); si la ficha es de texto dominante, la silueta vive dentro o detrás de las letras, nunca como viñeta pequeña debajo. Si el estilo de la ficha es ligero (óleo, acuarela, línea fina, plano), conserva su lenguaje, pero el peso lo dan esas masas. Encuadre con tensión: primer plano recortado, contrapicado, de espaldas, perfil en sombra o solo sus manos en plena acción; en esos encuadres no aplica PROTAGONISTA COMPLETO. Prohibido: escena narrativa pequeña de cuerpo entero, mirada al cielo, brazos abiertos de frente, halo o rayos detrás de la cabeza, rostro dulce e idealizado. Con dignidad y respeto: ni caricatura ni burla.\n';
+  return 'FIGURA DE JESÚS (solo si aparece; vale también para otros personajes bíblicos): es un gráfico para ropa, no una lámina de libro ni una estampita. Usa la MANO DEL ARTISTA de la ficha llevada a masas. Resuélvelo de preferencia en SILUETA: una figura grande hecha con masas sólidas, de alto contraste, con 1 a 3 tintas, donde la luz recortada sugiere rostro, manos y tela sin dibujarlos línea a línea; se reconoce a 3 metros. La figura llena el alto del arte y se funde con las letras (las letras la recortan, la atraviesan o viven dentro de su manto); si la ficha es de texto dominante, la silueta vive dentro o detrás de las letras, nunca como viñeta pequeña debajo. Si el estilo de la ficha es ligero (óleo, acuarela, línea fina, plano), conserva su lenguaje, pero el peso lo dan esas masas. Encuadre con tensión: primer plano recortado, contrapicado, de espaldas, perfil en sombra o solo sus manos en plena acción; en esos encuadres no aplica PROTAGONISTA COMPLETO. Prohibido: escena narrativa pequeña de cuerpo entero, mirada al cielo, brazos abiertos de frente, halo o rayos detrás de la cabeza, rostro dulce e idealizado. Con dignidad y respeto: ni caricatura ni burla.\n';
 }
 function _contextoColombia() {
   const region = String(MOTOR_STATE.region || '');
@@ -4811,8 +4817,32 @@ var _ACTIVE_GEN_LOCKS = null;
 var _GEN_LOCK_WARNINGS = [];
 
 function _resolveLocks() {
-  if (_ACTIVE_GEN_LOCKS) return _ACTIVE_GEN_LOCKS;
-  return _loadLocks(memLocksMarket(), MOTOR_STATE.product) || {};
+  return _conPreset(_ACTIVE_GEN_LOCKS || _loadLocks(memLocksMarket(), MOTOR_STATE.product) || {});
+}
+/* Preset activo: solo mientras el tipo de diseño siga siendo el suyo. */
+function _presetActivo() {
+  const id = MOTOR_STATE.presetTaller;
+  const pr = id && typeof window !== 'undefined' && typeof window.presetPorId === 'function' ? window.presetPorId(id) : null;
+  return pr && pr.tipo === MOTOR_STATE.tipoDiseno ? pr : null;
+}
+/* El preset propone jerarquía y composición donde la ficha está en Auto; lo que se fija a mano siempre gana. */
+function _conPreset(locks) {
+  const pr = _presetActivo();
+  if (!pr) return locks;
+  const out = Object.assign({}, locks);
+  const libre = function (x) { return !x || x === 'Auto'; };
+  if (/^(SOLO_TEXTO|TEXTO_DOMINANTE|BALANCEADO|OBJETO_DOMINANTE|SOLO_OBJETO)$/.test(pr.jerarquia || '')) {
+    out.jerarquia = Object.assign({}, locks.jerarquia);
+    K.forEach(function (k) { if (libre(out.jerarquia[k])) out.jerarquia[k] = pr.jerarquia; });
+  }
+  const nombres = (pr.layouts || []).map(function (l) { return (window.LAYOUTS_PRESET || {})[l]; }).filter(Boolean);
+  if (nombres.length) {
+    const completos = nombres.map(function (n) { return _LAYOUTS.filter(function (l) { return l.split(':')[0].trim() === n; })[0]; }).filter(Boolean);
+    const giro = Number(MOTOR_STATE._generationCounter) || 0;
+    out.layout = Object.assign({}, locks.layout);
+    K.slice(0, completos.length).forEach(function (k, i) { if (libre(out.layout[k])) out.layout[k] = completos[(giro + i) % completos.length]; });
+  }
+  return out;
 }
 
 function _generationLocks(effectiveLocks, prevSet) {
@@ -5257,8 +5287,9 @@ function formatPrompt(result) {
   const fichasSoloTexto = ['A', 'B', 'C'].filter(function (k) { return set && set[k] && set[k].jerarquiaVisual === 'SOLO_TEXTO'; });
   const notaFichas = (fichasPropias.length ? ' En la ficha ' + fichasPropias.join(', ') + ' el MOTIVO ESCRITO POR EL USUARIO manda: dibuja ese motivo.' : '')
     + (fichasSoloTexto.length ? ' La ficha ' + fichasSoloTexto.join(', ') + ' es SOLO_TEXTO: no lleva dibujo.' : '');
-  if (_conceptoSoloCita(conceptoEscrito)) o += 'CONCEPTO BÍBLICO: «' + conceptoEscrito + '» es una referencia, no un objeto ni una frase para escribir: identifica el pasaje y dibuja lo que su contenido nombra (personas, animales, objetos, paisaje o símbolos), sin inventar hechos que no narra. ' + (_citaEscritaPorUsuario() ? 'La referencia se escribe solo donde el usuario la escribió (ver COPY y TEXTOS), en ningún otro lugar.' : 'La referencia NO se escribe en ninguna parte del arte.') + ' Trátalo como concepto concreto. Si lo que nombra es intangible (luz, verdad, vida, gracia), dibújalo con un objeto o escena concreta que lo haga visible y se entienda sin leer el texto; nunca solo con rayos, manchas o formas. En las reglas que prohíben añadir elementos no nombrados, cuenta como nombrado lo que nombra el pasaje y el objeto elegido para hacerlo visible.' + notaFichas + '\n';
+  if (_conceptoSoloCita(conceptoEscrito)) o += 'CONCEPTO BÍBLICO: «' + conceptoEscrito + '» es una referencia, no un objeto ni una frase para escribir: identifica el pasaje y dibuja lo que su contenido nombra (personas, animales, objetos, paisaje o símbolos), sin inventar hechos que no narra. ' + (_citaEscritaPorUsuario() ? 'La referencia se escribe solo donde el usuario la escribió (ver COPY y TEXTOS), en ningún otro lugar.' : (MOTOR_STATE.paraphraseTone === 'literal_corto' && !typedMessage ? 'La referencia se escribe una sola vez, pequeña, debajo de la frase.' : 'La referencia NO se escribe en ninguna parte del arte.')) + ' Trátalo como concepto concreto. Si lo que nombra es intangible (luz, verdad, vida, gracia), dibújalo con un objeto o escena concreta que lo haga visible y se entienda sin leer el texto; nunca solo con rayos, manchas o formas. En las reglas que prohíben añadir elementos no nombrados, cuenta como nombrado lo que nombra el pasaje y el objeto elegido para hacerlo visible.' + notaFichas + '\n';
   else if (conceptoEscrito) o += 'CÓMO LEER EL CONCEPTO: si describe una escena, personaje, animal u objeto concreto, DIBÚJALO COMPLETO tal como está escrito, con todos sus elementos; si es una idea abstracta, dale un PROTAGONISTA CONCRETO: elige un objeto, animal, planta o elemento de la naturaleza que la encarne, con una acción o un estado que cuente la idea y que se entienda sin leer el texto. La geometría, los trazos, las manchas y los rayos solo acompañan a ese protagonista; nunca son el motivo. En las reglas que prohíben añadir elementos, ese protagonista cuenta como nombrado. No inventes personas, relatos ni citas, y evita el símbolo más gastado si otro cuenta lo mismo.' + notaFichas + '\n';
+  o += _reglaManoArtista();
   o += _reglaFiguraJesus();
   if (cultDir) o += 'CULTURA: ' + cultDir + '\n';
   if (legalDir) o += 'LEGAL: ' + legalDir + '\n';
@@ -5449,6 +5480,7 @@ function formatPrompt(result) {
   if (_figurasUnicas) o += _figurasNoVacias[0] + ' ';
   o += 'ARQUITECTURA DOMINANTE — una sola estructura por ficha: el LAYOUT fija la ubicación y la ARQUITECTURA TEXTUAL solo define la forma del bloque tipográfico DENTRO de esa ubicación; si dos instrucciones estructurales sugieren ubicaciones distintas, prevalece el LAYOUT. La jerarquía fija tamaño, área y peso; el layout solo ubicación. Si hay conflicto, prevalece este orden.\n\n';
 
+  const _manos = (typeof window !== 'undefined' && window.DIRECCION_ARTE) ? window.DIRECCION_ARTE.manosDelSet(K.map(function (k) { return set[k] && set[k].estilo; }), MOTOR_STATE) : [];
   K.forEach(function (k, i) {
     const v = set[k];
     const setSemantic = set.semantic || null;
@@ -5630,14 +5662,14 @@ function formatPrompt(result) {
       o += 'FORMATO DE ENTREGA (lámina): formato VERTICAL con proporción 5:7 (retrato), a la máxima resolución que permita la herramienta (mínimo 2900 × 4060 px), imagen nativa sin reescalar ni estirar; trazo y bordes limpios y nítidos aptos para ampliar o vectorizar, sin ruido, grano ni compresión visible; sin márgenes blancos ni marco, el arte llega a los bordes.\n';
     }
     if (typeof window !== 'undefined' && window.DIRECCION_ARTE) {
-      const _daLinea = window.DIRECCION_ARTE.lineaFicha(MOTOR_STATE, i, { treatment: _treatmentKey(v.tratamiento) });
+      const _daLinea = window.DIRECCION_ARTE.lineaFicha(MOTOR_STATE, i, { treatment: _treatmentKey(v.tratamiento), mano: _manos[i] });
       if (_daLinea) o += _daLinea + '\n';
     }
     if (MOTOR_STATE.product !== 'DISPLATE' && !/acuarela|watercolor|airbrush|óleo|oleo|oil|degradad|gradient|vaporwave|glow|ne[oó]n/i.test(String(v.estilo || ''))) {
       o += 'REGLA DE TINTAS: usa únicamente los colores de la PALETA; no añadas ningún gris ni color extra (ni en pezuñas, sombras, bordes o detalles); sin degradados, sombras suaves ni brillos; el desgaste y la textura van en manchas planas del mismo color. El arte debe poder vectorizarse.\n';
     }
     if (v.jerarquiaVisual !== 'SOLO_OBJETO' && typeof window !== 'undefined' && window.DIRECCION_ARTE) {
-      if (!/COPY A PROPONER/.test(String(textLine))) { const _tp = window.DIRECCION_ARTE.lineaParafrasis(MOTOR_STATE); if (_tp && !String(MOTOR_STATE.message || '').trim()) o += _tp + '\n'; }
+      const _tp = String(MOTOR_STATE.message || '').trim() ? '' : window.DIRECCION_ARTE.lineaParafrasis(MOTOR_STATE); if (_tp) o += _tp + '\n';
       o += window.DIRECCION_ARTE.microTexto({ mode: MOTOR_STATE.microTextMode, product: MOTOR_STATE.product, capApp: MOTOR_STATE.capApplication, printMethod: MOTOR_STATE.printMethod }) + '\n';
     }
     if (v.jerarquiaVisual !== 'SOLO_OBJETO') {
@@ -5653,6 +5685,7 @@ function formatPrompt(result) {
 
   try { window._PROMPT_SIG = _promptSignature(); } catch (e) { /* sin DOM real */ }
   o = _aplicarTamano(_resolverContradicciones(_citasEnIdioma(o)));
+  if (MOTOR_STATE.language && MOTOR_STATE.language !== 'auto') o = o.replace(/(el|del) idioma del mercado/g, '$1 idioma indicado en IDIOMA');
   return _compactoActivo() ? _compactarReglas(o) : o;
 }
 

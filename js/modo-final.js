@@ -57,7 +57,7 @@
     L.push('ARTE FINAL · ' + limpia(o.producto || 'producto') + (o.ficha ? ' · ficha ' + o.ficha : ''));
     L.push('Entrega UNA sola imagen con el arte terminado. Sin hoja de contactos, sin mockups, sin fotos de personas ni prendas, sin paletas de color, sin etiquetas, encabezados ni rótulos.');
     if (o.conImagen) {
-      L.push('Con la imagen aprobada adjunta (la ficha ' + (o.ficha || '') + '), reprodúcela TAL CUAL: mismo dibujo, misma composición, misma posición de cada elemento, mismo estilo, mismos colores y mismos textos con las mismas palabras exactas. No la rediseñes, no cambies la pose, no añadas ni quites elementos, no cambies la tipografía. Solo reconstrúyela más grande, con bordes y detalles nítidos.');
+      L.push('Con la imagen aprobada adjunta (la ficha ' + (o.ficha || '') + '), reprodúcela TAL CUAL: mismo dibujo, misma composición, misma posición de cada elemento, mismo estilo, misma mano del artista (trazo, grosor y acabado), mismos colores y mismos textos con las mismas palabras exactas. No la rediseñes, no cambies la pose, no añadas ni quites elementos, no cambies la tipografía. Solo reconstrúyela más grande, con bordes y detalles nítidos.');
       L.push('Si no puedes conservar algún detalle pequeño, simplifícalo sin cambiar el resto, y no lo sustituyas por otra cosa.');
     } else {
       var d = o.fichaDatos || {};
@@ -68,6 +68,7 @@
       if (d.layout) datos.push('layout ' + limpia(String(d.layout).split(':')[0]));
       if (d.audiencia) datos.push('audiencia ' + limpia(d.audiencia));
       if (datos.length) L.push('Genera solo la ficha ' + (o.ficha || '') + ' con estos datos FIJOS (no los cambies): ' + datos.join(' · ') + '.');
+      if (limpia(d.mano)) L.push('Mano del artista (en el dibujo y en las letras): ' + limpia(d.mano) + '. Nada genérico ni de banco de imágenes.');
       if (limpia(o.motivo)) L.push('Motivo visual principal (obligatorio, dibújalo completo): ' + limpia(o.motivo) + '.');
       else if (limpia(d.objeto)) L.push('Objeto principal: ' + limpia(d.objeto) + '.');
       if (d.paleta && d.paleta.length) L.push('Paleta cerrada: ' + d.paleta.map(limpia).filter(Boolean).join(', ') + '. No uses otros colores.');
@@ -95,7 +96,10 @@
       if (!v) return null;
       var esq = v._esquema || null;
       var tk = String(v.tratamiento || '').split(/[:\s—-]/)[0];
+      var DA = root.DIRECCION_ARTE, i = ['A', 'B', 'C'].indexOf(k);
+      var m = DA && typeof MOTOR_STATE !== 'undefined' ? DA.manosDelSet(['A', 'B', 'C'].map(function (x) { return (r.set[x] || {}).estilo; }), MOTOR_STATE)[i] : null;
       return {
+        mano: m ? m.label + ': ' + m.line : '',
         estilo: v.estilo, tratamiento: tk, jerarquia: v.jerarquiaVisual, layout: v.layout,
         objeto: v.objeto, audiencia: v.audiencia,
         paleta: esq ? ['fondo ' + esq.bg, 'dominante ' + esq.dom, 'acento ' + esq.acc, 'tinta ' + esq.ink] : []

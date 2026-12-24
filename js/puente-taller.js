@@ -29,7 +29,7 @@
   /* Ajustes de dirección de arte que el JSON puede traer (mismos valores que los selectores del Taller).
      Hay una prueba que vigila que coincidan con index.html. */
   var AJUSTES = {
-    artistHand: { label: 'Mano del artista', valores: ['auto', 'rotar', 'grabador', 'ilustrador_libro', 'tatuador', 'cartelista', 'pintor', 'tinta', 'linoleo'] },
+    artistHand: { label: 'Mano del artista', valores: ['auto', 'rotar', 'grabador', 'ilustrador_libro', 'tatuador', 'cartelista', 'pintor', 'tinta', 'linoleo', 'historietista', 'muralista'] },
     richness: { label: 'Riqueza de detalle', valores: ['auto', 'rotar', 'sobria', 'media', 'densa'] },
     container: { label: 'Contenedor', valores: ['auto', 'rotar', 'libre', 'circulo', 'escudo', 'rectangulo', 'arco'] },
     typoIntegration: { label: 'Integración de tipografía', valores: ['auto', 'rotar', 'dibujo', 'bloque', 'mixta'] },
@@ -224,6 +224,7 @@
       '- "apoyo": frase secundaria de 3 a 5 palabras (una sola) que amplía el mensaje sin repetirlo ni añadir datos. Propónla SIEMPRE (déjala vacía solo si el diseño no lleva texto).\n' +
       '- "microtextos": 0 a 2 remates de 3 a 5 palabras (nombre de la serie, referencia o firma corta), legibles al tamaño mínimo de impresión; sin cifras, fechas, URLs ni datos inventados; [] si no suman.\n' +
       '- "motivos" A/B/C: tres versiones DIBUJABLES del mismo protagonista del concepto; cada una = UN protagonista concreto y completo + de 1 a 3 elementos de apoyo del mismo campo del concepto, cada uno ligado al protagonista por un verbo (ej.: «león entero, dos alas que lo cierran, flechas partidas que caen»), de 4 a 14 palabras. Ningún elemento suelto ni decorativo ajeno al concepto. Si el concepto parte de un versículo o una referencia, nómbrale su imagen-fuerza (el animal, objeto o acción concreta), nunca la referencia sola.\n' +
+      '- MANO DEL ARTISTA (regla fija): todo lo que se dibuja (personas, animales, objetos, letras, figuras abstractas) debe verse hecho por un artista. Describe motivos con gesto, tensión y carácter; nada genérico, ni icono, ni clip-art. En "artistHand", "auto" ya pone una mano distinta en cada ficha.\n' +
       '- El Taller crea 3 tratamientos por idea (HEAVY, SOFT, MODERN): no los pidas ni los describas.\n' +
       '- VARIEDAD (importante): ' + (fTer ? 'el territorio está fijado (ver abajo)' : 'cada idea usa un "territorio" distinto') + (fEst ? '; la estética está fijada (ver abajo).' : ' y la serie mezcla estéticas diferentes.') +
         ' Usa como máximo 1 idea con territorio URBAN_STREETWEAR o estética urbano_streetwear: no todo debe ser streetwear.\n' +

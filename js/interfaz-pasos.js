@@ -49,8 +49,8 @@
   var CAMPOS_NIVEL = ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'capas'];
   var NIVELES = {
     auto: { artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', capas: 'auto' },
-    ilustrador: { artistHand: 'ilustrador_libro', richness: 'media', container: 'libre', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'presente_libre', capas: 'media' },
-    tatuador: { artistHand: 'tatuador', richness: 'densa', container: 'libre', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'presente_libre', capas: 'completa' }
+    ilustrador: { artistHand: 'auto', richness: 'media', container: 'libre', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'presente_libre', capas: 'media' },
+    tatuador: { artistHand: 'auto', richness: 'densa', container: 'libre', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'presente_libre', capas: 'completa' }
   };
   window.TallerPasos = { PASOS: PASOS, INICIOS: INICIOS, NIVELES: NIVELES, CAMPOS_NIVEL: CAMPOS_NIVEL, secuencia: secuencia, vecino: vecino, modoDe: modoDe, queFalta: queFalta, esLaico: esLaico, enEspanol: enEspanol };
 
@@ -164,7 +164,7 @@
     var d = defectoMarca();
     if (d && d.mercado) cambiar('market', d.mercado);
     if (d) cambiar('language', 'auto');
-    presetSel = null; tipoSel = null; cambiar('tipoDiseno', 'auto');
+    sinPreset(); tipoSel = null; cambiar('tipoDiseno', 'auto');
     aplicarNivelMarca();
     if (motivoSel) { if (listaMotivos().some(function (m) { return m.id === motivoSel; })) ponerMotivo(motivoSel); else quitarMotivo(); }
   }
@@ -247,13 +247,19 @@
     off($('ppAlcanceCaja'), !motivoSel || soloTres);
     [['ABC', 'En los 3 diseños'], ['A', 'Solo en el A']].forEach(function (a) { al.appendChild(chip(a[1], alcance === a[0], function () { alcance = a[0]; ponerMotivo(motivoSel); pintar(); })); });
   }
-  function presetsDe(tipo) { return (window.PRESETS_TALLER || []).filter(function (p) { return p.tipo === tipo && (p.id !== 'lamina_displate' || val('product') === 'DISPLATE'); }); }
-  function decideTaller() { tipoSel = null; presetSel = null; cambiar('tipoDiseno', 'auto'); aplicarNivelMarca(); if (motivoSel) ponerMotivo(motivoSel); }
+  function presetsDe(tipo) { return (window.PRESETS_TALLER || []).filter(function (p) { return p.tipo === tipo && (p.id !== 'lamina_displate' || val('product') === 'DISPLATE') && (!p.patron || /^(MOCHILA|TOTE BAG|FUNDA MÓVIL)$/.test(val('product'))) && (p.id !== 'versiculo_literal' || /^gospel/.test(val('market'))); }); }
+  /* Sin preset elegido, el motor no debe seguir usando el anterior. */
+  function sinPreset() {
+    if (val('presetTaller')) { aplicarNivelMarca(); cambiar('microTextMode', 'auto'); }   /* lo que puso el preset se va con él */
+    presetSel = null; if ($('presetTaller')) $('presetTaller').value = '';
+  }
+  function decideTaller() { tipoSel = null; sinPreset(); cambiar('tipoDiseno', 'auto'); aplicarNivelMarca(); if (motivoSel) ponerMotivo(motivoSel); }
   function pintarPaso5() {
     var td = val('tipoDiseno'); if ((td || 'auto') !== (tipoSel || 'auto')) { tipoSel = td === 'auto' ? null : td; presetSel = null; }   /* p. ej. al reutilizar del historial */
+    if (!presetSel && tipoSel && val('presetTaller') && presetsDe(tipoSel).some(function (p) { return p.id === val('presetTaller'); })) presetSel = val('presetTaller');   /* reutilizado del historial */
     var t = $('ppTipos'); t.textContent = '';
     t.appendChild(opcion('Que el Taller decida', 'Según tu marca. Un estilo distinto en cada diseño.', !tipoSel, function () { decideTaller(); pintar(); }));
-    TIPOS.forEach(function (x) { t.appendChild(opcion(x[1], x[2], tipoSel === x[0], function () { tipoSel = x[0]; presetSel = null; cambiar('tipoDiseno', x[0]); pintar(); })); });
+    TIPOS.forEach(function (x) { t.appendChild(opcion(x[1], x[2], tipoSel === x[0], function () { tipoSel = x[0]; sinPreset(); cambiar('tipoDiseno', x[0]); pintar(); })); });
     var pr = $('ppPresets'), desc = window.DESCRIPCION_PRESETS || {}, lista = tipoSel ? presetsDe(tipoSel) : []; pr.textContent = '';
     off($('ppPresetsCaja'), !lista.length);
     lista.forEach(function (p) {

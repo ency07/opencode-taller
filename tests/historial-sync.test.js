@@ -44,6 +44,8 @@ ok(m['POD2|otra'] !== undefined, 'un historial dañado no rompe el resto de la m
 /* tamaño: 150 fichas reales completas caben bajo el límite de 512 KB por valor */
 const campos = {}; vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/historial-prompts.js'), 'utf8'), ctx);
 ctx.HistorialPrompts._puro.CAMPOS.forEach(c => { campos[c] = 'valor largo de ejemplo para ' + c + ' '.repeat(10); });
+/* no son texto libre: el valor más largo que pueden guardar */
+campos.presetTaller = 'frase_con_capas_pop'; campos.stampSize = 'estandar';
 const pesadas = []; for (let i = 0; i < 150; i++) pesadas.push(it('p' + i, new Date(Date.UTC(2026, 11, 1) + i * 60000).toISOString(), { campos, concepto: 'x'.repeat(200), protag: ['y'.repeat(150), 'y'.repeat(150), 'y'.repeat(150)] }));
 ok(Buffer.byteLength(pack(pesadas)) < 512 * 1024, '150 fichas completas pesan menos de 512 KB (' + Buffer.byteLength(pack(pesadas)) + ' bytes)');
 

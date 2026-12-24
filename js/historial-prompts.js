@@ -11,7 +11,7 @@
   var TUMBA_DIAS = 30;
 
   /* ---- Campos que se guardan (solo se usan los que existan en la página) ---- */
-  var CAMPOS = ['brand', 'market', 'language', 'region', 'product', 'marketplace', 'serie', 'numSerie', 'tipoDiseno',
+  var CAMPOS = ['brand', 'market', 'language', 'region', 'product', 'marketplace', 'serie', 'numSerie', 'tipoDiseno', 'presetTaller',
     'concept', 'message', 'support', 'microtextos', 'restricciones',
     'motivoAprobado', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC', 'motivoVisualCustomA', 'motivoVisualCustomB', 'motivoVisualCustomC',
     'audienceSet', 'visualIdentity', 'creativeTerritory', 'aestheticPreference', 'subniche', 'dominio',

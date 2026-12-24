@@ -1,6 +1,7 @@
 'use strict';
 /* Dirección de arte avanzada: selectores que afinan cada ficha sin tocar la lógica base.
-   "Auto" no inyecta nada; "Rotar" da una opción distinta por ficha (01A/01B/01C); un valor fijo se repite en las tres.
+   Mano del artista: "Auto" SIEMPRE asigna una mano distinta por ficha y la rota en cada generación (regla fija, docs/REGLAS_DE_DISENO.md).
+   En el resto, "Auto" no inyecta nada (lo decide cada ficha); "Rotar" da una opción distinta por ficha (01A/01B/01C); un valor fijo se repite en las tres.
    Cada función devuelve una línea de texto para el prompt. Sin dependencias del DOM. */
 (function () {
   /* ---- 1. Mano del artista: quién "dibujó" la pieza (cambia trazo, ritmo y acabado) ---- */
@@ -11,14 +12,27 @@
     { id: 'cartelista', label: 'Cartelista retro', line: 'cartelista de época: formas grandes y limpias, color plano, siluetas fuertes, lectura inmediata a distancia' },
     { id: 'pintor', label: 'Pintor al óleo / gouache', line: 'mano de pintor: pincelada visible, masas de color con borde suelto, luz modelada, textura de lienzo' },
     { id: 'tinta', label: 'Tinta y pincel (sumi-e)', line: 'pincel de tinta: trazo gestual de grosor variable, espacio vacío activo, pocas formas bien decididas' },
-    { id: 'linoleo', label: 'Linograbado / serigrafía', line: 'linograbado: formas cortadas con gubia, bordes ligeramente irregulares, 2 a 4 tintas planas con registro imperfecto' }
+    { id: 'linoleo', label: 'Linograbado / serigrafía', line: 'linograbado: formas cortadas con gubia, bordes ligeramente irregulares, 2 a 4 tintas planas con registro imperfecto' },
+    { id: 'historietista', label: 'Historietista de tinta', line: 'plumilla y pincel de historieta: contorno que engorda y adelgaza, manchas negras rotundas, gesto y movimiento exagerados, trama solo en las sombras' },
+    { id: 'muralista', label: 'Muralista urbano', line: 'mano de muralista: formas enormes en escorzo, bordes decididos, bloques de color que chocan, marcas de rodillo o plantilla en las zonas amplias' }
   ];
+  /* Manos que mejor dialogan con cada estilo (Auto elige primero entre estas). */
+  const AFINES = [
+    ['tatuador', /tattoo|irezumi|g[oó]tic|barroc|dark/i], ['historietista', /c[oó]mic|cartoon|caricatura|manga|anime|superflat|pop art|kids|doodle|noir/i],
+    ['muralista', /stencil|grunge|paste|y2k|skate|neoexpres|airbrush|ne[oó]n|collage|dada|montage|deportiv|cyber|vaporwave|urban/i],
+    ['cartelista', /retro|vintage|bauhaus|flat|brutalis|construct|d[eé]co|minimal|pixel|foil|puff|psicod|spot|knockout|halftone/i],
+    ['linoleo', /grabado|lin[oó]leo|woodblock|ukiyo|risograph|folk|paper|bordado|vitral|blanco y negro|bohemian|distress/i],
+    ['grabador', /grabado|blueprint|bot[aá]n|g[oó]tic|barroc|vintage|noir|ornament/i], ['pintor', /[oó]leo|acuarela|neoexpres|surreal|airbrush|pintura/i],
+    ['tinta', /sumi|tinta|hand-drawn|irezumi|ukiyo|acuarela|line art|l[ií]nea/i]
+  ];
+  const _FUERA_DE_AUTO = ['ilustrador_libro'];                    /* aire de lámina de libro: solo si se elige a mano */
+  const _FINAS = ['pintor', 'grabador', 'tinta'];                 /* se pierden en bordado, sticker, funda o arte pequeño */
   /* ---- 2. Tono de paráfrasis (copy bíblico/inspiracional; solo se aplica si el copy lo pide) ---- */
   const TONOS = [
-    { id: 'presente_libre', label: 'Presente y no literal (3–5 palabras + cita)', line: 'TONO DEL COPY: paráfrasis en presente, en primera o segunda persona, NO literal ni copia del versículo; entre 3 y 5 palabras; idea central del pasaje sin adornos; con la cita bíblica abajo en texto pequeño (libro capítulo:versículo)' },
-    { id: 'literal_corto', label: 'Versículo literal corto + cita', line: 'TONO DEL COPY: el versículo literal más corto posible (3 a 5 palabras; solo si el sentido lo exige, hasta 9: es la única excepción de longitud) y la cita debajo' },
-    { id: 'declaracion', label: 'Declaración afirmativa', line: 'TONO DEL COPY: una declaración afirmativa en presente (quién es Dios o quién soy en Él), 3 a 5 palabras, sin signos de exclamación, con cita pequeña' },
-    { id: 'pregunta', label: 'Pregunta que invita', line: 'TONO DEL COPY: una pregunta corta (3 a 5 palabras) que abre la reflexión; sin respuesta escrita; cita pequeña' }
+    { id: 'presente_libre', label: 'Presente y no literal (3–5 palabras)', line: 'TONO DEL COPY: paráfrasis en presente, en primera o segunda persona, NO literal ni copia del versículo; entre 3 y 5 palabras; idea central del pasaje sin adornos', laica: 'TONO DEL COPY: frase en presente, en primera o segunda persona, que sugiere la idea sin describir el dibujo; entre 3 y 5 palabras' },
+    { id: 'literal_corto', label: 'Versículo literal corto + cita', line: 'TONO DEL COPY (manda sobre la longitud y la originalidad pedidas en COPY): el versículo literal más corto posible (3 a 5 palabras; solo si el sentido lo exige, hasta 9: es la única excepción de longitud) y su referencia (libro capítulo:versículo) una sola vez, pequeña, debajo; si el concepto no nombra un versículo, no inventes la referencia', laica: 'TONO DEL COPY: frase directa y sin metáforas, como se dice en la calle; entre 3 y 5 palabras' },
+    { id: 'declaracion', label: 'Declaración afirmativa', line: 'TONO DEL COPY: una declaración afirmativa en presente (quién es Dios o quién soy en Él), 3 a 5 palabras, sin signos de exclamación', laica: 'TONO DEL COPY: una declaración firme en presente, 3 a 5 palabras, sin signos de exclamación' },
+    { id: 'pregunta', label: 'Pregunta que invita', line: 'TONO DEL COPY: una pregunta corta (3 a 5 palabras) que abre la reflexión; sin respuesta escrita', laica: 'TONO DEL COPY: una pregunta corta (3 a 5 palabras) que pica la curiosidad o ironiza; sin respuesta escrita' }
   ];
   /* ---- 3. Integración de tipografía ---- */
   const TIPO_INTEGRACION = [
@@ -96,11 +110,27 @@
     if (valor === 'rotar') return RIQUEZA[[2, 0, 1][(idx || 0) % 3]];
     return elegir(RIQUEZA, valor, idx, '', 1);
   }
+  /* Mano de cada ficha. Una elegida = la misma en las tres; Auto/Rotar = tres distintas, afines al estilo, que cambian en cada generación. */
+  function manosDelSet(estilos, s) {
+    s = s || {}; const fija = MANOS.filter(function (m) { return m.id === s.artistHand; })[0];
+    if (fija) return [fija, fija, fija];
+    const chico = /^(GORRA|STICKER|FUNDA)/.test(String(s.product || '').toUpperCase()) || s.stampSize === 'pecho';
+    const pool = MANOS.filter(function (m) { return _FUERA_DE_AUTO.indexOf(m.id) === -1 && !(chico && _FINAS.indexOf(m.id) !== -1); });
+    const giro = _hash(String(s.concept || '') + '|' + String(s.serie || '')) + (Number(s._generationCounter) || 0);
+    const usadas = [];
+    return [0, 1, 2].map(function (i) {
+      const libres = pool.filter(function (m) { return usadas.indexOf(m.id) === -1; });
+      const est = String((estilos || [])[i] || '');
+      const afines = libres.filter(function (m) { return AFINES.some(function (x) { return x[0] === m.id && x[1].test(est); }); });
+      const lista = afines.length ? afines : libres, mano = lista[(giro + i) % lista.length];
+      usadas.push(mano.id); return mano;
+    });
+  }
   /* Línea compuesta para una ficha. s = estado del motor. Solo emite lo que el usuario eligió. */
   function lineaFicha(s, idx, extra) {
     s = s || {}; const seed = String(s.concept || '') + '|' + String(s.serie || '');
     const out = [];
-    const mano = elegir(MANOS, s.artistHand, idx, seed, 2);
+    const mano = (extra && extra.mano) || (s.artistHand ? manosDelSet([], s)[idx || 0] : null);
     const v = VECTORIZABLE.filter(function (x) { return x.id === s.vectorMode; })[0];
     if (mano) {
       let linea = mano.line;
@@ -120,9 +150,9 @@
     return out.join(' ');
   }
   function lineaParafrasis(s) {
-    s = s || {}; const t = elegir(TONOS, s.paraphraseTone === 'rotar' ? 'auto' : s.paraphraseTone, 0, '', 1); return t ? t.line + '.' : '';
+    s = s || {}; const t = elegir(TONOS, s.paraphraseTone === 'rotar' ? 'auto' : s.paraphraseTone, 0, '', 1); return t ? ((s.market && !/^gospel/.test(s.market) && t.laica) || t.line) + '.' : '';
   }
-  const API = { elegir, MANOS, TONOS, TIPO_INTEGRACION, RIQUEZA, CONTENEDOR, VECTORIZABLE, MICRO, microTexto, lineaFicha, lineaParafrasis, riquezaAuto };
+  const API = { elegir, MANOS, manosDelSet, TONOS, TIPO_INTEGRACION, RIQUEZA, CONTENEDOR, VECTORIZABLE, MICRO, microTexto, lineaFicha, lineaParafrasis, riquezaAuto };
   if (typeof window !== 'undefined') window.DIRECCION_ARTE = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })();

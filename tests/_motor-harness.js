@@ -12,7 +12,7 @@ global.document = { getElementById: () => null, querySelectorAll: () => [], quer
   'banco-generado.js', 'banco-costeno.js', 'validacion-archivo.js', 'perfiles-marca.js', 'memoria-local.js',
   'diversidad-saturacion.js', 'inteligencia-mercado.js', 'direccion-arte.js', 'motor-nucleo.js'
 ].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(js, f), 'utf8'), { filename: f }));
-vm.runInThisContext('readStateFromDOM = function () {}; var __locks = {}; _resolveLocks = function () { return __locks; };');
+vm.runInThisContext('readStateFromDOM = function () {}; var __locks = {}; _resolveLocks = function () { return _conPreset(__locks); };');
 const BASE = vm.runInThisContext('JSON.stringify(MOTOR_STATE)');
 const MARCAS = { BERESHITH_CO: ['gospel_es', 'ilustrador'], CrossLampCo: ['gospel_en', 'tatuador'], TOBE_DEPT: ['global_en', 'tatuador'] };
 function generar(cambios) {

@@ -2,7 +2,8 @@
 const assert = require('assert'); const fs = require('fs'); const path = require('path');
 const A = require('../js/direccion-arte.js');
 /* 1. Auto no inyecta nada (comportamiento actual intacto) */
-assert.strictEqual(A.lineaFicha({}, 0), '', 'Auto no emite líneas');
+assert.strictEqual(A.lineaFicha({}, 0), '', 'sin estado no emite líneas');
+assert.ok([0, 1, 2].every(function (i) { return /^MANO DEL ARTISTA «[^»]+»: [^.]+\.$/.test(A.lineaFicha({ artistHand: 'auto', richness: 'auto', container: 'auto' }, i)); }), 'Auto garantiza la mano del artista en cada ficha');
 assert.strictEqual(A.lineaParafrasis({ paraphraseTone: 'auto' }), '');
 /* 2. Rotar: tres fichas distintas */
 const s = { artistHand: 'rotar', richness: 'rotar', concept: 'x', serie: 'y' };
@@ -17,7 +18,8 @@ assert.ok(fijo[0] === fijo[1] && fijo[1] === fijo[2] && /tatuador/i.test(fijo[0]
 ['2', '3', '4', '5'].forEach(function (n) { assert.ok(new RegExp('(exactamente|máximo) ' + n + ' tintas').test(A.lineaFicha({ vectorMode: n }, 0)), 'vector ' + n); });
 /* 5. Paráfrasis: 3–5 palabras, presente, cita */
 const t = A.lineaParafrasis({ paraphraseTone: 'presente_libre' });
-assert.ok(/presente/.test(t) && /3 y 5 palabras/.test(t) && /cita bíblica/.test(t));
+assert.ok(/presente/.test(t) && /3 y 5 palabras/.test(t) && !/cita/.test(t));
+assert.ok(/referencia/.test(A.lineaParafrasis({ paraphraseTone: 'literal_corto' })), 'la cita va solo con «Versículo literal»');
 /* 6. Micro-texto por proveedor: bordado > camiseta > displate; estricto > auto; ninguno prohíbe */
 function mm(o) { return parseFloat(A.microTexto(o).match(/al menos ([\d.]+) mm de alto/)[1]); }
 assert.ok(mm({ product: 'GORRA' }) > mm({ product: 'CAMISETA SOFT' }), 'bordado más grande que DTG');

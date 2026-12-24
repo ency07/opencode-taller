@@ -9,9 +9,9 @@ const p = c => (generar(Object.assign({ workflowMode: 'new', product: 'GORRA' },
 for (const c of [{ brand: 'BERESHITH_CO', market: 'gospel_es', concept: 'Juan 8:12', artistHand: 'auto' }, { market: 'gospel_en', concept: 'Jesus turning over the tables', artistHand: 'auto' }]) {
   const l = (p(c).match(/\nFIGURA DE JESÚS[^\n]*/g) || []);
   ok(l.length === 1, '1 ' + c.market + ': regla de Jesús ' + l.length + ' veces');
-  ok(/MANO DEL ARTISTA/.test(l[0]) && /estampita/.test(l[0]) && /PROTAGONISTA COMPLETO/.test(l[0]) && /SILUETA/.test(l[0]) && /masas? (?:negras|sólidas)/.test(l[0]) && /01A[^.]*01B[^.]*01C/.test(l[0]), '1 ' + c.market + ': regla incompleta');
+  ok(/MANO DEL ARTISTA/.test(l[0]) && /estampita/.test(l[0]) && /PROTAGONISTA COMPLETO/.test(l[0]) && /SILUETA/.test(l[0]) && /masas? (?:negras|sólidas)/.test(l[0]), '1 ' + c.market + ': regla incompleta');
 }
-ok(/FIGURA DE JESÚS[^\n]*usa la MANO DEL ARTISTA elegida/.test(p({ market: 'gospel_en', concept: 'Jesus', artistHand: 'tatuador' })), '1: ignora la mano que eligió el usuario');
+ok((p({ market: 'gospel_en', concept: 'Jesus', artistHand: 'tatuador' }).match(/\nMANO DEL ARTISTA «Tatuador/g) || []).length === 3, '1: ignora la mano que eligió el usuario');
 for (const c of [{ brand: 'TOBE_DEPT', market: 'global_es', concept: 'Un lobo' }, { brand: 'TOBE_DEPT', market: 'colombia', region: 'barranquilla', concept: 'Un burro' }])
   ok(!/FIGURA DE JESÚS/.test(p(c)), '2 ' + c.market + ': regla de Jesús en mercado laico');
 const col = region => p({ brand: 'TOBE_DEPT', market: 'colombia', region, concept: 'Burro sentado en mitad de la calle' });

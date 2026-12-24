@@ -24,15 +24,15 @@
     },
     ilustrador: {
       label: 'Ilustrador — dibujo de libro', nota: '3 tintas, detalle medio, texto y dibujo juntos.',
-      v: { artistHand: 'ilustrador_libro', richness: 'media', container: 'libre', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'presente_libre', capas: 'media' }
+      v: { artistHand: 'auto', richness: 'media', container: 'libre', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'presente_libre', capas: 'media' }
     },
     tatuador: {
       label: 'Tatuador — contorno grueso y mucho detalle', nota: 'Línea de tatuaje, relleno plano, capas completas y micro-texto.',
-      v: { artistHand: 'tatuador', richness: 'densa', container: 'libre', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'presente_libre', capas: 'completa' }
+      v: { artistHand: 'auto', richness: 'densa', container: 'libre', typoIntegration: 'mixta', vectorMode: '3', paraphraseTone: 'presente_libre', capas: 'completa' }
     },
     profesional: {
       label: 'Profesional — diseño de estudio', nota: 'Contenedor tipo escudo, 4 tintas, la mano del artista cambia entre fichas.',
-      v: { artistHand: 'rotar', richness: 'densa', container: 'escudo', typoIntegration: 'dibujo', vectorMode: '4', paraphraseTone: 'presente_libre', capas: 'completa' }
+      v: { artistHand: 'auto', richness: 'densa', container: 'escudo', typoIntegration: 'dibujo', vectorMode: '4', paraphraseTone: 'presente_libre', capas: 'completa' }
     }
   };
 

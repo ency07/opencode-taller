@@ -42,6 +42,8 @@ npm run test:phase5
 
 ## Archivos Clave
 
+- **`docs/REGLAS_DE_DISENO.md`** — reglas fijas de diseño (mano del artista, etc.). Leer antes de tocar el motor.
+
 - `js/motor-nucleo.js` — Orquestador principal
 - `js/export-production.js` — FASE 3: Exportación producción
 - `js/master-artwork.js` — Gestión de Master Artwork

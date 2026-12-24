@@ -11,6 +11,11 @@
   function recuperar() { try { var o = JSON.parse(localStorage.getItem(CLAVE) || '[]'); if (Array.isArray(o)) lista = o; } catch (e) { lista = []; } }
   function msg(id, t, malo) { var e = $(id); if (!e) return; e.textContent = t || ''; e.style.color = malo ? '#eb5757' : ''; }
   function plataformas() { var v = ($('fichaPlat') || {}).value || 'todas'; return v === 'todas' ? ['redbubble', 'displate', 'latostadora'] : v.split(','); }
+  /* La tienda elegida arriba decide la ficha de publicación. */
+  document.addEventListener('change', function (e) {
+    if (!e.target || e.target.id !== 'marketplace') return;
+    var pl = $('fichaPlat'); if (pl && Array.from(pl.options).some(function (o) { return o.value === e.target.value; })) { pl.value = e.target.value; pl.dispatchEvent(new Event('change', { bubbles: true })); }
+  });
   function coleccion() { var c = $('coleccion'); return c ? c.value.trim() : ''; }
   function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
 
