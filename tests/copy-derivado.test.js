@@ -54,12 +54,12 @@ MOTOR_STATE.concept = 'zapato dejado en la puerta de la iglesia';
 MOTOR_STATE.message = '';
 let set = buildCandidate(resolveAudiences(), null);
 let prompt = formatPrompt({ set: set });
-ok(prompt.indexOf('MENSAJE EXACTO: Zapato dejado en la puerta de la iglesia') !== -1,
-  'el header de explore cita el concepto natural');
+ok(prompt.indexOf('MENSAJE EXACTO: Zapato dejado') === -1 && prompt.indexOf('PROPÓN TÚ UNA SOLA FRASE') !== -1,
+  'el concepto se dibuja: el header pide proponer la frase, no lo imprime');
 ok(prompt.toLowerCase().indexOf('ZAPATO DEJADO EN LA PUERTA') === -1,
   'la IA de imagen nunca recibe el concepto convertido en VERSALES');
-ok(prompt.indexOf('COPY LITERAL COMPARTIDO A/B/C (propuesto por el motor): «Zapato dejado en la puerta de la iglesia»') !== -1,
-  'la ficha usa el copy derivado natural');
+ok((prompt.match(/TEXTO: COPY A PROPONER/g) || []).length >= 1 && prompt.indexOf('COPY LITERAL COMPARTIDO') === -1,
+  'la ficha pide proponer la frase');
 ok(prompt.toLowerCase().indexOf('ZAPATO DEJADO EN LA PUERTA DE LA IGLESIA»') === -1,
   'la ficha tampoco lo recibe en VERSALES');
 
@@ -67,8 +67,8 @@ ok(prompt.toLowerCase().indexOf('ZAPATO DEJADO EN LA PUERTA DE LA IGLESIA»') ==
 MOTOR_STATE.workflowMode = 'new';
 set = buildCandidate(resolveAudiences(), null);
 prompt = formatPrompt({ set: set });
-ok(prompt.indexOf('COPY LITERAL (derivado del concepto): «Zapato dejado en la puerta de la iglesia»') !== -1,
-  'en modo contacto el copy derivado llega natural a las fichas');
+ok(prompt.indexOf('COPY LITERAL (derivado del concepto)') === -1 && prompt.indexOf('TEXTO: COPY A PROPONER') !== -1,
+  'en modo contacto el concepto tampoco se imprime en las fichas');
 
 /* --- 4) con mensaje del usuario, el mensaje manda y el concepto no se copia --- */
 MOTOR_STATE.message = 'Vive por fe';

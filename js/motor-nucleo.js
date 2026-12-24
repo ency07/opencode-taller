@@ -1599,14 +1599,21 @@ function _citaEscritaPorUsuario() {
 /* Solo guía las frases que propone la IA; lo que escribe el usuario no se toca. */
 function _vocabularioCosteno() {
   if (typeof GLOSARIO_COSTENO === 'undefined' || !GLOSARIO_COSTENO.length) return '';
-  return 'VOCABULARIO COSTEÑO (solo para las frases que propongas tú; usa una o dos expresiones como máximo, con su sentido exacto y solo si caben de forma natural): '
-    + GLOSARIO_COSTENO.map(function (x) { return '«' + x.es + '» = ' + x.significado; }).join(' · ')
-    + '. No uses jerga de otras regiones («parche», «parce», «sumercé», «chimba»).\n';
+  const fijas = GLOSARIO_COSTENO.slice(0, 8), resto = GLOSARIO_COSTENO.slice(8), n = Math.min(14, resto.length);
+  const ini = ((Number(MOTOR_STATE._generationCounter) || 0) * n) % (resto.length || 1);
+  const lista = fijas.concat(resto.concat(resto).slice(ini, ini + n));
+  return 'VOCABULARIO COSTEÑO (solo para las frases que propongas tú; usa una o dos expresiones como máximo, con su sentido exacto y como las diría un barranquillero): '
+    + lista.map(function (x) { return '«' + x.es + '» = ' + x.significado; }).join(' · ')
+    + '. Así suena: «Cule vaina jopo», «Qué vaina barra», «¡Hey, barro!». No uses jerga de otras regiones («parche», «parce», «sumercé», «chimba»).\n';
 }
 /* Jesús como lo dibujaría un artista de autor, no como imagen devocional. */
 function _reglaFiguraJesus() {
   if (!/^gospel/.test(String(MOTOR_STATE.market || ''))) return '';
-  return 'FIGURA DE JESÚS (solo si aparece; vale también para otros personajes bíblicos): dibújalo con la MANO DEL ARTISTA y el estilo de la ficha, como obra de autor con carácter, no como estampita ni retrato devocional. Evita la fórmula gastada: mirada al cielo, brazos abiertos de frente, halo o rayos detrás de la cabeza, rostro dulce e idealizado, túnica impecable. Muéstralo en la acción o la tensión que narra el pasaje, con rasgos de un hombre judío del siglo I curtido por el trabajo y un encuadre con intención: de espaldas, de perfil en sombra, a contraluz, un plano cerrado de sus manos o su silueta formada por el espacio negativo o las letras; en esos encuadres no aplica PROTAGONISTA COMPLETO. Con dignidad y respeto: ni caricatura ni burla.\n';
+  const mano = String(MOTOR_STATE.artistHand || 'auto') === 'auto'
+    ? 'MANO DEL ARTISTA para esta figura: 01A linograbado (masas cortadas a gubia), 01B tatuador (contorno grueso y relleno negro), 01C cartelista (silueta plana y rotunda)'
+    : 'usa la MANO DEL ARTISTA elegida en cada ficha';
+  return 'FIGURA DE JESÚS (solo si aparece; vale también para otros personajes bíblicos): es un gráfico para ropa, no una lámina de libro ni una estampita. ' + mano
+    + '. Resuélvelo de preferencia en SILUETA: una figura grande hecha con masas sólidas, de alto contraste, con 1 a 3 tintas, donde la luz recortada sugiere rostro, manos y tela sin dibujarlos línea a línea; se reconoce a 3 metros. La figura llena el alto del arte y se funde con las letras (las letras la recortan, la atraviesan o viven dentro de su manto); si la ficha es de texto dominante, la silueta vive dentro o detrás de las letras, nunca como viñeta pequeña debajo. Si el estilo de la ficha es ligero (óleo, acuarela, línea fina, plano), conserva su lenguaje, pero el peso lo dan esas masas. Encuadre con tensión: primer plano recortado, contrapicado, de espaldas, perfil en sombra o solo sus manos en plena acción; en esos encuadres no aplica PROTAGONISTA COMPLETO. Prohibido: escena narrativa pequeña de cuerpo entero, mirada al cielo, brazos abiertos de frente, halo o rayos detrás de la cabeza, rostro dulce e idealizado. Con dignidad y respeto: ni caricatura ni burla.\n';
 }
 function _contextoColombia() {
   const region = String(MOTOR_STATE.region || '');
@@ -5002,18 +5009,9 @@ function formatPrompt(result) {
   const contactFunction = contactDNA && set.A ? String(set.A.funcionSimbolica || '').trim() : '';
   const contactMainText = String(MOTOR_STATE.message || '').trim().replace(/\s+/g, ' ');
   const contactSupportText = String(MOTOR_STATE.support || '').trim().replace(/\s+/g, ' ');
-  /* Copy compartido. Gospel ES no recurre a frases de banco cuando falta
-     concepto: solo deriva una frase del concepto explícito y la fija una vez. */
-  const gospelESCopy = isGospelES
-    ? _resolveGospelESCopy(MOTOR_STATE.message, String(MOTOR_STATE.concept || '').trim() || '—', MOTOR_STATE.allowAutoCopy !== false)
-    : null;
-  const gospelENCopy = isGospelEN
-    ? _resolveGospelENCopy(MOTOR_STATE.message, String(MOTOR_STATE.concept || '').trim() || '—', MOTOR_STATE.allowAutoCopy !== false)
-    : null;
-  const _conceptoUsuario = String(MOTOR_STATE.concept || '').trim() || '—';
-  const sharedDerivedCopy = !typedMessage
-    ? (isGospelES ? gospelESCopy.text : (isGospelEN ? gospelENCopy.text : (isSecular ? _resolveSecularCopy('', _conceptoUsuario) : _resolveSharedCopy(_conceptoUsuario, MOTOR_STATE.market))))
-    : '';
+  /* El concepto es lo que se DIBUJA, nunca la frase impresa: sin mensaje escrito, la IA propone una sola frase
+     (idéntica en A/B/C). Antes un concepto corto se imprimía como rótulo y contradecía «EL CONCEPTO NO ES TEXTO DEL ARTE». */
+  const sharedDerivedCopy = '';
   /* En explore sin mensaje, el motor fija UNA frase literal compartida para
      A/B/C (no delega inventarla a la IA de imagen, que no puede coordinarla). */
   const sharedExploreCopy = (isExplore && !String(MOTOR_STATE.message || '').trim())

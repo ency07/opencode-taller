@@ -52,7 +52,7 @@ const prompt=formatPrompt({set});
 ok(prompt.includes(MOTOR_STATE.visualIdentity),'identidad visual presente en prompt');
 ok(prompt.includes('PALETA VINCULADA A IDENTIDAD'),'autoridad cromática declarada');
 ok(prompt.includes('FIDELIDAD DEL CONCEPTO'),'concepto abstracto protegido');
-ok(prompt.includes('COPY CANÓNICO SECULAR')||prompt.includes('COPY LITERAL COMPARTIDO A/B/C'),'copy único compartido A/B/C');
+ok(prompt.includes('PROPÓN TÚ UNA SOLA FRASE')&&!prompt.includes('COPY CANÓNICO'),'sin mensaje la IA propone una sola frase; el concepto no se imprime');
 ok(!prompt.includes('debe interactuar físicamente con las letras de forma plausible'),'no se fuerza interacción física');
 const badSet={A:Object.assign({},set.A),B:Object.assign({},set.B),C:Object.assign({},set.C)};
 badSet.C.familiaColor='tierra cálida';

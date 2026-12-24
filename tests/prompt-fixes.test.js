@@ -65,14 +65,13 @@ MOTOR_STATE.support = '';
 const SET1 = { A: ficha('BALANCEADO'), B: ficha('TEXTO_DOMINANTE'), C: ficha('OBJETO_DOMINANTE') };
 const out = formatPrompt({ set: SET1 });
 
-/* Fix 1: copy literal compartido, idéntico en A/B/C */
-const lits = out.match(/COPY LITERAL COMPARTIDO A\/B\/C \(propuesto por el motor\): «([^»]+)»/g) || [];
-ok(lits.length === 3, 'Fix1: las 3 fichas deben citar el copy literal (hay ' + lits.length + ')');
-ok(new Set(lits).size === 1, 'Fix1: la frase debe ser IDÉNTICA en A/B/C (distintas: ' + new Set(lits).size + ')');
-const frase = (out.match(/COPY LITERAL COMPARTIDO A\/B\/C \(propuesto por el motor\): «([^»]+)»/) || [])[1] || '';
-ok(frase.length > 0, 'Fix1: la frase compartida no puede estar vacía');
+/* Fix 1: una sola frase propuesta, con la misma instrucción en A/B/C (el concepto se dibuja, no se imprime) */
+const propuestas = o => o.match(/TEXTO: COPY A PROPONER[^\n]*/g) || [];
+const lits = propuestas(out);
+ok(lits.length === 3, 'Fix1: las 3 fichas deben pedir la frase (hay ' + lits.length + ')');
+ok(new Set(lits).size === 1 && /decídela una vez[^\n]*idéntico en A\/B\/C/.test(lits[0] || ''), 'Fix1: la frase debe ser UNA e idéntica en A/B/C');
 ok(out.indexOf('define palabras exactas de una frase principal original') === -1, 'Fix1: no debe delegar inventar el copy a la IA de imagen');
-ok(out.indexOf('MENSAJE EXACTO: ' + frase) !== -1, 'Fix1: la cabecera debe mostrar el mismo literal');
+ok(/MENSAJE EXACTO: NO ESCRITO POR EL USUARIO: PROPÓN TÚ UNA SOLA FRASE/.test(out), 'Fix1: la cabecera pide la misma frase');
 
 /* Fix 2: guardia anti-manos */
 ok(out.indexOf('Prohibido añadir manos, brazos, personas') !== -1, 'Fix2: falta la guardia explícita anti-manos');
@@ -128,20 +127,18 @@ MOTOR_STATE.message = '';
 MOTOR_STATE.concept = 'niño en brazos del Maestro sin miedo';
 MOTOR_STATE.explorationBrief = null;
 const outNino = formatPrompt({ set: { A: ficha('BALANCEADO'), B: ficha('TEXTO_DOMINANTE'), C: ficha('OBJETO_DOMINANTE') } });
-const litsNino = outNino.match(/COPY LITERAL COMPARTIDO A\/B\/C \(propuesto por el motor\): «([^»]+)»/g) || [];
-ok(litsNino.length === 3 && new Set(litsNino).size === 1, 'concepto gospel: copy literal idéntico en A/B/C');
-ok(outNino.indexOf('«Niño en brazos del Maestro sin miedo»') !== -1, 'el copy debe derivar del concepto literal (natural, sin VERSALES)');
+ok(propuestas(outNino).length === 3 && new Set(propuestas(outNino)).size === 1, 'concepto gospel: una sola frase propuesta en A/B/C');
 ok(outNino.indexOf('NACIDO PARA RODAR') === -1, 'el banco genérico no debe decidir sobre un concepto real');
-ok(outNino.indexOf('MENSAJE EXACTO: Niño en brazos del Maestro sin miedo') !== -1, 'la cabecera muestra el derivado');
+ok(outNino.indexOf('MENSAJE EXACTO: Niño en brazos') === -1, 'la escena no se imprime como mensaje');
 
-/* Contacto sin mensaje: literal derivado, no invención por ficha */
+/* Contacto sin mensaje: una frase propuesta para las tres, no una por ficha */
 MOTOR_STATE.workflowMode = 'new';
 MOTOR_STATE.message = '';
 MOTOR_STATE.concept = 'cruz y roca firme';
 MOTOR_STATE.explorationBrief = null;
 const outContact = formatPrompt({ set: { A: ficha('BALANCEADO'), B: ficha('TEXTO_DOMINANTE'), C: ficha('OBJETO_DOMINANTE') } });
 ok(outContact.indexOf('COPY PROPUESTO: escribir frase') === -1, 'contacto sin mensaje: no debe delegar inventar');
-ok(count(outContact, '«Cruz y roca firme»') >= 3, 'contacto sin mensaje: literal derivado en las 3 fichas');
+ok(propuestas(outContact).length === 3 && new Set(propuestas(outContact)).size === 1 && outContact.indexOf('«Cruz y roca firme»') === -1, 'contacto sin mensaje: una sola frase propuesta; el concepto no se imprime');
 
 /* Vacío total en mercado secular: no inventar copy si no hay concepto ni mensaje. */
 MOTOR_STATE.workflowMode = 'explore';

@@ -84,12 +84,12 @@ for (const caso of MERCADOS) {
   ok((p.match(/TEXTO: COPY PRINCIPAL LITERAL: «/g) || []).length >= 1,
     caso.market + ': las fichas deben usar el copy principal literal');
 
-  /* --- sin mensaje: se mantiene el canónico derivado del concepto --- */
+  /* --- sin mensaje: la IA propone UNA frase; el concepto se dibuja, no se imprime --- */
   const s = promptFor(caso.market, '', caso.concepto, 'explore');
   const me = mensajeExacto(s);
-  ok(me.length > 0, caso.market + ': explore sin mensaje debe fijar un MENSAJE EXACTO derivado');
-  ok(s.includes('COPY CANÓNICO'), caso.market + ': sin mensaje debe conservar el copy canónico');
-  ok(s.includes('«' + me + '»'), caso.market + ': COPY y MENSAJE EXACTO deben coincidir sin mensaje');
+  ok(me.length > 0, caso.market + ': explore sin mensaje debe indicar quién pone la frase');
+  ok(s.includes('PROPÓN TÚ UNA SOLA FRASE') && !s.includes('COPY CANÓNICO'), caso.market + ': sin mensaje la IA propone la frase');
+  ok(!s.includes('MENSAJE EXACTO: ' + caso.concepto), caso.market + ': el concepto no puede salir como mensaje');
   ok(!s.includes('«' + caso.mensaje + '»'), caso.market + ': no debe colarse el mensaje del caso anterior');
 }
 
