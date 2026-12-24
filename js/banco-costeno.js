@@ -3403,6 +3403,20 @@ function getCostenoMotivos(familia, n, seed) {
   return res;
 }
 
+/* Vocabulario costeño para las frases que propone la IA (lista de Grok del 24-12-2026, depurada: sin insultos,
+   sin marcas ni clubes y sin palabras de significado dudoso). */
+const GLOSARIO_COSTENO = [
+  { es: 'Ajá', significado: 'sí, saludo o «¿y entonces?»' }, { es: 'Eche', significado: 'reclamo o sorpresa' },
+  { es: 'Erda', significado: 'asombro o frustración' }, { es: 'Ajo', significado: 'admiración, «¡qué impresionante!»' },
+  { es: 'Cule', significado: 'refuerza lo que sigue: «cule calor» = tremendo calor' }, { es: 'Cipote', significado: 'enorme, impresionante' },
+  { es: 'Mamar gallo', significado: 'bromear, tomar el pelo' }, { es: 'Cógela suave', significado: 'tómalo con calma' },
+  { es: 'Llave', significado: 'amigo de confianza' }, { es: 'Ey, loco', significado: 'para llamar a alguien' },
+  { es: 'Fogaje', significado: 'calor sofocante' }, { es: 'Bololó', significado: 'alboroto, desorden alegre' },
+  { es: 'Espeluque', significado: 'desenfreno de baile y fiesta' }, { es: 'Se formó', significado: 'arrancó la fiesta o el lío' },
+  { es: 'Barajustar', significado: 'salir corriendo del susto' }, { es: 'Currambero', significado: 'barranquillero' },
+  { es: 'Ñapa', significado: 'lo que regalan de más en una compra' }, { es: 'Cucayo', significado: 'arroz pegado y tostado del fondo de la olla' }
+];
+window.GLOSARIO_COSTENO = GLOSARIO_COSTENO;
 window.BANCO_COSTENO = BANCO_COSTENO;
 window.BANCO_COSTENO_FAMILIAS = BANCO_COSTENO_FAMILIAS;
 window.getCostenoMotivos = getCostenoMotivos;

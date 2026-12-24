@@ -1596,10 +1596,22 @@ function _citaEscritaPorUsuario() {
   });
 }
 /* Contexto de Colombia según la región elegida; el humor nunca se impone a un tema serio. */
+/* Solo guía las frases que propone la IA; lo que escribe el usuario no se toca. */
+function _vocabularioCosteno() {
+  if (typeof GLOSARIO_COSTENO === 'undefined' || !GLOSARIO_COSTENO.length) return '';
+  return 'VOCABULARIO COSTEÑO (solo para las frases que propongas tú; usa una o dos expresiones como máximo, con su sentido exacto y solo si caben de forma natural): '
+    + GLOSARIO_COSTENO.map(function (x) { return '«' + x.es + '» = ' + x.significado; }).join(' · ')
+    + '. No uses jerga de otras regiones («parche», «parce», «sumercé», «chimba»).\n';
+}
+/* Jesús como lo dibujaría un artista de autor, no como imagen devocional. */
+function _reglaFiguraJesus() {
+  if (!/^gospel/.test(String(MOTOR_STATE.market || ''))) return '';
+  return 'FIGURA DE JESÚS (solo si aparece; vale también para otros personajes bíblicos): dibújalo con la MANO DEL ARTISTA y el estilo de la ficha, como obra de autor con carácter, no como estampita ni retrato devocional. Evita la fórmula gastada: mirada al cielo, brazos abiertos de frente, halo o rayos detrás de la cabeza, rostro dulce e idealizado, túnica impecable. Muéstralo en la acción o la tensión que narra el pasaje, con rasgos de un hombre judío del siglo I curtido por el trabajo y un encuadre con intención: de espaldas, de perfil en sombra, a contraluz, un plano cerrado de sus manos o su silueta formada por el espacio negativo o las letras; en esos encuadres no aplica PROTAGONISTA COMPLETO. Con dignidad y respeto: ni caricatura ni burla.\n';
+}
 function _contextoColombia() {
   const region = String(MOTOR_STATE.region || '');
   if (region === 'barranquilla' || region === 'costa_caribe') {
-    return 'CONTEXTO LOCAL (Costa Caribe colombiana' + (region === 'barranquilla' ? ', Barranquilla' : '') + '): luz, color y ambiente caribeños, sin clichés turísticos ni objetos o texto añadidos; si propones frases, habla costeña natural y sin groserías. HUMOR: mamadera de gallo solo si el concepto o la frase van en ese tono; si el tema es serio, de fe o de duelo, respeta su tono.\n';
+    return 'CONTEXTO LOCAL (Costa Caribe colombiana' + (region === 'barranquilla' ? ', Barranquilla' : '') + '): luz, color y ambiente caribeños, sin clichés turísticos ni objetos o texto añadidos; si propones frases, habla costeña natural y sin groserías. HUMOR: mamadera de gallo solo si el concepto o la frase van en ese tono; si el tema es serio, de fe o de duelo, respeta su tono.\n' + _vocabularioCosteno();
   }
   const regiones = (typeof POD_MARKET_REGIONS !== 'undefined' && POD_MARKET_REGIONS.colombia) || [];
   const elegida = regiones.filter(function (r) { return r.id === region && r.id !== 'todas'; })[0];
@@ -5249,6 +5261,7 @@ function formatPrompt(result) {
     + (fichasSoloTexto.length ? ' La ficha ' + fichasSoloTexto.join(', ') + ' es SOLO_TEXTO: no lleva dibujo.' : '');
   if (_conceptoSoloCita(conceptoEscrito)) o += 'CONCEPTO BÍBLICO: «' + conceptoEscrito + '» es una referencia, no un objeto ni una frase para escribir: identifica el pasaje y dibuja lo que su contenido nombra (personas, animales, objetos, paisaje o símbolos), sin inventar hechos que no narra. ' + (_citaEscritaPorUsuario() ? 'La referencia se escribe solo donde el usuario la escribió (ver COPY y TEXTOS), en ningún otro lugar.' : 'La referencia NO se escribe en ninguna parte del arte.') + ' Trátalo como concepto concreto. Si lo que nombra es intangible (luz, verdad, vida, gracia), dibújalo con un objeto o escena concreta que lo haga visible y se entienda sin leer el texto; nunca solo con rayos, manchas o formas. En las reglas que prohíben añadir elementos no nombrados, cuenta como nombrado lo que nombra el pasaje y el objeto elegido para hacerlo visible.' + notaFichas + '\n';
   else if (conceptoEscrito) o += 'CÓMO LEER EL CONCEPTO: si describe una escena, personaje, animal u objeto concreto, DIBÚJALO COMPLETO tal como está escrito, con todos sus elementos; si es una idea abstracta, dale un PROTAGONISTA CONCRETO: elige un objeto, animal, planta o elemento de la naturaleza que la encarne, con una acción o un estado que cuente la idea y que se entienda sin leer el texto. La geometría, los trazos, las manchas y los rayos solo acompañan a ese protagonista; nunca son el motivo. En las reglas que prohíben añadir elementos, ese protagonista cuenta como nombrado. No inventes personas, relatos ni citas, y evita el símbolo más gastado si otro cuenta lo mismo.' + notaFichas + '\n';
+  o += _reglaFiguraJesus();
   if (cultDir) o += 'CULTURA: ' + cultDir + '\n';
   if (legalDir) o += 'LEGAL: ' + legalDir + '\n';
   if (productRule) o += 'PRODUCTO: ' + productRule + '\n';
