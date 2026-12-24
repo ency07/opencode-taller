@@ -93,3 +93,7 @@ body.pasos-on:not(.pp-listo) .main-grid{opacity:0;animation:ppReveal 0s linear 2
   #ppPie{padding:8px 16px 12px;flex-direction:column;align-items:stretch;gap:6px}#ppPie .info{font-size:13px}
   .pp-bot button{flex:1;padding:10px 8px !important}.pp-bot #ppSig{flex:1.7}
 }
+
+/* Propuestas según la idea */
+#ppMotivos .pp-chip,#ppListos .pp-chip{text-align:left;max-width:100%}#ppIdeasMsg{margin:10px 0 0;color:#a9adb8;font-size:14px}#ppIdeasMsg:empty{display:none}#ppIdeasAcc{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 10px}#btnConectarIA{margin-top:8px;display:block}
+#ppIdea .hint{display:none}

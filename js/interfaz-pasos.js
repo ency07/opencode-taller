@@ -35,7 +35,7 @@
     var concepto = String(d.concepto || '').trim();
     if (d.inicio === 'chat' && !concepto) return 'Pega la respuesta del chat, pulsa «Leer ideas» y carga una.';
     if (/^gospel/.test(d.mercado || '') && !concepto && (d.motivos || []).filter(Boolean).length < 3) {
-      return 'En las marcas de fe el Taller no inventa temas bíblicos: elige un motivo o escribe tu idea.';
+      return 'En las marcas de fe el Taller no inventa temas bíblicos: escribe tu idea o elige un motivo.';
     }
     return '';
   }
@@ -61,7 +61,8 @@
     ppMas2: ['audienceSet', 'audienceMulti', 'subniche', 'dominio', 'dominioHelp', 'language'],
     ppTienda: ['stampSize'],
     ppMas3: ['stampSide', 'printMethod', 'capApplication', 'displateGenre'],
-    ppTextos: ['concept', 'message'],
+    ppIdea: ['concept'],                                                            /* primero la idea: de ella salen las propuestas */
+    ppTextos: ['message'],
     ppMas4: ['support', 'microtextos', 'serie', 'coleccion', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC'],
     ppChat: ['puenteIdeas'],
     ppImagen: ['varPanel'],
@@ -107,6 +108,7 @@
 
   var paso = 1, tool = null, inicio = 'nada', elegido = null, creando = false, restaurando = false;
   var tipoSel = null, presetSel = null, motivoSel = null, alcance = 'ABC', conceptoAuto = '';
+  var sugSel = null, sugIdea = '', sugVuelta = 0, ideasIA = { idea: '', lista: [] }, verListos = false, ideasMsg = '';   /* propuestas según la idea */
 
   /* ---- Ayudas ---- */
   function val(id) { var e = $(id); return e ? e.value : ''; }
@@ -168,6 +170,7 @@
     if (d) cambiar('language', 'auto');
     sinPreset(); tipoSel = null; cambiar('tipoDiseno', 'auto');
     aplicarNivelMarca();
+    if (sugSel) soltarSugerencia();   /* salía de los bancos de otro mercado */
     if (motivoSel) { if (listaMotivos().some(function (m) { return m.id === motivoSel; })) ponerMotivo(motivoSel); else quitarMotivo(); }
   }
   function elegirMarca(id) { cambiar('brand', id); aplicarMarca(); guardar(); pintar(); }
@@ -175,7 +178,7 @@
   /* ---- Motivos ---- */
   function listaMotivos() { return window.motivosParaMarca ? window.motivosParaMarca(esLaico(val('brand'), val('market')) ? 'TOBE_DEPT' : 'BERESHITH_CO') : []; }
   function quitarMotivo() {
-    motivoSel = null;
+    motivoSel = null; sugSel = null;
     if (conceptoAuto && val('concept').trim() === conceptoAuto) cambiar('concept', '');
     conceptoAuto = '';
     ['A', 'B', 'C'].forEach(function (k) { cambiar('motivoVisualCustom' + k, ''); cambiar('motivoVisual' + k, 'auto'); });
@@ -184,7 +187,7 @@
   function ponerMotivo(id) {
     var m = listaMotivos().filter(function (x) { return x.id === id; })[0]; if (!m || !window.aplicarMotivoAprobado) return;
     ['A', 'B', 'C'].forEach(function (k) { cambiar('motivoVisualCustom' + k, ''); cambiar('motivoVisual' + k, 'auto'); });
-    motivoSel = id; window.aplicarMotivoAprobado(id, alcance, document);
+    motivoSel = id; sugSel = null; window.aplicarMotivoAprobado(id, alcance, document);
     /* el motivo va en el idioma del diseño, no en el de la marca */
     var t = enEspanol(val('market'), val('language')) ? m.es : m.en;
     (alcance === 'ABC' ? ['A', 'B', 'C'] : ['A']).forEach(function (k) { var i = $('motivoVisualCustom' + k); if (i) i.value = t; });
@@ -194,11 +197,41 @@
   }
   /* al recargar o reutilizar del historial, los campos ya traen el motivo: se reconoce por su texto */
   function reconocerMotivo() {
-    var t = motivos(); if (!t[0]) { if (motivoSel) motivoSel = null; return; }
+    var t = motivos(); if (!t[0]) { motivoSel = null; sugSel = null; return; }
     var m = (window.MOTIVOS_APROBADOS || []).filter(function (x) { return x.es === t[0] || x.en === t[0]; })[0];
-    motivoSel = m ? m.id : null; if (!m) return;
+    motivoSel = m ? m.id : null; if (!m) { if (sugSel !== t[0]) { sugSel = t[0]; sugIdea = ideaPropia(); } alcance = t[1] === t[0] && t[2] === t[0] ? 'ABC' : 'A'; return; }
     alcance = t[1] === t[0] && t[2] === t[0] ? 'ABC' : 'A';
     if (val('concept').trim() === t[0]) conceptoAuto = t[0];
+  }
+
+  /* ---- Propuestas según la idea (js/ideas-dibujo.js): no toca la idea escrita, solo dice qué se ve ---- */
+  function soltarSugerencia() { sugSel = null; ['A', 'B', 'C'].forEach(function (k) { cambiar('motivoVisualCustom' + k, ''); cambiar('motivoVisual' + k, 'auto'); }); }
+  function ponerSugerencia(t) {
+    if (motivoSel) quitarMotivo();
+    soltarSugerencia();
+    (alcance === 'ABC' ? ['A', 'B', 'C'] : ['A']).forEach(function (k) { cambiar('motivoVisual' + k, 'personalizar'); cambiar('motivoVisualCustom' + k, t); });
+    sugSel = t; sugIdea = ideaPropia();
+  }
+  function reponerDibujo() { if (motivoSel) ponerMotivo(motivoSel); else if (sugSel) ponerSugerencia(sugSel); }
+  function propuestas(idea) {
+    var I = window.IdeasDibujo; if (!I || !idea) return [];
+    var ia = ideasIA.idea === idea ? ideasIA.lista : [], es = enEspanol(val('market'), val('language'));
+    var bancos = I.proponer({ idea: idea, mercado: val('market'), espanol: es, max: 6, vuelta: sugVuelta }).map(function (x) { return x.texto; });
+    var out = ia.concat(bancos.filter(function (x) { return ia.indexOf(x) === -1; })).slice(0, ia.length ? 10 : 6);
+    if (sugSel && out.indexOf(sugSel) === -1) out.unshift(sugSel);
+    return out;
+  }
+  function pedirIdeasIA(idea, btn) {
+    var I = window.IdeasDibujo, m = val('market');
+    if (!I.hayClave()) { ideasMsg = 'Para esto hace falta una clave de IA. Pégala en el panel que se abrió y vuelve a pulsar.'; pintarPaso4(); if (window.openAIPanel) window.openAIPanel(); return; }
+    btn.disabled = true; $('ppIdeasMsg').textContent = 'Pidiendo ideas…';
+    I.pedirIA({ idea: idea, mercado: m, espanol: enEspanol(m, val('language')) }).then(function (r) {
+      if (ideaPropia() !== idea) return;   /* la idea cambió mientras tanto */
+      if (!r.ok) { ideasMsg = r.error === 'sin-clave' ? 'Falta la clave de IA.' : 'La IA no respondió bien. ' + r.error; pintarPaso4(); return; }
+      ideasIA = { idea: idea, lista: r.ideas };
+      ideasMsg = I.guardarIA(m, r.ideas).ok ? r.ideas.length + ' ideas de ' + r.via + '. Guardadas en tu banco «' + I.BANCO_IA + '».' : r.ideas.length + ' ideas de ' + r.via + '.';
+      pintarPaso4();
+    });
   }
 
   /* ---- Pintar cada paso ---- */
@@ -246,20 +279,32 @@
     var chat = inicio === 'chat', img = inicio === 'imagen', gospel = /^gospel/.test(val('market'));
     $('ppTit4').textContent = chat ? 'Pega las ideas y elige una pieza' : (img ? '¿Qué conservas y qué cambias?' : '¿Qué se ve y qué dice?');
     $('ppSub4').textContent = chat ? 'El producto y el estilo vienen en cada idea.' : (img ? 'Cuando pegues el prompt en tu IA de imagen, adjunta también esta imagen.' :
-      (gospel ? 'En las marcas de fe el Taller no inventa temas bíblicos: elige un motivo o escribe tu idea.' : 'Todo es opcional: si lo dejas vacío, el Taller propone.'));
+      (gospel ? 'En las marcas de fe el Taller no inventa temas bíblicos: escribe tu idea o elige un motivo.' : 'Todo es opcional: si lo dejas vacío, el Taller propone.'));
     off($('ppChat'), !chat); off($('ppImagen'), !img); off($('ppMotivosCaja'), chat || img);
     var pu = $('puenteIdeas'); if (pu && chat) pu.open = true;
     var vp = $('varPanel'); if (vp && img) { vp.open = true; vp.style.display = ''; }
     reconocerMotivo();
     var lista = listaMotivos(), concepto = ideaPropia(), ms = $('ppMotivos'); ms.textContent = '';
-    if (!gospel || concepto) ms.appendChild(chip(concepto ? 'Que salga de mi idea' : 'Que el Taller decida', !motivoSel, function () { quitarMotivo(); pintar(); }));
-    lista.forEach(function (m) { ms.appendChild(chip(MOTIVO_CORTO[m.id] || m.es, motivoSel === m.id, function () { ponerMotivo(m.id); pintar(); })); });
+    var sug = chat || img ? [] : propuestas(concepto), acc = $('ppIdeasAcc'), ls = $('ppListos'), listosAbiertos = verListos || !!motivoSel; acc.textContent = ''; ls.textContent = '';
+    if (!gospel || concepto) ms.appendChild(chip(concepto ? 'Que salga de mi idea' : 'Que el Taller decida', !motivoSel && !sugSel, function () { quitarMotivo(); pintar(); }));
+    sug.forEach(function (t) { ms.appendChild(chip(t.charAt(0).toUpperCase() + t.slice(1), sugSel === t, function () {
+      ponerSugerencia(t); if (ideasIA.lista.indexOf(t) !== -1 && window.addPersonalObjects) window.addPersonalObjects(val('market'), null, [t]);   /* elegirla es aprobarla: entra al banco que usa el motor */
+      pintar(); })); });
+    $('ppIdeasMsg').textContent = !concepto ? '' : (ideasMsg || (sug.length ? 'Salen de tu idea y de tus bancos. Elige una o deja «Que salga de mi idea».' : 'Tus bancos no tienen nada parecido. Sigue con tu idea o pide ideas a la IA.'));
+    off(acc, !concepto || chat || img); off(ls, !concepto || !listosAbiertos);
+    if (concepto && !chat && !img) {
+      if (sug.length > 5 && ideasIA.idea !== concepto) acc.appendChild(boton('', 'Otras ideas', function () { sugVuelta++; pintarPaso4(); }));
+      if (window.IdeasDibujo) { var bIA = boton('', 'Proponer con IA', function () { pedirIdeasIA(concepto, bIA); }); acc.appendChild(bIA); }
+      if (lista.length) acc.appendChild(boton('', listosAbiertos ? 'Ocultar motivos listos' : 'Ver los ' + lista.length + ' motivos listos', function () { verListos = !listosAbiertos; if (listosAbiertos && motivoSel) quitarMotivo(); pintar(); }));
+    }
+    var destino = concepto ? ls : ms;
+    lista.forEach(function (m) { destino.appendChild(chip(MOTIVO_CORTO[m.id] || m.es, motivoSel === m.id, function () { ponerMotivo(m.id); pintar(); })); });
     /* sin idea escrita, en Gospel los 3 diseños necesitan el motivo */
     var soloTres = gospel && !concepto;
     if (soloTres && alcance !== 'ABC') { alcance = 'ABC'; if (motivoSel) ponerMotivo(motivoSel); }
     var al = $('ppAlcance'); al.textContent = '';
-    off($('ppAlcanceCaja'), !motivoSel || soloTres);
-    [['ABC', 'En los 3 diseños'], ['A', 'Solo en el A']].forEach(function (a) { al.appendChild(chip(a[1], alcance === a[0], function () { alcance = a[0]; ponerMotivo(motivoSel); pintar(); })); });
+    off($('ppAlcanceCaja'), !(motivoSel || sugSel) || soloTres);
+    [['ABC', 'En los 3 diseños'], ['A', 'Solo en el A']].forEach(function (a) { al.appendChild(chip(a[1], alcance === a[0], function () { alcance = a[0]; reponerDibujo(); pintar(); })); });
   }
   function presetsDe(tipo) { return (window.PRESETS_TALLER || []).filter(function (p) { return p.tipo === tipo && (p.id !== 'lamina_displate' || val('product') === 'DISPLATE') && (!p.patron || /^(MOCHILA|TOTE BAG|FUNDA MÓVIL)$/.test(val('product'))) && (p.id !== 'versiculo_literal' || /^gospel/.test(val('market'))); }); }
   /* Sin preset elegido, el motor no debe seguir usando el anterior. */
@@ -320,6 +365,7 @@
     if (inicio === 'imagen') return 'Sale de tu imagen';
     var c = ideaPropia(); if (c) return cortar(c, 60);
     if (motivoSel) return MOTIVO_CORTO[motivoSel] || 'Motivo elegido';
+    if (sugSel) return cortar(sugSel, 60);
     if (motivos().some(Boolean)) return cortar(motivos().filter(Boolean)[0], 60);
     return falta() ? 'Falta elegirla' : 'La propone el Taller';
   }
@@ -444,7 +490,7 @@
     col.appendChild(seccion(1, '<h1 class="pp-q">¿Con qué empiezas?</h1><p class="pp-sub">Según lo que elijas, el Taller te muestra solo los pasos que necesitas.</p><div id="ppInicio" class="pp-grid pp-dos"></div><h2 class="pp-h">¿Ya tienes un diseño aprobado?</h2><div id="ppAprobado" class="pp-chips"></div>'));
     col.appendChild(seccion(2, '<h1 class="pp-q">¿Para quién es?</h1><p class="pp-sub">Elige la marca. El mercado y el idioma se llenan solos.</p><h2 class="pp-h">Marca</h2><div id="ppMarca" class="pp-grid pp-dos"></div><div id="ppAvisoMarca"></div><h2 class="pp-h" id="ppAutoTit"></h2><div id="ppAutoCampos" class="pp-campos"></div><div id="ppMas2" class="pp-campos"></div>'));
     col.appendChild(seccion(3, '<h1 class="pp-q">¿En qué producto?</h1><p class="pp-sub">El Taller adapta el tamaño, las tintas y la composición.</p><h2 class="pp-h">Producto</h2><div id="ppProducto"></div><div id="ppTienda" class="pp-campos pp-sep"></div><div id="ppMas3" class="pp-campos"></div>'));
-    col.appendChild(seccion(4, '<h1 class="pp-q" id="ppTit4"></h1><p class="pp-sub" id="ppSub4"></p><div id="ppChat"></div><div id="ppImagen"></div><div id="ppMotivosCaja"><h2 class="pp-h">Qué dibujar</h2><div id="ppMotivos" class="pp-chips"></div><div id="ppAlcanceCaja"><h2 class="pp-h">Dónde usarlo</h2><div id="ppAlcance" class="pp-chips"></div></div></div><div id="ppTextos" class="pp-campos pp-sep"></div><div id="ppMas4" class="pp-campos"></div>'));
+    col.appendChild(seccion(4, '<h1 class="pp-q" id="ppTit4"></h1><p class="pp-sub" id="ppSub4"></p><div id="ppChat"></div><div id="ppImagen"></div><div id="ppIdea" class="pp-campos"></div><div id="ppMotivosCaja"><h2 class="pp-h">Qué dibujar</h2><div id="ppMotivos" class="pp-chips"></div><p id="ppIdeasMsg" class="hint" role="status"></p><div id="ppIdeasAcc" class="pp-mas"></div><div id="ppListos" class="pp-chips"></div><div id="ppAlcanceCaja"><h2 class="pp-h">Dónde usarlo</h2><div id="ppAlcance" class="pp-chips"></div></div></div><div id="ppTextos" class="pp-campos pp-sep"></div><div id="ppMas4" class="pp-campos"></div>'));
     col.appendChild(seccion(5, '<h1 class="pp-q">¿Cómo quieres que se vea?</h1><p class="pp-sub">Si no tocas nada, decide el Taller.</p><div id="ppTipos" class="pp-grid"></div><div id="ppPresetsCaja"><h2 class="pp-h">Atajos listos para este tipo</h2><div id="ppPresets" class="pp-grid"></div></div><div id="ppMas5" class="pp-campos"></div>'));
     var reales = el('div', 'pp-off'); reales.id = 'ppReales'; col.appendChild(reales);
     wrap.appendChild(col); wrap.appendChild(lado); izq.insertBefore(wrap, izq.firstChild);
@@ -522,16 +568,22 @@
     var td = val('tipoDiseno'); tipoSel = td && td !== 'auto' ? td : null;
     RECORDAR.concat(['concept', 'message']).forEach(function (i) {
       var e = $(i); if (!e) return;
-      e.addEventListener('change', function () { if (restaurando) return; guardar(); if ((i === 'market' || i === 'language') && motivoSel) { if (listaMotivos().some(function (m) { return m.id === motivoSel; })) ponerMotivo(motivoSel); else quitarMotivo(); } if (!creando) pintar(); });
+      e.addEventListener('change', function (ev) { if (restaurando) return; guardar();
+        /* al salir del campo de texto no se redibuja el paso 4: el clic que lo cerró se perdía porque el botón se rehacía debajo */
+        if (ev && ev.isTrusted && (i === 'concept' || i === 'message')) { pintarPaso2(); pintarLado(); pintarPie(); return; }
+        if ((i === 'market' || i === 'language') && motivoSel) { if (listaMotivos().some(function (m) { return m.id === motivoSel; })) ponerMotivo(motivoSel); else quitarMotivo(); } if (!creando) pintar(); });
     });
     var wm = $('workflowMode'); if (wm) wm.addEventListener('change', function () {
       if (wm.value === 'variation' && inicio !== 'imagen') inicio = 'imagen'; else if ((wm.value === 'explore' || wm.value === 'new') && inicio === 'imagen') inicio = wm.value === 'new' ? 'idea' : 'nada'; else return;
       guardar(); if (!tool) { pintar(); aplicar(); }
     });
-    var c = $('concept'); if (c) c.addEventListener('input', function () { pintarLado(); pintarPie(); });
+    var c = $('concept'), espera = null; if (c) c.addEventListener('input', function () {
+      pintarLado(); pintarPie(); clearTimeout(espera);
+      espera = setTimeout(function () { sugVuelta = 0; ideasMsg = ''; if (sugSel && ideaPropia() !== sugIdea) soltarSugerencia(); if (paso === 4) pintarPaso4(); pintarLado(); }, 350);
+    });
     var pl = $('puenteLista'); if (pl) pl.addEventListener('click', function (e) {
       if (!e.target.closest('[data-puente-idea],[data-puente-gen]')) return;
-      motivoSel = null; pintar();
+      motivoSel = null; sugSel = null; pintar();
       if (e.target.closest('[data-puente-gen]') && hayResultado()) { elegido = null; aviso('Listas. Copia el prompt aquí mismo o mira el paso 6, Resultado.'); }
     });
     /* reutilizar del historial llena los campos: se lleva a la idea para que se vea qué se cargó */

@@ -565,7 +565,14 @@
     bindSlotActions();
     actualizarEstadoSlots();
     panel.addEventListener('input', function () { actualizarEstadoSlots(); });
-    panel.addEventListener('change', function () { actualizarEstadoSlots(); });
+    panel.addEventListener('change', function (ev) {
+      var t = ev && ev.target;
+      if (t && t.getAttribute && t.getAttribute('data-f') === 'provider') {   /* el modelo va con su proveedor */
+        var caja = t.closest('.aiSlot'), mo = caja && caja.querySelector('[data-f="model"]');
+        if (mo) mo.value = (defSlots().filter(function (d) { return d.provider === t.value; })[0] || {}).model || mo.value;
+      }
+      actualizarEstadoSlots();
+    });
 
     panel.querySelector('#ai-save').onclick = function () {
       var arr = readPanelSlots();

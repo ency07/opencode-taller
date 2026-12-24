@@ -14,10 +14,12 @@
     { id: 'tinta', label: 'Tinta y pincel (sumi-e)', line: 'pincel de tinta: trazo gestual de grosor variable, espacio vacío activo, pocas formas bien decididas' },
     { id: 'linoleo', label: 'Linograbado / serigrafía', line: 'linograbado: formas cortadas con gubia, bordes ligeramente irregulares, 2 a 4 tintas planas con registro imperfecto' },
     { id: 'historietista', label: 'Historietista de tinta', line: 'plumilla y pincel de historieta: contorno que engorda y adelgaza, manchas negras rotundas, gesto y movimiento exagerados, trama solo en las sombras' },
-    { id: 'muralista', label: 'Muralista urbano', line: 'mano de muralista: formas enormes en escorzo, bordes decididos, bloques de color que chocan, marcas de rodillo o plantilla en las zonas amplias' }
+    { id: 'muralista', label: 'Muralista urbano', line: 'mano de muralista: formas enormes en escorzo, bordes decididos, bloques de color que chocan, marcas de rodillo o plantilla en las zonas amplias' },
+    { id: 'lowbrow', label: 'Mascota lowbrow (personaje con actitud)', line: 'ilustrador lowbrow de streetwear: el protagonista se vuelve personaje con actitud (mirada dura, gesto humano, ropa o accesorios propios si es un ser vivo), contorno negro grueso que engorda y adelgaza, sombras negras macizas de borde dentado, pelo, tela y materia en mechones de tinta, luces en hueso y una sola masa grande de color de acento; la actitud sale del gesto, nunca de cigarros, tabaco, alcohol ni armas' }
   ];
   /* Manos que mejor dialogan con cada estilo (Auto elige primero entre estas). */
   const AFINES = [
+    ['lowbrow', /cartoon|caricatura|superflat|skate|c[oó]mic grunge|old school|dark tattoo|pop art/i],
     ['tatuador', /tattoo|irezumi|g[oó]tic|barroc|dark/i], ['historietista', /c[oó]mic|cartoon|caricatura|manga|anime|superflat|pop art|kids|doodle|noir/i],
     ['muralista', /stencil|grunge|paste|y2k|skate|neoexpres|airbrush|ne[oó]n|collage|dada|montage|deportiv|cyber|vaporwave|urban/i],
     ['cartelista', /retro|vintage|bauhaus|flat|brutalis|construct|d[eé]co|minimal|pixel|foil|puff|psicod|spot|knockout|halftone/i],
@@ -111,14 +113,23 @@
     return elegir(RIQUEZA, valor, idx, '', 1);
   }
   /* Mano de cada ficha. Una elegida = la misma en las tres; Auto/Rotar = tres distintas, afines al estilo, que cambian en cada generación. */
+  function _manoPropuesta(s) {
+    const w = typeof window !== 'undefined' ? window : {}, pr = s.presetTaller && typeof w.presetPorId === 'function' ? w.presetPorId(s.presetTaller) : null;
+    if (pr && pr.artistHand === s.artistHand) return !pr.manoFija;   /* manoFija: la mano es la razón del atajo */
+    const c = s.motivoVisualPersonalizado || {}, usados = Object.keys(c).map(function (k) { return String(c[k] || '').trim(); }).filter(Boolean);
+    return (w.MOTIVOS_APROBADOS || []).some(function (m) { return m.mano === s.artistHand && (usados.indexOf(m.es) !== -1 || usados.indexOf(m.en) !== -1); });
+  }
   function manosDelSet(estilos, s) {
-    s = s || {}; const fija = MANOS.filter(function (m) { return m.id === s.artistHand; })[0];
-    if (fija) return [fija, fija, fija];
+    s = s || {}; const elegida = MANOS.filter(function (m) { return m.id === s.artistHand; })[0];
+    /* La elegida a mano va en las tres. La que solo propuso un atajo o un motivo listo abre la serie en una ficha y las otras dos rotan. */
+    const propuesta = elegida && _manoPropuesta(s) ? elegida : null;
+    if (elegida && !propuesta) return [elegida, elegida, elegida];
     const chico = /^(GORRA|STICKER|FUNDA)/.test(String(s.product || '').toUpperCase()) || s.stampSize === 'pecho';
     const pool = MANOS.filter(function (m) { return _FUERA_DE_AUTO.indexOf(m.id) === -1 && !(chico && _FINAS.indexOf(m.id) !== -1); });
     const giro = _hash(String(s.concept || '') + '|' + String(s.serie || '')) + (Number(s._generationCounter) || 0);
-    const usadas = [];
+    const usadas = propuesta ? [propuesta.id] : [];
     return [0, 1, 2].map(function (i) {
+      if (propuesta && i === 0) return propuesta;
       const libres = pool.filter(function (m) { return usadas.indexOf(m.id) === -1; });
       const est = String((estilos || [])[i] || '');
       const afines = libres.filter(function (m) { return AFINES.some(function (x) { return x[0] === m.id && x[1].test(est); }); });
@@ -143,7 +154,10 @@
       }
       out.push('MANO DEL ARTISTA «' + mano.label + '»: ' + linea + '.');
     }
-    const ri = riquezaAuto(s.richness, idx); if (ri) out.push(ri.line + '.');
+    let ri = riquezaAuto(s.richness, idx);
+    /* SOFT pide aire: una riqueza densa ahí contradice la ficha, baja a media. */
+    if (ri && ri.id === 'densa' && extra && String(extra.treatment || '').toUpperCase() === 'SOFT') ri = RIQUEZA[1];
+    if (ri) out.push(ri.line + '.');
     const co = elegir(CONTENEDOR, s.container, idx, seed, 3); if (co) out.push(co.line + '.');
     const ti = elegir(TIPO_INTEGRACION, s.typoIntegration, idx, seed, 1); if (ti) out.push(ti.line + '.');
     if (v && v.line) out.push(v.line + '.');

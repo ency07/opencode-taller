@@ -463,9 +463,11 @@
     openrouterModel: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
     timeoutMs: 20000
   };
+  /* Gratis y con visión en OpenRouter (lista pública revisada el 24-12-2026). Si uno está lleno o no responde, sigue el otro. */
   var VISION_FALLBACK_OR = [
     'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
-    'google/gemini-2.5-flash'
+    'google/gemma-4-31b-it:free',
+    'nvidia/nemotron-3.5-super-vl:free'
   ];
 
   function getVisionConfig() {
@@ -679,16 +681,18 @@
       }
     } catch (e) {}
     let lastErr = null;
-    for (let attempt = 0; attempt < 2; attempt++) {
+    const modelos = [target.model].concat(VISION_FALLBACK_OR.filter(function (m) { return m !== target.model; }));
+    const espera = Math.max(target.timeoutMs || 0, 40000);   /* los modelos gratis con imagen tardan más que uno de texto */
+    for (let attempt = 0; attempt < modelos.length; attempt++) {
       try {
-        const data = await IC.chat({ provider: 'OpenRouter', model: target.model, key: target.key }, {
+        const data = await IC.chat({ provider: 'OpenRouter', model: modelos[attempt], key: target.key }, {
           openaiContent: [
             { type: 'text', text: prompt },
             { type: 'image_url', image_url: { url: 'data:' + fileData.mimeType + ';base64,' + fileData.base64 } }
           ],
           temperature: 0.2,
-          maxTokens: 2048,
-          timeoutMs: target.timeoutMs,
+          maxTokens: 4096,
+          timeoutMs: espera,
           extraHeaders: extraHeaders,
           httpMessage: function (status, detail) {
             return visionHttpMessage(status, 'OpenRouter') + (detail ? ': ' + detail : '');
@@ -698,18 +702,13 @@
         if (!txt) throw new Error('Respuesta vacía de OpenRouter.');
         return parseVisionJson(txt, 'OpenRouter');
       } catch (e) {
-        if (e && (e.httpStatus === 400 || e.httpStatus === 401 || e.httpStatus === 403 || e.httpStatus === 404)) throw e;
+        if (e && (e.httpStatus === 400 || e.httpStatus === 401 || e.httpStatus === 403)) throw e;   /* imagen o clave mala: cambiar de modelo no ayuda */
         if (e && e.netError) throw e;
-        // Retry on 503 (model overloaded) with backoff
-        if (e && e.httpStatus === 503 && attempt === 0) {
-          await new Promise(function (res) { setTimeout(res, 2000); });
-          continue;
-        }
         lastErr = e;
       }
     }
     if (lastErr && lastErr.name === 'AbortError') {
-      throw new Error('OpenRouter no respondió en ' + Math.round(target.timeoutMs / 1000) + 's (2 intentos). Revisa tu conexión.');
+      throw new Error('OpenRouter no respondió en ' + Math.round(espera / 1000) + 's (' + modelos.length + ' modelos). Revisa tu conexión.');
     }
     throw lastErr;
   }
@@ -807,7 +806,11 @@
     const slots = getVisionSlots();
     if (!slots.length) {
       if (statusEl) {
-        statusEl.innerHTML = '<span class="bad">Configura una clave en la barra IA (Gemini u OpenRouter) para usar visión.</span>';
+        statusEl.textContent = 'Analizar es opcional y necesita una clave de IA. Sin ella puedes seguir: crea los 3 diseños y adjunta esta misma imagen en tu chat, que la mira él. ';
+        const con = document.createElement('button');
+        con.type = 'button'; con.className = 'ghost'; con.id = 'btnConectarIA'; con.textContent = 'Conectar IA';
+        con.addEventListener('click', function () { if (typeof window.openAIPanel === 'function') window.openAIPanel(); });
+        statusEl.appendChild(con);
       }
       return;
     }

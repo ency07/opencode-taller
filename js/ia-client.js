@@ -150,6 +150,9 @@
      fuera de alcance para claves nuevas) + mapa de muertos para el resto. */
   function migrateModel(provider, model) {
     var m = String(model || '').trim();
+    /* El modelo debe ser del proveedor: al cambiar de proveedor en el panel podía quedar el de otro y la clave buena respondía 404. */
+    if (provider === 'Gemini' && !/^(models\/)?(gemini|gemma)/i.test(m)) return modeloGeminiVivo();
+    if (provider === 'Groq' && (/^(models\/)?gemini/i.test(m) || /:free$/i.test(m) || !m)) return 'openai/gpt-oss-20b';
     if (provider === 'Gemini') {
       if (m === 'gemini-2.5-flash' || /^gemini-(1\.|2\.0)/i.test(m)) return modeloGeminiVivo();
       return DEAD_MODELS[m] || m;

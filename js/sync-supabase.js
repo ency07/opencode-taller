@@ -491,6 +491,7 @@
 
   /* --- Exposición global --- */
   window.openMemoryPanel = openPanel;
+  window.PODSync = { sesion: getSessionUser, ahora: mergeAndSync };
 
   /* ============================================================
      SQL PARA CREAR LA TABLA EN SUPABASE (ejecutar una sola vez)

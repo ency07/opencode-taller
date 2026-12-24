@@ -4,7 +4,7 @@ const fs = require('node:fs'); const path = require('node:path');
 const s = fs.readFileSync(path.join(__dirname, '..', 'js/interfaz-pasos.js'), 'utf8'), h = fs.readFileSync(path.join(__dirname, '..', 'taller-pasos.html'), 'utf8');
 let checks = 0; const f = []; const ok = (c, m) => { checks++; if (!c) f.push(m); };
 const L = (0, eval)('(' + s.slice(s.indexOf('{', s.indexOf('var LUGAR =')), s.indexOf('};', s.indexOf('var LUGAR =')) + 1) + ')');
-const vis = [].concat(L.ppAutoCampos, L.ppTienda, L.ppTextos);
+const vis = [].concat(L.ppAutoCampos, L.ppTienda, L.ppIdea, L.ppTextos);
 ok(JSON.stringify(vis) === JSON.stringify(['market', 'region', 'stampSize', 'concept', 'message']), 'a la vista: ' + vis);
 const todos = [].concat(...Object.values(L));
 ['brand', 'product', 'market', 'language', 'region', 'subniche', 'audienceSet', 'audienceMulti', 'dominio', 'marketplace', 'stampSize', 'printMethod', 'stampSide', 'capApplication', 'displateGenre', 'concept', 'message', 'support', 'microtextos', 'serie', 'coleccion', 'aestheticPreference', 'creativeTerritory', 'visualIdentity', 'decisionMode', 'workflowMode', 'direccionArteAvanzada'].forEach(id => ok(todos.filter(x => x === id).length === 1 && h.includes('id="' + id + '"'), 'se perdió o se repite ' + id));

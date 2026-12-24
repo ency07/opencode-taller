@@ -4420,7 +4420,7 @@ function _contrastBlock(set) {
     const vals = K.map(function (k) { return String(ax[1](set[k]) || '—'); });
     const distinct = new Set(vals).size === vals.length;
     s += '- ' + ax[0] + ': ' + K.map(function (k, i) { return N[i] + ' ' + vals[i]; }).join(' | ')
-      + (distinct ? ' (distinto)' : ' (REPETIDO: cámbialo en al menos una columna)') + '\n';
+      + (distinct ? ' (distinto)' : (ax[0] === 'Jerarquía' ? ' (fijada a propósito: la diferencia va en los demás ejes)' : ' (REPETIDO: cámbialo en al menos una columna)')) + '\n';
   });
   s += 'REGLA DE CONTRASTE MACROVISUAL: compara el ARTE IMPRESO, no el mockup. A/B/C deben diferir de forma perceptible en la silueta exterior, el centro de atención, la distribución de masas, el recorrido de lectura y el uso del espacio negativo. La diferencia de color, textura o acabado por sí sola NO cuenta como una composición distinta.\n';
   s += 'ANTI-PLANTILLA: no repitas automáticamente emblema centrado, ilustración central con título arriba/abajo ni la misma estructura con elementos recolocados. Usa únicamente la arquitectura y el layout declarados para cada ficha; no fuerces una composición central si la ficha pide otra ubicación.\n';
@@ -5072,7 +5072,7 @@ function formatPrompt(result) {
       o += 'REFERENCIA: imagen analizada en el generador. Este texto no contiene el archivo: adjuntalo tambien en la IA de imagen. No inventes detalles ausentes del analisis.\n';
       o += 'ANALISIS CONFIRMADO: concepto ' + (analysis.concepto || 'sin dato') + '; texto visible ' + (analysis.mensaje_visible || 'no detectado') + '; apoyo sugerido ' + (analysis.frase_apoyo_sugerida || 'ninguno') + '; simbolo ' + (analysis.simbolo_descripcion || 'sin dato') + '; funcion ' + (analysis.funcion_simbolica || 'sin dato') + '; esencia ' + (analysis.esencia_a_conservar || 'sin dato') + '.\n';
     } else if (image) {
-      o += 'REFERENCIA: hay un archivo en el generador, pero no analisis confirmado. Adjunta la imagen en la IA de imagen si debe usarse; no supongas su contenido.\n';
+      o += 'REFERENCIA: la imagen va adjunta en este mismo mensaje. Antes de dibujar, obsérvala TÚ y saca de ella: protagonista, idea, texto visible exacto, técnica, colores y cómo se unen dibujo y letras. Eso es el concepto y la esencia de esta tarea; donde una regla diga «concepto» o «análisis», usa lo que ves. Si no hay ninguna imagen adjunta, pídela y no inventes una.\n';
     } else {
       o += 'REFERENCIA: NO se cargo imagen. No inventes una imagen fuente. Sigue concepto, audiencia, producto, selectores y fichas; la falta de imagen no bloquea la tarea.\n';
     }

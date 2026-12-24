@@ -29,7 +29,7 @@
   /* Ajustes de dirección de arte que el JSON puede traer (mismos valores que los selectores del Taller).
      Hay una prueba que vigila que coincidan con index.html. */
   var AJUSTES = {
-    artistHand: { label: 'Mano del artista', valores: ['auto', 'rotar', 'grabador', 'ilustrador_libro', 'tatuador', 'cartelista', 'pintor', 'tinta', 'linoleo', 'historietista', 'muralista'] },
+    artistHand: { label: 'Mano del artista', valores: ['auto', 'rotar', 'grabador', 'ilustrador_libro', 'tatuador', 'cartelista', 'pintor', 'tinta', 'linoleo', 'historietista', 'muralista', 'lowbrow'] },
     richness: { label: 'Riqueza de detalle', valores: ['auto', 'rotar', 'sobria', 'media', 'densa'] },
     container: { label: 'Contenedor', valores: ['auto', 'rotar', 'libre', 'circulo', 'escudo', 'rectangulo', 'arco'] },
     typoIntegration: { label: 'Integración de tipografía', valores: ['auto', 'rotar', 'dibujo', 'bloque', 'mixta'] },
