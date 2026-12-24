@@ -962,6 +962,7 @@ function _fondoArteDirectiva() {
    funda, bordado: pocas piezas, pero enormes y con peso). capas = auto | completa | media | minima | ninguna. */
 function _nivelCapas() {
   const m = String(MOTOR_STATE.capas || 'auto');
+  if (_letraGiganteActiva() && m !== 'ninguna' && m !== 'minima') return 'golpe';   /* letra y personaje son una sola pieza: sin planos ni cintas alrededor */
   if (/^(GORRA|FUNDA)/.test(String(MOTOR_STATE.product || '')) && /^(completa|media)$/.test(m)) return 'golpe';   /* lo traen la marca o el atajo; en pocos centímetros se traduce a peso */
   if (m === 'ninguna' || m === 'completa' || m === 'media' || m === 'minima') return m;
   const p = String(MOTOR_STATE.product || '');
@@ -1028,7 +1029,7 @@ function _capasDirectiva(opts) {
     const dl = _dobleLecturaDirectiva();
     if (dl) partes.push(dl);
     const entero = 'PROTAGONISTA COMPLETO: si es un ser vivo o una figura, se ve entero y reconocible (cabeza, rostro, melena u orejas, extremidades visibles); ningún elemento lo atraviesa, lo parte ni lo oculta a trozos; casco, corona o armadura lo visten sin tapar sus rasgos y las armas o herramientas pasan por detrás, por los lados o por debajo, nunca por la cara.';
-    const golpe = 'ÁREA PEQUEÑA, GOLPE GRANDE: pocas piezas, pero enormes. ' + (conApoyos ? 'El protagonista llena el área y empuja sus bordes; 1 o 2 elementos de apoyo lo muerden, lo sostienen o salen de él, cada uno ligado por un verbo. ' : 'El protagonista solo, llenando el área y empujando sus bordes. ') + 'Masas negras rotundas, contorno grueso y detalle interior en formas gordas (cortes, rayado ancho, manchas); nunca línea fina ni icono simple. Si es un ser vivo o una figura, su gesto se reconoce de un vistazo; puede ir recortado a propósito por el borde, pero nada le tapa los rasgos.';
+    const golpe = (_letraGiganteActiva() && MOTOR_STATE.product !== 'GORRA' ? 'UNA SOLA PIEZA' : 'ÁREA PEQUEÑA') + ', GOLPE GRANDE: pocas piezas, pero enormes. ' + (conApoyos ? 'El protagonista llena el área y empuja sus bordes; 1 o 2 elementos de apoyo lo muerden, lo sostienen o salen de él, cada uno ligado por un verbo. ' : 'El protagonista solo, llenando el área y empujando sus bordes. ') + 'Masas negras rotundas, contorno grueso y detalle interior en formas gordas (cortes, rayado ancho, manchas); nunca línea fina ni icono simple. Si es un ser vivo o una figura, su gesto se reconoce de un vistazo; puede ir recortado a propósito por el borde, pero nada le tapa los rasgos.';
     if (nivel === 'golpe') partes.push(golpe);
     else if (!conApoyos) partes.push('PROFUNDIDAD LITERAL: un solo objeto protagonista, grande y detallado, con la textura propia de cada material, nunca un icono simple. ' + entero);
     else if (nivel === 'completa') partes.push('COMPOSICIÓN EN CAPAS: trabaja el arte como un ilustrador en Photoshop, no como un objeto suelto. (1) UN protagonista grande y detallado. (2) De 3 a 5 elementos de apoyo del mismo campo del concepto (su material, su acción o su símbolo), cada uno ligado al protagonista por un verbo (lo envuelve, lo atraviesa, nace de él, cae de él, lo sostiene); ninguno suelto, y nada decorativo ajeno al concepto. (3) Tres planos: lo de delante cruza por delante del protagonista, el protagonista en el medio y lo del fondo apenas asoma. (4) Las siluetas se cruzan y forman UNA masa compacta. (5) Profundidad literal: la textura propia de cada material, detalle alto, nunca simplificado ni tipo icono. ' + entero);
@@ -1039,7 +1040,7 @@ function _capasDirectiva(opts) {
     const reglas = ' REGLAS DEL TEXTO: máximo 3 estilos de lettering y ninguno es una sans gruesa genérica; una palabra domina (tamaño 1), la segunda mide un tercio y el microtexto una décima parte; cada letra de la frase principal se ve al menos en sus dos tercios y lo que la tapa son objetos del dibujo, nunca cuadros ni sombras artificiales; el texto se integra con el objeto (se cruza, se envuelve, se tapa en parte), no se pega encima.';
     if (nivel === 'completa') partes.push('TEXTO EN CAPAS (de atrás hacia delante): capa 1, si hay apoyo, en grande y solo contorno fino sin relleno al fondo, tapada en parte por el protagonista y sin leerse primero; capa 2, la frase principal en dos tamaños con lettering distinto (la palabra clave enorme y tallada o forjada según el material del concepto, la otra pequeña y de otro carácter, p. ej. pincel seco o serif alargada); capa 3, el microtexto sobre una cinta o placa al frente.' + reglas);
     else if (nivel === 'media') partes.push('TEXTO EN CAPAS (medio): la frase principal en dos tamaños con lettering distinto y un objeto del dibujo que la cruza; el apoyo o el microtexto en cinta pequeña; sin capa fantasma de fondo.' + reglas);
-    else if (nivel === 'golpe') partes.push('TEXTO CON PESO: de 1 a 4 palabras que son masa, no rótulo; llenan el ancho que les da la composición, con contorno doble o sombra sólida; el dibujo las atraviesa, las muerde o se apoya en ellas; sin microtexto.');
+    else if (nivel === 'golpe') partes.push('TEXTO CON PESO: ' + (_letraGiganteActiva() && MOTOR_STATE.product !== 'GORRA' ? 'pocas palabras' : 'de 1 a 4 palabras') + ' que son masa, no rótulo; llenan el ancho que les da la composición, con contorno doble o sombra sólida; el dibujo las atraviesa, las muerde o se apoya en ellas; sin microtexto.');
     else partes.push('TEXTO (mínimo): una sola frase corta en un solo lettering, grande y legible, sin capas ni microtexto.');
   }
   partes.push(_colorCapasDirectiva());
@@ -1056,7 +1057,7 @@ function _reglaBiblica() {
 }
 /* Piezas de pocos centímetros: la letra chica no se lee. No se exige ni se ofrece; lo que escriba el usuario se respeta. */
 const _SIN_LETRA_CHICA = ['GORRA', 'FUNDA MÓVIL', 'STICKER INDIVIDUAL TROQUELADO'];
-function _productoSinLetraChica() { return _SIN_LETRA_CHICA.indexOf(MOTOR_STATE.product) !== -1 || (typeof _tamanoEstampado === 'function' && (_tamanoEstampado() || {}).id === 'pecho'); }
+function _productoSinLetraChica() { return _letraGiganteActiva() || _SIN_LETRA_CHICA.indexOf(MOTOR_STATE.product) !== -1 || (typeof _tamanoEstampado === 'function' && (_tamanoEstampado() || {}).id === 'pecho'); }
 function _directivaTextosIA(hayMensaje, hayApoyo) {
   const partes = [];
   if (!hayMensaje) partes.push('FRASE PRINCIPAL: ' + _PROPONER_FRASE + '.' + _reglaBiblica());
@@ -1067,7 +1068,7 @@ function _directivaTextosIA(hayMensaje, hayApoyo) {
   if (_microUsuario && _microPermitido()) {
     partes.push('MICROTEXTO ESCRITO POR EL USUARIO (literal, legible al tamaño mínimo, sin añadir otros): «' + _microUsuario.split('|').map(function (x) { return x.trim(); }).filter(Boolean).join('» · «') + '».');
   } else if (_productoSinLetraChica()) {
-    partes.push('MICROTEXTO: ninguno (en este producto la pieza es pequeña y la letra chica no se lee).');
+    partes.push('MICROTEXTO: ninguno (' + (_letraGiganteActiva() ? 'aquí la frase es el dibujo; nada de cintas ni remates' : 'en este producto la pieza es pequeña y la letra chica no se lee') + ').');
   } else if (_microPermitido() && typeof _nivelCapas === 'function' && (_nivelCapas() === 'completa' || _nivelCapas() === 'media')) {
     const _comp = _nivelCapas() === 'completa';
     partes.push('MICROTEXTO (OBLIGATORIO en este nivel de capas, no se omite): ' + (_comp ? 'incluye DOS líneas pequeñas' : 'incluye UNA línea pequeña') + ' sobre cinta o placa integrada al dibujo, ' + (_comp ? 'una con el nombre de la serie y otra con un remate propuesto por ti de 3 a 5 palabras que cierre la idea' : 'con un remate propuesto por ti de 3 a 5 palabras') + '; legibles al tamaño mínimo, sin cifras, fechas, URLs ni datos inventados. Esto prevalece sobre cualquier "cero microtexto" del producto.' + (_comp ? ' APOYO EN CAPAS: si el apoyo es solo una referencia, además propón una segunda línea de apoyo de 3 a 5 palabras para la capa del fondo.' : ''));
@@ -4927,6 +4928,8 @@ function _resolverContradicciones(o) {
   // 0) gorra: la frase es masa (1 a 4 palabras) y el apoyo que nadie escribió sobra
   if (MOTOR_STATE.product === 'GORRA') o = o.split(_PROPONER_FRASE).join(_PROPONER_FRASE.replace('3 a 5 palabras', '1 a 4 palabras, para que sean masa')).split(_PROPONER_APOYO).join('ninguno: en la gorra no se añade frase de apoyo')
     .replace(/^(TONO DEL COPY(?! \(man)[^\n]*?)(?:entre 3 y 5 palabras|3 a 5 palabras)/gm, '$11 a 4 palabras');
+  if (_letraGiganteActiva()) o = o.split('; pueden pasar por detrás o por delante de la figura; no hay').join(' y salen de la figura o la tocan; nunca quedan de fondo; no hay');
+  if (_letraGiganteActiva() && MOTOR_STATE.product !== 'GORRA') o = o.split(_PROPONER_APOYO).join('ninguno: la frase va sola, hecha dibujo; sin cintas, placas ni lemas de relleno');
   // 1) producto «cero microtexto» vs capas con MICROTEXTO obligatorio
   if (o.indexOf('MICROTEXTO (OBLIGATORIO') !== -1) o = o.replace(/^((?:PRODUCTO|CONTRATO TECNICO)[^\n]*cero microtexto[^\n]*)$/gm, '$1 [Prevalece el microtexto de la capa 3 indicado en TEXTOS QUE PROPONE LA IA; no hay otro microtexto. Aquí «cero microtexto» significa cero letra ilegible.]');
   // 1b) texto pequeño escrito por el usuario en un producto pequeño: se declara como única excepción

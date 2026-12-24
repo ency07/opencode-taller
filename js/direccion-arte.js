@@ -111,13 +111,13 @@
     { nombre: 'Parche roto por el dibujo', tec: ['parche', 'bordado'], d: 1, t: 1, arte: 'un parche de forma propia (hexágono, placa, ventana) no logra contener al protagonista: una parte rompe el borde y sigue bordada sobre la tela', pal: 'la palabra va en relieve sobre el borde inferior del parche y lo pisa' },
     { nombre: 'Letras que arman la figura', tec: ['bordado', 'parche', 'impresion'], t: 1, letra: 'Letras que construyen el objeto', arte: 'las letras del mensaje se estiran, engordan y encajan hasta construir la silueta del protagonista', pal: 'se lee la palabra y se ve la figura al mismo tiempo; no hay dibujo aparte', solo: 'las letras del mensaje se estiran, engordan y encajan sin huecos hasta formar una sola silueta compacta' },
     { nombre: 'Panel completo', tec: ['impresion'], d: 1, arte: 'el frente entero es el arte: el protagonista y lo que lo acompaña llegan a los bordes del panel, sin recuadro y sin paisaje de fondo', pal: 'la palabra va enorme, metida entre los planos del dibujo: una parte delante y otra detrás' },
-/* Letra gigante: tres armados del mismo lockup de calle. Sirven en gorra y, con su atajo, en cualquier producto. */
-    { nombre: 'Letra gigante con personaje', gigante: 1, tec: ['bordado', 'parche', 'impresion'], d: 1, t: 1, letra: 'Dos voces', arte: 'una letra gigante, maciza y de doble contorno, hace de esqueleto; el protagonista se planta dentro y delante de ella y se sale por los lados', pal: 'la parte corta de la frase cruza la cima en script grueso y en subida; la parte fuerte cruza la base en slab pesada sobre una banda negra, un poco más ancha que la letra; las tres piezas se pisan', solo: 'una letra gigante, maciza y de doble contorno, hace de esqueleto; la parte corta de la frase cruza la cima en script grueso y la parte fuerte cruza la base en slab pesada sobre una banda negra; las tres se pisan' },
-    { nombre: 'Letra gigante atravesada', gigante: 1, tec: ['bordado', 'impresion', 'parche'], d: 1, t: 1, letra: 'Dos voces invertidas', arte: 'el protagonista atraviesa una letra gigante y maciza: entra por su hueco o por una pata y sale hacia el frente', pal: 'la parte fuerte de la frase va arriba, en arco y en slab pesada; la parte corta la cruza por debajo en script grueso, de lado a lado, por delante de la letra', solo: 'la parte fuerte de la frase va arriba en arco y slab pesada, apoyada en una letra gigante y maciza; la parte corta la cruza por delante en script grueso, de lado a lado' },
-    { nombre: 'Letra gigante hecha con el protagonista', gigante: 1, tec: ['bordado', 'parche', 'impresion'], d: 1, t: 1, letra: 'Dos voces con gótica', arte: 'uno de los trazos de una letra gigante es el propio protagonista: la dobla, la sostiene o la completa', pal: 'la parte corta de la frase va arriba en script grueso, enganchada a la letra; la parte fuerte cierra la base en gótica pesada, encajada sin aire', solo: 'una letra gigante partida por el medio deja pasar la parte corta de la frase en script grueso; la parte fuerte cierra la base en gótica pesada' },
+/* Letra hecha dibujo: solo con su atajo. La letra grande nace del protagonista; puesta detrás se ve metida a la fuerza (pruebas del 24-12-2026). */
+    { nombre: 'Letra que es el cuerpo', gigante: 1, tec: ['bordado', 'parche', 'impresion'], d: 1, t: 1, letra: 'Dos voces', union: 'la letra grande y el protagonista son la misma silueta, con un solo contorno', arte: 'el cuerpo del protagonista, en una postura natural suya, dibuja una letra de la frase: lomo, cuello, patas, cola, melena o brazos son sus trazos; no hay otra letra debajo ni al lado', pal: 'la palabra sigue desde ese cuerpo con letras del mismo peso, enganchadas a él, y el resto de la frase corre pegado a su contorno', solo: 'una letra de la palabra fuerte crece hasta ser la figura y las demás salen de sus trazos, sin nada detrás' },
+    { nombre: 'Letra que cede', gigante: 1, tec: ['bordado', 'impresion', 'parche'], d: 1, t: 1, letra: 'Dos voces invertidas', union: 'la palabra carga el peso del protagonista y se nota en cada letra que él toca', arte: 'el protagonista actúa sobre la palabra (se sienta encima, la empuja, la muerde, la rompe o la sostiene) y la letra que toca cede: se dobla, se hunde, se raja o se inclina por su peso', pal: 'la palabra va una sola vez, grande, y es el suelo o el obstáculo de la acción; el resto de la frase se acomoda en el hueco que deja el gesto', solo: 'una letra enorme aplasta o empuja a las demás, que se doblan y se acomodan por su peso' },
+    { nombre: 'Letra de su mundo', gigante: 1, tec: ['bordado', 'parche', 'impresion'], d: 1, t: 1, letra: 'Dos voces con gótica', union: 'el protagonista usa la letra de verdad: la pisa, se apoya en ella o asoma por su hueco', arte: 'una letra de la frase es un objeto que la idea ya nombra o donde ya ocurre la escena, con su material, su grosor y su sombra; el protagonista la usa de verdad: se acuesta en ella, asoma por su hueco o la carga', pal: 'la palabra completa está hecha del mismo material y sale de ese objeto; el resto de la frase va marcado en él, siguiendo su forma', solo: 'la palabra entera está hecha del material que nombra la idea, con una letra mucho mayor de la que salen las demás' },
     { nombre: 'Bloque compacto', tec: ['bordado', 'parche', 'impresion'], d: 1, t: 1, arte: 'dibujo y remates encajan como piezas hasta cerrar una sola mancha densa, sin marco que la rodee', pal: 'las letras son parte de esa mancha y rellenan los huecos del dibujo', solo: 'las palabras cambian de tamaño y encajan como piezas hasta cerrar una sola mancha densa, sin marco' }
   ];
-  const LETRA_GIGANTE = 'CONSTRUCCIÓN: la letra gigante es la inicial de la palabra fuerte de la frase; es estructura, no texto de más. Parte la frase en dos voces sin cambiar palabras (lo corto y lo fuerte); si solo hay una palabra, va en la base y el protagonista ocupa el lugar del script. Orden de lectura: palabra fuerte, protagonista, script. Quedan autorizados la banda tras la palabra de la base y hasta 3 remates gordos de calle (goteo de pintura, destello, salpicón plano), en el color de acento.';
+  const LETRA_GIGANTE = 'LA LETRA NACE DEL DIBUJO O NO VA: la letra grande es una letra de la palabra fuerte, en su sitio dentro de la palabra, y se lee con las demás; cada letra del mensaje aparece una sola vez (nunca la inicial suelta y además la palabra completa). Elige la letra cuya forma ya se parece al gesto o a la silueta del protagonista, casi siempre la primera. Va con el mismo trazo, material, luz y color que el dibujo. Prohibido usarla de fondo, de placa o de marco, y prohibido encoger o torcer al protagonista para que quepa en ella. No apiles la frase en tres pisos iguales: sigue la forma del dibujo. PRUEBA: tapa la letra; si el dibujo queda completo sin ella, sobra: hazla cuerpo o acción, o escribe la palabra sin letra grande y deja que se enganche al dibujo.';
   const GORRA_TECNICA = {
     bordado: 'bordado directo; la masa principal en relieve 3D (trazos de 5 mm o más) y el resto en puntada plana; volumen por bloques de hilo y dirección de puntada, sin degradados',
     parche: 'parche aplicado, bordado, tejido o de PVC según el proveedor; su borde es parte del dibujo y no un marco; admite más piezas y más color que el bordado directo',
@@ -125,9 +125,9 @@
   };
   /* ---- 9. Letra de calle: lettering dibujado, no una fuente limpia. ---- */
   const LETRAS_CALLE = [
-    { nombre: 'Dos voces', line: 'arriba script muy grueso, inclinado y en subida, con una cola que subraya; abajo slab universitaria pesada sobre banda negra; doble contorno y sombra sólida desplazada en las dos' },
-    { nombre: 'Dos voces invertidas', line: 'arriba slab pesada en arco con doble contorno; abajo script muy grueso que la cruza por delante, con sombra sólida desplazada' },
-    { nombre: 'Dos voces con gótica', line: 'arriba script muy grueso y conectado; abajo gótica gorda sin adornos finos, de remates en punta, con contorno y sombra sólida' },
+    { nombre: 'Dos voces', line: 'dos letras distintas que se enganchan: script muy grueso, inclinado y en subida, cuya cola se mete entre los trazos de una slab universitaria pesada; doble contorno y sombra sólida desplazada en las dos' },
+    { nombre: 'Dos voces invertidas', line: 'slab pesada de anchos desiguales, con doble contorno, para lo fuerte; script muy grueso para lo corto, metido en sus huecos; sombra sólida desplazada' },
+    { nombre: 'Dos voces con gótica', line: 'gótica gorda sin adornos finos, de remates en punta, para lo fuerte; script muy grueso y conectado que nace de uno de esos remates, para lo corto; contorno y sombra sólida' },
     { nombre: 'Angular tallada', line: 'letras cortadas a cuchillo, trazos rectos y gruesos, puntas afiladas, alturas desiguales y encaje sin huecos' },
     { nombre: 'Gótica de calle en arco', line: 'blackletter gorda sin adornos finos, en arco cerrado, remates en punta, relleno sólido y contorno' },
     { nombre: 'Letras que nacen del dibujo', line: 'las letras se derriten, crecen o se agrietan con el mismo material del protagonista y salen de él' },
@@ -157,10 +157,6 @@
     const giro = _hash(String(s.concept || '') + '|' + String(s.serie || '')) + (Number(s._generationCounter) || 0) * 3 + (o.solo ? Number(s._rerollNonce) || 0 : 0);
     const w = typeof window !== 'undefined' ? window : {}, pr = s.presetTaller && typeof w.presetPorId === 'function' ? w.presetPorId(s.presetTaller) : null;
     const soloGigante = !!pr && pr.composicion === 'gigante' && pr.tipo === s.tipoDiseno && s.designMode !== 'patron';
-    /* En la gorra una ficha lleva siempre la letra gigante; las otras dos van por caminos distintos. */
-    const aptas = ks.filter(function (k) { return set[k].jerarquiaVisual !== 'SOLO_OBJETO' && !(o.fijo && o.fijo(k)); });
-    const yaHay = !!o.solo && ks.some(function (k) { const c = k !== o.solo && composicionGorra(set[k].layout); return !!(c && c.gigante); });
-    const laGigante = o.solo ? (yaHay || o.evitar ? '' : o.solo) : aptas[giro % (aptas.length || 1)];
     /* al regenerar se evita la que había, salvo que el atajo no deje otra */
     const evita = o.evitar && !soloGigante ? o.evitar : null, usadas = evita ? [_nombreDe(evita.layout)] : [], letras = evita ? [_nombreDe(evita.tipografia)] : [], tecs = [];
     if (o.solo) ks.forEach(function (k) { if (k !== o.solo) { usadas.push(_nombreDe(set[k].layout)); letras.push(_nombreDe(set[k].tipografia)); tecs.push(set[k].tecnicaGorra); } });
@@ -170,7 +166,7 @@
       if (previa ? !v.tecnicaGorra : (gorra || (soloGigante && h !== 'SOLO_OBJETO')) && !(o.fijo && o.fijo(k))) {
         const pide = s.capApplication && s.capApplication !== 'auto' ? s.capApplication : '';
         const pool = previa ? [previa] : _girada(GORRA_COMPOSICIONES, giro + i).filter(function (c) {
-          return usadas.indexOf(c.nombre) === -1 && (soloGigante && h !== 'SOLO_OBJETO' ? c.gigante : !!c.gigante === (k === laGigante)) && (!pide || c.tec.indexOf(pide) !== -1) && (h === 'SOLO_TEXTO' ? c.solo : (h === 'TEXTO_DOMINANTE' ? c.t : (h === 'BALANCEADO' ? true : c.d)));
+          return usadas.indexOf(c.nombre) === -1 && (soloGigante && h !== 'SOLO_OBJETO' ? c.gigante : !c.gigante) && (!pide || c.tec.indexOf(pide) !== -1) && (h === 'SOLO_TEXTO' ? c.solo : (h === 'TEXTO_DOMINANTE' ? c.t : (h === 'BALANCEADO' ? true : c.d)));
         });
         const fresca = pool.filter(function (c) { return c.tec.some(function (t) { return tecs.indexOf(t) === -1; }); });
         const c = (fresca.length ? fresca : pool)[0];
@@ -178,7 +174,7 @@
           if (gorra) v.tecnicaGorra = pide || c.tec.filter(function (t) { return tecs.indexOf(t) === -1; })[0] || c.tec[0];
           v.layout = c.nombre + ': ' + (h === 'SOLO_TEXTO' ? c.solo : c.arte + (h === 'SOLO_OBJETO' ? '' : '; ' + c.pal));
           v.distribucionTexto = h === 'SOLO_TEXTO' ? c.solo : c.pal;
-          v.integracionTexto = _UNION_GORRA[ks.indexOf(k)];
+          v.integracionTexto = c.union || _UNION_GORRA[ks.indexOf(k)];
           forzada = c.letra || '';
         }
       }
