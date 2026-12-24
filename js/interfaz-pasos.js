@@ -108,7 +108,7 @@
 
   var paso = 1, tool = null, inicio = 'nada', elegido = null, creando = false, restaurando = false;
   var tipoSel = null, presetSel = null, motivoSel = null, alcance = 'ABC', conceptoAuto = '';
-  var sugSel = null, sugIdea = '', sugVuelta = 0, ideasIA = { idea: '', lista: [] }, verListos = false, ideasMsg = '', sugVistas = { idea: '', lista: [] };   /* propuestas según la idea */
+  var sugSel = null, sugIdea = '', sugVuelta = 0, ideasIA = { idea: '', lista: [] }, verListos = false, ideasMsg = '', sugVistas = { idea: '', lista: [] }, bibliaPidiendo = false, bibliaFallo = false;   /* propuestas según la idea */
 
   /* ---- Ayudas ---- */
   function val(id) { var e = $(id); return e ? e.value : ''; }
@@ -221,8 +221,24 @@
     var out = (ia.length ? ia.concat(ideasIA.pide ? [] : bancos.filter(function (x) { return ia.indexOf(x) === -1; })).slice(0, 10) : bancos.slice());
     out.forEach(function (x) { if (sugVistas.lista.indexOf(x) === -1) sugVistas.lista.push(x); });
     if (sugSel && out.indexOf(sugSel) === -1) out.unshift(sugSel);
+    out.citas = Object.assign({}, ideasIA.idea === idea ? ideasIA.citas : {}); pag.forEach(function (x) { if (x.cita) out.citas[x.texto] = x.cita; });
+    if (sugSel && !out.citas[sugSel] && window.Biblia) out.citas[sugSel] = window.Biblia.citaAnotada(sugSel);
     out.paginas = pag.paginas || 1; out.ultima = (pag.pagina || 0) === out.paginas - 1; out.total = pag.total || 0;
     return out;
+  }
+  /* La Biblia se baja una vez, la primera que hace falta; mientras, la página sigue usable. */
+  function estadoBiblia() { return { concepto: ideaPropia(), mercado: val('market'), idioma: enEspanol(val('market'), val('language')) ? 'es' : 'en', literal: val('paraphraseTone') === 'literal_corto' }; }
+  function traerBiblia() {
+    var B = window.Biblia; if (!B || bibliaFallo || !B.necesita(estadoBiblia()).length) return false;
+    if (!bibliaPidiendo) { bibliaPidiendo = true; B.preparar(estadoBiblia()).then(function (ok) { bibliaPidiendo = false; bibliaFallo = !ok; if (paso === 4 && !tool) pintarPaso4(); }); }
+    return true;
+  }
+  function mensajeIdeas(sug, idea) {
+    var B = window.Biblia, fe = /^gospel/.test(val('market')) && B && B.listo(enEspanol(val('market'), val('language')) ? 'es' : 'en');
+    if (!fe) return bibliaFallo && /^gospel/.test(val('market')) ? 'No pude cargar la Biblia. Revisa tu conexión y recarga la página.' : (sug.length ? 'Salen de tu idea y de tus bancos. Elige una o deja «Que salga de mi idea».' : 'Tus bancos no tienen nada parecido. Sigue con tu idea o pide ideas a la IA.');
+    var ref = B.referencia(idea);
+    if (!sug.length) return ref ? B.etiqueta(ref, enEspanol(val('market'), val('language')) ? 'es' : 'en') + ' casi no nombra cosas para dibujar. «Proponer con IA» lee el pasaje y saca ideas de su texto.' : 'No encontré versículos con esas palabras. Prueba con una cita, como «Habacuc 3», o con otra palabra.';
+    return ref ? 'Salen del propio pasaje; debajo va el versículo.' : 'Salen de versículos que hablan de eso; debajo va la cita.';
   }
   function pedirIdeasIA(idea, btn) {
     var I = window.IdeasDibujo, m = val('market');
@@ -231,9 +247,10 @@
     I.pedirIA({ idea: idea, mercado: m, espanol: enEspanol(m, val('language')), vistas: sugVistas.idea === idea ? sugVistas.lista : [] }).then(function (r) {
       if (ideaPropia() !== idea) return;   /* la idea cambió mientras tanto */
       if (!r.ok) { ideasMsg = r.error === 'sin-clave' ? 'Falta la clave de IA.' : 'La IA no respondió bien. ' + r.error; pintarPaso4(); return; }
-      ideasIA = { idea: idea, lista: r.ideas, pide: true };
-      ideasMsg = I.guardarIA(m, r.ideas).ok ? r.ideas.length + ' ideas de ' + r.via + '. Guardadas en tu banco «' + I.BANCO_IA + '».' : r.ideas.length + ' ideas de ' + r.via + '.';
-      pintarPaso4();
+      ideasIA = { idea: idea, lista: r.ideas, citas: r.citas || {}, pide: true };
+      var fuera = r.fuera ? ' Descarté ' + r.fuera + (r.fuera === 1 ? ' que se salía' : ' que se salían') + ' del texto bíblico.' : '';
+      ideasMsg = I.guardarIA(m, r.ideas, r.citas).ok ? r.ideas.length + ' ideas de ' + r.via + '. Guardadas en tu banco «' + I.BANCO_IA + '».' : r.ideas.length + ' ideas de ' + r.via + '.';
+      ideasMsg += fuera; pintarPaso4();
     });
   }
 
@@ -290,19 +307,22 @@
     var lista = listaMotivos(), concepto = ideaPropia(), ms = $('ppMotivos'); ms.textContent = '';
     var sug = chat || img ? [] : propuestas(concepto), acc = $('ppIdeasAcc'), otras = $('ppOtras'), ls = $('ppListos'), listosAbiertos = verListos || !!motivoSel; acc.textContent = ''; otras.textContent = ''; ls.textContent = '';
     if (!gospel || concepto) ms.appendChild(chip(concepto ? 'Que salga de mi idea' : 'Que el Taller decida', !motivoSel && !sugSel, function () { quitarMotivo(); pintar(); }));
-    sug.forEach(function (t) { ms.appendChild(chip(t.charAt(0).toUpperCase() + t.slice(1), sugSel === t, function () {
+    var buscando = !chat && !img && !!concepto && traerBiblia();
+    sug.forEach(function (t) { var ch = chip(t.charAt(0).toUpperCase() + t.slice(1), sugSel === t, function () {
+      var ci = (sug.citas || {})[t]; if (ci) { window.Biblia.anotar(t, ci); if (ideasIA.lista.indexOf(t) === -1) window.IdeasDibujo.guardarIA(val('market'), [t], (function (o) { o[t] = ci; return o; })({}), window.IdeasDibujo.BANCO_BIBLIA); }   /* la elegida queda en tu banco con su versículo */
       ponerSugerencia(t); if (ideasIA.lista.indexOf(t) !== -1 && window.addPersonalObjects) window.addPersonalObjects(val('market'), null, [t]);   /* elegirla es aprobarla: entra al banco que usa el motor */
-      pintar(); })); });
-    $('ppIdeasMsg').textContent = !concepto ? '' : (ideasMsg || (sug.length ? 'Salen de tu idea y de tus bancos. Elige una o deja «Que salga de mi idea».' : 'Tus bancos no tienen nada parecido. Sigue con tu idea o pide ideas a la IA.'));
+      pintar(); }); if ((sug.citas || {})[t]) { ch.classList.add('con-cita'); ch.appendChild(el('span', 'pp-cita', sug.citas[t])); } ms.appendChild(ch); });
+    $('ppIdeasMsg').textContent = !concepto ? '' : (ideasMsg || (buscando ? 'Buscando en la Biblia…' : mensajeIdeas(sug, concepto)));
     off(acc, !concepto || chat || img); off(ls, !concepto || !listosAbiertos);
     if (concepto && !chat && !img) {
       var conIA = ideasIA.idea === concepto && ideasIA.lista.length > 0;
       if (conIA) acc.appendChild(boton('', 'Ver las del Taller', function () { ideasIA = { idea: '', lista: [] }; ideasMsg = ''; pintarPaso4(); }));
       else if (sug.paginas > 1) otras.appendChild(boton('pp-chip', sug.ultima ? '↺ Volver a las primeras' : '↻ Otras ideas', function () { sugVuelta++; ideasMsg = ''; pintarPaso4(); }));
-      if (!conIA && sug.length && sug.ultima && !ideasMsg) $('ppIdeasMsg').textContent = 'Ya no tengo más para esta idea. Con «Proponer con IA» salen nuevas.';
+      if (!conIA && !buscando && sug.length && sug.ultima && sug.paginas > 1 && !ideasMsg) $('ppIdeasMsg').textContent = 'Ya no tengo más para esta idea. Con «Proponer con IA» salen nuevas.';
       if (window.IdeasDibujo) { var bIA = boton(conIA ? 'pp-chip' : '', conIA ? '↻ Otras ideas con IA' : 'Proponer con IA', function () { pedirIdeasIA(concepto, bIA); }); (conIA ? otras : acc).appendChild(bIA); }
       if (lista.length) acc.appendChild(boton('', listosAbiertos ? 'Ocultar motivos listos' : 'Ver los ' + lista.length + ' motivos listos', function () { verListos = !listosAbiertos; if (listosAbiertos && motivoSel) quitarMotivo(); pintar(); }));
     }
+    $('ppCredito').hidden = !Object.keys(sug.citas || {}).some(function (t) { return sug.citas[t]; });
     var destino = concepto ? ls : ms;
     lista.forEach(function (m) { destino.appendChild(chip(MOTIVO_CORTO[m.id] || m.es, motivoSel === m.id, function () { ponerMotivo(m.id); pintar(); })); });
     /* sin idea escrita, en Gospel los 3 diseños necesitan el motivo */
@@ -441,6 +461,10 @@
     if (f) { if (paso !== 4) ir(4); aviso(f); return; }
     cambiar('workflowMode', modoDe(inicio, val('concept')));
     creando = true; pintarPie();
+    /* el prompt lleva el texto del pasaje: si aún se está bajando, espera unos segundos y sigue con o sin él */
+    if (window.Biblia && window.Biblia.necesita(estadoBiblia()).length && !bibliaFallo) window.Biblia.preparar(estadoBiblia()).then(crear, crear); else crear();
+  }
+  function crear() {
     /* deja que se vea «Creando…» antes del cálculo */
     setTimeout(function () {
       var o = $('out'), antes = val('out'); if (o) o.value = '';
@@ -496,7 +520,7 @@
     col.appendChild(seccion(1, '<h1 class="pp-q">¿Con qué empiezas?</h1><p class="pp-sub">Según lo que elijas, el Taller te muestra solo los pasos que necesitas.</p><div id="ppInicio" class="pp-grid pp-dos"></div><h2 class="pp-h">¿Ya tienes un diseño aprobado?</h2><div id="ppAprobado" class="pp-chips"></div>'));
     col.appendChild(seccion(2, '<h1 class="pp-q">¿Para quién es?</h1><p class="pp-sub">Elige la marca. El mercado y el idioma se llenan solos.</p><h2 class="pp-h">Marca</h2><div id="ppMarca" class="pp-grid pp-dos"></div><div id="ppAvisoMarca"></div><h2 class="pp-h" id="ppAutoTit"></h2><div id="ppAutoCampos" class="pp-campos"></div><div id="ppMas2" class="pp-campos"></div>'));
     col.appendChild(seccion(3, '<h1 class="pp-q">¿En qué producto?</h1><p class="pp-sub">El Taller adapta el tamaño, las tintas y la composición.</p><h2 class="pp-h">Producto</h2><div id="ppProducto"></div><div id="ppTienda" class="pp-campos pp-sep"></div><div id="ppMas3" class="pp-campos"></div>'));
-    col.appendChild(seccion(4, '<h1 class="pp-q" id="ppTit4"></h1><p class="pp-sub" id="ppSub4"></p><div id="ppChat"></div><div id="ppImagen"></div><div id="ppIdea" class="pp-campos"></div><div id="ppMotivosCaja"><div class="pp-cab"><h2 class="pp-h">Qué dibujar</h2><span id="ppOtras"></span></div><div id="ppMotivos" class="pp-chips"></div><p id="ppIdeasMsg" class="hint" role="status"></p><div id="ppIdeasAcc" class="pp-mas"></div><div id="ppListos" class="pp-chips"></div><div id="ppAlcanceCaja"><h2 class="pp-h">Dónde usarlo</h2><div id="ppAlcance" class="pp-chips"></div></div></div><div id="ppTextos" class="pp-campos pp-sep"></div><div id="ppMas4" class="pp-campos"></div>'));
+    col.appendChild(seccion(4, '<h1 class="pp-q" id="ppTit4"></h1><p class="pp-sub" id="ppSub4"></p><div id="ppChat"></div><div id="ppImagen"></div><div id="ppIdea" class="pp-campos"></div><div id="ppMotivosCaja"><div class="pp-cab"><h2 class="pp-h">Qué dibujar</h2><span id="ppOtras"></span></div><div id="ppMotivos" class="pp-chips"></div><p id="ppIdeasMsg" class="hint" role="status"></p><div id="ppIdeasAcc" class="pp-mas"></div><div id="ppListos" class="pp-chips"></div><p id="ppCredito" class="hint" hidden>Texto bíblico: <a href="https://ebible.org/details.php?id=spavbl" target="_blank" rel="noopener">Versión Biblia Libre</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>) y World English Bible.</p><div id="ppAlcanceCaja"><h2 class="pp-h">Dónde usarlo</h2><div id="ppAlcance" class="pp-chips"></div></div></div><div id="ppTextos" class="pp-campos pp-sep"></div><div id="ppMas4" class="pp-campos"></div>'));
     col.appendChild(seccion(5, '<h1 class="pp-q">¿Cómo quieres que se vea?</h1><p class="pp-sub">Si no tocas nada, decide el Taller.</p><div id="ppTipos" class="pp-grid"></div><div id="ppPresetsCaja"><h2 class="pp-h">Atajos listos para este tipo</h2><div id="ppPresets" class="pp-grid"></div></div><div id="ppMas5" class="pp-campos"></div>'));
     var reales = el('div', 'pp-off'); reales.id = 'ppReales'; col.appendChild(reales);
     wrap.appendChild(col); wrap.appendChild(lado); izq.insertBefore(wrap, izq.firstChild);

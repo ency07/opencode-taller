@@ -902,6 +902,7 @@
       });
       bank[field] = current;
     });
+    if (e.citas && typeof e.citas === 'object') bank.citas = Object.assign({}, bank.citas, e.citas);   /* idea → versículo que la sostiene */
     bank.updatedAt = new Date().toISOString();
     if (!_saveNamedBanks(market, data)) return { ok: false, error: 'No se pudo guardar: el almacenamiento del navegador puede estar lleno.', added: 0, duplicates: duplicates };
     return { ok: true, added: added, duplicates: duplicates };
@@ -1702,6 +1703,7 @@
               phrases: mergeArraysUnique(rb.phrases, lb.phrases),
               updatedAt: latest.updatedAt || lb.updatedAt || rb.updatedAt
             });
+            if (rb.citas || lb.citas) merged.banks[id].citas = Object.assign({}, rb.citas, lb.citas);
           });
           Object.keys(merged.active).forEach(function (ctx) {
             if (!merged.banks[merged.active[ctx]]) delete merged.active[ctx];
