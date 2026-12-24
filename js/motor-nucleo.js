@@ -29,8 +29,8 @@ const _INTEGRACION_ABSTRACT = [
   'la tipografía y los módulos geométricos se responden mutuamente: ritmo, escala, contraform y silueta sin añadir objetos',
   'el texto ocupa el espacio negativo de la composición autorizada y dibuja su contorno',
   'texto y representación autorizada comparten una línea gráfica: donde termina un trazo empieza una letra',
-  'la tipografía construye la representación mediante repetición, angulación y densidad',
-  'la jerarquía se resuelve con escala, peso, espacio negativo y cortes tipográficos; sin metáforas físicas'
+  'la tipografía acompaña la representación con repetición, angulación y densidad, sin reemplazar el dibujo',
+  'la jerarquía se resuelve con escala, peso, espacio negativo y cortes tipográficos, sin añadir objetos'
 ];
 const _POOLS = typeof POOLS !== 'undefined' ? POOLS : {};
 const _PRODUCT_BIAS = typeof PRODUCT_BIAS !== 'undefined' ? PRODUCT_BIAS : {};
@@ -1026,7 +1026,7 @@ function _capasDirectiva(opts) {
   }
   if (conTexto) {
     const reglas = ' REGLAS DEL TEXTO: máximo 3 estilos de lettering y ninguno es una sans gruesa genérica; una palabra domina (tamaño 1), la segunda mide un tercio y el microtexto una décima parte; cada letra de la frase principal se ve al menos en sus dos tercios y lo que la tapa son objetos del dibujo, nunca cuadros ni sombras artificiales; el texto se integra con el objeto (se cruza, se envuelve, se tapa en parte), no se pega encima.';
-    if (nivel === 'completa') partes.push('TEXTO EN CAPAS (de atrás hacia delante): capa 1, si hay apoyo o referencia, en grande y solo contorno fino sin relleno al fondo, tapada en parte por el protagonista y sin leerse primero; capa 2, la frase principal en dos tamaños con lettering distinto (la palabra clave enorme y tallada o forjada según el material del concepto, la otra pequeña y de otro carácter, p. ej. pincel seco o serif alargada); capa 3, el microtexto sobre una cinta o placa al frente.' + reglas);
+    if (nivel === 'completa') partes.push('TEXTO EN CAPAS (de atrás hacia delante): capa 1, si hay apoyo, en grande y solo contorno fino sin relleno al fondo, tapada en parte por el protagonista y sin leerse primero; capa 2, la frase principal en dos tamaños con lettering distinto (la palabra clave enorme y tallada o forjada según el material del concepto, la otra pequeña y de otro carácter, p. ej. pincel seco o serif alargada); capa 3, el microtexto sobre una cinta o placa al frente.' + reglas);
     else if (nivel === 'media') partes.push('TEXTO EN CAPAS (medio): la frase principal en dos tamaños con lettering distinto y un objeto del dibujo que la cruza; el apoyo o el microtexto en cinta pequeña; sin capa fantasma de fondo.' + reglas);
     else partes.push('TEXTO (mínimo): una sola frase corta en un solo lettering, grande y legible, sin capas ni microtexto.');
   }
@@ -1058,9 +1058,9 @@ function _directivaTextosIA(hayMensaje, hayApoyo) {
     partes.push('MICROTEXTO: ninguno (en este producto la pieza es pequeña y la letra chica no se lee).');
   } else if (_microPermitido() && typeof _nivelCapas === 'function' && (_nivelCapas() === 'completa' || _nivelCapas() === 'media')) {
     const _comp = _nivelCapas() === 'completa';
-    partes.push('MICROTEXTO (OBLIGATORIO en este nivel de capas, no se omite): ' + (_comp ? 'incluye DOS líneas pequeñas' : 'incluye UNA línea pequeña') + ' sobre cinta o placa integrada al dibujo, ' + (_comp ? 'una con la referencia o el nombre de la serie y otra con un remate propuesto por ti de 3 a 5 palabras que cierre la idea' : 'con la referencia o un remate propuesto por ti de 3 a 5 palabras') + '; legibles al tamaño mínimo, sin cifras, fechas, URLs ni datos inventados. Esto prevalece sobre cualquier "cero microtexto" del producto.' + (_comp ? ' APOYO EN CAPAS: si el apoyo es solo una referencia, además propón una segunda línea de apoyo de 3 a 5 palabras para la capa del fondo.' : ''));
+    partes.push('MICROTEXTO (OBLIGATORIO en este nivel de capas, no se omite): ' + (_comp ? 'incluye DOS líneas pequeñas' : 'incluye UNA línea pequeña') + ' sobre cinta o placa integrada al dibujo, ' + (_comp ? 'una con el nombre de la serie y otra con un remate propuesto por ti de 3 a 5 palabras que cierre la idea' : 'con un remate propuesto por ti de 3 a 5 palabras') + '; legibles al tamaño mínimo, sin cifras, fechas, URLs ni datos inventados. Esto prevalece sobre cualquier "cero microtexto" del producto.' + (_comp ? ' APOYO EN CAPAS: si el apoyo es solo una referencia, además propón una segunda línea de apoyo de 3 a 5 palabras para la capa del fondo.' : ''));
   } else partes.push(_microPermitido()
-    ? 'MICROTEXTO: puedes añadir hasta 2 líneas pequeñas de apoyo (nombre de la serie, referencia, remate corto) solo si suman al diseño, respetando el tamaño mínimo indicado; sin cifras, fechas, URLs ni datos inventados; si no suman, omítelas. Esto prevalece sobre cualquier "cero microtexto" del producto, que se refiere a letra ilegible: estas líneas deben leerse bien al tamaño mínimo.'
+    ? 'MICROTEXTO: puedes añadir hasta 2 líneas pequeñas de apoyo (nombre de la serie, remate corto) solo si suman al diseño, respetando el tamaño mínimo indicado; sin cifras, fechas, URLs ni datos inventados; si no suman, omítelas. Esto prevalece sobre cualquier "cero microtexto" del producto, que se refiere a letra ilegible: estas líneas deben leerse bien al tamaño mínimo.'
     : 'MICROTEXTO: ninguno (el usuario eligió "Sin micro-texto").');
   return 'TEXTOS QUE PROPONE LA IA: ' + partes.join(' ') + '\n';
 }
@@ -1400,9 +1400,9 @@ function _resolveExplorationBrief() {
 /* Rutas visuales exclusivas A/B/C. Conservan el mismo ancla semántica:
    cambian el modo de representación, no el concepto ni los objetos autorizados. */
 const _VISUAL_EXPRESSION_ROUTES = {
-  A: 'FORMA SÓLIDA / MASA: expresa el mismo concepto autorizado con una sola silueta compacta, una masa sólida o una contraforma derivada de la letra. Dibújala como un objeto geométrico concreto y reconocible a primera vista; no añadas escena ni objetos físicos nuevos (same authorized concept).',
-  B: 'GESTO / DIRECCIÓN: expresa el mismo concepto autorizado con un trazo direccional abierto o una secuencia simple de formas, hecha con líneas y bloques rectos o curvas gruesas dibujables, nunca con paisaje ni símbolos literales. Usa una silueta exterior distinta a la de A; no añadas escena ni objetos físicos nuevos (same authorized concept).',
-  C: 'RETÍCULA / ESPACIO NEGATIVO: expresa el mismo concepto autorizado con geometría modular, recortes y una estructura de espacio negativo distinta, hecha de formas concretas (bloques, huecos, marcos). No reutilices el motivo dominante ni la silueta exterior de A o B; no añadas escena ni objetos físicos nuevos (same authorized concept).'
+  A: 'FORMA SÓLIDA / MASA: expresa el mismo concepto autorizado como una sola masa compacta de silueta clara. Si el concepto es concreto (escena, personaje, animal, objeto o pasaje), esa masa ES su dibujo completo y reconocible; si es abstracto, una masa sólida o una contraforma derivada de la letra, dibujada como un objeto geométrico concreto. Fuera de lo que nombra el concepto, no añadas escena ni objetos físicos nuevos (same authorized concept).',
+  B: 'GESTO / DIRECCIÓN: expresa el mismo concepto autorizado con una dirección clara y abierta. Si el concepto es concreto, dibújalo completo y en acción, con el movimiento o la mirada marcando esa dirección; si es abstracto, un trazo direccional o una secuencia simple de líneas, bloques rectos o curvas gruesas, sin paisaje. Usa una silueta exterior distinta a la de A. Fuera de lo que nombra el concepto, no añadas escena ni objetos físicos nuevos (same authorized concept).',
+  C: 'RETÍCULA / ESPACIO NEGATIVO: expresa el mismo concepto autorizado con geometría modular, recortes y una estructura de espacio negativo distinta. Si el concepto es concreto, esos módulos y huecos construyen su dibujo completo y reconocible; si es abstracto, usa formas concretas (bloques, huecos, marcos). No repitas la composición ni la silueta exterior de A o B. Fuera de lo que nombra el concepto, no añadas escena ni objetos físicos nuevos (same authorized concept).'
 };
 function _visualExpressionRoute(key) {
   return _VISUAL_EXPRESSION_ROUTES[key] || '';
@@ -1450,15 +1450,15 @@ function _restriccionSemanticaLista(motivoUsuario) {
    traduce a UNA forma geométrica concreta; los desconocidos reciben una regla general. */
 const _MOTIVOS_CONCRETOS = [
   [/bloque.*part|losa.*part|bloque roto|piedra.*part/, 'una losa o bloque macizo de bordes rectos que se parte en dos mitades por una grieta nítida en zigzag; las dos mitades se ven claramente separadas'],
-  [/horizonte.*sosten|sosten.*horizonte|horizonte/, 'una viga o barra horizontal recta y gruesa apoyada sobre las dos mitades de la losa partida; el «horizonte» ES esa línea recta (no un sol, cielo, mar, nubes ni paisaje)'],
-  [/vacio.*cimentad|cimiento|vacio.*cimient/, 'el hueco rectangular entre las dos mitades de la losa, dibujado como espacio negativo limpio (forma de umbral) que descansa sobre una base sólida y ancha'],
+  [/horizonte.*sosten|sosten.*horizonte|^(el |un )?horizonte$/, 'una viga o barra horizontal recta y gruesa apoyada sobre las dos mitades de la losa partida; el «horizonte» ES esa línea recta (no un sol, cielo, mar, nubes ni paisaje)'],
+  [/vacio.*cimentad|vacio.*cimient|^(el |un |los )?cimientos?$/, 'el hueco rectangular entre las dos mitades de la losa, dibujado como espacio negativo limpio (forma de umbral) que descansa sobre una base sólida y ancha'],
   [/curvas? topogr/, 'líneas de nivel concéntricas y paralelas, gruesas y simples, sin paisaje ni montañas dibujadas'],
   [/grieta vertical/, 'una sola grieta vertical recta que atraviesa una masa sólida y deja pasar un corte de luz del color del fondo'],
   [/presion y descanso/, 'una masa sólida comprimida a un lado y un bloque de vacío limpio al otro, sin figuras'],
   [/reticula quebrada/, 'una cuadrícula regular de líneas gruesas con una ruptura clara en una de sus líneas'],
   [/plano horizontal/, 'un rectángulo horizontal plano y estable en la parte baja de la composición'],
   [/desborde contenido/, 'una forma que sobresale un poco de su marco rectangular sin romperlo'],
-  [/orbitas? convergente|orbitas?/, 'círculos concéntricos gruesos que se acercan a un punto sólido central sin tocarlo'],
+  [/orbitas? convergente|^(la |las |una )?orbitas?$/, 'círculos concéntricos gruesos que se acercan a un punto sólido central sin tocarlo'],
   [/linea que alcanza/, 'una sola línea recta gruesa que se extiende hasta tocar un punto sólido'],
   [/sello de pacto/, 'un círculo sólido simple con un solo corte, sin texto ni cruces'],
   [/umbral continuo/, 'un marco rectangular sin puerta cuyas líneas continúan hacia dentro como un pasillo geométrico'],
@@ -1497,7 +1497,7 @@ function _motivoVisualDirectoriva(k) {
     const concreto = _motivoConcreto(valor);
     const traduccion = concreto
       ? ' FORMA CONCRETA A DIBUJAR (prevalece sobre la ruta): ' + concreto + '.'
-      : ' TRADUCCIÓN VISUAL: dibuja este motivo como UNA forma geométrica concreta y reconocible (losa, viga, arco, círculo, bloque o línea gruesa); nunca como escena, paisaje ni objeto cotidiano.';
+      : ' TRADUCCIÓN VISUAL: si el motivo nombra algo concreto (objeto, animal, personaje, escena o paisaje), dibújalo tal como está escrito, completo y reconocible; solo si es una frase abstracta, tradúcela a UNA forma geométrica concreta (losa, viga, arco, círculo, bloque o línea gruesa) sin inventar escena, paisaje ni objetos.';
     let ancla = '';
     if (k !== 'A' && _motivoVisualDe('A') === 'personalizar' && _motivoConcreto(_motivoVisualCustomDe('A'))) {
       ancla = ' ANCLA DE SERIE: el objeto base es el de la ficha A (' + _motivoConcreto(_motivoVisualCustomDe('A')) + '); esta ficha lo muestra en otra composición y estilo, sin inventar otro objeto.';
@@ -1508,11 +1508,47 @@ function _motivoVisualDirectoriva(k) {
 }
 /* Concepto que es SOLO una cita bíblica («Salmo 23:1»): no es un objeto ni una
    idea abstracta; lo que se dibuja es lo que narra el pasaje. */
+const _CAPITULOS_LIBROS = [50,40,27,36,34,24,21,4,31,25,36,10,13,10,42,150,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,6,6,4,4,5,6,3,1,13,5,5,1,22];
+/* Abreviaturas y nombres alternos por libro (sin tildes); solo valen con capítulo y versículo. */
+const _ABREVIATURAS_LIBROS = {
+  Genesis: 'gn gen', Exodus: 'ex exo exod', Leviticus: 'lv lev', Numbers: 'nm num', Deuteronomy: 'dt deut', Joshua: 'jos josh', Judges: 'jue jdg judg', Ruth: 'rt',
+  Samuel: 's sa sam', Kings: 'r re rey kgs', Chronicles: 'cr cro cron chr chron', Ezra: 'esd', Nehemiah: 'neh', Esther: 'est', Psalms: 'sal slm ps psa', Proverbs: 'pr prov', Ecclesiastes: 'ec ecl eccl',
+  'Song of Songs': 'cnt cant cantar song', Isaiah: 'is isa', Jeremiah: 'jr jer', Lamentations: 'lam', Ezekiel: 'ez eze ezek', Daniel: 'dn dan', Hosea: 'os hos', Joel: 'jl', Amos: 'am', Obadiah: 'abd', Jonah: 'jon',
+  Micah: 'miq mic', Nahum: 'nah', Habakkuk: 'hab', Zephaniah: 'sof zeph', Haggai: 'hag', Zechariah: 'zac zech', Malachi: 'mal', Matthew: 'mt mat matt', Mark: 'mc mr mk', Luke: 'lc lk', John: 'jn', Acts: 'hch hech',
+  Romans: 'ro rom', Corinthians: 'co cor', Galatians: 'ga gal', Ephesians: 'ef eph', Philippians: 'fil flp phil', Colossians: 'col', Thessalonians: 'ts tes thess', Timothy: 'ti tim', Titus: 'tit', Philemon: 'flm phlm',
+  Hebrews: 'he heb', James: 'stg sant jas', Peter: 'p pe pet', Jude: 'jud', Revelation: 'ap apoc rev'
+};
 function _conceptoSoloCita(text) {
-  const s = String(text || '').trim();
-  const libros = [].concat.apply(['Salmo', 'Psalm', 'Cantares', 'Revelation'], _LIBROS_ES_EN);
-  const nombres = libros.map(function (n) { return String(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|');
-  return new RegExp('^(?:[1-3]\\s*)?(?:' + nombres + ')\\s*\\d{1,3}(?:\\s*[:.]\\s*\\d{1,3}(?:\\s*[-–]\\s*\\d{1,3})?)?$', 'i').test(s);
+  const s = String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[()\[\]«»"“”]/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/[.;,]+$/, '').replace(/ (rvr ?\d*|rvr1960|nvi|ntv|lbla|dhh|tla|nbla|kjv|nkjv|niv|esv|nlt|nasb|web)$/, '').replace(/[.;,]+$/, '');
+  const m = s.match(/^(?:(?:el|la|the) )?(?:[1-3](?:ª|a|ra|da|era|st|nd|rd)? ?|i{1,3} |(?:primera|segunda|tercera|first|second|third) )?(?:(?:de|a los|epistola de) )?(?:(?:san|santa|st\.?|saint) )?([a-z]+(?: of [a-z]+)?)\.? ?(\d{1,3})(?: ?[:., ] ?(\d{1,3})(?: ?[-–,] ?\d{1,3})*)?$/);
+  if (!m) return false;
+  const llano = function (n) { return n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  const libro = m[1] === 'song of solomon' ? 'song of songs' : m[1];
+  for (let i = 0; i < _LIBROS_ES_EN.length; i++) {
+    const completo = llano(_LIBROS_ES_EN[i][0]) === libro || llano(_LIBROS_ES_EN[i][1]) === libro;
+    const corto = !completo && !!m[3] && (' ' + (_ABREVIATURAS_LIBROS[_LIBROS_ES_EN[i][1]] || '') + ' ').indexOf(' ' + libro + ' ') !== -1;
+    if (completo || corto) return Number(m[2]) >= 1 && Number(m[2]) <= _CAPITULOS_LIBROS[i];
+  }
+  return false;
+}
+/* ¿El usuario escribió una cita en la frase, el apoyo o los textos pequeños? Solo entonces puede imprimirse. */
+function _citaEscritaPorUsuario() {
+  return [MOTOR_STATE.message, MOTOR_STATE.support, MOTOR_STATE.microtextos].some(function (t) {
+    return /[a-záéíóúñ]\.? ?\d{1,3} ?[:.,] ?\d{1,3}|salmos? \d|psalms? \d/i.test(String(t || ''));
+  });
+}
+/* Contexto de Colombia según la región elegida; el humor nunca se impone a un tema serio. */
+function _contextoColombia() {
+  const region = String(MOTOR_STATE.region || '');
+  if (region === 'barranquilla' || region === 'costa_caribe') {
+    return 'CONTEXTO LOCAL (Costa Caribe colombiana' + (region === 'barranquilla' ? ', Barranquilla' : '') + '): luz, color y ambiente caribeños, sin clichés turísticos ni objetos o texto añadidos; si propones frases, habla costeña natural y sin groserías. HUMOR: mamadera de gallo solo si el concepto o la frase van en ese tono; si el tema es serio, de fe o de duelo, respeta su tono.\n';
+  }
+  const regiones = (typeof POD_MARKET_REGIONS !== 'undefined' && POD_MARKET_REGIONS.colombia) || [];
+  const elegida = regiones.filter(function (r) { return r.id === region && r.id !== 'todas'; })[0];
+  return elegida
+    ? 'CONTEXTO LOCAL (Colombia, región ' + elegida.label + '): códigos, ambiente y habla propios de esa región, sin mezclar otras, sin clichés turísticos ni objetos o texto añadidos; sin groserías. Respeta el tono del concepto.\n'
+    : 'CONTEXTO LOCAL (Colombia, nacional): español colombiano que se entienda en todo el país, sin jerga de una sola región salvo la que escribió el usuario; sin clichés turísticos ni objetos o texto añadidos; sin groserías. Respeta el tono del concepto.\n';
 }
 
 /* Un objeto del banco solo sustituye al concepto cuando el concepto ES ese
@@ -1527,8 +1563,9 @@ function _conceptoEsSoloObjeto(concept, objeto) {
 
 function _motifExpressionDirective(key, concept) {
   const source = String(concept || '').toLowerCase();
-  const walking = /\b(walk|walking|caminar|camino|andar|andando|paso|pasos|footstep|footsteps)\b/.test(source);
-  if (walking && /\b(fe|faith|dios|god|cristo|christ|jes[uú]s|señor|lord)\b/.test(source)) {
+  /* Solo la IDEA de avanzar con fe («Walk by Faith», «Caminar por fe», «Pasos de fe»); una escena donde alguien camina se dibuja. */
+  const walking = /^\s*(?:(?:walk|walking|we walk|i walk) (?:by|in) faith|(?:caminar|caminando|camina|camino|caminamos|andar|andando|andamos|pasos?) (?:por|en|con|de) (?:la )?fe|(?:steps?|footsteps?) (?:of|in) faith)(?:\s*,?\s*(?:y )?(?:no|not) (?:por|by) (?:la )?(?:vista|sight))?\s*[.!]?\s*$/.test(source);
+  if (walking) {
     const walkingRoutes = {
       A: 'MOTIVO ÚNICO: progresión escalonada de 3–5 bloques tipográficos sólidos y desplazados hacia delante; la secuencia geométrica expresa avanzar con fe. No dibujar huellas, zapatos, escaleras físicas ni un camino paisajístico.',
       B: 'MOTIVO ÚNICO: un único trazo continuo, abierto y calibrado que cambia de dirección una vez para expresar avance sostenido; mantenerlo separado del texto y con mucho aire. No convertirlo en carretera, sendero, río ni paisaje.',
@@ -1556,14 +1593,13 @@ function _motifExpressionDirective(key, concept) {
   if (isBroadConcept) {
     const axes = (typeof _semanticAxesFor === 'function') ? _semanticAxesFor(conceptLower, _CONCEPT_MOTIF_AXES, 'concept') : [];
     const eje = (Array.isArray(axes) && axes.length) ? axes[0] : 'la identidad visual del concepto';
-    const justificacion = 'El motivo se fija desde el eje editorial «' + eje + '» del concepto; debe expresar esa intención con una forma gráfica concreta y justificable, sin decoración ajena; si el concepto describe una escena, personaje u objeto, dibújalo completo.';
     const _w = conceptText.trim().split(/\s+/);
     const ancla = _w.slice(0, 14).join(' ') + (_w.length > 14 ? '…' : '');
-    const ejeA = eje + '» (ancla: «' + ancla;
+    const idea = '«' + eje + '» (ancla: «' + ancla + '»)';
     const concretos = {
-      A: 'MOTIVO ÚNICO: expresar «' + ejeA + '») mediante una masa geométrica o tipográfica concreta derivada del concepto; justificar la relación semántica antes de ejecutar.',
-      B: 'MOTIVO ÚNICO: expresar «' + ejeA + '») mediante un único gesto gráfico abstracto, abierto y distinto de la masa de la ficha; justificar su relación semántica.',
-      C: 'MOTIVO ÚNICO: expresar «' + ejeA + '») mediante una estructura modular y contraformas de silueta distinta a las demás fichas; justificar su relación semántica.'
+      A: 'MOTIVO ÚNICO: si el concepto describe algo concreto (escena, personaje, animal u objeto), dibújalo completo, con todo lo que nombra, como masa principal compacta; si es una idea abstracta, expresa ' + idea + ' con una masa geométrica o tipográfica derivada del concepto, sin inventar objetos.',
+      B: 'MOTIVO ÚNICO: si el concepto describe algo concreto, dibújalo completo con un encuadre o momento distinto al de A; si es abstracto, expresa ' + idea + ' con un único gesto gráfico abstracto y abierto, distinto de la masa de A. En ambos casos no añadir objetos ajenos al concepto.',
+      C: 'MOTIVO ÚNICO: si el concepto describe algo concreto, constrúyelo completo y reconocible con estructura modular y contraformas; si es abstracto, expresa ' + idea + ' con una estructura modular de silueta distinta a A y B, sin figuras inventadas.'
     };
     return concretos[key] || genericRoutes[key] || '';
   }
@@ -2256,6 +2292,7 @@ function _rankCompatibleMotifs(pools, concept) {
 function _isVerseReference(text) {
   const s = String(text || '').trim();
   if (s.length < 3 || s.length > 60) return false;
+  if (typeof _conceptoSoloCita === 'function' && _conceptoSoloCita(s)) return true;
   return /^(?:\d{1,2}\s+)?[\p{L}][\p{L}\s]{1,42}?\d{1,3}(?:\s*[\s.,:/-]\s*\d{1,3})?$/u.test(s);
 }
 
@@ -2266,7 +2303,7 @@ function _motifSceneFromMessage(concept, message) {
   const c = String(concept || '').trim();
   const m = String(message || '').trim();
   if (_conceptoSoloCita(c)) {
-    return 'lo que narra el pasaje «' + c + '»: identifícalo y dibuja la escena, los objetos, animales o paisaje que su contenido nombra, sin motivos ajenos al pasaje';
+    return (m ? 'símbolo derivado del mensaje literal «' + m + '» y de ' : '') + 'lo que narra el pasaje «' + c + '»: identifícalo y dibuja la escena, los objetos, animales o paisaje que su contenido nombra, sin motivos ajenos al pasaje';
   }
   return 'símbolo derivado del mensaje'
     + (m ? ' literal «' + m + '»' : '')
@@ -4174,12 +4211,12 @@ function _figureDirective(conceptText) {
     return 'FIGURAS HUMANAS: el concepto nombra personas o partes del cuerpo: dibuja SOLO lo nombrado, sin añadir otras personas ni multitudes. ' + QUALITY;
   }
   if (hasAny(FIGURE_GESTURE_WORDS)) {
-    return 'FIGURAS HUMANAS: el concepto implica gesto facial (risa, llanto o canto): autorizado SOLO el rostro en gesto; prohibidos manos, brazos, cuerpo y cualquier otra persona. ' + QUALITY;
+    return 'FIGURAS HUMANAS: el concepto implica un gesto (risa, llanto o canto). Si nombra quién lo hace (animal, personaje, esqueleto u objeto), dibuja a ese protagonista completo, con su cuerpo y haciendo el gesto, sin añadir otros. Si no nombra a nadie: autorizado SOLO el rostro en gesto; prohibidos manos, brazos, cuerpo y cualquier otra persona. ' + QUALITY;
   }
   if (typeof MOTOR_STATE !== 'undefined' && _conceptoSoloCita(MOTOR_STATE.concept)) {
-    return 'FIGURAS HUMANAS: solo las que el pasaje citado nombre, sin añadir otras; si no nombra ninguna, prohibidos rostros, manos, personas y siluetas humanas. ' + QUALITY;
+    return 'FIGURAS HUMANAS: solo las que el pasaje citado nombre, sin añadir otras; si no nombra ninguna, prohibidos rostros, manos, personas y siluetas humanas. Solo si dibujas alguna: ' + QUALITY;
   }
-  return 'FIGURAS HUMANAS: no autoriza figuras que el concepto no nombre. Dibuja solo las que nombre expresamente (persona, personaje, oficio o esqueleto); si no nombra ninguna, prohibidos rostros, manos, personas y siluetas humanas. ' + QUALITY;
+  return 'FIGURAS HUMANAS: no autoriza figuras que el concepto no nombre. Dibuja solo las que nombre expresamente (persona, personaje, oficio o esqueleto); si no nombra ninguna, prohibidos rostros, manos, personas y siluetas humanas. Solo si dibujas alguna: ' + QUALITY;
 }
 
 /* --- Copy compartido para modo explore sin mensaje ---
@@ -4228,6 +4265,7 @@ function _canonicalExploreCopy(conceptText) {
   const text = String(conceptText || '').trim().replace(/\s+/g, ' ');
   if (!text || text === '—') return '';
   /* Una referencia bíblica (p. ej. «Salmo 91», «Juan 4:24») es una cita, no una frase: la IA propone la frase y la referencia puede ir como apoyo. */
+  if (typeof _conceptoSoloCita === 'function' && _conceptoSoloCita(text)) return '';
   if (/^(\d\s*)?[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+\.?\s+\d{1,3}(\s*[:.]\s*\d{1,3}(\s*[-–]\s*\d{1,3})?)?$/.test(text)) return '';
   const words = text.split(' ').filter(Boolean);
   const isPhraseLike = text.length <= _COPY_CANONICAL_MAX_CHARS && words.length <= 12;
@@ -5141,10 +5179,14 @@ function formatPrompt(result) {
      al generador: es metadato interno que puede convertirse en un logo no pedido. */
   o += 'CONTEXTO DE MARCA: metadato interno únicamente. No representar nombres de marca, logotipos, wordmarks, firmas ni etiquetas comerciales salvo que formen parte literal del mensaje autorizado. Mantener aisladas la identidad visual, memoria, preferencias y territorios de cada marca.\n';
   if (langDir) o += 'IDIOMA: ' + langDir + '\n';
-  if (MOTOR_STATE.market === 'colombia' && !isGospel) o += 'CONTEXTO LOCAL (Costa Caribe colombiana, Barranquilla): humor costeño y mamadera de gallo; luz, color y ambiente caribeños, sin clichés turísticos ni objetos o texto añadidos; si propones frases, habla costeña natural y sin groserías.\n';
+  if (MOTOR_STATE.market === 'colombia') o += _contextoColombia();
   const conceptoEscrito = String(MOTOR_STATE.concept || '').trim();
-  if (_conceptoSoloCita(conceptoEscrito)) o += 'CONCEPTO BÍBLICO: «' + conceptoEscrito + '» es una referencia, no un objeto ni una frase para escribir: identifica el pasaje y dibuja lo que su contenido nombra (personas, animales, objetos, paisaje o símbolos), sin inventar hechos que no narra. La referencia no se escribe en el arte salvo que figure en COPY o TEXTOS. En las reglas que prohíben añadir elementos no nombrados, cuenta como nombrado lo que nombra el pasaje.\n';
-  else if (conceptoEscrito) o += 'CÓMO LEER EL CONCEPTO: si describe una escena, personaje, animal u objeto concreto, DIBÚJALO COMPLETO tal como está escrito, con todos sus elementos; si es una idea abstracta, exprésala con tipografía, geometría o ritmo sin añadir objetos.\n';
+  const fichasPropias = isVar ? [] : ['A', 'B', 'C'].filter(function (k) { return !!_motivoUsuarioDe(k); });
+  const fichasSoloTexto = ['A', 'B', 'C'].filter(function (k) { return set && set[k] && set[k].jerarquiaVisual === 'SOLO_TEXTO'; });
+  const notaFichas = (fichasPropias.length ? ' En la ficha ' + fichasPropias.join(', ') + ' el MOTIVO ESCRITO POR EL USUARIO manda: dibuja ese motivo.' : '')
+    + (fichasSoloTexto.length ? ' La ficha ' + fichasSoloTexto.join(', ') + ' es SOLO_TEXTO: no lleva dibujo.' : '');
+  if (_conceptoSoloCita(conceptoEscrito)) o += 'CONCEPTO BÍBLICO: «' + conceptoEscrito + '» es una referencia, no un objeto ni una frase para escribir: identifica el pasaje y dibuja lo que su contenido nombra (personas, animales, objetos, paisaje o símbolos), sin inventar hechos que no narra. ' + (_citaEscritaPorUsuario() ? 'La referencia se escribe solo donde el usuario la escribió (ver COPY y TEXTOS), en ningún otro lugar.' : 'La referencia NO se escribe en ninguna parte del arte.') + ' Trátalo como concepto concreto. En las reglas que prohíben añadir elementos no nombrados, cuenta como nombrado lo que nombra el pasaje.' + notaFichas + '\n';
+  else if (conceptoEscrito) o += 'CÓMO LEER EL CONCEPTO: si describe una escena, personaje, animal u objeto concreto, DIBÚJALO COMPLETO tal como está escrito, con todos sus elementos; si es una idea abstracta, exprésala con tipografía, geometría o ritmo sin añadir objetos.' + notaFichas + '\n';
   if (cultDir) o += 'CULTURA: ' + cultDir + '\n';
   if (legalDir) o += 'LEGAL: ' + legalDir + '\n';
   if (productRule) o += 'PRODUCTO: ' + productRule + '\n';

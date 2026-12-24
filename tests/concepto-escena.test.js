@@ -33,10 +33,10 @@ for (const [market, concept] of [['colombia', 'Gallo con gafas echado en una mec
   ok(/solo las que nombre expresamente/.test(t) || /el concepto nombra personas/.test(t), '3 ' + concept + ': no autoriza lo que el concepto nombra');
 }
 ok(!/OBJETO AUTORIZADO: «tinto»/.test(p({ brand: 'TOBE_DEPT', market: 'diaspora_col', product: 'TOTE BAG', concept: 'Un tinto junto a un metro nevado' })), '4: la escena se recorta a «tinto»');
-/* 5 · Colombia es Caribe */
-for (const [market, si] of [['colombia', true], ['global_es', false], ['global_en', false], ['gospel_es', false]]) {
-  const t = p({ brand: market === 'gospel_es' ? 'BERESHITH_CO' : 'TOBE_DEPT', market, concept: 'Burro sentado en mitad de la calle' });
-  ok(/CONTEXTO LOCAL[^\n]*Barranquilla/.test(t) === si, '5 ' + market + ': contexto Caribe ' + (si ? 'falta' : 'sobra'));
+/* 5 · Colombia Caribe cuando la región elegida es de la Costa (las demás regiones: auditoria-siete-fallos) */
+for (const [market, region, si] of [['colombia', 'barranquilla', true], ['colombia', 'todas', false], ['global_es', 'global', false], ['global_en', 'global', false], ['gospel_es', 'universal_es', false]]) {
+  const t = p({ brand: market === 'gospel_es' ? 'BERESHITH_CO' : 'TOBE_DEPT', market, region, concept: 'Burro sentado en mitad de la calle' });
+  ok(/CONTEXTO LOCAL[^\n]*Barranquilla/.test(t) === si, '5 ' + market + '/' + region + ': contexto Caribe ' + (si ? 'falta' : 'sobra'));
 }
 console.log = log;
 if (fallos.length) { fallos.forEach(f => console.log(f)); console.log('FAIL ' + fallos.length + '/' + total); process.exit(1); }
