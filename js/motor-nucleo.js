@@ -4021,6 +4021,7 @@ function _generateSetInterno() {
   }
 
   let best = null, bestScore = null, bestTotal = -1e9;          // mejor de todos (fallback)
+  let bestLimpio = null, bestLimpioScore = null, bestLimpioTotal = -1e9; // mejor sin contradicciones (respaldo que sí produce prompt)
   let bestOk = null, bestOkScore = null, bestOkTotal = -1e9;    // mejor que pasa TODOS los controles
   let okPool = [];                                               // sets válidos cercanos al mejor (variedad)
 
@@ -4065,6 +4066,7 @@ _preservation = {
     // Rankings SEPARADOS: antes un candidato rechazado subía bestTotal y
     // bloqueaba a los válidos (passed quedaba false aunque hubiera válidos).
     if (m.total > bestTotal) { bestTotal = m.total; best = cand; bestScore = m; }
+    if (ev.creativeContract.ok && m.total > bestLimpioTotal) { bestLimpioTotal = m.total; bestLimpio = cand; bestLimpioScore = m; }
     if (ok && m.total > bestOkTotal) { bestOkTotal = m.total; bestOk = cand; bestOkScore = m; }
     /* Variedad: se guardan los sets válidos que quedan a menos de MARGEN_VARIEDAD
        puntos del mejor, para no repetir siempre la composición que más puntúa. */
@@ -4085,6 +4087,9 @@ _preservation = {
     const elegido = _elegirSetConVariedad(okPool, bestOkTotal);
     if (elegido) { bestOk = elegido.cand; bestOkScore = elegido.score; }
     best = bestOk; bestScore = bestOkScore;
+  } else if (bestLimpio) {
+    // Sin candidato perfecto: el respaldo no puede contradecirse, o formatPrompt lo deja en blanco.
+    best = bestLimpio; bestScore = bestLimpioScore;
   }
 
   if (!best) {
@@ -6411,6 +6416,11 @@ function crearLos3Disenos() {
     renderGates(result);
     renderMatrix(result);
     renderArbitro(result);
+
+    if (!prompt) {
+      if (statusEl) statusEl.innerHTML = '<span class="bad">No salió el prompt: la combinación elegida se contradice. Pulsa «Crear los 3 diseños» otra vez; si se repite, pon en Auto lo que hayas fijado a mano.</span>';
+      return;
+    }
 
     // Estado unificado: score + Árbitro. Verde solo si AMBOS pasan.
     const verdict = _estadoUnificado(result);
