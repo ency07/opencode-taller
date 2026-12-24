@@ -48,9 +48,9 @@ assert.equal(new Set(routes).size, 3, 'cada ficha debe recibir una representaci�
 assert.match(routes[0], /progresión escalonada/);
 assert.match(routes[1], /trazo continuo, abierto y calibrado/);
 assert.match(routes[2], /módulos pixelados rectangulares/);
-assert.ok(routes[0].includes('No dibujar huellas, zapatos, escaleras físicas ni un camino paisajístico.'));
-assert.ok(routes[1].includes('No convertirlo en carretera, sendero, río ni paisaje.'));
-assert.ok(routes[2].includes('Sin icono figurativo independiente.'));
+assert.ok(routes[0].includes('Sin zapatos ni personas.'));
+assert.ok(routes[1].includes('Sin personas ni paisaje de fondo.'));
+assert.ok(routes[2].includes('una lámpara encendida'));
 assert.match(motifContext._motifExpressionDirective('A', 'Grace is Enough'), /masa tipográfica o geométrica compacta/);
 assert.match(motifContext._motifExpressionDirective('B', 'Grace is Enough'), /gesto gráfico abstracto/);
 assert.match(motifContext._motifExpressionDirective('C', 'Grace is Enough'), /estructura geométrica modular y contraformas/);

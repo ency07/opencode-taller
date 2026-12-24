@@ -60,7 +60,7 @@ const PRODUCT_BIAS = {
       "TEXTO_DOMINANTE",
       "BALANCEADO"
     ],
-    "scale": "gráfico compacto para pecho izquierdo o composición editorial de espalda media; mucho aire negativo; estética de marca; tipografía con intención; menos masa pesada",
+    "scale": "gráfico compacto con aire alrededor; mucho aire negativo; estética de marca; tipografía con intención; menos masa pesada",
     "mockup": "prenda fashion (plana o modelo)",
     "safeMargin": "respetar costuras y zona de etiqueta"
   },
@@ -83,7 +83,7 @@ const PRODUCT_BIAS = {
       "OBJETO_DOMINANTE",
       "BALANCEADO"
     ],
-    "scale": "gráfico amplio que aprovecha el frente o espalda oversized; masas visuales fuertes; alto contraste; lectura contundente; detalle medio viable en tela gruesa; cero delicadeza extrema",
+    "scale": "gráfico contundente con tela libre alrededor; masas visuales fuertes; alto contraste; lectura contundente; detalle medio viable en tela gruesa; cero delicadeza extrema",
     "mockup": "hoodie puesto (frontal y espalda)",
     "safeMargin": "respetar bolsillo canguro, capucha y costuras laterales"
   },
@@ -309,8 +309,8 @@ const PRODUCT_BIAS = {
 
 const PLACEMENT = {
   "CAMISETA SOFT": "pecho centrado medio (frente); la espalda solo si la ficha la pide",
-  "CAMISETA APPAREL": "pecho izquierdo pequeño o espalda media editorial",
-  "HOODIE": "pecho amplio o espalda oversized",
+  "CAMISETA APPAREL": "pecho centrado o espalda media; tamaño según TAMAÑO DEL ESTAMPADO",
+  "HOODIE": "pecho centrado o espalda, según la cara pedida; tamaño según TAMAÑO DEL ESTAMPADO",
   "GORRA": "panel frontal de la gorra; composición compacta y centrada, respetando costuras, curva y visera",
   "ILUSTRACION PREMIUM APPAREL": "lienzo completo 3:4 sobre textil premium",
   "MUG": "zona imprimible de taza; diseno legible de frente y separado del asa",
@@ -468,8 +468,8 @@ function getDisplateGeneroLinea(g) {
 
 const PRODUCT_RULES = {
   "CAMISETA SOFT": "CAMISETA SOFT: pecho centrado medio por defecto; la espalda solo si la ficha la pide. Respeta costuras laterales, cuello y dobladillo. Lectura clara a distancia social; cero microtexto. No uses lógica de póster, mural ni composición de prendas oversize.",
-  "CAMISETA APPAREL": "CAMISETA APPAREL: pecho izquierdo pequeño o espalda media editorial. Estética de marca, aire negativo y menos masa pesada. Respeta costuras y zona de etiqueta. No uses composiciones oversized de hoodie ni lógica de póster.",
-  "HOODIE": "HOODIE: pecho amplio o espalda oversized. Masas visuales fuertes, alto contraste y lectura contundente. Respeta bolsillo canguro, capucha y costuras laterales. No uses delicadeza extrema ni detalle que se pierda en tela gruesa.",
+  "CAMISETA APPAREL": "CAMISETA APPAREL: pecho centrado o espalda media; tamaño según TAMAÑO DEL ESTAMPADO. Estética de marca, aire negativo y menos masa pesada. Respeta costuras y zona de etiqueta. No uses composiciones oversized de hoodie ni lógica de póster.",
+  "HOODIE": "HOODIE: pecho centrado o espalda, según la cara pedida; tamaño según TAMAÑO DEL ESTAMPADO. Masas visuales fuertes, alto contraste y lectura contundente. Respeta bolsillo canguro, capucha y costuras laterales. No uses delicadeza extrema ni detalle que se pierda en tela gruesa.",
   "ILUSTRACION PREMIUM APPAREL": "ILUSTRACION PREMIUM APPAREL: lienzo completo 3:4 sobre textil premium. Más profundidad que camiseta soft, atmósfera controlada y jerarquía clara. No es póster de pared. Respeta los márgenes de impresión textil amplia.",
   "GORRA": "GORRA: diseña dentro del panel frontal pequeño y ligeramente curvo. Usa un foco claro, silueta reconocible a tamaño reducido y texto breve; conserva legibilidad y evita microtexto. Ajusta el detalle a una aplicación viable para gorra (bordado, parche o impresión) según el estilo; no supongas que todos los acabados son bordado. No extiendas el arte sobre costuras, visera ni paneles laterales salvo que se pida explícitamente. En la lámina de presentación muestra gorras reales de frente y en vista tres cuartos, con un acercamiento del área impresa o bordada.",
   "MUG": "MUG: crea arte para taza con asa, no lamina plana. Mantén el foco principal en el area visible, evita texto indispensable sobre el asa y conserva lectura en la curvatura. No inventes medidas ni afirmes que la plantilla esta validada; varia segun proveedor.",

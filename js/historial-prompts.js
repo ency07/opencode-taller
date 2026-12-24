@@ -15,7 +15,7 @@
     'concept', 'message', 'support', 'microtextos', 'restricciones',
     'motivoAprobado', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC', 'motivoVisualCustomA', 'motivoVisualCustomB', 'motivoVisualCustomC',
     'audienceSet', 'visualIdentity', 'creativeTerritory', 'aestheticPreference', 'subniche', 'dominio',
-    'artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas', 'tonoPublico', 'stampSide', 'workflowMode', 'decisionMode'];
+    'artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas', 'tonoPublico', 'stampSide', 'stampSize', 'workflowMode', 'decisionMode'];
   var RADIOS = ['market', 'outputFormat'];
   var PRIMEROS = ['brand', 'market', 'product', 'marketplace', 'tipoDiseno'];
 

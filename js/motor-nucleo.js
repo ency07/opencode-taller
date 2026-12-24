@@ -199,6 +199,7 @@ let MOTOR_STATE = {
   displateGenre: 'auto',
   artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', microTextMode: 'auto', capas: 'auto', tipoDiseno: 'auto',
   stampSide: 'auto',
+  stampSize: 'estandar',
   printMethod: 'auto',
   imageReference: null,
   imageAnalysis: null,
@@ -305,6 +306,7 @@ function readStateFromDOM() {
   MOTOR_STATE.displateGenre = v('displateGenre', 'auto');
   ['artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas', 'tonoPublico', 'tipoDiseno'].forEach(function (k) { MOTOR_STATE[k] = v(k, 'auto'); });
   MOTOR_STATE.stampSide = v('stampSide', 'auto');
+  MOTOR_STATE.stampSize = v('stampSize', 'estandar');
   MOTOR_STATE.printMethod = v('printMethod', 'auto');
   const imageInput = g('imageUpload');
   const imageFile = imageInput && imageInput.files ? imageInput.files[0] : null;
@@ -1044,7 +1046,7 @@ function _reglaBiblica() {
 }
 /* Piezas de pocos centímetros: la letra chica no se lee. No se exige ni se ofrece; lo que escriba el usuario se respeta. */
 const _SIN_LETRA_CHICA = ['GORRA', 'FUNDA MÓVIL', 'STICKER INDIVIDUAL TROQUELADO'];
-function _productoSinLetraChica() { return _SIN_LETRA_CHICA.indexOf(MOTOR_STATE.product) !== -1; }
+function _productoSinLetraChica() { return _SIN_LETRA_CHICA.indexOf(MOTOR_STATE.product) !== -1 || (typeof _tamanoEstampado === 'function' && (_tamanoEstampado() || {}).id === 'pecho'); }
 function _directivaTextosIA(hayMensaje, hayApoyo) {
   const partes = [];
   if (!hayMensaje) partes.push('FRASE PRINCIPAL: ' + _PROPONER_FRASE + '.' + _reglaBiblica());
@@ -1247,6 +1249,61 @@ function _stampSideForProduct() {
   return (espalda && !frente) ? 'espalda' : 'frente';
 }
 
+/* TAMAÑO DEL ESTAMPADO: medida real sobre la prenda. Estándar = 10–12 pulgadas de ancho y unos 8 cm bajo el
+   cuello (medida habitual de imprenta y marketplaces). La proporción frente a la prenda va escrita porque la IA
+   de imagen no entiende centímetros. Productos sin prenda (gorra, mug, stickers…) devuelven null. */
+const _TAMANOS_PRENDA = {
+  estandar: { nombre: 'ESTÁNDAR', cm: '25–28 cm de ancho y 33 cm de alto como máximo', ref: 'cerca de la mitad del ancho de la prenda, medido de axila a axila', frente: 'centrado en el pecho, empieza unos 8 cm debajo del cuello y termina antes de la cintura', espalda: 'centrado en la espalda, empieza unos 8 cm debajo del cuello y termina antes de la cintura' },
+  pecho: { nombre: 'PEQUEÑO', cm: '9–10 cm de ancho', ref: 'cerca de una quinta parte del ancho de la prenda', frente: 'en el pecho izquierdo de quien la lleva, a la altura de la axila', espalda: 'centrado en la parte alta de la espalda, justo debajo del cuello' },
+  grande: { nombre: 'GRANDE', cm: '35–40 cm de ancho y 45 cm de alto como máximo', ref: 'cerca de tres cuartas partes del ancho de la prenda', frente: 'centrado en el frente, empieza unos 6 cm debajo del cuello, sin tocar costuras ni dobladillo', espalda: 'centrado en la espalda, empieza unos 6 cm debajo del cuello, sin tocar costuras ni dobladillo' }
+};
+const _TAMANOS_ESTAMPADO = {
+  'CAMISETA SOFT': _TAMANOS_PRENDA, 'CAMISETA APPAREL': _TAMANOS_PRENDA, 'ILUSTRACION PREMIUM APPAREL': _TAMANOS_PRENDA,
+  'HOODIE': {
+    estandar: Object.assign({}, _TAMANOS_PRENDA.estandar, { cm: '25–28 cm de ancho y 28 cm de alto como máximo', frente: 'centrado entre el cuello y el bolsillo canguro, sin tocar ni tapar el bolsillo' }),
+    pecho: _TAMANOS_PRENDA.pecho,
+    grande: Object.assign({}, _TAMANOS_PRENDA.grande, { refFrente: 'cerca de tres quintas partes del ancho de la prenda', cm: 'frente: 33–35 cm de ancho y 33 cm de alto como máximo; espalda: 35–40 cm de ancho y 45 cm de alto como máximo', frente: 'centrado entre el cuello y el bolsillo canguro, sin tocar ni tapar el bolsillo' })
+  },
+  'TOTE BAG': {
+    estandar: { nombre: 'ESTÁNDAR', cm: '22–25 cm de ancho y 28 cm de alto como máximo', ref: 'cerca de dos tercios del ancho de la bolsa', frente: 'centrado en la cara de la bolsa, lejos de asas y costuras' },
+    pecho: { nombre: 'PEQUEÑO', cm: '10–12 cm de ancho', ref: 'cerca de un tercio del ancho de la bolsa', frente: 'centrado en la cara de la bolsa' },
+    grande: { nombre: 'GRANDE', cm: '28–30 cm de ancho y 30 cm de alto como máximo', ref: 'cerca de cuatro quintas partes del ancho de la bolsa', frente: 'centrado en la cara de la bolsa, sin tocar asas ni costuras' }
+  },
+  'MOCHILA': {
+    estandar: { nombre: 'ESTÁNDAR', cm: '18–20 cm de ancho y 20 cm de alto como máximo', ref: 'cerca de dos tercios del ancho del panel frontal', frente: 'centrado en el panel frontal, sin tocar cierres ni costuras' },
+    pecho: { nombre: 'PEQUEÑO', cm: '9–10 cm de ancho', ref: 'cerca de un tercio del ancho del panel frontal', frente: 'centrado en el bolsillo delantero' },
+    grande: { nombre: 'GRANDE', cm: '24–26 cm de ancho y 26 cm de alto como máximo', ref: 'cerca de cinco sextas partes del ancho del panel frontal', frente: 'centrado en el panel frontal, sin tocar cierres ni costuras' }
+  }
+};
+function _tamanoEstampado() {
+  const tabla = _TAMANOS_ESTAMPADO[MOTOR_STATE.product];
+  if (!tabla || (typeof _isPatternModeActive === 'function' && _isPatternModeActive())) return null;
+  const id = tabla[MOTOR_STATE.stampSize] ? MOTOR_STATE.stampSize : 'estandar';
+  const t = tabla[id];
+  const cara = (t.espalda && _stampSideForProduct() === 'espalda') ? 'espalda' : 'frente';
+  const cm = t.cm.indexOf('espalda: ') === -1 ? t.cm : t.cm.split('; ')[cara === 'espalda' ? 1 : 0].replace(/^(frente|espalda): /, '');
+  return { id: id, nombre: t.nombre, cm: cm, ref: (cara === 'frente' && t.refFrente) || t.ref, cara: cara, lugar: t[cara] };
+}
+/* Escribe el tamaño una sola vez y quita del prompt lo que lo contradice. */
+function _aplicarTamano(o) {
+  const t = _tamanoEstampado();
+  if (!t || o.indexOf('\nPRODUCTO: ') === -1) return o;
+  const regla = 'TAMAÑO DEL ESTAMPADO (manda sobre cualquier otra medida, ubicación o palabra como «amplio» u «oversized» de este prompt): ' + t.nombre + ': ' + t.cm + ', ' + t.ref + '; ' + t.lugar + '. Se ve tela limpia a ambos lados, arriba y abajo. Es igual en las tres fichas y en todos los mockups y miniaturas de color; el arte plano que se muestra aparte puede verse más grande, pero sobre el producto conserva este tamaño. Los porcentajes de texto y dibujo se miden dentro del arte, nunca contra la prenda. En tallas infantiles se reduce en proporción.';
+  const lugar = { estandar: t.cara === 'espalda' ? 'espalda centrada, tamaño estándar' : 'pecho centrado, tamaño estándar', pecho: t.cara === 'espalda' ? 'parte alta de la espalda, tamaño pequeño' : 'pecho izquierdo, tamaño pequeño', grande: t.cara === 'espalda' ? 'espalda amplia, tamaño grande' : 'frente amplio, tamaño grande' }[t.id];
+  o = o.replace(/PROPORCION: el arte ocupa \d+-\d+% del ancho y \d+-\d+% del alto del area imprimible;/g, 'PROPORCION: la de TAMAÑO DEL ESTAMPADO;');
+  if (/CAMISETA|ILUSTRACION|HOODIE/.test(MOTOR_STATE.product)) {
+    if (t.id !== 'estandar' || t.cara === 'espalda') o = o.replace(/pecho centrado o espalda(?: media|, según la cara pedida); tamaño según TAMAÑO DEL ESTAMPADO/g, lugar);
+    if (t.id !== 'estandar') o = o.replace(/gráfico de pecho medio FRONTAL por defecto \(la espalda solo si la ficha la pide\)|gráfico de espalda media \(todas las fichas piden ESPALDA\)|(?:pecho|espalda) centrad[oa] medi[oa](?: \(frente\)| por defecto| \(todas las fichas piden ESPALDA\))?(?:; la espalda solo si la ficha la pide)?/g, lugar);
+    if (t.id === 'grande') {
+      const ancho = t.cm.indexOf('33–35') === 0 ? '' : '40x45cm';
+      if (ancho) o = o.replace(/areaImprimible=[\d.]+x[\d.]+cm; dimensionesArchivo=[\d.]+x[\d.]+cm/g, 'areaImprimible=' + ancho + '; dimensionesArchivo=' + ancho);
+      o = o.split(' No uses lógica de póster, mural ni composición de prendas oversize.').join(' No uses lógica de póster ni mural.').split(' No uses composiciones oversized de hoodie ni lógica de póster.').join(' No uses lógica de póster.');
+    }
+  }
+  o = o.replace(/\n(PRODUCTO: [^\n]*)\n/, function (m, l) { return '\n' + l + '\n' + regla + '\n'; });
+  return o.replace(/\n(CARA DEL ESTAMPADO: [^\n]*)/g, function (m, l) { return '\n' + l + '\nTAMAÑO EN EL PRODUCTO: ' + t.nombre.toLowerCase() + ', ' + t.ref + ', con tela limpia alrededor.'; });
+}
+
 /* Regiones cuyo banco (getBankForSubniche usa la REGIÓN) está en inglés.
    Si el mercado no declara idioma ('auto'), hay que inferirlo por la misma
    región o el banco común quedaba en español junto a un subnicho en inglés
@@ -1400,9 +1457,9 @@ function _resolveExplorationBrief() {
 /* Rutas visuales exclusivas A/B/C. Conservan el mismo ancla semántica:
    cambian el modo de representación, no el concepto ni los objetos autorizados. */
 const _VISUAL_EXPRESSION_ROUTES = {
-  A: 'FORMA SÓLIDA / MASA: expresa el mismo concepto autorizado como una sola masa compacta de silueta clara. Si el concepto es concreto (escena, personaje, animal, objeto o pasaje), esa masa ES su dibujo completo y reconocible; si es abstracto, una masa sólida o una contraforma derivada de la letra, dibujada como un objeto geométrico concreto. Fuera de lo que nombra el concepto, no añadas escena ni objetos físicos nuevos (same authorized concept).',
-  B: 'GESTO / DIRECCIÓN: expresa el mismo concepto autorizado con una dirección clara y abierta. Si el concepto es concreto, dibújalo completo y en acción, con el movimiento o la mirada marcando esa dirección; si es abstracto, un trazo direccional o una secuencia simple de líneas, bloques rectos o curvas gruesas, sin paisaje. Usa una silueta exterior distinta a la de A. Fuera de lo que nombra el concepto, no añadas escena ni objetos físicos nuevos (same authorized concept).',
-  C: 'RETÍCULA / ESPACIO NEGATIVO: expresa el mismo concepto autorizado con geometría modular, recortes y una estructura de espacio negativo distinta. Si el concepto es concreto, esos módulos y huecos construyen su dibujo completo y reconocible; si es abstracto, usa formas concretas (bloques, huecos, marcos). No repitas la composición ni la silueta exterior de A o B. Fuera de lo que nombra el concepto, no añadas escena ni objetos físicos nuevos (same authorized concept).'
+  A: 'FORMA SÓLIDA / MASA: expresa el mismo concepto autorizado como una sola masa compacta de silueta clara. Si el concepto es concreto (escena, personaje, animal, objeto o pasaje), esa masa ES su dibujo completo y reconocible; si es abstracto, un protagonista concreto y reconocible que lo encarne, resuelto como esa masa. Fuera de lo que nombra el concepto, no añadas escena ni objetos físicos nuevos (same authorized concept).',
+  B: 'GESTO / DIRECCIÓN: expresa el mismo concepto autorizado con una dirección clara y abierta. Si el concepto es concreto, dibújalo completo y en acción, con el movimiento o la mirada marcando esa dirección; si es abstracto, un protagonista concreto y reconocible que lo encarne, en movimiento o apuntando a esa dirección; los trazos solo lo acompañan. Usa una silueta exterior distinta a la de A. Fuera de lo que nombra el concepto, no añadas escena ni objetos físicos nuevos (same authorized concept).',
+  C: 'RETÍCULA / ESPACIO NEGATIVO: expresa el mismo concepto autorizado con geometría modular, recortes y una estructura de espacio negativo distinta. Si el concepto es concreto, esos módulos y huecos construyen su dibujo completo y reconocible; si es abstracto, construyen un protagonista concreto y reconocible que lo encarne. No repitas la composición ni la silueta exterior de A o B. Fuera de lo que nombra el concepto, no añadas escena ni objetos físicos nuevos (same authorized concept).'
 };
 function _visualExpressionRoute(key) {
   return _VISUAL_EXPRESSION_ROUTES[key] || '';
@@ -1497,7 +1554,7 @@ function _motivoVisualDirectoriva(k) {
     const concreto = _motivoConcreto(valor);
     const traduccion = concreto
       ? ' FORMA CONCRETA A DIBUJAR (prevalece sobre la ruta): ' + concreto + '.'
-      : ' TRADUCCIÓN VISUAL: si el motivo nombra algo concreto (objeto, animal, personaje, escena o paisaje), dibújalo tal como está escrito, completo y reconocible; solo si es una frase abstracta, tradúcela a UNA forma geométrica concreta (losa, viga, arco, círculo, bloque o línea gruesa) sin inventar escena, paisaje ni objetos.';
+      : ' TRADUCCIÓN VISUAL: si el motivo nombra algo concreto (objeto, animal, personaje, escena o paisaje), dibújalo tal como está escrito, completo y reconocible; solo si es una frase abstracta, tradúcela a UN objeto concreto y reconocible que la encarne, sin inventar escena, paisaje ni más objetos.';
     let ancla = '';
     if (k !== 'A' && _motivoVisualDe('A') === 'personalizar' && _motivoConcreto(_motivoVisualCustomDe('A'))) {
       ancla = ' ANCLA DE SERIE: el objeto base es el de la ficha A (' + _motivoConcreto(_motivoVisualCustomDe('A')) + '); esta ficha lo muestra en otra composición y estilo, sin inventar otro objeto.';
@@ -1567,24 +1624,24 @@ function _motifExpressionDirective(key, concept) {
   const walking = /^\s*(?:(?:walk|walking|we walk|i walk) (?:by|in) faith|(?:caminar|caminando|camina|camino|caminamos|andar|andando|andamos|pasos?) (?:por|en|con|de) (?:la )?fe|(?:steps?|footsteps?) (?:of|in) faith)(?:\s*,?\s*(?:y )?(?:no|not) (?:por|by) (?:la )?(?:vista|sight))?\s*[.!]?\s*$/.test(source);
   if (walking) {
     const walkingRoutes = {
-      A: 'MOTIVO ÚNICO: progresión escalonada de 3–5 bloques tipográficos sólidos y desplazados hacia delante; la secuencia geométrica expresa avanzar con fe. No dibujar huellas, zapatos, escaleras físicas ni un camino paisajístico.',
-      B: 'MOTIVO ÚNICO: un único trazo continuo, abierto y calibrado que cambia de dirección una vez para expresar avance sostenido; mantenerlo separado del texto y con mucho aire. No convertirlo en carretera, sendero, río ni paisaje.',
-      C: 'MOTIVO ÚNICO: módulos pixelados rectangulares que avanzan en una secuencia ascendente y forman una silueta geométrica compacta; el mensaje ocupa el lateral indicado. Sin icono figurativo independiente.'
+      A: 'MOTIVO ÚNICO: progresión escalonada de 3–5 piedras sólidas suspendidas sobre el vacío, desplazadas hacia delante; la última queda a medio aparecer: se entiende sin leer que cada paso se da sin ver el final. Sin zapatos ni personas.',
+      B: 'MOTIVO ÚNICO: un sendero dibujado con un trazo continuo, abierto y calibrado que cambia de dirección una vez y se pierde en la oscuridad mientras avanza; mucho aire y separado del texto. Sin personas ni paisaje de fondo.',
+      C: 'MOTIVO ÚNICO: una lámpara encendida que alumbra solo el tramo siguiente, construida con módulos pixelados rectangulares y contraformas; silueta compacta y reconocible, distinta de A y B.'
     };
     return walkingRoutes[key] || '';
   }
   if (typeof _conceptoSoloCita === 'function' && _conceptoSoloCita(concept)) {
     const citaRoutes = {
       A: 'MOTIVO ÚNICO: la escena o elemento central que narra el pasaje, como masa principal compacta.',
-      B: 'MOTIVO ÚNICO: otro momento, encuadre o elemento del mismo pasaje, resuelto en un solo gesto gráfico abierto y distinto de A; no añadir lo que el pasaje no nombra.',
+      B: 'MOTIVO ÚNICO: otro momento, encuadre o elemento del mismo pasaje, reconocible y con una dirección clara y distinta de A; no añadir lo que el pasaje no nombra.',
       C: 'MOTIVO ÚNICO: los elementos del pasaje construidos con estructura geométrica modular y contraformas, reconocibles y con silueta distinta a A y B.'
     };
     return citaRoutes[key] || '';
   }
   const genericRoutes = {
-    A: 'MOTIVO ÚNICO: si el concepto describe algo concreto (escena, personaje, animal u objeto), dibújalo completo como masa principal compacta; si es una idea abstracta, una masa tipográfica o geométrica compacta que la exprese, sin inventar objetos.',
-    B: 'MOTIVO ÚNICO: si el concepto describe algo concreto, dibújalo completo con un encuadre o momento distinto al de A; si es abstracto, un solo gesto gráfico abstracto y abierto que represente su tensión principal. En ambos casos no añadir objetos ajenos al concepto.',
-    C: 'MOTIVO ÚNICO: si el concepto describe algo concreto, constrúyelo completo y reconocible con estructura geométrica modular y contraformas; si es abstracto, una estructura geométrica modular y contraformas de silueta distinta a A y B, sin figuras inventadas.'
+    A: 'MOTIVO ÚNICO: si el concepto describe algo concreto (escena, personaje, animal u objeto), dibújalo completo como masa principal compacta; si es una idea abstracta, un protagonista concreto que la encarne y se entienda sin leer; la masa tipográfica o geométrica compacta solo lo acompaña.',
+    B: 'MOTIVO ÚNICO: si el concepto describe algo concreto, dibújalo completo con un encuadre o momento distinto al de A; si es abstracto, un protagonista concreto distinto o en otro momento que muestre su tensión principal; un gesto gráfico abstracto solo puede acompañarlo. En ambos casos no añadir objetos ajenos al concepto.',
+    C: 'MOTIVO ÚNICO: si el concepto describe algo concreto, constrúyelo completo y reconocible con estructura geométrica modular y contraformas; si es abstracto, un protagonista concreto y reconocible construido con esa estructura, de silueta distinta a A y B.'
   };
   const conceptText = String(concept || '');
   const conceptLower = conceptText.toLowerCase();
@@ -1597,9 +1654,9 @@ function _motifExpressionDirective(key, concept) {
     const ancla = _w.slice(0, 14).join(' ') + (_w.length > 14 ? '…' : '');
     const idea = '«' + eje + '» (ancla: «' + ancla + '»)';
     const concretos = {
-      A: 'MOTIVO ÚNICO: si el concepto describe algo concreto (escena, personaje, animal u objeto), dibújalo completo, con todo lo que nombra, como masa principal compacta; si es una idea abstracta, expresa ' + idea + ' con una masa geométrica o tipográfica derivada del concepto, sin inventar objetos.',
-      B: 'MOTIVO ÚNICO: si el concepto describe algo concreto, dibújalo completo con un encuadre o momento distinto al de A; si es abstracto, expresa ' + idea + ' con un único gesto gráfico abstracto y abierto, distinto de la masa de A. En ambos casos no añadir objetos ajenos al concepto.',
-      C: 'MOTIVO ÚNICO: si el concepto describe algo concreto, constrúyelo completo y reconocible con estructura modular y contraformas; si es abstracto, expresa ' + idea + ' con una estructura modular de silueta distinta a A y B, sin figuras inventadas.'
+      A: 'MOTIVO ÚNICO: si el concepto describe algo concreto (escena, personaje, animal u objeto), dibújalo completo, con todo lo que nombra, como masa principal compacta; si es una idea abstracta, encarna ' + idea + ' en un protagonista concreto que se entienda sin leer; la geometría solo lo acompaña.',
+      B: 'MOTIVO ÚNICO: si el concepto describe algo concreto, dibújalo completo con un encuadre o momento distinto al de A; si es abstracto, encarna ' + idea + ' en un protagonista concreto distinto o en otro momento que el de A; los trazos solo lo acompañan. En ambos casos no añadir objetos ajenos al concepto.',
+      C: 'MOTIVO ÚNICO: si el concepto describe algo concreto, constrúyelo completo y reconocible con estructura modular y contraformas; si es abstracto, encarna ' + idea + ' en un protagonista concreto construido con esa estructura, de silueta distinta a A y B.'
     };
     return concretos[key] || genericRoutes[key] || '';
   }
@@ -2308,7 +2365,7 @@ function _motifSceneFromMessage(concept, message) {
   return 'símbolo derivado del mensaje'
     + (m ? ' literal «' + m + '»' : '')
     + (c ? ' y del concepto «' + c + '»' : '')
-    + ': si el concepto describe una escena, personaje u objeto concreto, dibújalo completo tal como está escrito, con todos sus elementos; si es una idea abstracta: no construyas una escena ni añadas objetos físicos por asociación libre; no inventes motivos ajenos al concepto ni añadas símbolos adicionales que el usuario no haya nombrado o autorizado; expresa solo el significado literal del concepto mediante una forma gráfica focal, un gesto abstracto o tipografía';
+    + ': si el concepto describe una escena, personaje u objeto concreto, dibújalo completo tal como está escrito, con todos sus elementos; si es una idea abstracta: encárnala en un solo protagonista concreto y reconocible (ver CÓMO LEER EL CONCEPTO); fuera de él no construyas una escena ni añadas objetos físicos por asociación libre; no inventes motivos ajenos al concepto ni añadas símbolos adicionales';
 }
 
 /* Plan de motivos de la SERIE (exploración). Se calcula UNA vez por set:
@@ -5190,8 +5247,8 @@ function formatPrompt(result) {
   const fichasSoloTexto = ['A', 'B', 'C'].filter(function (k) { return set && set[k] && set[k].jerarquiaVisual === 'SOLO_TEXTO'; });
   const notaFichas = (fichasPropias.length ? ' En la ficha ' + fichasPropias.join(', ') + ' el MOTIVO ESCRITO POR EL USUARIO manda: dibuja ese motivo.' : '')
     + (fichasSoloTexto.length ? ' La ficha ' + fichasSoloTexto.join(', ') + ' es SOLO_TEXTO: no lleva dibujo.' : '');
-  if (_conceptoSoloCita(conceptoEscrito)) o += 'CONCEPTO BÍBLICO: «' + conceptoEscrito + '» es una referencia, no un objeto ni una frase para escribir: identifica el pasaje y dibuja lo que su contenido nombra (personas, animales, objetos, paisaje o símbolos), sin inventar hechos que no narra. ' + (_citaEscritaPorUsuario() ? 'La referencia se escribe solo donde el usuario la escribió (ver COPY y TEXTOS), en ningún otro lugar.' : 'La referencia NO se escribe en ninguna parte del arte.') + ' Trátalo como concepto concreto. En las reglas que prohíben añadir elementos no nombrados, cuenta como nombrado lo que nombra el pasaje.' + notaFichas + '\n';
-  else if (conceptoEscrito) o += 'CÓMO LEER EL CONCEPTO: si describe una escena, personaje, animal u objeto concreto, DIBÚJALO COMPLETO tal como está escrito, con todos sus elementos; si es una idea abstracta, exprésala con tipografía, geometría o ritmo sin añadir objetos.' + notaFichas + '\n';
+  if (_conceptoSoloCita(conceptoEscrito)) o += 'CONCEPTO BÍBLICO: «' + conceptoEscrito + '» es una referencia, no un objeto ni una frase para escribir: identifica el pasaje y dibuja lo que su contenido nombra (personas, animales, objetos, paisaje o símbolos), sin inventar hechos que no narra. ' + (_citaEscritaPorUsuario() ? 'La referencia se escribe solo donde el usuario la escribió (ver COPY y TEXTOS), en ningún otro lugar.' : 'La referencia NO se escribe en ninguna parte del arte.') + ' Trátalo como concepto concreto. Si lo que nombra es intangible (luz, verdad, vida, gracia), dibújalo con un objeto o escena concreta que lo haga visible y se entienda sin leer el texto; nunca solo con rayos, manchas o formas. En las reglas que prohíben añadir elementos no nombrados, cuenta como nombrado lo que nombra el pasaje y el objeto elegido para hacerlo visible.' + notaFichas + '\n';
+  else if (conceptoEscrito) o += 'CÓMO LEER EL CONCEPTO: si describe una escena, personaje, animal u objeto concreto, DIBÚJALO COMPLETO tal como está escrito, con todos sus elementos; si es una idea abstracta, dale un PROTAGONISTA CONCRETO: elige un objeto, animal, planta o elemento de la naturaleza que la encarne, con una acción o un estado que cuente la idea y que se entienda sin leer el texto. La geometría, los trazos, las manchas y los rayos solo acompañan a ese protagonista; nunca son el motivo. En las reglas que prohíben añadir elementos, ese protagonista cuenta como nombrado. No inventes personas, relatos ni citas, y evita el símbolo más gastado si otro cuenta lo mismo.' + notaFichas + '\n';
   if (cultDir) o += 'CULTURA: ' + cultDir + '\n';
   if (legalDir) o += 'LEGAL: ' + legalDir + '\n';
   if (productRule) o += 'PRODUCTO: ' + productRule + '\n';
@@ -5264,7 +5321,7 @@ function formatPrompt(result) {
   } else if (isGospelES) {
     o += 'DOCTRINA: enfoque cristocéntrico y trinitario (Padre, Hijo y Espíritu Santo), con fidelidad bíblica. Evitar prosperidad mágica, decretos, esoterismo, horóscopo y afirmaciones doctrinales no solicitadas. La identidad Gospel orienta el sentido, no obliga a insertar símbolos, personajes, escenas, lugares, pasajes, cruces, coronas ni citas. Representa el concepto que el usuario escribió; incorpora referencias bíblicas explícitas solo cuando el usuario las solicita o forman parte literal de su mensaje.\n';
   } else if (MOTOR_STATE.market === 'gospel_en') {
-    o += 'DOCTRINA: Trinitario (Padre, Hijo, Espiritu Santo) y cristocentrico. La doctrina no obliga a insertar símbolos: la identidad se expresa exclusivamente con el concepto y el mensaje autorizados, o por medios tipográficos y geométricos derivados del concepto. Prohibido prosperidad magica, decretos, angeles como centro, santos mediadores, esoterismo, horoscopo, energia. Sin region: universal; cualquier conflicto doctrinal detiene la compilación en lugar de autorizar símbolos nuevos.\n';
+    o += 'DOCTRINA: Trinitario (Padre, Hijo, Espiritu Santo) y cristocentrico. La doctrina no obliga a insertar símbolos: la identidad se expresa exclusivamente con el concepto y el mensaje autorizados y con el protagonista que encarna el concepto. Prohibido prosperidad magica, decretos, angeles como centro, santos mediadores, esoterismo, horoscopo, energia. Sin region: universal; cualquier conflicto doctrinal detiene la compilación en lugar de autorizar símbolos nuevos.\n';
     o += 'FIDELIDAD DOCTRINAL GOSPEL EN: no inventes personajes bíblicos, episodios, lugares, milagros, citas, referencias de versículos ni afirmaciones doctrinales denominacionales. No conviertas una idea abstracta en una escena bíblica específica. No presentes paráfrasis como citas literales. La identidad cristiana se expresa con el concepto y el mensaje autorizados; no añadas símbolos, escenas ni objetos bíblicos no solicitados.\n';
   }
   if (MOTOR_STATE.market === 'colombia') {
@@ -5366,12 +5423,12 @@ function formatPrompt(result) {
       if (paletteFamilies.length) o += 'PALETA VINCULADA A IDENTIDAD: usa únicamente familias cromáticas compatibles con esta identidad: ' + paletteFamilies.join(' · ') + '. No introduzcas una familia ajena por preferencia del estilo o audiencia.\n';
       o += 'COHERENCIA DE IDENTIDAD: estilo, tratamiento y audiencia pueden adaptar la ejecución, pero no cambiar la identidad visual ni su lenguaje cromático. Si falta un dato cromático explícito, conserva la dirección de color descrita; no inventes una paleta opuesta.\n';
     }
-    o += 'FIDELIDAD DEL CONCEPTO: representa el concepto indicado tal como está escrito (una escena, personaje u objeto se dibuja completo) sin convertir una idea abstracta en una escena literal. No añadas personajes, objetos, lugares, narrativas ni símbolos no solicitados. Si el concepto es abstracto, exprésalo con tipografía, geometría, ritmo, contraste o metáfora derivada directamente de sus palabras.\n';
+    o += 'FIDELIDAD DEL CONCEPTO: representa el concepto indicado tal como está escrito (una escena, personaje u objeto se dibuja completo) sin convertir una idea abstracta en una escena literal. No añadas personajes, objetos, lugares, narrativas ni símbolos no solicitados. Si el concepto es abstracto, encárnalo en un protagonista concreto derivado de sus palabras (ver CÓMO LEER EL CONCEPTO).\n';
   }
   o += 'REGLAS DEL ARTE ESTAMPADO (solo el diseño impreso en la prenda; NO aplica al mockup comercial): ';
   o += 'CONTROL DE ELEMENTOS: no añadir elementos narrativos o decorativos fuera de este objeto/concepto; si un detalle no está nombrado ni es imprescindible para mostrar la acción, omitirlo. Prohibido añadir manos, brazos, personas, portadores o soportes humanos salvo que el concepto los nombre explícitamente; un verbo como «sostener» no autoriza dibujar manos. Esta prohibición se refiere exclusivamente al ARTE ESTAMPADO, no al modelo del mockup comercial.' + _excepcionCapas() + ' ';
   o += 'INTERPRETACIÓN DEL CONCEPTO: si el concepto es ambiguo o metafórico, elige la lectura más literal de sus palabras; una parte del cuerpo nombrada se dibuja solo si es imprescindible y de forma parcial/estilizada; no inventes personas, rostros ni escenas no narradas. ';
-  if (isGospelES) o += 'FIDELIDAD GOSPEL ES: no conviertas una idea general o abstracta en un relato bíblico específico. No infieras personajes, pasajes, lugares, milagros, escenas ni objetos narrativos que el usuario no haya pedido. Para conceptos abstractos, usa una solución tipográfica o una metáfora visual abstracta derivada directamente del concepto; conserva el texto original como ancla. ';
+  if (isGospelES) o += 'FIDELIDAD GOSPEL ES: no conviertas una idea general o abstracta en un relato bíblico específico. No infieras personajes, pasajes, lugares, milagros, escenas ni objetos narrativos que el usuario no haya pedido. Para conceptos abstractos, usa un protagonista concreto derivado directamente del concepto (ver CÓMO LEER EL CONCEPTO); conserva el texto original como ancla. ';
   const _figurasPorFicha = K.map(function (k) {
     const v = set[k];
     return (v && v.jerarquiaVisual !== 'SOLO_TEXTO') ? _figureDirective(v.objeto) : '';
@@ -5505,14 +5562,14 @@ function formatPrompt(result) {
         : v.textoPrincipal + ' / ' + v.textoApoyo + ' / ' + v.textoTerciario + ' · ' + v.tipografia);
     const namedHierarchy = {
       SOLO_TEXTO: 'SOLO_TEXTO: solo copy literal; 100% tipografía y cero imágenes, objetos o adornos independientes. ÚNICOS elementos permitidos: letras del copy literal. SOLO_TEXTO NO SIGNIFICA SIMPLE: crea un arte tipográfico impactante y con identidad artística. Usa las letras como forma visual principal mediante escala, ritmo, composición, cortes, contraformas, densidad, espacio negativo y textura integrada; elige una estrategia coherente y mantén legible el copy literal. No añadas objetos, ilustraciones, iconos, marcos ni adornos independientes.',
-      TEXTO_DOMINANTE: 'TEXTO_DOMINANTE: el copy literal es la primera lectura y ocupa visualmente 70–80% del área imprimible; el objeto autorizado queda subordinado en 20–30%. El COPY TIPOGRÁFICO ocupa 70–80% del área total imprimible. Texto y símbolo forman una sola composición integrada, no dos bloques separados. Si el elemento autorizado es físico, intégralo con su forma y acción reales; si el concepto es abstracto, no lo conviertas en objeto: usa geometría, ritmo, contraformas o integración tipográfica derivada directamente del concepto. El símbolo aporta como máximo 20–30% del peso visual. Conserva todas las palabras exactas y legibles, sin regresar al esquema automático ilustración arriba/texto abajo. La jerarquía fija área y escala; la arquitectura solo cambia la ubicación. Si la arquitectura propone zonas separadas, conserva su dirección solo mediante solapamiento dentro de la forma unificada.',
+      TEXTO_DOMINANTE: 'TEXTO_DOMINANTE: el copy literal es la primera lectura y ocupa visualmente 70–80% del área del arte; el objeto autorizado queda subordinado en 20–30%. El COPY TIPOGRÁFICO ocupa 70–80% del área del arte. Texto y símbolo forman una sola composición integrada, no dos bloques separados. Si el elemento autorizado es físico, intégralo con su forma y acción reales; si el concepto es abstracto, integra el protagonista concreto que lo encarna; geometría, ritmo y contraformas solo lo acompañan. El símbolo aporta como máximo 20–30% del peso visual. Conserva todas las palabras exactas y legibles, sin regresar al esquema automático ilustración arriba/texto abajo. La jerarquía fija área y escala; la arquitectura solo cambia la ubicación. Si la arquitectura propone zonas separadas, conserva su dirección solo mediante solapamiento dentro de la forma unificada.',
       OBJETO_DOMINANTE: 'OBJETO_DOMINANTE: el símbolo autorizado de esta ficha («' + v.objeto + '») ocupa 70–80% del arte; copy 20–30%. No lo sustituyas por árboles, personas u otros objetos no indicados. Respeta literalmente el estilo seleccionado; si es Pixel / 8-bit, usa formas pixeladas y bloques discretos, no pintura orgánica ni textura de pincel.',
       SOLO_OBJETO: 'SOLO_OBJETO: el objeto autorizado («' + v.objeto + '») ocupa el 100% visual de la ficha y NO HAY TEXTO en absoluto: ni letras, ni cifras, ni tipografía decorativa ni accidental. Diferéncialo de OBJETO_DOMINANTE (allí el copy ocupa 20–30%; aquí ninguna letra existe). ELEMENTOS SECUNDARIOS: ninguno por defecto. Solo se permite un recurso no textual si el usuario lo autoriza expresamente o si es inseparable de la representación literal del objeto; nunca añadir marcos, ornamentos, sellos, cintas, cartelas ni recursos decorativos independientes.',
       BALANCEADO: 'BALANCEADO: texto y símbolo tienen igual importancia y ocupan cada uno 45–55% del peso/área visual; ninguno puede quedar como adorno secundario. Construye una sola unidad compositiva; evita dos bloques desconectados. La arquitectura define colocación/relación, nunca cambia la proporción.'
     };
     const abstractHierarchy = {
       SOLO_TEXTO: namedHierarchy.SOLO_TEXTO,
-      TEXTO_DOMINANTE: 'TEXTO_DOMINANTE: el copy literal es la primera lectura y ocupa visualmente 70–80% del área imprimible; la representación autorizada del concepto «' + semanticValue + '» queda subordinada en 20–30%. El COPY TIPOGRÁFICO ocupa 70–80% del área total imprimible. Texto y representación forman una sola composición integrada, no dos bloques separados. Si el elemento autorizado es físico, intégralo con su forma y acción reales; si el concepto es abstracto, no lo conviertas en objeto: usa geometría, ritmo, contraformas o integración tipográfica derivada directamente del concepto. La representación aporta como máximo 20–30% del peso visual. Conserva todas las palabras exactas y legibles, sin regresar al esquema automático ilustración arriba/texto abajo. La jerarquía fija área y escala; la arquitectura solo cambia la ubicación. Si la arquitectura propone zonas separadas, conserva su dirección solo mediante solapamiento dentro de la forma unificada.',
+      TEXTO_DOMINANTE: 'TEXTO_DOMINANTE: el copy literal es la primera lectura y ocupa visualmente 70–80% del área del arte; la representación autorizada del concepto «' + semanticValue + '» queda subordinada en 20–30%. El COPY TIPOGRÁFICO ocupa 70–80% del área del arte. Texto y representación forman una sola composición integrada, no dos bloques separados. Si el elemento autorizado es físico, intégralo con su forma y acción reales; si el concepto es abstracto, integra el protagonista concreto que lo encarna; geometría, ritmo y contraformas solo lo acompañan. La representación aporta como máximo 20–30% del peso visual. Conserva todas las palabras exactas y legibles, sin regresar al esquema automático ilustración arriba/texto abajo. La jerarquía fija área y escala; la arquitectura solo cambia la ubicación. Si la arquitectura propone zonas separadas, conserva su dirección solo mediante solapamiento dentro de la forma unificada.',
       OBJETO_DOMINANTE: 'OBJETO_DOMINANTE: la representación autorizada del concepto «' + semanticValue + '» ocupa 70–80% del arte; copy 20–30%. No lo sustituyas por árboles, personas u otros elementos no indicados. Respeta literalmente el estilo seleccionado; si es Pixel / 8-bit, usa formas pixeladas y bloques discretos, no pintura orgánica ni textura de pincel.',
       SOLO_OBJETO: 'SOLO_OBJETO: la representación autorizada del concepto «' + semanticValue + '» ocupa el 100% visual de la ficha y NO HAY TEXTO en absoluto: ni letras, ni cifras, ni tipografía decorativa ni accidental. Diferéncialo de OBJETO_DOMINANTE (allí el copy ocupa 20–30%; aquí ninguna letra existe). ELEMENTOS SECUNDARIOS: ninguno por defecto. Solo se permite un recurso no textual si el usuario lo autoriza expresamente o si es inseparable de la representación literal del concepto; nunca añadir marcos, ornamentos, sellos, cintas, cartelas ni recursos decorativos independientes.',
       BALANCEADO: 'BALANCEADO: texto y la representación autorizada del concepto «' + semanticValue + '» tienen igual importancia y ocupan cada uno 45–55% del peso/área visual; ninguno puede quedar como adorno secundario. Construye una sola unidad compositiva; evita dos bloques desconectados. La arquitectura define colocación/relación, nunca cambia la proporción.'
@@ -5533,7 +5590,7 @@ function formatPrompt(result) {
       o += _compatibleCompositionDirective(v.jerarquiaVisual, v.distribucionTexto) + '\n';
     }
     if (!missingGospelCopy && v.jerarquiaVisual === 'TEXTO_DOMINANTE') {
-      o += 'INTEGRACIÓN TEXTO-SÍMBOLO: si el concepto nombra un objeto físico, integra ese objeto con su forma real y sin inventar partes. Si el concepto es abstracto, no lo materialices ni fuerces una interacción física: construye la unión con geometría, contraformas, ritmo, escala o composición tipográfica. El texto exacto ocupa 70–80% del área y es la primera lectura; el símbolo o recurso abstracto ocupa como máximo 20–30%. La arquitectura cambia ubicación, no proporción.\n';
+      o += 'INTEGRACIÓN TEXTO-SÍMBOLO: si el concepto nombra un objeto físico, integra ese objeto con su forma real y sin inventar partes. Si el concepto es abstracto, integra el protagonista concreto que lo encarna y une texto y dibujo con contraformas, ritmo, escala o composición tipográfica, sin forzar una interacción física. El texto exacto ocupa 70–80% del área y es la primera lectura; el protagonista ocupa como máximo 20–30%. La arquitectura cambia ubicación, no proporción.\n';
     }
     if (!missingGospelCopy && v.jerarquiaVisual === 'OBJETO_DOMINANTE') {
       o += semanticAbstracto
@@ -5584,7 +5641,7 @@ function formatPrompt(result) {
   });
 
   try { window._PROMPT_SIG = _promptSignature(); } catch (e) { /* sin DOM real */ }
-  o = _resolverContradicciones(_citasEnIdioma(o));
+  o = _aplicarTamano(_resolverContradicciones(_citasEnIdioma(o)));
   return _compactoActivo() ? _compactarReglas(o) : o;
 }
 
@@ -6728,6 +6785,8 @@ window.renderColorAudit = renderColorAudit;
     const methodEl = document.getElementById('printMethod');
     const capField = document.getElementById('capApplicationField');
     const stampField = document.getElementById('stampSideField');
+    const sizeField = document.getElementById('stampSizeField');
+    if (productEl && sizeField) sizeField.style.display = _TAMANOS_ESTAMPADO[productEl.value] ? '' : 'none';
     if (!productEl) return;
 
     const product = productEl.value;

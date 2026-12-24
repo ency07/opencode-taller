@@ -119,6 +119,7 @@
       esencia: ctx.esencia,
       capApplication: ctx.capApplication,
       stampSide: ctx.stampSide,
+      stampSize: ctx.stampSize,
       printMethod: ctx.printMethod,
       creativeTerritory: ctx.creativeTerritory,
       visualIdentity: ctx.visualIdentity,
@@ -136,6 +137,7 @@
     ctx.esencia = val('essence') || '';
     ctx.capApplication = val('capApplication') || 'auto';
     ctx.stampSide = val('stampSide') || 'auto';
+    ctx.stampSize = val('stampSize') || 'estandar';
     ctx.printMethod = val('printMethod') || 'auto';
     ctx.creativeTerritory = val('creativeTerritory') || 'auto';
     ctx.visualIdentity = val('visualIdentity') || '';

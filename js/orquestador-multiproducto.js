@@ -26,7 +26,7 @@
   function _snapshotDom() {
     var ids = ['language','marketplace','subniche','serie','concept','message','support',
       'audienceSet','audienceMulti','aestheticPreference','dominio','domImagen','workflowMode',
-      'repeatType','simboloVar','textosVar','paletaVar','essence','capApplication','displateGenre','artistHand','richness','container','typoIntegration','vectorMode','paraphraseTone','microTextMode','capas','tonoPublico','stampSide',
+      'repeatType','simboloVar','textosVar','paletaVar','essence','capApplication','displateGenre','artistHand','richness','container','typoIntegration','vectorMode','paraphraseTone','microTextMode','capas','tonoPublico','stampSide','stampSize',
       'printMethod','creativeTerritory','visualIdentity','decisionMode','market','region','product','brand'];
     var out = {};
     ids.forEach(function (id) {
@@ -116,6 +116,7 @@
     };
     MOTOR_STATE.capApplication = String(opts.capApplication || 'auto');
     MOTOR_STATE.stampSide = String(opts.stampSide || 'auto');
+    MOTOR_STATE.stampSize = String(opts.stampSize || 'estandar');
     MOTOR_STATE.printMethod = String(opts.printMethod || 'auto');
     MOTOR_STATE.creativeTerritory = String(opts.creativeTerritory || 'auto');
     MOTOR_STATE.visualIdentity = opts.visualIdentity === undefined ? null : opts.visualIdentity;
@@ -148,6 +149,7 @@
     _setDom('essence', MOTOR_STATE.variationOptions.esencia);
     _setDomSelect('capApplication', MOTOR_STATE.capApplication);
     _setDomSelect('stampSide', MOTOR_STATE.stampSide);
+    _setDomSelect('stampSize', MOTOR_STATE.stampSize);
     _setDomSelect('printMethod', MOTOR_STATE.printMethod);
     _setDomSelect('creativeTerritory', MOTOR_STATE.creativeTerritory);
     _setDom('visualIdentity', MOTOR_STATE.visualIdentity === null ? '' : String(MOTOR_STATE.visualIdentity || ''));

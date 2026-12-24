@@ -59,7 +59,7 @@
     ppReales: ['brand', 'product', 'motivoAprobado'],
     ppAutoCampos: ['market', 'language', 'region', 'subniche', 'audienceSet'],
     ppMas2: ['audienceMulti', 'dominio', 'dominioHelp'],
-    ppTienda: ['marketplace'],
+    ppTienda: ['marketplace', 'stampSize'],
     ppMas3: ['printMethod', 'stampSide', 'capApplication', 'displateGenre'],
     ppTextos: ['concept', 'message'],
     ppMas4: ['support', 'microtextos', 'serie', 'coleccion', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC'],

@@ -334,6 +334,8 @@
     if (methodField) methodField.style.display = isCap ? 'none' : '';
     if (capField) capField.style.display = isCap ? '' : 'none';
     if (stampField) stampField.style.display = product === 'DISPLATE' ? 'none' : '';
+    var sizeField = $('stampSizeField');
+    if (sizeField) sizeField.style.display = (typeof _TAMANOS_ESTAMPADO !== 'undefined' && _TAMANOS_ESTAMPADO[product]) ? '' : 'none';
     if (!select) return;
     var methods = typeof getPrintMethods === 'function' ? getPrintMethods(product) : ['auto'];
     var labels = typeof PRINT_METHOD_LABELS !== 'undefined' ? PRINT_METHOD_LABELS : {};
