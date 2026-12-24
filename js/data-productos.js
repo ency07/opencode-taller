@@ -572,7 +572,7 @@ function getPrintPrepRule(product, method) {
   const chosen = allowed.indexOf(method || "auto") !== -1 ? (method || "auto") : "auto";
   let rule = PRINT_PREP_RULES[chosen] || PRINT_PREP_RULES.auto;
   if (product === "GORRA" && chosen === "auto") {
-    rule += " Cada dirección trae asignada su técnica (TÉCNICA DE LA GORRA). Escríbela como nota fuera del arte, nunca como palabras dentro.";
+    rule += " Cada dirección trae asignada su técnica (TÉCNICA DE LA GORRA). Se ve en el mockup y se escribe solo en el rótulo de la hoja, nunca dentro del arte.";
   }
   if (chosen === "sublimacion" && product === "MUG") rule += " Aplicar solo a taza con recubrimiento apto para sublimacion; confirmarlo con el proveedor.";
   else if (chosen === "sublimacion" && isTextile(product)) rule += " En textil, aplicar solo si la fibra es poliester compatible; no asumir que una camiseta de algodon admite sublimacion.";

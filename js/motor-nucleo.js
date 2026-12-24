@@ -1030,6 +1030,7 @@ function _capasDirectiva(opts) {
     if (dl) partes.push(dl);
     const entero = 'PROTAGONISTA COMPLETO: si es un ser vivo o una figura, se ve entero y reconocible (cabeza, rostro, melena u orejas, extremidades visibles); ningún elemento lo atraviesa, lo parte ni lo oculta a trozos; casco, corona o armadura lo visten sin tapar sus rasgos y las armas o herramientas pasan por detrás, por los lados o por debajo, nunca por la cara.';
     const golpe = (_letraGiganteActiva() && MOTOR_STATE.product !== 'GORRA' ? 'UNA SOLA PIEZA' : 'ÁREA PEQUEÑA') + ', GOLPE GRANDE: pocas piezas, pero enormes. ' + (conApoyos ? 'El protagonista llena el área y empuja sus bordes; 1 o 2 elementos de apoyo lo muerden, lo sostienen o salen de él, cada uno ligado por un verbo. ' : 'El protagonista solo, llenando el área y empujando sus bordes. ') + 'Masas negras rotundas, contorno grueso y detalle interior en formas gordas (cortes, rayado ancho, manchas); nunca línea fina ni icono simple. Si es un ser vivo o una figura, su gesto se reconoce de un vistazo; puede ir recortado a propósito por el borde, pero nada le tapa los rasgos.';
+    if (_letraGiganteActiva() && MOTOR_STATE.product !== 'GORRA') partes.push('PROFUNDIDAD (obligatoria): luz dura de un solo lado y sombra negra que esculpe el volumen; tres valores bien separados (luz, medio y sombra) en tintas planas; solapes claros entre lo cercano y lo lejano; pelo, piel, tela o metal dibujados por mechones, pliegues y cortes, nunca un relleno plano con contorno parejo.' + (/^gospel/.test(String(MOTOR_STATE.market || '')) ? ' Prohibido el acabado de caricatura infantil o de pegatina: rostros con peso y dignidad.' : ''));
     if (nivel === 'golpe') partes.push(golpe);
     else if (!conApoyos) partes.push('PROFUNDIDAD LITERAL: un solo objeto protagonista, grande y detallado, con la textura propia de cada material, nunca un icono simple. ' + entero);
     else if (nivel === 'completa') partes.push('COMPOSICIÓN EN CAPAS: trabaja el arte como un ilustrador en Photoshop, no como un objeto suelto. (1) UN protagonista grande y detallado. (2) De 3 a 5 elementos de apoyo del mismo campo del concepto (su material, su acción o su símbolo), cada uno ligado al protagonista por un verbo (lo envuelve, lo atraviesa, nace de él, cae de él, lo sostiene); ninguno suelto, y nada decorativo ajeno al concepto. (3) Tres planos: lo de delante cruza por delante del protagonista, el protagonista en el medio y lo del fondo apenas asoma. (4) Las siluetas se cruzan y forman UNA masa compacta. (5) Profundidad literal: la textura propia de cada material, detalle alto, nunca simplificado ni tipo icono. ' + entero);
@@ -1798,6 +1799,7 @@ function _pickProfileDistinct(preferredPools, fallbackPool, used) {
 /* Área de pocos centímetros: el perfil SOFT no puede pedir aire; se vuelve amable por la forma, no por el vacío. */
 const _SOFT_CHICO = 'formas redondeadas y amables, pero gordas y llenas; contorno grueso, contraste alto y sin zonas flojas';
 function _areaChica() { return typeof window !== 'undefined' && !!window.DIRECCION_ARTE && window.DIRECCION_ARTE.esGorra(MOTOR_STATE) || _SIN_LETRA_CHICA.indexOf(MOTOR_STATE.product) !== -1 || _letraGiganteActiva(); }
+function _familiaGorra() { const c = MOTOR_STATE.capApplication || 'auto', t = typeof window !== 'undefined' && window.DIRECCION_ARTE && window.DIRECCION_ARTE.GORRA_TECNICA[c]; return t ? t.fam : c; }
 function _letraGiganteActiva() { return (_presetActivo() || {}).composicion === 'gigante'; }   /* construcción maciza: tampoco admite aire ni gamas lavadas */
 function _composicionCalle(layout) { return typeof window !== 'undefined' && window.DIRECCION_ARTE ? window.DIRECCION_ARTE.composicionGorra(layout) : null; }
 function _letraCalle(tipografia) { return typeof window !== 'undefined' && window.DIRECCION_ARTE ? window.DIRECCION_ARTE.letraCalle(tipografia) : null; }
@@ -5044,15 +5046,15 @@ function formatPrompt(result) {
   let productRule = _PRODUCT_RULES[MOTOR_STATE.product] || '';
   if (MOTOR_STATE.product === 'GORRA') {
     const capRules = {
-      auto: 'GORRA · AUTO: cada ficha trae su técnica en «TÉCNICA DE LA GORRA»; diseña para sacarle partido a esa técnica y anótala fuera del arte.',
-      bordado: 'GORRA · BORDADO: esta técnica es obligatoria en las tres. Masas conectadas, relieve 3D para la pieza principal, puntada plana para el resto y hasta 6 hilos; el volumen sale de bloques de color y dirección de puntada, sin degradados.',
-      parche: 'GORRA · PARCHE: esta técnica es obligatoria en las tres. El contorno del parche es parte del diseño (silueta, hexágono, borde roto); aprovecha que admite más piezas y color que el bordado directo. Tipo de parche y medidas, según el proveedor.',
+      auto: 'GORRA · AUTO: cada ficha trae su técnica en «TÉCNICA DE LA GORRA»; diseña para sacarle partido a esa técnica y muéstrala en el mockup.',
+      bordado: 'GORRA · BORDADO: esta técnica es obligatoria en las tres. Masas conectadas y hasta 6 hilos; cada ficha dice si va plano o en relieve, nunca los dos en la misma zona; sin degradados.',
+      parche: 'GORRA · PARCHE: esta técnica es obligatoria en las tres. El contorno del parche es parte del diseño (silueta, hexágono, borde roto); aprovecha que admite más piezas y color que el bordado directo. El tipo de parche lo dice cada ficha; medidas, según el proveedor.',
       impresion: 'GORRA · IMPRESIÓN DIRECTA: esta técnica es obligatoria en las tres. Aprovecha el color pleno, la trama gruesa y el detalle, con contorno y negro que aguanten la curva del panel; visera y laterales quedan libres.'
     };
-    productRule += ' ' + capRules[MOTOR_STATE.capApplication || 'auto'];
+    productRule += ' ' + (capRules[_familiaGorra()] || capRules.auto);
   }
   const mockupRule = typeof getMockupRule === 'function' ? getMockupRule(MOTOR_STATE.product) : '';
-  const selectedPrintMethod = MOTOR_STATE.product === 'GORRA' ? MOTOR_STATE.capApplication : MOTOR_STATE.printMethod;
+  const selectedPrintMethod = MOTOR_STATE.product === 'GORRA' ? _familiaGorra() : MOTOR_STATE.printMethod;
   const printPrepRule = typeof getPrintPrepRule === 'function' ? getPrintPrepRule(MOTOR_STATE.product, selectedPrintMethod) : '';
   const printMethodLabels = typeof PRINT_METHOD_LABELS !== 'undefined' ? PRINT_METHOD_LABELS : {};
   const printMethodName = MOTOR_STATE.product === 'GORRA' && selectedPrintMethod === 'auto'
@@ -5359,6 +5361,13 @@ function formatPrompt(result) {
       }
     }
     o += mockupHeader + _reglaHoja + '\n';
+    /* Lo que la persona necesita leer en la imagen para comparar resultados: estilo, mano y técnica de cada ficha. */
+    const _DA = typeof window !== 'undefined' ? window.DIRECCION_ARTE : null, _tecDe = function (k) { return _DA && set[k] && _DA.GORRA_TECNICA[set[k].tecnicaGorra]; };
+    if (_DA && K.every(function (k) { return set[k]; })) {
+      const _mh = _DA.manosDelSet(K.map(function (k) { return set[k].estilo; }), MOTOR_STATE);
+      o += 'RÓTULO BAJO CADA ENCABEZADO (una línea pequeña de la hoja, copiada letra por letra; está permitida ahí y nunca dentro del arte): ' + K.map(function (k, i) { return '01' + k + ' «Estilo: ' + String(set[k].estilo).split(':')[0].trim() + (_mh[i] ? ' · Mano: ' + _mh[i].corto : '') + (_tecDe(k) ? ' · Técnica: ' + _tecDe(k).corto : '') + '»'; }).join(' | ') + '.\n';
+    }
+    if (K.some(_tecDe)) o += 'TÉCNICA POR COLUMNA: cada gorra se ve fabricada con la suya en los dos mockups, el acercamiento y los colores; no las resuelvas todas con hilo. ' + K.filter(_tecDe).map(function (k) { return '01' + k + ' ' + _tecDe(k).corto + ': ' + _tecDe(k).ve; }).join(' | ') + '.\n';
     if (surface === 'pared') {
       o += 'IMPORTANTE: la prohibición de figuras humanas del bloque de arte (CONTROL DE ELEMENTOS / FIGURAS HUMANAS) NO aplica a la lámina. Excepción de pared: la pieza se presenta en pared, habitación o setup, NUNCA sobre cuerpo humano ni con modelos/personas; el bloque de audiencia orienta el ambiente y la escala de presentación, no un portador.\n';
     } else {
@@ -5660,7 +5669,7 @@ function formatPrompt(result) {
     o += 'JERARQUÍA: ' + hierarchyDirective + '\n';
     o += 'LAYOUT (ubicación): ' + v.layout + '. El layout rige dónde se ubica cada elemento y dónde respira el vacío; no cambia tamaño, área ni jerarquía.\n';
     if ((_composicionCalle(v.layout) || {}).gigante) o += window.DIRECCION_ARTE.LETRA_GIGANTE + '\n';
-    if (v.tecnicaGorra && window.DIRECCION_ARTE.GORRA_TECNICA[v.tecnicaGorra]) o += 'TÉCNICA DE LA GORRA (nota fuera del arte): ' + window.DIRECCION_ARTE.GORRA_TECNICA[v.tecnicaGorra] + '. El borde del parche y los cruces entre letras y dibujo que pide el LAYOUT son parte del arte y están autorizados.\n';
+    if (v.tecnicaGorra && window.DIRECCION_ARTE.GORRA_TECNICA[v.tecnicaGorra]) o += 'TÉCNICA DE LA GORRA (obligatoria; se tiene que ver en la gorra): ' + window.DIRECCION_ARTE.GORRA_TECNICA[v.tecnicaGorra].corto + ': ' + window.DIRECCION_ARTE.GORRA_TECNICA[v.tecnicaGorra].txt + '. SE RECONOCE POR: ' + window.DIRECCION_ARTE.GORRA_TECNICA[v.tecnicaGorra].ve + '. El borde del parche y los cruces entre letras y dibujo que pide el LAYOUT son parte del arte y están autorizados.\n';
     o += 'RESOLUCIÓN DE CONTRADICCIONES: el LAYOUT fija la ubicación y la separación. Si la arquitectura textual o el nombre del layout sugiere texto detrás, superposición, marco, tarjeta, firma, sello o cinta, se ignora esa sugerencia cuando contradice la separación indicada por el LAYOUT. No se autorizan firmas, sellos, marcos, tarjetas, cintas ni rótulos decorativos salvo que el mensaje los contenga literalmente.' + _excepcionCinta() + ' Los degradados solo son permitidos como técnica del estilo cuando no afectan la legibilidad ni el fondo; nunca degradados ambientales, de fondo ni decorativos.\n';
     if (!missingGospelCopy && v.jerarquiaVisual === 'BALANCEADO') {
       // COMPOSICIÓN: el layout manda la ubicación; la arquitectura textual se adapta
