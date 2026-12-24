@@ -56,16 +56,18 @@
 
   /* ---- Dónde va cada campo (por id; se mueve su .field completo) ---- */
   var LUGAR = {
-    ppReales: ['brand', 'product', 'motivoAprobado'],
-    ppAutoCampos: ['market', 'language', 'region', 'subniche', 'audienceSet'],
-    ppMas2: ['audienceMulti', 'dominio', 'dominioHelp'],
-    ppTienda: ['marketplace', 'stampSize'],
-    ppMas3: ['printMethod', 'stampSide', 'capApplication', 'displateGenre'],
+    ppReales: ['brand', 'product', 'motivoAprobado', 'workflowMode'],               /* workflowMode lo pone el paso 1 */
+    ppAutoCampos: ['market', 'region'],
+    ppMas2: ['audienceSet', 'audienceMulti', 'subniche', 'dominio', 'dominioHelp', 'language'],
+    ppTienda: ['stampSize'],
+    ppMas3: ['stampSide', 'printMethod', 'capApplication', 'displateGenre'],
     ppTextos: ['concept', 'message'],
     ppMas4: ['support', 'microtextos', 'serie', 'coleccion', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC'],
     ppChat: ['puenteIdeas'],
     ppImagen: ['varPanel'],
-    ppMas5: ['direccionArteAvanzada', 'aestheticPreference', 'creativeTerritory', 'visualIdentity', 'decisionMode', 'workflowMode']
+    ppMas5: ['direccionArteAvanzada', 'aestheticPreference', 'creativeTerritory', 'visualIdentity'],
+    ppTiendaFicha: ['marketplace'],                                                 /* junto a la ficha de publicación */
+    ppDecide: ['decisionMode']                                                      /* junto a las fichas, que es donde sirve */
   };
   var ENTEROS = { puenteIdeas: 1, varPanel: 1, direccionArteAvanzada: 1, dominioHelp: 1 };
   var NOMBRE = {
@@ -210,10 +212,22 @@
   function pintarPaso2() {
     var c = $('ppMarca'); c.textContent = '';
     MARCAS.forEach(function (m) { c.appendChild(opcion(m[1], m[2], val('brand') === m[0], function () { elegirMarca(m[0]); })); });
-    $('ppAutoTit').textContent = val('brand') === 'auto' ? 'Mercado y público' : 'Se llenó con tu marca. Puedes cambiarlo';
+    /* La marca ya trae su mercado: solo se pregunta a quien no eligió marca. Si no, queda en «más opciones». */
+    var sinMarca = val('brand') === 'auto', donde = $(sinMarca ? 'ppAutoCampos' : 'ppMas2');
+    ['region', 'market'].forEach(function (i) { var c1 = caja(i); if (c1 && c1.parentElement !== donde) donde.insertBefore(c1, donde.firstChild); });
+    $('ppAutoTit').textContent = 'Mercado'; off($('ppAutoTit'), !sinMarca);
     var au = $('audienceSet'); au = au && au.querySelector('option[value="Auto"]'); if (au) au.textContent = 'Uno distinto en cada diseño';
     /* región y tema solo se muestran cuando hay algo que elegir */
     ['region', 'subniche'].forEach(function (i) { var s = $(i); off(caja(i), !s || Array.prototype.filter.call(s.options, function (o) { return o.value !== 'auto'; }).length < 2); });
+    /* «Explorar 3 públicos» solo aporta si fijaste uno; la familia del tema, solo si no escribiste tu idea */
+    off(caja('audienceMulti'), val('audienceSet') === 'Auto');
+    ['dominio', 'dominioHelp'].forEach(function (i) { var c2 = caja(i); if (c2) off(c2, !!val('concept').trim()); });
+  }
+  /* La tienda ya no se pregunta: solo Displate cambia el arte y sale del producto elegido. */
+  function tiendaSegunProducto(pr) {
+    var t = val('marketplace');
+    if (pr === 'DISPLATE' && t !== 'displate') cambiar('marketplace', 'displate');
+    else if (pr !== 'DISPLATE' && t === 'displate') cambiar('marketplace', 'generic');
   }
   function pintarPaso3() {
     var p = $('ppProducto'), s = $('product'); p.textContent = ''; if (!s) return;
@@ -223,7 +237,7 @@
       Array.prototype.forEach.call(s.options, function (o) {
         var n = o.textContent.split(' — ')[0].trim(); if (vistos[o.value] || !f[1].test(n.toUpperCase())) return;
         vistos[o.value] = 1;
-        ch.appendChild(chip(PROD_CORTO[n] || n, s.value === o.value, function () { cambiar('product', o.value); if (presetSel && !presetsDe(tipoSel).some(function (x) { return x.id === presetSel; })) decideTaller(); guardar(); pintar(); }));
+        ch.appendChild(chip(PROD_CORTO[n] || n, s.value === o.value, function () { cambiar('product', o.value); tiendaSegunProducto(o.value); if (presetSel && !presetsDe(tipoSel).some(function (x) { return x.id === presetSel; })) decideTaller(); guardar(); pintar(); }));
       });
       if (ch.children.length) { fila.appendChild(ch); p.appendChild(fila); }
     });
@@ -428,15 +442,19 @@
     var wrap = el('div'), col = el('div'), lado = el('aside'); wrap.id = 'ppWrap'; col.id = 'ppCol'; lado.id = 'ppLado'; lado.setAttribute('aria-label', 'Tu diseño hasta ahora');
     lado.innerHTML = '<h2>Tu diseño hasta ahora</h2><div id="ppLadoLista"></div>';
     col.appendChild(seccion(1, '<h1 class="pp-q">¿Con qué empiezas?</h1><p class="pp-sub">Según lo que elijas, el Taller te muestra solo los pasos que necesitas.</p><div id="ppInicio" class="pp-grid pp-dos"></div><h2 class="pp-h">¿Ya tienes un diseño aprobado?</h2><div id="ppAprobado" class="pp-chips"></div>'));
-    col.appendChild(seccion(2, '<h1 class="pp-q">¿Para quién es?</h1><p class="pp-sub">Elige la marca. Lo de abajo se llena solo y lo puedes cambiar.</p><h2 class="pp-h">Marca</h2><div id="ppMarca" class="pp-grid pp-dos"></div><div id="ppAvisoMarca"></div><h2 class="pp-h" id="ppAutoTit"></h2><div id="ppAutoCampos" class="pp-campos"></div><div id="ppMas2" class="pp-campos"></div>'));
-    col.appendChild(seccion(3, '<h1 class="pp-q">¿En qué producto y dónde lo vendes?</h1><p class="pp-sub">El Taller adapta el tamaño, las tintas y la composición.</p><h2 class="pp-h">Producto</h2><div id="ppProducto"></div><div id="ppTienda" class="pp-campos pp-sep"></div><div id="ppMas3" class="pp-campos"></div>'));
+    col.appendChild(seccion(2, '<h1 class="pp-q">¿Para quién es?</h1><p class="pp-sub">Elige la marca. El mercado y el idioma se llenan solos.</p><h2 class="pp-h">Marca</h2><div id="ppMarca" class="pp-grid pp-dos"></div><div id="ppAvisoMarca"></div><h2 class="pp-h" id="ppAutoTit"></h2><div id="ppAutoCampos" class="pp-campos"></div><div id="ppMas2" class="pp-campos"></div>'));
+    col.appendChild(seccion(3, '<h1 class="pp-q">¿En qué producto?</h1><p class="pp-sub">El Taller adapta el tamaño, las tintas y la composición.</p><h2 class="pp-h">Producto</h2><div id="ppProducto"></div><div id="ppTienda" class="pp-campos pp-sep"></div><div id="ppMas3" class="pp-campos"></div>'));
     col.appendChild(seccion(4, '<h1 class="pp-q" id="ppTit4"></h1><p class="pp-sub" id="ppSub4"></p><div id="ppChat"></div><div id="ppImagen"></div><div id="ppMotivosCaja"><h2 class="pp-h">Qué dibujar</h2><div id="ppMotivos" class="pp-chips"></div><div id="ppAlcanceCaja"><h2 class="pp-h">Dónde usarlo</h2><div id="ppAlcance" class="pp-chips"></div></div></div><div id="ppTextos" class="pp-campos pp-sep"></div><div id="ppMas4" class="pp-campos"></div>'));
     col.appendChild(seccion(5, '<h1 class="pp-q">¿Cómo quieres que se vea?</h1><p class="pp-sub">Si no tocas nada, decide el Taller.</p><div id="ppTipos" class="pp-grid"></div><div id="ppPresetsCaja"><h2 class="pp-h">Atajos listos para este tipo</h2><div id="ppPresets" class="pp-grid"></div></div><div id="ppMas5" class="pp-campos"></div>'));
     var reales = el('div', 'pp-off'); reales.id = 'ppReales'; col.appendChild(reales);
     wrap.appendChild(col); wrap.appendChild(lado); izq.insertBefore(wrap, izq.firstChild);
 
+    /* Campos que solo sirven al final: van con su panel */
+    var pf = $('panelFicha'); if (pf) { var tf = el('div', 'pp-campos'); tf.id = 'ppTiendaFicha'; pf.insertBefore(tf, (pf.querySelector('.panel-title') || pf.firstChild).nextSibling); }
+    var fichas = Array.prototype.filter.call(document.querySelectorAll('.right-col .panel'), function (x) { return /Fichas 01A/.test((x.querySelector('.panel-title') || {}).textContent || ''); })[0];
+    if (fichas) { var de = el('div', 'pp-campos'); de.id = 'ppDecide'; fichas.appendChild(de); }
     var bw = $('brandWarn');
-    Object.keys(LUGAR).forEach(function (l) { LUGAR[l].forEach(function (id) { var c = caja(id); if (c) $(l).appendChild(c); }); });
+    Object.keys(LUGAR).forEach(function (l) { LUGAR[l].forEach(function (id) { var c = caja(id); if (c && $(l)) $(l).appendChild(c); }); });
     if (bw) $('ppAvisoMarca').appendChild(bw);
     /* lo que queda en esos dos paneles son títulos y textos: todos sus campos ya tienen paso (se guardan ocultos, no se borran) */
     if (pCtx) reales.appendChild(pCtx); if (pIdea && pIdea !== pCtx) reales.appendChild(pIdea);
