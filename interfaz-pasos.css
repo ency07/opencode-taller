@@ -95,5 +95,5 @@ body.pasos-on:not(.pp-listo) .main-grid{opacity:0;animation:ppReveal 0s linear 2
 }
 
 /* Propuestas según la idea */
-#ppMotivos .pp-chip,#ppListos .pp-chip{text-align:left;max-width:100%}#ppIdeasMsg{margin:10px 0 0;color:#a9adb8;font-size:14px}#ppIdeasMsg:empty{display:none}#ppIdeasAcc{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 10px}#btnConectarIA{margin-top:8px;display:block}
+#ppMotivos .pp-chip,#ppListos .pp-chip{text-align:left;max-width:100%}.pp-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 10px}.pp-cab .pp-h{margin:0}#ppIdeasMsg{margin:10px 0 0;color:#a9adb8;font-size:14px}#ppIdeasMsg:empty{display:none}#ppIdeasAcc{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 10px}#btnConectarIA{margin-top:8px;display:block}
 #ppIdea .hint{display:none}

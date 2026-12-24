@@ -98,6 +98,110 @@
     const pct = Math.round((mm / m.ancho) * 1000) / 10;
     return 'TAMAÑO MÍNIMO DE TEXTO: la letra más pequeña de todo el arte mide al menos ' + mm + ' mm de alto en la impresión real (≈' + pct + '% del ancho del arte) y los trazos finos al menos ' + tr + ' mm; si un texto no cabe a ese tamaño, sube su tamaño o elimínalo. Nada de letra diminuta de relleno.';
   }
+  /* ---- 8. Calle: gorra y piezas chicas. Área pequeña = más peso, no menos.
+     Una gorra no lleva una camiseta reducida: tiene composiciones propias, cada una pensada para una técnica de proveedor.
+     tec = técnicas que la permiten; d/t = sirve si manda el dibujo / la palabra; arte = dónde va la masa; pal = qué hace la palabra; solo = versión sin dibujo. ---- */
+  const GORRA_COMPOSICIONES = [
+    { nombre: 'Parche con la silueta del dibujo', tec: ['parche'], d: 1, arte: 'el parche se troquela con la silueta del propio protagonista (nunca un rectángulo, un círculo ni un escudo); el dibujo llena el parche hasta su reborde grueso', pal: 'la palabra va incrustada dentro de esa silueta, tallada en una zona del protagonista' },
+    { nombre: 'Palabra atravesada', tec: ['bordado', 'impresion'], t: 1, arte: 'la palabra ocupa el panel casi de costura a costura', pal: 'el protagonista la atraviesa: entra por un lado, tapa parte de una letra y sale por el otro', solo: 'una palabra del mensaje ocupa el panel casi de costura a costura y el resto la cruza en diagonal, metido entre sus letras' },
+    { nombre: 'Primer plano que no cabe', tec: ['parche', 'impresion', 'bordado'], d: 1, arte: 'primerísimo plano del protagonista, tan grande que el borde lo recorta a propósito; sombras en bloque negro y mirada o gesto al frente', pal: 'la palabra, corta y pesada, muerde el borde inferior del dibujo' },
+    { nombre: 'Choque en la costura', tec: ['bordado'], d: 1, t: 1, arte: 'dos mitades chocan en la costura central: a un lado un estado de la idea y al otro su contrario, unidas en un solo dibujo', pal: 'la palabra cruza la costura y cambia de acabado al pasar de una mitad a la otra', solo: 'la palabra cruza la costura central y cambia de acabado a mitad de camino: entera de un lado, partida o con los colores invertidos del otro' },
+    { nombre: 'Sube desde la visera', tec: ['bordado', 'impresion'], d: 1, arte: 'el dibujo nace en el borde de la visera, como si saliera de adentro de la gorra, y trepa hasta lo más alto del área; su contorno superior es irregular y agresivo', pal: 'la palabra queda abajo, de lado a lado, medio tapada por lo que sube' },
+    { nombre: 'Cargada a un lado', tec: ['bordado', 'parche'], d: 1, arte: 'todo el peso se va a un lado del panel: el protagonista, enorme y en escorzo, empuja hacia la costura lateral; el otro lado queda desnudo a propósito', pal: 'la palabra trepa pegada a su contorno, en vertical o en diagonal' },
+    { nombre: 'Parche roto por el dibujo', tec: ['parche', 'bordado'], d: 1, t: 1, arte: 'un parche de forma propia (hexágono, placa, ventana) no logra contener al protagonista: una parte rompe el borde y sigue bordada sobre la tela', pal: 'la palabra va en relieve sobre el borde inferior del parche y lo pisa' },
+    { nombre: 'Letras que arman la figura', tec: ['bordado', 'parche', 'impresion'], t: 1, letra: 'Letras que construyen el objeto', arte: 'las letras del mensaje se estiran, engordan y encajan hasta construir la silueta del protagonista', pal: 'se lee la palabra y se ve la figura al mismo tiempo; no hay dibujo aparte', solo: 'las letras del mensaje se estiran, engordan y encajan sin huecos hasta formar una sola silueta compacta' },
+    { nombre: 'Panel completo', tec: ['impresion'], d: 1, arte: 'el frente entero es el arte: el protagonista y lo que lo acompaña llegan a los bordes del panel, sin recuadro y sin paisaje de fondo', pal: 'la palabra va enorme, metida entre los planos del dibujo: una parte delante y otra detrás' },
+/* Letra gigante: tres armados del mismo lockup de calle. Sirven en gorra y, con su atajo, en cualquier producto. */
+    { nombre: 'Letra gigante con personaje', gigante: 1, tec: ['bordado', 'parche', 'impresion'], d: 1, t: 1, letra: 'Dos voces', arte: 'una letra gigante, maciza y de doble contorno, hace de esqueleto; el protagonista se planta dentro y delante de ella y se sale por los lados', pal: 'la parte corta de la frase cruza la cima en script grueso y en subida; la parte fuerte cruza la base en slab pesada sobre una banda negra, un poco más ancha que la letra; las tres piezas se pisan', solo: 'una letra gigante, maciza y de doble contorno, hace de esqueleto; la parte corta de la frase cruza la cima en script grueso y la parte fuerte cruza la base en slab pesada sobre una banda negra; las tres se pisan' },
+    { nombre: 'Letra gigante atravesada', gigante: 1, tec: ['bordado', 'impresion', 'parche'], d: 1, t: 1, letra: 'Dos voces invertidas', arte: 'el protagonista atraviesa una letra gigante y maciza: entra por su hueco o por una pata y sale hacia el frente', pal: 'la parte fuerte de la frase va arriba, en arco y en slab pesada; la parte corta la cruza por debajo en script grueso, de lado a lado, por delante de la letra', solo: 'la parte fuerte de la frase va arriba en arco y slab pesada, apoyada en una letra gigante y maciza; la parte corta la cruza por delante en script grueso, de lado a lado' },
+    { nombre: 'Letra gigante hecha con el protagonista', gigante: 1, tec: ['bordado', 'parche', 'impresion'], d: 1, t: 1, letra: 'Dos voces con gótica', arte: 'uno de los trazos de una letra gigante es el propio protagonista: la dobla, la sostiene o la completa', pal: 'la parte corta de la frase va arriba en script grueso, enganchada a la letra; la parte fuerte cierra la base en gótica pesada, encajada sin aire', solo: 'una letra gigante partida por el medio deja pasar la parte corta de la frase en script grueso; la parte fuerte cierra la base en gótica pesada' },
+    { nombre: 'Bloque compacto', tec: ['bordado', 'parche', 'impresion'], d: 1, t: 1, arte: 'dibujo y remates encajan como piezas hasta cerrar una sola mancha densa, sin marco que la rodee', pal: 'las letras son parte de esa mancha y rellenan los huecos del dibujo', solo: 'las palabras cambian de tamaño y encajan como piezas hasta cerrar una sola mancha densa, sin marco' }
+  ];
+  const LETRA_GIGANTE = 'CONSTRUCCIÓN: la letra gigante es la inicial de la palabra fuerte de la frase; es estructura, no texto de más. Parte la frase en dos voces sin cambiar palabras (lo corto y lo fuerte); si solo hay una palabra, va en la base y el protagonista ocupa el lugar del script. Orden de lectura: palabra fuerte, protagonista, script. Quedan autorizados la banda tras la palabra de la base y hasta 3 remates gordos de calle (goteo de pintura, destello, salpicón plano), en el color de acento.';
+  const GORRA_TECNICA = {
+    bordado: 'bordado directo; la masa principal en relieve 3D (trazos de 5 mm o más) y el resto en puntada plana; volumen por bloques de hilo y dirección de puntada, sin degradados',
+    parche: 'parche aplicado, bordado, tejido o de PVC según el proveedor; su borde es parte del dibujo y no un marco; admite más piezas y más color que el bordado directo',
+    impresion: 'estampado en el frente de espuma o liso; color pleno, trama gruesa y negro rotundo, con contorno que aguante la curva'
+  };
+  /* ---- 9. Letra de calle: lettering dibujado, no una fuente limpia. ---- */
+  const LETRAS_CALLE = [
+    { nombre: 'Dos voces', line: 'arriba script muy grueso, inclinado y en subida, con una cola que subraya; abajo slab universitaria pesada sobre banda negra; doble contorno y sombra sólida desplazada en las dos' },
+    { nombre: 'Dos voces invertidas', line: 'arriba slab pesada en arco con doble contorno; abajo script muy grueso que la cruza por delante, con sombra sólida desplazada' },
+    { nombre: 'Dos voces con gótica', line: 'arriba script muy grueso y conectado; abajo gótica gorda sin adornos finos, de remates en punta, con contorno y sombra sólida' },
+    { nombre: 'Angular tallada', line: 'letras cortadas a cuchillo, trazos rectos y gruesos, puntas afiladas, alturas desiguales y encaje sin huecos' },
+    { nombre: 'Gótica de calle en arco', line: 'blackletter gorda sin adornos finos, en arco cerrado, remates en punta, relleno sólido y contorno' },
+    { nombre: 'Letras que nacen del dibujo', line: 'las letras se derriten, crecen o se agrietan con el mismo material del protagonista y salen de él' },
+    { nombre: 'Letras que construyen el objeto', line: 'cada letra se estira y se dobla hasta ocupar una parte de la figura; se lee y se ve a la vez' },
+    { nombre: 'Universitaria golpeada', line: 'slab atlética en arco, doble línea, con cortes y golpes grandes en las esquinas' },
+    { nombre: 'Script gordo de doble borde', line: 'script de trazo muy grueso, conectado, con dos bordes de color y una cola que subraya con fuerza; sin rulos finos' },
+    { nombre: 'Bloque a presión', line: 'mayúsculas ultrapesadas de anchos distintos, apretadas hasta tocarse, que se deforman para llenar el bloque' },
+    { nombre: 'Burbuja de grafiti', line: 'letras infladas que se montan unas sobre otras, contorno negro gordo, sombra sólida y un corte de luz en plano' }
+  ];
+  const RIQUEZA_GORRA = {
+    sobria: 'RIQUEZA: sobria; pocas formas, pero enormes: llenan el área y ninguna es relleno',
+    media: 'RIQUEZA: media; el protagonista va trabajado por dentro (cortes, luces, materia) y 1 o 2 apoyos suman masa; nada flota alrededor',
+    densa: 'RIQUEZA: densa; todo el detalle vive dentro de la mancha (trama gruesa, ornamento gordo, cortes), nunca suelto alrededor'
+  };
+  const _UNION_GORRA = ['dibujo y letras se muerden y comparten contorno hasta ser una sola masa', 'dibujo y letras se tapan por turnos: uno pisa al otro y al revés, sin perder lectura', 'las letras son parte del cuerpo del dibujo: salen de él o lo sostienen'];
+  const _ESTILO_CALLE = /skate|old school|c[oó]mic grunge|cartoon moderno|graffiti|street/i;
+  function _nombreDe(x) { return String(x || '').split(':')[0].trim(); }
+  function composicionGorra(layout) { const n = _nombreDe(layout); return GORRA_COMPOSICIONES.filter(function (c) { return c.nombre === n; })[0] || null; }
+  function letraCalle(tipografia) { const n = _nombreDe(tipografia); return LETRAS_CALLE.filter(function (l) { return l.nombre === n; })[0] || null; }
+  function esGorra(s) { return /^GORRA/.test(String((s || {}).product || '').toUpperCase()) && (s || {}).designMode !== 'patron'; }
+  function _girada(lista, giro) { const n = lista.length ? ((giro % lista.length) + lista.length) % lista.length : 0; return lista.slice(n).concat(lista.slice(0, n)); }
+  /* Viste las fichas ya elegidas por el motor: composición, técnica y letra. fijo(k) = la persona fijó la composición. solo = una sola ficha (regenerar). */
+  function vestirCalle(set, s, o) {
+    if (!set) return set; s = s || {}; o = o || {};
+    const gorra = esGorra(s), sticker = /^STICKER INDIVIDUAL/.test(String(s.product || '').toUpperCase());
+    const ks = ['A', 'B', 'C'].filter(function (k) { return set[k]; }), mias = o.solo ? [o.solo] : ks;
+    const giro = _hash(String(s.concept || '') + '|' + String(s.serie || '')) + (Number(s._generationCounter) || 0) * 3 + (o.solo ? Number(s._rerollNonce) || 0 : 0);
+    const w = typeof window !== 'undefined' ? window : {}, pr = s.presetTaller && typeof w.presetPorId === 'function' ? w.presetPorId(s.presetTaller) : null;
+    const soloGigante = !!pr && pr.composicion === 'gigante' && pr.tipo === s.tipoDiseno && s.designMode !== 'patron';
+    /* En la gorra una ficha lleva siempre la letra gigante; las otras dos van por caminos distintos. */
+    const aptas = ks.filter(function (k) { return set[k].jerarquiaVisual !== 'SOLO_OBJETO' && !(o.fijo && o.fijo(k)); });
+    const yaHay = !!o.solo && ks.some(function (k) { const c = k !== o.solo && composicionGorra(set[k].layout); return !!(c && c.gigante); });
+    const laGigante = o.solo ? (yaHay || o.evitar ? '' : o.solo) : aptas[giro % (aptas.length || 1)];
+    /* al regenerar se evita la que había, salvo que el atajo no deje otra */
+    const evita = o.evitar && !soloGigante ? o.evitar : null, usadas = evita ? [_nombreDe(evita.layout)] : [], letras = evita ? [_nombreDe(evita.tipografia)] : [], tecs = [];
+    if (o.solo) ks.forEach(function (k) { if (k !== o.solo) { usadas.push(_nombreDe(set[k].layout)); letras.push(_nombreDe(set[k].tipografia)); tecs.push(set[k].tecnicaGorra); } });
+    mias.forEach(function (k, i) {
+      const v = set[k], h = v.jerarquiaVisual; let forzada = '';
+      const previa = gorra || soloGigante ? composicionGorra(v.layout) : null;   /* conservada de la tanda anterior */
+      if (previa ? !v.tecnicaGorra : (gorra || (soloGigante && h !== 'SOLO_OBJETO')) && !(o.fijo && o.fijo(k))) {
+        const pide = s.capApplication && s.capApplication !== 'auto' ? s.capApplication : '';
+        const pool = previa ? [previa] : _girada(GORRA_COMPOSICIONES, giro + i).filter(function (c) {
+          return usadas.indexOf(c.nombre) === -1 && (soloGigante && h !== 'SOLO_OBJETO' ? c.gigante : !!c.gigante === (k === laGigante)) && (!pide || c.tec.indexOf(pide) !== -1) && (h === 'SOLO_TEXTO' ? c.solo : (h === 'TEXTO_DOMINANTE' ? c.t : (h === 'BALANCEADO' ? true : c.d)));
+        });
+        const fresca = pool.filter(function (c) { return c.tec.some(function (t) { return tecs.indexOf(t) === -1; }); });
+        const c = (fresca.length ? fresca : pool)[0];
+        if (c) {
+          if (gorra) v.tecnicaGorra = pide || c.tec.filter(function (t) { return tecs.indexOf(t) === -1; })[0] || c.tec[0];
+          v.layout = c.nombre + ': ' + (h === 'SOLO_TEXTO' ? c.solo : c.arte + (h === 'SOLO_OBJETO' ? '' : '; ' + c.pal));
+          v.distribucionTexto = h === 'SOLO_TEXTO' ? c.solo : c.pal;
+          v.integracionTexto = _UNION_GORRA[ks.indexOf(k)];
+          forzada = c.letra || '';
+        }
+      }
+      const comp = composicionGorra(v.layout); if (comp) { usadas.push(comp.nombre); tecs.push(v.tecnicaGorra); }
+      if (gorra) {
+        const n = ks.indexOf(k);
+        if (v.densidad === 'Minimal') v.densidad = ['Compacta', 'Balanced', 'Heavy'].filter(function (d) { return !ks.some(function (x) { return x !== k && set[x].densidad === d; }); })[0];
+        v.negativeSpace = ['cortes en diagonal entre piezas; sin aire muerto', 'huecos dentro de letras y dibujo; sin aire muerto', 'un hueco que dibuja algo por sí mismo; sin aire muerto'][n];
+      }
+      if (comp && /contorno lineal|un solo trazo|acuoso/.test(String(v.formaSimbolo || ''))) {
+        const formas = ks.map(function (x) { return x === k ? '' : set[x].formaSimbolo; });
+        v.formaSimbolo = ['silueta sólida a una tinta', 'tallado en bloque', 'fragmentado en planos'].filter(function (f) { return formas.indexOf(f) === -1; })[0];
+      }
+      const deCalle = gorra || forzada || sticker || s.artistHand === 'lowbrow' || _ESTILO_CALLE.test(String(v.estilo || ''));
+      if (deCalle && (forzada || !/infantil/.test(String(v.audiencia || ''))) && !letraCalle(v.tipografia)) {
+        const libres = _girada(LETRAS_CALLE, giro + i * 2).filter(function (l) { return letras.indexOf(l.nombre) === -1 && (forzada ? l.nombre === forzada : l.nombre !== 'Letras que construyen el objeto' && !(gorra && /^Dos voces/.test(l.nombre))); });
+        const l = libres[0] || _girada(LETRAS_CALLE, giro + i).filter(function (x) { return letras.indexOf(x.nombre) === -1; })[0];
+        if (l) v.tipografia = l.nombre + ': ' + l.line;
+      }
+      letras.push(_nombreDe(v.tipografia));
+    });
+    return set;
+  }
   /* ---- Selección: "auto" = no inyecta nada (se conserva el comportamiento actual);
      "rotar" = una opción distinta por ficha (01A/01B/01C); un id concreto = la misma en las tres. ---- */
   function _hash(s) { s = String(s || ''); let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
@@ -157,16 +261,18 @@
     let ri = riquezaAuto(s.richness, idx);
     /* SOFT pide aire: una riqueza densa ahí contradice la ficha, baja a media. */
     if (ri && ri.id === 'densa' && extra && String(extra.treatment || '').toUpperCase() === 'SOFT') ri = RIQUEZA[1];
-    if (ri) out.push(ri.line + '.');
-    const co = elegir(CONTENEDOR, s.container, idx, seed, 3); if (co) out.push(co.line + '.');
-    const ti = elegir(TIPO_INTEGRACION, s.typoIntegration, idx, seed, 1); if (ti) out.push(ti.line + '.');
+    /* En la gorra manda su composición: el contenedor y el bloque aparte que traía el atajo no aplican (los elegidos a mano sí). */
+    const enGorra = !!(extra && extra.gorra), w = typeof window !== 'undefined' ? window : {}, pr = enGorra && s.presetTaller && typeof w.presetPorId === 'function' ? w.presetPorId(s.presetTaller) : null;
+    if (ri) out.push((enGorra ? RIQUEZA_GORRA[ri.id] : ri.line) + '.');
+    const co = elegir(CONTENEDOR, s.container, idx, seed, 3); if (co && !(enGorra && (co.id === 'libre' || (pr && pr.container === s.container)))) out.push(co.line + '.');
+    const ti = elegir(TIPO_INTEGRACION, s.typoIntegration, idx, seed, 1); if (ti && !(enGorra && ti.id !== 'dibujo')) out.push(ti.line + '.');
     if (v && v.line) out.push(v.line + '.');
     return out.join(' ');
   }
   function lineaParafrasis(s) {
     s = s || {}; const t = elegir(TONOS, s.paraphraseTone === 'rotar' ? 'auto' : s.paraphraseTone, 0, '', 1); return t ? ((s.market && !/^gospel/.test(s.market) && t.laica) || t.line) + '.' : '';
   }
-  const API = { elegir, MANOS, manosDelSet, TONOS, TIPO_INTEGRACION, RIQUEZA, CONTENEDOR, VECTORIZABLE, MICRO, microTexto, lineaFicha, lineaParafrasis, riquezaAuto };
+  const API = { elegir, MANOS, manosDelSet, TONOS, TIPO_INTEGRACION, RIQUEZA, CONTENEDOR, VECTORIZABLE, MICRO, microTexto, lineaFicha, lineaParafrasis, riquezaAuto, GORRA_COMPOSICIONES, GORRA_TECNICA, LETRA_GIGANTE, LETRAS_CALLE, composicionGorra, letraCalle, esGorra, vestirCalle };
   if (typeof window !== 'undefined') window.DIRECCION_ARTE = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })();

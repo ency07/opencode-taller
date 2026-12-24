@@ -19,7 +19,7 @@
       v: { artistHand: 'auto', richness: 'auto', container: 'auto', typoIntegration: 'auto', vectorMode: 'auto', paraphraseTone: 'auto', capas: 'auto' }
     },
     sencillo: {
-      label: 'Sencillo — icono limpio y texto claro', nota: '2 tintas, poco detalle, sin capas. Ideal para gorras, bordado y primeras pruebas.',
+      label: 'Sencillo — icono limpio y texto claro', nota: '2 tintas, poco detalle, sin capas. Ideal para primeras pruebas.',
       v: { artistHand: 'auto', richness: 'sobria', container: 'libre', typoIntegration: 'bloque', vectorMode: '2', paraphraseTone: 'presente_libre', capas: 'ninguna' }
     },
     ilustrador: {

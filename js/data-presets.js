@@ -7,6 +7,8 @@ const MEDIO=['Retro 70s','Vintage Desgastado','Folk Popular','Risograph','Surf /
 const SUAVE=['Sumi-e / Tinta Lavada','Acuarela Suelta','Minimal Modern','Line art minimalista','Línea a dos tintas','Línea art de una tinta','Blanco y negro'];
 const PRODUCCION=['Indexed Palette / Paleta indizada','Vector Flat / Plano vectorial','Spot Color Simulated / Tintas planas simuladas','Halftone Controlled / Tramado controlado','Knockout / Reserva blanca','Choke/Spread Trapping','Distress Production / Desgaste de producción','White Ink Optimized / Tinta blanca optimizada','CMYK Safe Gamut / Gamut CMYK seguro','Metallic Foil Ready / Listo para foil','Glitter Zone / Zona glitter','Glow Zone / Zona fosforescente'];
 const CALLE=['Cartoon moderno','Cómic grunge','Tattoo Old School','Dark Tattoo','Surf / Skate 90s','Cómic / Halftone'];   /* contorno grueso, masas negras y un acento */
+/* Gorra: estilos de contorno y masa que aguantan hilo, parche o tinta en pocos centímetros. */
+const GORRA=CALLE.concat(['Grabado / Linóleo','Stencil Urbano','Gótico Ornamental','Irezumi / Wabori','Pop art','Retro 70s','Cartoon retro','Caricatura','Superflat','Vintage Desgastado','Deportiva / Sports','Puff Print / 3D Ink','Bordado / Puntada','Constructivismo','Folk Popular','Neón punk','Grunge / DIY','Brutalist','Ukiyo-e / Woodblock']);
 const G={FUERTE,MEDIO,SUAVE,PRODUCCION};
 const L={axial:'Axial centrado',emblema:'Emblema circular',editorial:'Editorial asimétrica',aurea:'Retícula áurea',diagD:'Diagonal descendente',diagA:'Diagonal ascendente',banda:'Banda horizontal',tarjeta:'Tarjeta interior',columna:'Columna apilada',sangrado:'Sangrado total',sello:'Sello descentrado',split:'Split 2/3-1/3',orbita:'Órbita radial',arco:'Arco y cúpula',escalinata:'Escalinata',triptico:'Tríptico de bandas'};
 const P=(o)=>Object.assign({stampSide:'auto',workflowMode:'new',decisionMode:'assisted',tonoPublico:'auto',repeatType:null,microTextMode:'auto'},o);
@@ -18,6 +20,7 @@ P({id:'lamina_displate',tipo:'objeto_escena',nombre:'Lámina Displate de colecci
 P({id:'emblema_retro',tipo:'objeto_escena',nombre:'Emblema retro de cartel',artistHand:'cartelista',richness:'media',container:'escudo',typoIntegration:'mixta',vectorMode:'4',paraphraseTone:'declaracion',microTextMode:'estricto',capas:'media',jerarquia:'BALANCEADO',estilos:['MEDIO'],layouts:['emblema','banda','split','orbita'],territorios:['RETRO_VINTAGE','PROFESSION_PRIDE','PET_LOVERS'],product:'HOODIE',marketplace:'teepublic',stampSide:'frente',tonoPublico:'conservador',mercados:['global_en','colombia','latam']}),
 P({id:'mascota_actitud',tipo:'objeto_escena',nombre:'Mascota con actitud',artistHand:'lowbrow',manoFija:true,richness:'media',container:'libre',typoIntegration:'mixta',vectorMode:'3',paraphraseTone:'declaracion',microTextMode:'ninguno',capas:'completa',jerarquia:'OBJETO_DOMINANTE',estilos:['FUERTE','MEDIO'],estilosFijos:CALLE,layouts:['axial','emblema','arco'],territorios:['URBAN_STREETWEAR','SARCASM_HUMOR'],product:'CAMISETA SOFT',marketplace:'redbubble',mercados:['global_en','global_es','colombia']}),
 // ---- TIPO 2: TIPOGRAFÍA POR CAPAS ----
+P({id:'letra_gigante',tipo:'tipografia_capas',nombre:'Letra gigante con personaje',composicion:'gigante',artistHand:'lowbrow',manoFija:true,richness:'media',container:'libre',typoIntegration:'dibujo',vectorMode:'4',paraphraseTone:'declaracion',microTextMode:'auto',capas:'media',jerarquia:'BALANCEADO',estilos:['FUERTE','MEDIO'],estilosFijos:CALLE,layouts:[],territorios:['URBAN_STREETWEAR','SARCASM_HUMOR'],product:'CAMISETA SOFT',marketplace:'redbubble',mercados:['global_en','global_es','colombia','gospel_es','gospel_en']}),
 P({id:'letras_dibujo',tipo:'tipografia_capas',nombre:'Letras como dibujo',artistHand:'linoleo',richness:'densa',container:'rectangulo',typoIntegration:'dibujo',vectorMode:'3',paraphraseTone:'presente_libre',microTextMode:'estricto',capas:'media',jerarquia:'TEXTO_DOMINANTE',estilos:['FUERTE'],layouts:['banda','columna','diagD'],territorios:['URBAN_STREETWEAR','SARCASM_HUMOR','FAITH_WORKWEAR'],product:'CAMISETA SOFT',marketplace:'amazon',mercados:['global_en','global_es','colombia']}),
 P({id:'palabra_monumental',tipo:'tipografia_capas',nombre:'Palabra monumental con objeto-ancla',artistHand:'grabador',richness:'media',container:'circulo',typoIntegration:'mixta',vectorMode:'5',paraphraseTone:'presente_libre',microTextMode:'estricto',capas:'media',jerarquia:'TEXTO_DOMINANTE',estilos:['FUERTE','MEDIO'],layouts:['sangrado','diagA','split'],territorios:['SACRED_EDITORIAL','THEOLOGICAL_ABSTRACTION','EVERYDAY_FAITH'],product:'HOODIE',marketplace:'redbubble',stampSide:'espalda',mercados:['gospel_es','gospel_en','spain']}),
 P({id:'frase_con_capas_pop',tipo:'tipografia_capas',nombre:'Frase pop a dos capas',artistHand:'auto',richness:'media',container:'libre',typoIntegration:'dibujo',vectorMode:'4',paraphraseTone:'pregunta',microTextMode:'auto',capas:'media',jerarquia:'TEXTO_DOMINANTE',estilos:['MEDIO','FUERTE'],layouts:['diagD','editorial','banda'],territorios:['SARCASM_HUMOR','HOBBY_MICRO'],product:'CAMISETA SOFT',marketplace:'teepublic',mercados:['colombia','diaspora_col','latam']}),
@@ -44,6 +47,7 @@ var TIPOS_DISENO = {
 };
 /* Devuelve los estilos permitidos para un tipo y una ficha (A, B o C). Si el filtro deja la lista vacía devuelve la original. */
 function estilosPermitidosPorTipo(tipo, ficha, lista) {
+  if (Array.isArray(lista) && typeof MOTOR_STATE !== 'undefined' && MOTOR_STATE.product === 'GORRA') { var deGorra = lista.filter(function (e) { return GORRA.indexOf(e) !== -1; }); if (deGorra.length >= 3) lista = deGorra; }
   var t = TIPOS_DISENO[tipo];
   if (!t || !Array.isArray(lista)) return lista;
   /* Con un preset activo de este tipo mandan sus grupos; si no, los del tipo. */
@@ -147,6 +151,7 @@ if (typeof window !== 'undefined') window.DESCRIPCION_PRESETS = {
   tatuaje_oscuro: 'Contorno grueso y mucho detalle', escena_libro: 'Un momento con acción y profundidad',
   lamina_displate: 'Pensada para póster Displate', emblema_retro: 'Estilo cartel antiguo',
   mascota_actitud: 'Un personaje de calle: tinta negra, hueso y un color',
+  letra_gigante: 'Una inicial enorme, dos tipos de letra y el personaje metido dentro',
   letras_dibujo: 'Cada letra tiene su propio dibujo', palabra_monumental: 'Una palabra enorme con un objeto ancla',
   frase_con_capas_pop: 'Color vivo, dos tintas', simbolo_limpio: 'Un solo símbolo, bien trabajado',
   linea_y_acento: 'Trazo fino con un toque de color', patron_repetido: 'Un motivo que se repite',

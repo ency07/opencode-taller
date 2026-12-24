@@ -14,7 +14,7 @@ const I = global.IdeasDibujo; ok(!!I, '1: falta js/ideas-dibujo.js');
 if (I) {
   const de = (idea, mercado, es) => I.proponer({ idea, mercado, espanol: es !== false, max: 6 }).map(x => x.texto);
   const s23 = de('salmo 23', 'gospel_es');
-  ok(s23.length >= 4 && /pastor|cayado|oveja/i.test(s23.join()) && /copa|mesa/i.test(s23.join()), '1: salmo 23 → ' + s23);
+  ok(s23.length >= 4 && /pastor|cayado|oveja/i.test(s23.join()) && /sombra|vara|aceite/i.test(s23.join()), '1: salmo 23 → ' + s23);
   ok(!/goliat|horno|becerro/i.test(s23.join()), '1: salmo 23 trae cosas de otro pasaje');
   ok(/sling|stone|giant/i.test(de('1 Samuel 17', 'gospel_en', false).join()) && !/honda|piedra/i.test(de('1 Samuel 17', 'gospel_en', false).join()), '1: 1 Samuel 17 en inglés');
   ok(/honda|piedra/i.test(de('David y Goliat', 'gospel_es').join()), '1: reconoce el pasaje por su nombre');

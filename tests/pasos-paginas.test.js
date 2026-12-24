@@ -25,7 +25,7 @@ const ia = rd('constructor-prompt-ia.html');
 const ui = rd('js/puente-taller-ui.js'), dp = rd('js/data-presets.js');
 ok(/id = 'puentePreset'/.test(ui) && (ui.match(/aplicarEstilo\(\);/g) || []).length === 2, 'las ideas cargadas tienen selector de estilo y se aplica al cargar y al generar');
 const noFlujo = (dp.match(/P\(\{id:'([a-z_]+)',tipo:'(?!flujo)[a-z_]+'/g) || []).map(x => x.match(/id:'([a-z_]+)'/)[1]);
-ok(noFlujo.length === 14, 'hay 14 presets de diseño (sin los de flujo): ' + noFlujo.length);
+ok(noFlujo.length === 15, 'hay 15 presets de diseño (sin los de flujo): ' + noFlujo.length);
 noFlujo.forEach(id => ok(new RegExp(id + ": '").test(dp.slice(dp.indexOf('DESCRIPCION_PRESETS'))), 'el preset ' + id + ' tiene frase sencilla'));
 if (f.length) { console.error('FALLÓ pasos-paginas:\n - ' + f.join('\n - ')); process.exit(1); }
 console.log('pasos-paginas OK (' + n + ' comprobaciones)');

@@ -39,7 +39,7 @@ ok(estilosPermitidosPorTipo('auto', 'A', todos) === todos, 'tipo auto no filtra'
 ok(estilosPermitidosPorTipo('objeto_escena', 'A', ['Estilo Inexistente']).length === 1, 'si el filtro deja vacío, devuelve la lista original');
 
 /* 3) Presets: 17, y todos los valores existen en index.html */
-ok(PRESETS_TALLER.length === 17, 'hay 17 presets');   /* 24-12-2026: se sumó «Mascota con actitud» */
+ok(PRESETS_TALLER.length === 18, 'hay 18 presets');   /* 24-12-2026: se sumaron «Mascota con actitud» y «Letra gigante con personaje» */
 function opciones(id) {
   const m = html.match(new RegExp('<select id="' + id + '"[\\s\\S]*?</select>'));
   return m ? Array.from(m[0].matchAll(/<option value="([^"]*)"/g)).map(function (x) { return x[1]; }) : null;

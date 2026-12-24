@@ -100,16 +100,16 @@ const PRODUCT_BIAS = {
       "Tarjeta interior"
     ],
     "density": [
-      "Minimal",
+      "Heavy",
       "Balanced"
     ],
     "hierarchy": [
       "OBJETO_DOMINANTE",
       "TEXTO_DOMINANTE"
     ],
-    "scale": "motivo compacto de un solo foco en panel frontal curvo; texto breve y legible a tamaño reducido; silueta reconocible en miniatura; cero escenas completas; cero frases largas; detalle bajo viable para bordado, parche o impresión",
+    "scale": "área pequeña, golpe grande: el arte llena el panel frontal y empuja sus bordes; un protagonista enorme, en primer plano o escorzo; 1 a 4 palabras con peso de masa, no de rótulo; detalle en formas gordas que aguanten bordado, parche o impresión",
     "mockup": "gorra frontal y tres cuartos + acercamiento del panel",
-    "safeMargin": "respetar costuras del panel, visera y botón superior"
+    "safeMargin": "respetar costuras laterales, visera y botón superior"
   },
   "ILUSTRACION PREMIUM APPAREL": {
     "trat": [
@@ -225,7 +225,7 @@ const PRODUCT_BIAS = {
       "OBJETO_DOMINANTE",
       "BALANCEADO"
     ],
-    "scale": "arte para trasera pequeña de funda; motivo compacto de trazo grueso; texto mínimo o nulo; cero microtexto y cero detalle fino; el recorte de cámara manda sobre la composición",
+    "scale": "arte para trasera pequeña de funda; un protagonista de trazo grueso que la llena y empuja sus bordes; texto breve con peso; cero microtexto y cero detalle fino; el recorte de cámara manda sobre la composición",
     "mockup": "funda en vista trasera plana + tres cuartos sobre teléfono",
     "safeMargin": "respetar recorte de cámara, bordes curvos y botones laterales; nada indispensable bajo el recorte"
   },
@@ -311,7 +311,7 @@ const PLACEMENT = {
   "CAMISETA SOFT": "pecho centrado medio (frente); la espalda solo si la ficha la pide",
   "CAMISETA APPAREL": "pecho centrado o espalda media; tamaño según TAMAÑO DEL ESTAMPADO",
   "HOODIE": "pecho centrado o espalda, según la cara pedida; tamaño según TAMAÑO DEL ESTAMPADO",
-  "GORRA": "panel frontal de la gorra; composición compacta y centrada, respetando costuras, curva y visera",
+  "GORRA": "panel frontal de la gorra, ocupado de lado a lado dentro del área imprimible; respeta curva, visera y costuras laterales",
   "ILUSTRACION PREMIUM APPAREL": "lienzo completo 3:4 sobre textil premium",
   "MUG": "zona imprimible de taza; diseno legible de frente y separado del asa",
   "MOCHILA": "panel frontal o bolsillo delantero; composición contenida respetando cierres, costuras y correas",
@@ -471,13 +471,13 @@ const PRODUCT_RULES = {
   "CAMISETA APPAREL": "CAMISETA APPAREL: pecho centrado o espalda media; tamaño según TAMAÑO DEL ESTAMPADO. Estética de marca, aire negativo y menos masa pesada. Respeta costuras y zona de etiqueta. No uses composiciones oversized de hoodie ni lógica de póster.",
   "HOODIE": "HOODIE: pecho centrado o espalda, según la cara pedida; tamaño según TAMAÑO DEL ESTAMPADO. Masas visuales fuertes, alto contraste y lectura contundente. Respeta bolsillo canguro, capucha y costuras laterales. No uses delicadeza extrema ni detalle que se pierda en tela gruesa.",
   "ILUSTRACION PREMIUM APPAREL": "ILUSTRACION PREMIUM APPAREL: lienzo completo 3:4 sobre textil premium. Más profundidad que camiseta soft, atmósfera controlada y jerarquía clara. No es póster de pared. Respeta los márgenes de impresión textil amplia.",
-  "GORRA": "GORRA: diseña dentro del panel frontal pequeño y ligeramente curvo. Usa un foco claro, silueta reconocible a tamaño reducido y texto breve; conserva legibilidad y evita microtexto. Ajusta el detalle a una aplicación viable para gorra (bordado, parche o impresión) según el estilo; no supongas que todos los acabados son bordado. No extiendas el arte sobre costuras, visera ni paneles laterales salvo que se pida explícitamente. En la lámina de presentación muestra gorras reales de frente y en vista tres cuartos, con un acercamiento del área impresa o bordada.",
+  "GORRA": "GORRA: gorra urbana de marca de calle, con la presencia de un buen sticker. ÁREA PEQUEÑA, GOLPE GRANDE: el tamaño se compensa agrandando y cargando de peso, nunca vaciando. Llena el panel frontal curvo; formas gordas, negro rotundo y texto corto que se vuelve masa; sin microtexto. Cada ficha trae su composición y su técnica: úsalas tal cual y no las conviertas en un emblema centrado. PRUEBA DE CALLE: si la gorra podría ser de un candidato político, una empresa, un evento o un regalo de iglesia (frase centrada con un iconito al lado, logo sobre nombre, script con rulos, arte chico rodeado de aire), está mal: rehazla. La costura central se puede cruzar; visera y paneles laterales quedan libres salvo que se pidan. En la lámina de presentación muestra gorras reales de frente y en vista tres cuartos, con un acercamiento que deje ver el hilo, el parche o la tinta.",
   "MUG": "MUG: crea arte para taza con asa, no lamina plana. Mantén el foco principal en el area visible, evita texto indispensable sobre el asa y conserva lectura en la curvatura. No inventes medidas ni afirmes que la plantilla esta validada; varia segun proveedor.",
   "MOCHILA": "MOCHILA: diseña para panel frontal o bolsillo delantero, no lienzo libre. Un solo foco reconocible; no extiendas el arte sobre cierres, costuras, correas ni herrajes. Detalle medio viable en lona o poliéster. La plantilla exacta varía según proveedor y modelo.",
   "TOTE BAG": "TOTE BAG: diseña para cara frontal plana y amplia. Respeta asas, costuras laterales y dobladillo. En modelos de sublimación se permite patrón repetido en toda la superficie; en algodón estándar, composición centrada. No afirmes medidas; varían por proveedor.",
-  "FUNDA MÓVIL": "FUNDA MÓVIL: diseña para trasera pequeña con recorte de cámara. Trazo grueso, motivo compacto, texto mínimo o nulo; prohibido microtexto y detalle fino. Nada indispensable bajo el recorte de cámara ni sobre bordes curvos o botones. La plantilla varía por modelo de teléfono.",
+  "FUNDA MÓVIL": "FUNDA MÓVIL: diseña para trasera pequeña con recorte de cámara. Trazo grueso y arte que llena la trasera y empuja sus bordes: área pequeña, golpe grande. Texto breve, con peso de masa; prohibido microtexto y detalle fino. Nada indispensable bajo el recorte de cámara ni sobre bordes curvos o botones. La plantilla varía por modelo de teléfono.",
   "DISPLATE": "DISPLATE: esto NO es una camiseta ni un estampado textil. Diseña una obra mural premium para impresión sobre metal. Usa composición rectangular completa (full-bleed permitido). Respeta margen de seguridad mínimo del 5% en los cuatro bordes para montaje. Permite detalle alto, textura rica y fondo completo de color plano o textura; la atmósfera se logra con color, textura, luz y contraste; paisaje, cielo, nubes y escenas completas están permitidos cuando el concepto lo pide (fantasía, espacio, naturaleza, gótico, retro, humor, etc.). Nada de degradados que se vean como banding ni ruido que ensucie el metal. La lectura debe funcionar tanto de cerca como de lejos. No uses lógica de pecho, espalda, panel frontal ni placement textil. El mockup debe mostrar la lámina en pared o ambiente real, nunca sobre cuerpo humano. Evita texto pegado a los bordes. Sin marco ni borde dibujado dentro del arte (Displate recorta los bordes). La paleta debe ser sólida y limpia para impresión metálica.",
-  "STICKER INDIVIDUAL TROQUELADO": "STICKER INDIVIDUAL TROQUELADO: diseña un solo sticker con recorte definido (kiss o die-cut) sobre la superficie objetivo; un solo foco reconocible; texto breve o nulo; cero microtexto; la medida final del sticker depende del recorte y debe confirmarse con el proveedor. No uses composición repetida ni rejilla de varios diseños.",
+  "STICKER INDIVIDUAL TROQUELADO": "STICKER INDIVIDUAL TROQUELADO: diseña un solo sticker con recorte definido (kiss o die-cut) sobre la superficie objetivo; un solo foco enorme que empuja el borde de corte, con masas negras y contorno grueso (área pequeña, golpe grande); texto breve o nulo; cero microtexto; la medida final del sticker depende del recorte y debe confirmarse con el proveedor. No uses composición repetida ni rejilla de varios diseños.",
   "STICKER SHEET": "STICKER SHEET: diseña la hoja de stickers como rejilla con varios diseños; cada tile respeta su zona de recorte; cero texto que se corte entre tiles; margen entre tiles; la medida final de la hoja depende del layout de corte y debe confirmarse con el proveedor. No uses un solo sticker individual."
 };
 
@@ -572,7 +572,7 @@ function getPrintPrepRule(product, method) {
   const chosen = allowed.indexOf(method || "auto") !== -1 ? (method || "auto") : "auto";
   let rule = PRINT_PREP_RULES[chosen] || PRINT_PREP_RULES.auto;
   if (product === "GORRA" && chosen === "auto") {
-    rule += " Para cada dirección, elige bordado solo si el motivo es simple y conectado; parche si necesita emblema delimitado con más piezas; impresión si requiere degradados, líneas finas o texto mayor. Declara la elección como nota técnica, nunca como palabras dentro del arte.";
+    rule += " Cada dirección trae asignada su técnica (TÉCNICA DE LA GORRA). Escríbela como nota fuera del arte, nunca como palabras dentro.";
   }
   if (chosen === "sublimacion" && product === "MUG") rule += " Aplicar solo a taza con recubrimiento apto para sublimacion; confirmarlo con el proveedor.";
   else if (chosen === "sublimacion" && isTextile(product)) rule += " En textil, aplicar solo si la fibra es poliester compatible; no asumir que una camiseta de algodon admite sublimacion.";
@@ -591,7 +591,7 @@ const PRODUCT_MOCKUP_RULES = {
   "CAMISETA SOFT": "FICHA SERIE (CAMISETA SOFT): entrega UNA sola hoja comercial con esta estructura exacta. (1) BANDA SUPERIOR en celdas: SERIE (el nombre de serie que aparezca en el encabezado del prompt; si es «—», deja la celda SIN SERIE; prohibido inventar nombre) · CONCEPTO · MENSAJE · DATO (solo si el copy del prompt contiene ese dato; si no, celda vacía; prohibido inventar datos, cifras, versículos ni claims) · PRODUCTO (con su técnica de estampado) · MERCADO · ESTILO GENERAL (los nombres exactos de los estilos de las fichas: los tres distintos separados por « / »; uno solo si las tres fichas comparten estilo; prohibido inventar etiquetas nuevas). (2) TRES COLUMNAS, una por ficha del set; el encabezado sigue el eje del modo: si el modo explora 3 audiencias, la AUDIENCIA en palabras simples del idioma del mercado; si no, la FICHA (01A · 01B · 01C) con su estilo. Bajo cada encabezado: el mockup lifestyle FRONTAL de cuerpo completo de una persona acorde a la AUDIENCIA DE ESA COLUMNA (edad, género y talla de la ficha: infantil = niño o niña con talla infantil; femenino = mujer con corte femenino; masculino = hombre con corte masculino), y el recuadro 'VISTA FRONTAL' con el arte en plano. TODO ES FRONTAL por defecto: dibuja la espalda (lifestyle de espaldas + recuadro 'VISTA ESPALDA') SOLO en la columna cuya ficha indique CARA DEL ESTAMPADO: ESPALDA; prohibido inventar vistas de espalda no pedidas ni mostrar personas de espaldas cuando la ficha es frontal. (3) COLORES SUGERIDOS POR COLUMNA: 5 frontales planos de la misma prenda con el arte, en los tonos de prenda que admita la paleta de ese diseño, cada uno rotulado con su nombre de color; omite cualquier tono que destruya contraste o legibilidad. (4) Fila inferior: DETALLES DE IMPRESIÓN (FRENTE) · MOCKUPS ADICIONALES (FRENTE) · PALETA GENERAL DE LA SERIE (muestras y nombres de color). Rotulación editorial de la HOJA permitida: serie, encabezados de columna (código de ficha 01A/01B/01C, nombre de estilo cuando el eje del modo lo pida, audiencia solo cuando sea el eje del modo), nombres de color, 'vista frontal' y 'vista espalda'. PROHIBIDO rotular DENTRO del arte y sus mockups: ningún código de ficha, nombre de estilo, jerarquía, tratamiento ni parámetro del prompt pintado en las prendas ni en los dibujos. Mantén exactamente el arte asignado a cada diseño en la cara correcta en todas sus vistas; no inventes, redibujes ni cambies el texto del arte en los mockups.",
   "CAMISETA APPAREL": "VISTAS: dos mockups de prenda fashion (plana o modelo); vista frontal y detalle del área impresa. La espalda solo si la ficha la pide; prohibido inventar vistas no pedidas. Respetar costuras y zona de etiqueta.",
   "HOODIE": "VISTAS: dos mockups de hoodie (uno oscuro y otro claro); vista frontal y espalda. Respetar bolsillo canguro, capucha y costuras laterales. Prohibido inventar vistas no pedidas.",
-  "GORRA": "VISTAS: dos mockups de gorra (vista frontal y tres cuartos) y acercamiento del panel con el acabado elegido. Respetar costuras del panel, visera y botón superior.",
+  "GORRA": "VISTAS: dos mockups de gorra (vista frontal y tres cuartos) y acercamiento del panel que deje ver el hilo, el parche o la tinta. Respetar costuras laterales, visera y botón superior.",
   "MUG": "VISTAS: taza con asa visible en vista frontal y tres cuartos, más vista plana del arte. No coloques texto indispensable sobre el asa; respeta la zona imprimible.",
   "MOCHILA": "VISTAS: dos mockups de mochila (frontal y tres cuartos) y acercamiento del panel impreso. Respetar cierres, costuras, correas y herrajes.",
   "TOTE BAG": "VISTAS: dos mockups de bolso (frente plano y tres cuartos con asas visibles). Respetar asas, costuras laterales y dobladillo inferior.",

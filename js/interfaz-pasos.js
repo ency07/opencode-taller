@@ -108,7 +108,7 @@
 
   var paso = 1, tool = null, inicio = 'nada', elegido = null, creando = false, restaurando = false;
   var tipoSel = null, presetSel = null, motivoSel = null, alcance = 'ABC', conceptoAuto = '';
-  var sugSel = null, sugIdea = '', sugVuelta = 0, ideasIA = { idea: '', lista: [] }, verListos = false, ideasMsg = '';   /* propuestas según la idea */
+  var sugSel = null, sugIdea = '', sugVuelta = 0, ideasIA = { idea: '', lista: [] }, verListos = false, ideasMsg = '', sugVistas = { idea: '', lista: [] };   /* propuestas según la idea */
 
   /* ---- Ayudas ---- */
   function val(id) { var e = $(id); return e ? e.value : ''; }
@@ -216,19 +216,22 @@
   function propuestas(idea) {
     var I = window.IdeasDibujo; if (!I || !idea) return [];
     var ia = ideasIA.idea === idea ? ideasIA.lista : [], es = enEspanol(val('market'), val('language'));
-    var bancos = I.proponer({ idea: idea, mercado: val('market'), espanol: es, max: 6, vuelta: sugVuelta }).map(function (x) { return x.texto; });
-    var out = ia.concat(bancos.filter(function (x) { return ia.indexOf(x) === -1; })).slice(0, ia.length ? 10 : 6);
+    var pag = I.proponer({ idea: idea, mercado: val('market'), espanol: es, max: 6, vuelta: sugVuelta }), bancos = pag.map(function (x) { return x.texto; });
+    if (sugVistas.idea !== idea) sugVistas = { idea: idea, lista: [] };
+    var out = (ia.length ? ia.concat(ideasIA.pide ? [] : bancos.filter(function (x) { return ia.indexOf(x) === -1; })).slice(0, 10) : bancos.slice());
+    out.forEach(function (x) { if (sugVistas.lista.indexOf(x) === -1) sugVistas.lista.push(x); });
     if (sugSel && out.indexOf(sugSel) === -1) out.unshift(sugSel);
+    out.paginas = pag.paginas || 1; out.ultima = (pag.pagina || 0) === out.paginas - 1; out.total = pag.total || 0;
     return out;
   }
   function pedirIdeasIA(idea, btn) {
     var I = window.IdeasDibujo, m = val('market');
     if (!I.hayClave()) { ideasMsg = 'Para esto hace falta una clave de IA. Pégala en el panel que se abrió y vuelve a pulsar.'; pintarPaso4(); if (window.openAIPanel) window.openAIPanel(); return; }
     btn.disabled = true; $('ppIdeasMsg').textContent = 'Pidiendo ideas…';
-    I.pedirIA({ idea: idea, mercado: m, espanol: enEspanol(m, val('language')) }).then(function (r) {
+    I.pedirIA({ idea: idea, mercado: m, espanol: enEspanol(m, val('language')), vistas: sugVistas.idea === idea ? sugVistas.lista : [] }).then(function (r) {
       if (ideaPropia() !== idea) return;   /* la idea cambió mientras tanto */
       if (!r.ok) { ideasMsg = r.error === 'sin-clave' ? 'Falta la clave de IA.' : 'La IA no respondió bien. ' + r.error; pintarPaso4(); return; }
-      ideasIA = { idea: idea, lista: r.ideas };
+      ideasIA = { idea: idea, lista: r.ideas, pide: true };
       ideasMsg = I.guardarIA(m, r.ideas).ok ? r.ideas.length + ' ideas de ' + r.via + '. Guardadas en tu banco «' + I.BANCO_IA + '».' : r.ideas.length + ' ideas de ' + r.via + '.';
       pintarPaso4();
     });
@@ -285,7 +288,7 @@
     var vp = $('varPanel'); if (vp && img) { vp.open = true; vp.style.display = ''; }
     reconocerMotivo();
     var lista = listaMotivos(), concepto = ideaPropia(), ms = $('ppMotivos'); ms.textContent = '';
-    var sug = chat || img ? [] : propuestas(concepto), acc = $('ppIdeasAcc'), ls = $('ppListos'), listosAbiertos = verListos || !!motivoSel; acc.textContent = ''; ls.textContent = '';
+    var sug = chat || img ? [] : propuestas(concepto), acc = $('ppIdeasAcc'), otras = $('ppOtras'), ls = $('ppListos'), listosAbiertos = verListos || !!motivoSel; acc.textContent = ''; otras.textContent = ''; ls.textContent = '';
     if (!gospel || concepto) ms.appendChild(chip(concepto ? 'Que salga de mi idea' : 'Que el Taller decida', !motivoSel && !sugSel, function () { quitarMotivo(); pintar(); }));
     sug.forEach(function (t) { ms.appendChild(chip(t.charAt(0).toUpperCase() + t.slice(1), sugSel === t, function () {
       ponerSugerencia(t); if (ideasIA.lista.indexOf(t) !== -1 && window.addPersonalObjects) window.addPersonalObjects(val('market'), null, [t]);   /* elegirla es aprobarla: entra al banco que usa el motor */
@@ -293,8 +296,11 @@
     $('ppIdeasMsg').textContent = !concepto ? '' : (ideasMsg || (sug.length ? 'Salen de tu idea y de tus bancos. Elige una o deja «Que salga de mi idea».' : 'Tus bancos no tienen nada parecido. Sigue con tu idea o pide ideas a la IA.'));
     off(acc, !concepto || chat || img); off(ls, !concepto || !listosAbiertos);
     if (concepto && !chat && !img) {
-      if (sug.length > 5 && ideasIA.idea !== concepto) acc.appendChild(boton('', 'Otras ideas', function () { sugVuelta++; pintarPaso4(); }));
-      if (window.IdeasDibujo) { var bIA = boton('', 'Proponer con IA', function () { pedirIdeasIA(concepto, bIA); }); acc.appendChild(bIA); }
+      var conIA = ideasIA.idea === concepto && ideasIA.lista.length > 0;
+      if (conIA) acc.appendChild(boton('', 'Ver las del Taller', function () { ideasIA = { idea: '', lista: [] }; ideasMsg = ''; pintarPaso4(); }));
+      else if (sug.paginas > 1) otras.appendChild(boton('pp-chip', sug.ultima ? '↺ Volver a las primeras' : '↻ Otras ideas', function () { sugVuelta++; ideasMsg = ''; pintarPaso4(); }));
+      if (!conIA && sug.length && sug.ultima && !ideasMsg) $('ppIdeasMsg').textContent = 'Ya no tengo más para esta idea. Con «Proponer con IA» salen nuevas.';
+      if (window.IdeasDibujo) { var bIA = boton(conIA ? 'pp-chip' : '', conIA ? '↻ Otras ideas con IA' : 'Proponer con IA', function () { pedirIdeasIA(concepto, bIA); }); (conIA ? otras : acc).appendChild(bIA); }
       if (lista.length) acc.appendChild(boton('', listosAbiertos ? 'Ocultar motivos listos' : 'Ver los ' + lista.length + ' motivos listos', function () { verListos = !listosAbiertos; if (listosAbiertos && motivoSel) quitarMotivo(); pintar(); }));
     }
     var destino = concepto ? ls : ms;
@@ -490,7 +496,7 @@
     col.appendChild(seccion(1, '<h1 class="pp-q">¿Con qué empiezas?</h1><p class="pp-sub">Según lo que elijas, el Taller te muestra solo los pasos que necesitas.</p><div id="ppInicio" class="pp-grid pp-dos"></div><h2 class="pp-h">¿Ya tienes un diseño aprobado?</h2><div id="ppAprobado" class="pp-chips"></div>'));
     col.appendChild(seccion(2, '<h1 class="pp-q">¿Para quién es?</h1><p class="pp-sub">Elige la marca. El mercado y el idioma se llenan solos.</p><h2 class="pp-h">Marca</h2><div id="ppMarca" class="pp-grid pp-dos"></div><div id="ppAvisoMarca"></div><h2 class="pp-h" id="ppAutoTit"></h2><div id="ppAutoCampos" class="pp-campos"></div><div id="ppMas2" class="pp-campos"></div>'));
     col.appendChild(seccion(3, '<h1 class="pp-q">¿En qué producto?</h1><p class="pp-sub">El Taller adapta el tamaño, las tintas y la composición.</p><h2 class="pp-h">Producto</h2><div id="ppProducto"></div><div id="ppTienda" class="pp-campos pp-sep"></div><div id="ppMas3" class="pp-campos"></div>'));
-    col.appendChild(seccion(4, '<h1 class="pp-q" id="ppTit4"></h1><p class="pp-sub" id="ppSub4"></p><div id="ppChat"></div><div id="ppImagen"></div><div id="ppIdea" class="pp-campos"></div><div id="ppMotivosCaja"><h2 class="pp-h">Qué dibujar</h2><div id="ppMotivos" class="pp-chips"></div><p id="ppIdeasMsg" class="hint" role="status"></p><div id="ppIdeasAcc" class="pp-mas"></div><div id="ppListos" class="pp-chips"></div><div id="ppAlcanceCaja"><h2 class="pp-h">Dónde usarlo</h2><div id="ppAlcance" class="pp-chips"></div></div></div><div id="ppTextos" class="pp-campos pp-sep"></div><div id="ppMas4" class="pp-campos"></div>'));
+    col.appendChild(seccion(4, '<h1 class="pp-q" id="ppTit4"></h1><p class="pp-sub" id="ppSub4"></p><div id="ppChat"></div><div id="ppImagen"></div><div id="ppIdea" class="pp-campos"></div><div id="ppMotivosCaja"><div class="pp-cab"><h2 class="pp-h">Qué dibujar</h2><span id="ppOtras"></span></div><div id="ppMotivos" class="pp-chips"></div><p id="ppIdeasMsg" class="hint" role="status"></p><div id="ppIdeasAcc" class="pp-mas"></div><div id="ppListos" class="pp-chips"></div><div id="ppAlcanceCaja"><h2 class="pp-h">Dónde usarlo</h2><div id="ppAlcance" class="pp-chips"></div></div></div><div id="ppTextos" class="pp-campos pp-sep"></div><div id="ppMas4" class="pp-campos"></div>'));
     col.appendChild(seccion(5, '<h1 class="pp-q">¿Cómo quieres que se vea?</h1><p class="pp-sub">Si no tocas nada, decide el Taller.</p><div id="ppTipos" class="pp-grid"></div><div id="ppPresetsCaja"><h2 class="pp-h">Atajos listos para este tipo</h2><div id="ppPresets" class="pp-grid"></div></div><div id="ppMas5" class="pp-campos"></div>'));
     var reales = el('div', 'pp-off'); reales.id = 'ppReales'; col.appendChild(reales);
     wrap.appendChild(col); wrap.appendChild(lado); izq.insertBefore(wrap, izq.firstChild);
