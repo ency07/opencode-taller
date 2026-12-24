@@ -5360,12 +5360,18 @@ function formatPrompt(result) {
         _reglaHoja += ' La MARCA «' + _marcaPerfil.label + '» es rótulo de la banda superior de la hoja; prohibido dibujarla o escribirla dentro del arte, de las prendas o de los mockups.';
       }
     }
+    _reglaHoja = _reglaHoja.split('. Bajo cada encabezado: ').join('; debajo va el RÓTULO de la ficha (texto exacto más abajo). Bajo cada encabezado: ').replace(/(Rotulación editorial (?:de la HOJA )?permitida: [^.]*?), nombres de color/, '$1, rótulo de ficha, nombres de color');
     o += mockupHeader + _reglaHoja + '\n';
     /* Lo que la persona necesita leer en la imagen para comparar resultados: estilo, mano y técnica de cada ficha. */
     const _DA = typeof window !== 'undefined' ? window.DIRECCION_ARTE : null, _tecDe = function (k) { return _DA && set[k] && _DA.GORRA_TECNICA[set[k].tecnicaGorra]; };
     if (_DA && K.every(function (k) { return set[k]; })) {
       const _mh = _DA.manosDelSet(K.map(function (k) { return set[k].estilo; }), MOTOR_STATE);
-      o += 'RÓTULO BAJO CADA ENCABEZADO (una línea pequeña de la hoja, copiada letra por letra; está permitida ahí y nunca dentro del arte): ' + K.map(function (k, i) { return '01' + k + ' «Estilo: ' + String(set[k].estilo).split(':')[0].trim() + (_mh[i] ? ' · Mano: ' + _mh[i].corto : '') + (_tecDe(k) ? ' · Técnica: ' + _tecDe(k).corto : '') + '»'; }).join(' | ') + '.\n';
+      const _en = /_en$|^anglo/.test(String(MOTOR_STATE.market || '')), _T = _en ? ['Style', 'Hand', 'Technique'] : ['Estilo', 'Mano', 'Técnica'];
+      o += 'RÓTULO BAJO CADA ENCABEZADO (obligatorio: una línea pequeña de la hoja, copiada letra por letra; no lo traduzcas, no lo resumas ni cambies un dato por otro; HEAVY, SOFT y MODERN no se escriben en la hoja; nunca va dentro del arte): ' + K.map(function (k, i) { return '01' + k + ' «' + _T[0] + ': ' + String(set[k].estilo).split(':')[0].trim() + (_mh[i] ? ' · ' + _T[1] + ': ' + _mh[i].corto : '') + (_tecDe(k) ? ' · ' + _T[2] + ': ' + _tecDe(k).corto : '') + '»'; }).join(' | ') + '.\n';
+      /* Si las tres salen iguales no hay nada que comparar: cada mano con su seña visible y otra pose. */
+      if (_mh.every(Boolean)) o += 'MANO POR COLUMNA: ' + (_mh[0].id === _mh[1].id && _mh[1].id === _mh[2].id
+        ? 'la misma en las tres (' + _mh[0].corto + ': ' + _mh[0].ve + '), pero nunca el mismo dibujo recoloreado: cambia la pose, el encuadre y el lugar de las letras.'
+        : 'las tres no pueden parecer del mismo dibujante ni el mismo dibujo recoloreado. Es la misma idea, con otra pose, otro encuadre y otro trazo. Se reconocen así: ' + K.map(function (k, i) { return '01' + k + ' ' + _mh[i].corto + ': ' + _mh[i].ve; }).join(' | ') + '.') + '\n';
     }
     if (K.some(_tecDe)) o += 'TÉCNICA POR COLUMNA: cada gorra se ve fabricada con la suya en los dos mockups, el acercamiento y los colores; no las resuelvas todas con hilo. ' + K.filter(_tecDe).map(function (k) { return '01' + k + ' ' + _tecDe(k).corto + ': ' + _tecDe(k).ve; }).join(' | ') + '.\n';
     if (surface === 'pared') {
@@ -5381,6 +5387,7 @@ function formatPrompt(result) {
       const audienceMasc = surface === 'prenda' ? 'hombre con corte y talla masculinos' : 'presentación acorde al perfil masculino';
       o += 'IMPORTANTE: la prohibición de figuras humanas del bloque de arte (CONTROL DE ELEMENTOS / FIGURAS HUMANAS) NO aplica aquí.' + mockupPerson + ' MOCKUP OBLIGATORIO POR AUDIENCIA: infantil = ' + audienceInfantil + '. femenino = ' + audienceFem + '. masculino = ' + audienceMasc + '. unisex = modelo acorde al perfil sin forzar género. Un modelo adulto en una ficha infantil invalida la hoja. Prohibido usar adultos como sustitutos.\n';
     }
+    { const _fam = K.filter(function (k) { return set[k] && /famil/i.test(String(set[k].audiencia || '')); }); if (_fam.length && surface !== 'pared') o += 'FAMILIA EN EL MOCKUP: ' + _fam.map(function (k) { return '01' + k; }).join(', ').replace(/, ([^,]*)$/, ' y $1') + ': grupo familiar, al menos un adulto y un niño o niña, los dos con el producto puesto o en uso; una sola persona no cumple.\n'; }
     o += 'EJE DE COLUMNAS: ' + (colsByAudience
       ? 'las 3 columnas se encabezan por AUDIENCIA, en palabras simples del idioma del mercado.'
       : 'las 3 columnas se encabezan por FICHA (01A · 01B · 01C) con su estilo.') + '\n';
