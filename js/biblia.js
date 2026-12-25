@@ -261,6 +261,9 @@
 
   /* ---- Guía para el prompt ---- */
   function anotar(texto, cita) { if (texto && cita) registro[tokens(texto).join(' ')] = cita; }
+  /* Lo que propuso un chat de IA no cuenta como «lo que pidió la persona». Si ella lo cambia, ya es suyo. */
+  var propuestas = {};
+  function deLaIA(texto) { if (texto) propuestas[tokens(texto).join(' ')] = 1; }
   function citaAnotada(texto) {
     var k = tokens(texto).join(' '); if (registro[k]) return registro[k];
     try { ['gospel_es', 'gospel_en'].forEach(function (m) { (window.listPersonalBanks ? window.listPersonalBanks(m) : []).forEach(function (b) { Object.keys(b.citas || {}).forEach(function (t) { registro[tokens(t).join(' ')] = b.citas[t]; }); }); }); } catch (e) { /* sin bancos */ }
@@ -285,7 +288,7 @@
     elegidos.sort(function (a, b) { return a.libro - b.libro || a.cap - b.cap || a.v - b.v; });
     var s = 'TEXTO DEL PASAJE (' + d.nombre + '; es la base del dibujo y NO se imprime): ' + elegidos.map(function (v) { return v.cita + ' «' + v.t.replace(/[“”"«»]/g, '').trim() + '»'; }).join(' · ') + '. Dibuja lo que este texto nombra. Puedes exagerarlo o darle fuerza, pero no le añadas personajes, animales ni hechos que no están.';
     /* lo que pidió la persona y el texto no trae (un panda, una guitarra…) no es un invento de la IA */
-    var suyo = (o.motivos || []).concat([sinCita(o.concepto)]).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).filter(function (x) { return respaldo(x, elegidos, l).sueltas.length || desconocidas(x, elegidos, l).length; });
+    var suyo = (o.motivos || []).concat([sinCita(o.concepto)]).filter(function (x, i, a) { return x && a.indexOf(x) === i && !propuestas[tokens(x).join(' ')]; }).filter(function (x) { return respaldo(x, elegidos, l).sueltas.length || desconocidas(x, elegidos, l).length; });
     if (suyo.length) s += ' EXCEPCIÓN: lo que pidió la persona («' + suyo.join('», «') + '») manda y está autorizado aunque el pasaje no lo nombre: va de protagonista, y el pasaje pone la escena y el sentido.';
     if (o.sinFrase) s += ' La frase sale de lo que dice este texto, dicha con otras palabras.';
     if (o.literal) {
@@ -310,5 +313,5 @@
     var ids = /^(concept|market|brand|language|paraphraseTone|presetTaller)$/, t = null, va = function (e) { if (e && !ids.test((e.target && e.target.id) || '')) return; clearTimeout(t); t = setTimeout(function () { preparar(estadoPagina()); }, 300); };
     document.addEventListener('input', va); document.addEventListener('change', va); setTimeout(va, 1200);
   });
-  window.Biblia = { LIBROS: LIBROS, TIPO: TIPO, referencia: referencia, etiqueta: etiqueta, cargar: cargar, listo: function (q) { return !!textos[q]; }, versiculos: versiculos, conceptos: conceptos, escenas: escenas, porTema: porTema, respaldo: respaldo, desconocidas: desconocidas, citaDe: citaDe, sinCita: sinCita, guia: guia, anotar: anotar, citaAnotada: citaAnotada, necesita: necesita, preparar: preparar, estadoPagina: estadoPagina, tokens: tokens };
+  window.Biblia = { LIBROS: LIBROS, TIPO: TIPO, referencia: referencia, etiqueta: etiqueta, cargar: cargar, listo: function (q) { return !!textos[q]; }, versiculos: versiculos, conceptos: conceptos, escenas: escenas, porTema: porTema, respaldo: respaldo, desconocidas: desconocidas, citaDe: citaDe, sinCita: sinCita, guia: guia, anotar: anotar, deLaIA: deLaIA, citaAnotada: citaAnotada, necesita: necesita, preparar: preparar, estadoPagina: estadoPagina, tokens: tokens };
 })();

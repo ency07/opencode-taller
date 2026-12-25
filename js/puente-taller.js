@@ -189,19 +189,24 @@
     var fTer = fijoDe('territorio', v.territorios), fEst = fijoDe('estetica', v.esteticas), fSub = fijoDe('subnicho', v.subnichos),
         fDom = fijoDe('dominio', v.dominios), fAud = fijoDe('audiencia', v.audiencias);
     var conSub = v.subnichos.length > 0;
+    var fe = /^gospel/.test(mercado), chica = /^(GORRA|FUNDA)/.test(producto);
     var ejemplo = {
       format: FORMATO, schemaVersion: VERSION, mercado: mercado, producto: producto, marketplace: mp || undefined, serie: serie || '<nombre corto de la serie>',
       ideas: [{
-        concepto: '<la idea central en una frase>', mensaje: '<texto que se imprime en la prenda>', apoyo: '<frase de apoyo breve>', microtextos: ['<remate 1>', '<remate 2>'],
+        concepto: '<la idea central en una frase>', mensaje: '<texto que se imprime en la prenda>', apoyo: chica ? '' : '<solo si aporta, o "">', microtextos: [],
         dominio: '<id de la lista o "">', audiencia: '<id de la lista o "">', estilo: '<nombre de la lista o "">',
         territorio: '<id de la lista o "">', estetica: '<id de la lista o "">',
         motivos: { A: '<forma visual 1>', B: '<forma visual 2>', C: '<forma visual 3>' }, notas: ''
       }]
     };
+    if (fe) ejemplo.ideas[0] = Object.assign({ pasaje: '<libro capítulo:versículo, p. ej. ' + (mercado === 'gospel_en' ? 'Psalm 23:4' : 'Salmo 23:4') + '>' }, ejemplo.ideas[0]);
     if (conSub) ejemplo.ideas[0].subnicho = '<id de la lista o "">';
     ejemplo.ideas[0].ajustes = { artistHand: '<valor de la lista>', capas: '<valor>', richness: '<valor>', container: '<valor>', typoIntegration: '<valor>', vectorMode: '<valor>', paraphraseTone: '<valor>' };
     var ejemplosTxt = bloqueEjemplos(o.ejemplos === false ? '' : (o.ejemplos || ejemplosBanco({ producto: producto, mercado: mercado, serie: serie })));
     var aj = o.ajustes || {};
+    /* En pocos centímetros «sobria», «minima» y «ninguna» apagan el diseño: no se le ofrecen al chat, salvo que la persona los fije. */
+    var FLOJOS = { capas: ['minima', 'ninguna'], richness: ['sobria'] };
+    var valoresDe = function (k) { var fijo = aj[k] && String(aj[k]) !== 'auto'; return AJUSTES[k].valores.filter(function (x) { return !chica || fijo || (FLOJOS[k] || []).indexOf(x) === -1; }); };
     var ajFijos = Object.keys(AJUSTES).filter(function (k) { return aj[k] && AJUSTES[k].valores.indexOf(String(aj[k])) !== -1 && String(aj[k]) !== 'auto'; });
     return '================================================================\n' +
       'BLOQUE TÉCNICO PARA EL TALLER POD (OBLIGATORIO)\n' +
@@ -221,9 +226,11 @@
       '- "concepto": la IDEA que se traduce a imagen (forma, símbolo, composición). NO es texto del arte.\n' +
       '- "audiencia": elige según el concepto de cada idea y alterna perfiles distintos a lo largo de la serie cuando tenga sentido; usa "" si ninguno encaja o no quieres fijarla: el Taller en Auto reparte una audiencia distinta a cada una de las 3 fichas de esa idea (nunca infantil por su cuenta).\n' +
       '- "mensaje": lo ÚNICO que se imprime en el diseño, en el idioma del mercado. Vacío ("") si el diseño no lleva texto.\n' +
-      '- "apoyo": frase secundaria de 3 a 5 palabras (una sola) que amplía el mensaje sin repetirlo ni añadir datos. Propónla SIEMPRE (déjala vacía solo si el diseño no lleva texto).\n' +
-      '- "microtextos": 0 a 2 remates de 3 a 5 palabras (nombre de la serie, referencia o firma corta), legibles al tamaño mínimo de impresión; sin cifras, fechas, URLs ni datos inventados; [] si no suman.\n' +
-      '- "motivos" A/B/C: tres versiones DIBUJABLES del mismo protagonista del concepto; cada una = UN protagonista concreto y completo + de 1 a 3 elementos de apoyo del mismo campo del concepto, cada uno ligado al protagonista por un verbo (ej.: «león entero, dos alas que lo cierran, flechas partidas que caen»), de 4 a 14 palabras. Ningún elemento suelto ni decorativo ajeno al concepto. Si el concepto parte de un versículo o una referencia, nómbrale su imagen-fuerza (el animal, objeto o acción concreta), nunca la referencia sola.\n' +
+      '- "apoyo": frase secundaria de 3 a 5 palabras, OPCIONAL: solo si dice algo que el mensaje no dice; si dudas, "". Nada de cintas ni lemas de relleno.\n' +
+      '- "microtextos": [] por defecto. Como mucho 0 a 2 remates de 3 a 5 palabras' + (fe ? ' o la cita corta del pasaje' : '') + ', legibles al tamaño mínimo de impresión; sin cifras, fechas, URLs ni datos inventados.\n' +
+      (chica ? '- En ' + producto + ' "apoyo" va "" y "microtextos" va []: el mensaje va solo, de 1 a 4 palabras.\n' : '') +
+      '- "motivos" A/B/C: tres versiones DIBUJABLES del mismo protagonista del concepto; cada una = UN protagonista concreto y completo + de ' + (chica ? '0 a 1' : '1 a 3') + ' elementos de apoyo del mismo ' + (fe ? 'pasaje' : 'campo del concepto') + ', cada uno ligado al protagonista por un verbo (ej.: ' + (fe ? 'para Daniel 6, «león entero con la boca cerrada, Daniel de pie a su lado»' : '«burro entero que no se mueve, la cuerda que lo jala se parte»') + '), de 4 a 14 palabras. Ningún elemento suelto ni decorativo ajeno al concepto. Si el concepto parte de un versículo o una referencia, nómbrale su imagen-fuerza (el animal, objeto o acción concreta), nunca la referencia sola.\n' +
+      (fe ? '- BASE BÍBLICA (obligatoria): cada idea trae "pasaje" con libro, capítulo y versículo reales. En "concepto" y en "motivos" solo pueden aparecer personajes, animales, objetos y hechos que ese pasaje nombra. Puedes exagerarlos (tamaño, escorzo, sombra, contraste), pero no añadir otros. El Taller compara cada motivo con el texto y descarta lo que no esté.\n' : '') +
       '- MANO DEL ARTISTA (regla fija): todo lo que se dibuja (personas, animales, objetos, letras, figuras abstractas) debe verse hecho por un artista. Describe motivos con gesto, tensión y carácter; nada genérico, ni icono, ni clip-art. En "artistHand", "auto" ya pone una mano distinta en cada ficha.\n' +
       '- El Taller crea 3 tratamientos por idea (HEAVY, SOFT, MODERN): no los pidas ni los describas.\n' +
       '- VARIEDAD (importante): ' + (fTer ? 'el territorio está fijado (ver abajo)' : 'cada idea usa un "territorio" distinto') + (fEst ? '; la estética está fijada (ver abajo).' : ' y la serie mezcla estéticas diferentes.') +
@@ -232,7 +239,9 @@
           fTer ? '"territorio": "' + fTer + '"' : '', fEst ? '"estetica": "' + fEst + '"' : '', fSub ? '"subnicho": "' + fSub + '"' : '',
           fDom ? '"dominio": "' + fDom + '"' : '', fAud ? '"audiencia": "' + fAud + '"' : ''].filter(Boolean).join(', ') + '.\n' : '') +
       '- "ajustes" (dirección de arte, por idea): elige UN valor de cada lista de AJUSTES (solo de esa lista) según el concepto; usa "rotar" cuando quieras que el Taller varíe ese ajuste entre las 3 fichas, y "auto" si no quieres dar directiva. Alterna manos del artista y contenedores distintos a lo largo de la serie.\n' +
-      '- NIVEL DE IMPACTO: si la serie es brutal, de mucho detalle (estilo grabado, tatuaje oscuro, láminas), usa artistHand "grabador" y richness "densa" y capas "completa". Si la pieza es sencilla (gorra, bordado, funda, taza) usa richness "sobria" y capas "minima" o "ninguna". Si dudas, deja "auto": el Taller ya decide por producto.\n' +
+      (chica
+        ? '- ÁREA PEQUEÑA, GOLPE GRANDE (' + producto + '): pocas piezas, pero enormes y con peso. Un protagonista en primer plano que llena el área, texto corto que es masa, negro rotundo y contraste. Nada de emblema pequeño y centrado ni de logo de empresa. Deja "capas" y "richness" en "auto": el Taller ya las ajusta a esta pieza.\n'
+        : '- NIVEL DE IMPACTO: si la serie es brutal, de mucho detalle (estilo grabado, tatuaje oscuro, láminas), usa artistHand "grabador" y richness "densa" y capas "completa". Si dudas, deja "auto": el Taller ya decide por producto. Ninguna pieza va floja ni básica.\n') +
       (ajFijos.length ? '- AJUSTES FIJADOS POR LA PERSONA (úsalos igual en todas las ideas): ' + ajFijos.map(function (k) { return '"' + k + '": "' + aj[k] + '"'; }).join(', ') + '.\n' : '') +
       '- Usa EXACTAMENTE los ids o nombres de estas listas (o "" si ninguno encaja):\n\n' +
       'DOMINIO (id):\n' + lista(v.dominios, function (d) { return '  ' + d.id + ' — ' + d.label.replace(/^[^—]*—\s*/, ''); }) + '\n\n' +
@@ -241,7 +250,7 @@
       'ESTÉTICA (id):\n' + lista(v.esteticas, function (e) { return '  ' + e.id + ' — ' + e.label; }) + '\n\n' +
       (conSub ? 'SUBNICHO (id):\n' + lista(v.subnichos, function (x) { return '  ' + x.id + ' — ' + x.label; }) + '\n\n' : '') +
       'ESTILO (nombre exacto):\n  ' + (v.estilos.length ? v.estilos.join(' | ') : '(sin lista)') + '\n\n' +
-      'AJUSTES (clave: valores permitidos):\n' + Object.keys(AJUSTES).map(function (k) { return '  ' + k + ' (' + AJUSTES[k].label + '): ' + AJUSTES[k].valores.join(' | '); }).join('\n') + '\n' + ejemplosTxt;
+      'AJUSTES (clave: valores permitidos):\n' + Object.keys(AJUSTES).map(function (k) { return '  ' + k + ' (' + AJUSTES[k].label + '): ' + valoresDe(k).join(' | '); }).join('\n') + '\n' + ejemplosTxt;
   }
 
   /* ---------- Taller: leer lo que el chat devolvió ---------- */
@@ -339,7 +348,7 @@
       });
       var mo = (raw.motivos && typeof raw.motivos === 'object') ? raw.motivos : {};
       res.ideas.push({
-        n: n, concepto: concepto, mensaje: limpio(raw.mensaje, 120), apoyo: limpio(raw.apoyo, 120),
+        n: n, concepto: concepto, pasaje: limpio(raw.pasaje, 40), mensaje: limpio(raw.mensaje, 120), apoyo: limpio(raw.apoyo, 120),
         microtextos: (Array.isArray(raw.microtextos) ? raw.microtextos : []).map(function (x) { return limpio(x, 40); }).filter(Boolean).slice(0, 2).join(' | '),
         dominio: dom, audiencia: aud, estilo: est, territorio: ter, estetica: esx, subnicho: sub,
         motivos: { A: limpio(mo.A, 140), B: limpio(mo.B, 140), C: limpio(mo.C, 140) }, ajustes: aju,
@@ -351,6 +360,35 @@
     variedad(res.ideas).forEach(function (a) { res.avisos.push(a); });
     res.ok = res.errores.length === 0;
     return res;
+  }
+
+  /* ---------- Taller: lo que trae el chat se compara con el pasaje ----------
+     El dibujo que propone una IA no es una orden de la persona: si nombra algo que el pasaje no trae, se aparta y se avisa.
+     Lo que ella escriba después en «Qué dibujar» sigue mandando. */
+  async function revisarBase(v) {
+    var B = window.Biblia;
+    if (!v || !v.ok || !B || !/^gospel/.test(v.mercado)) return v;
+    var l = v.mercado === 'gospel_en' ? 'en' : 'es', hay = false;
+    try { hay = await B.cargar(l); } catch (e) { hay = false; }
+    if (!hay) { v.avisos.push('No se pudo abrir la Biblia: los dibujos quedan sin comparar'); return v; }
+    v.ideas.forEach(function (idea) {
+      if (!idea.base) {
+        idea.base = {}; idea.fuera = {};
+        var ref = B.referencia(idea.pasaje) || B.referencia(idea.concepto), cap = ref ? B.versiculos({ libro: ref.libro, cap: ref.cap }, l) : [];
+        if (!cap.length) { idea.avisos.push('no trae pasaje: no puedo comprobar si sus dibujos están en la Biblia'); return; }
+        var sitio = B.etiqueta({ libro: ref.libro, cap: ref.cap }, l);
+        if (!B.referencia(idea.concepto)) idea.concepto = limpio(idea.concepto, 170) + ' · ' + B.etiqueta(ref, l);
+        ['A', 'B', 'C'].forEach(function (k) {
+          var t = idea.motivos[k]; if (!t) return;
+          if (B.respaldo(t, cap, l).ok && !B.desconocidas(t, cap, l).length) { idea.base[t] = B.citaDe(t, cap, l) || B.etiqueta(ref, l); return; }
+          idea.fuera[k] = t; idea.motivos[k] = '';
+          idea.avisos.push('Dibujo ' + k + ' trae cosas que no están en ' + sitio + ' («' + t + '»): no lo uso y esa ficha sale del pasaje. Si lo quieres igual, escríbelo tú en «Qué dibujar»');
+        });
+      }
+      B.deLaIA(B.sinCita(idea.concepto));
+      Object.keys(idea.base).forEach(function (t) { B.anotar(t, idea.base[t]); B.deLaIA(t); });
+    });
+    return v;
   }
 
   /* ---------- Taller: rellenar los campos con una idea ---------- */
@@ -412,6 +450,7 @@
     ejemplosBanco: ejemplosBanco,
     parse: parse,
     validar: validar,
+    revisarBase: revisarBase,
     aplicarIdea: aplicarIdea
   };
 })();

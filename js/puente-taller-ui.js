@@ -228,8 +228,13 @@
     var v = P.validar(r.obj);
     lectura = v; cargada = null; cola = {}; guardarCola();
     if (!v.ok) { pintar(); estado(v.errores.join(' '), true); return; }
-    pintar();
-    estado('Leí ' + v.ideas.length + ' idea(s).' + (v.avisos.length ? ' Avisos: ' + v.avisos.join('; ') : '') + ' Elige una y cárgala; luego pulsa «Crear los 3 diseños».');
+    var fin = function () {
+      if (lectura !== v) return;
+      guardarCola(); pintar();
+      var fuera = v.ideas.reduce(function (s, i) { return s + Object.keys(i.fuera || {}).length; }, 0);
+      estado('Leí ' + v.ideas.length + ' idea(s).' + (fuera ? ' Aparté ' + fuera + ' dibujo(s) que no están en su pasaje; abajo dice cuáles.' : '') + (v.avisos.length ? ' Avisos: ' + v.avisos.join('; ') : '') + ' Elige una y cárgala; luego pulsa «Crear los 3 diseños».');
+    };
+    if (P.revisarBase && window.Biblia && /^gospel/.test(v.mercado)) { estado('Comparando los dibujos con el texto de cada pasaje…'); P.revisarBase(v).then(fin, fin); } else fin();
   }
 
   function cargar(idea) {
@@ -246,7 +251,7 @@
   function init() {
     var bl = $('puenteLeer'), bc = $('puenteLimpiar');
     if (bl) bl.addEventListener('click', leer);
-    if (recuperarCola()) { pintar(); estado('Recuperé tu serie «' + (lectura.serie || 'sin nombre') + '» (' + lectura.ideas.length + ' ideas). Sigue donde ibas.'); }
+    if (recuperarCola()) { pintar(); estado('Recuperé tu serie «' + (lectura.serie || 'sin nombre') + '» (' + lectura.ideas.length + ' ideas). Sigue donde ibas.'); if (window.PuenteTaller && window.PuenteTaller.revisarBase) setTimeout(function () { if (lectura) window.PuenteTaller.revisarBase(lectura).then(guardarCola, function () { /* sin Biblia sigue igual */ }); }, 1500); }
     if (bc) bc.addEventListener('click', function () { $('puenteTexto').value = ''; lectura = null; cargada = null; cola = {}; try { window.localStorage.removeItem(CLAVE); } catch (e) { /* nada */ } pintar(); estado(''); });
   }
 
