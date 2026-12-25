@@ -52,6 +52,8 @@
     }
     var IC = window.IAClient;
     var slots = (window.getAISlots() || []).filter(function (s) { return s.key && s.provider && s.model; });
+    /* El modelo gratis de OpenRouter es lento (razona antes de escribir): queda de respaldo, al final. */
+    slots.sort(function (a, b) { return (a.provider === 'OpenRouter') - (b.provider === 'OpenRouter'); });
     if (!slots.length) return Promise.resolve({ error: 'sin-clave' });
     var diagnosticos = [];
     var intento = function (slot, resto) {
@@ -62,11 +64,14 @@
           : Promise.resolve({ error: 'sin-proveedor', diagnosticos: diagnosticos.slice(), proveedores: slots.length });
       }
       var timeoutMs = parseInt(slot.timeoutMs, 10) || 15000;
+      var lento = slot.provider === 'OpenRouter';
+      if (lento && timeoutMs < 45000) timeoutMs = 45000;
       return IC.chat(slot, {
         model: model,
         user: promptText,
         temperature: 0.6,
-        maxTokens: 400,
+        /* Con 400 el modelo gastaba todo pensando y devolvía vacío (medido: usa ~1400). */
+        maxTokens: lento ? 2500 : 1200,
         jsonMode: true,
         timeoutMs: timeoutMs
       }).then(function (j) {
@@ -110,7 +115,9 @@
     try {
       if (typeof LAST_RESULT !== 'undefined' && LAST_RESULT && LAST_RESULT.set && LAST_RESULT.set.A) audiencia = String(LAST_RESULT.set.A.audiencia || '');
     } catch (e) { audiencia = ''; }
-    let concepto = String(MOTOR_STATE.concept || '').trim();
+    /* El campo manda: MOTOR_STATE solo se llena al generar y podía traer la idea anterior o ninguna. */
+    const campoIdea = $('concept');
+    let concepto = String((campoIdea ? campoIdea.value : MOTOR_STATE.concept) || '').trim().slice(0, 1500);
     /* En modo explorador el usuario no escribió concepto: usamos el que el
        motor generó (explorationBrief.concept), igual que hace la hoja. */
     if (!concepto && MOTOR_STATE.explorationBrief && MOTOR_STATE.explorationBrief.concept) {

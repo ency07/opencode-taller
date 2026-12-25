@@ -95,6 +95,32 @@ const JS = path.join(ROOT, 'js');
   MOTOR_STATE.explorationBrief = null;
   ok(PODCopyIA.contextoActual().concepto === '', 'sin brief ni concepto queda vacío (no inventa)');
 
+  /* --- 4c) la idea recién escrita manda, aunque todavía no se haya generado --- */
+  els.concept = { value: 'Daniel en el foso de los leones' };
+  MOTOR_STATE.concept = 'idea anterior';
+  ok(PODCopyIA.contextoActual().concepto === 'Daniel en el foso de los leones', 'lee la idea del campo, no la de la generación anterior');
+  els.concept.value = '';
+  ok(PODCopyIA.contextoActual().concepto === '', 'campo vaciado: no arrastra la idea anterior');
+  delete els.concept;
+  MOTOR_STATE.concept = '';
+
+  /* --- 4d) OpenRouter gratis es lento y piensa antes de escribir: va de último, con espacio y tiempo --- */
+  const chatReal = IAClient.chat;
+  const vistos = [];
+  IAClient.chat = function (slot, o) { vistos.push({ p: slot.provider, tok: o.maxTokens, ms: o.timeoutMs }); return Promise.reject(new Error('HTTP 429')); };
+  window.getAISlots = function () {
+    return ['Groq', 'OpenRouter', 'Gemini'].map(function (p) { return { provider: p, model: p === 'Gemini' ? 'gemini-3.5-flash-lite' : 'x/y:free', key: 'k', timeoutMs: 15000 }; });
+  };
+  outEl.value = '';
+  await PODCopyIA.sugerirCopy();
+  IAClient.chat = chatReal;
+  delete window.getAISlots;
+  ok(vistos.map(function (v) { return v.p; }).join(',') === 'Groq,Gemini,OpenRouter', 'OpenRouter queda de último: ' + vistos.map(function (v) { return v.p; }).join(','));
+  const vOr = vistos.filter(function (v) { return v.p === 'OpenRouter'; })[0] || {};
+  ok(vOr.tok >= 2500, 'OpenRouter con espacio para pensar y responder: ' + vOr.tok);
+  ok(vOr.ms >= 45000, 'OpenRouter con tiempo suficiente: ' + vOr.ms);
+  ok(vistos[0] && vistos[0].ms === 15000, 'los rápidos conservan su tiempo de espera');
+
   /* --- 5) mensaje existente: no se toca (revisión del usuario manda) --- */
   outEl.value = 'Frase del usuario';
   const rExiste = await PODCopyIA.sugerirCopy();
