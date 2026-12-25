@@ -566,23 +566,31 @@
   function construirMenu() {
     var der = document.querySelector('.topbar-right'); if (!der) return;
     var m = el('div', 'pp-menu'), l = el('div', 'pp-lista'), mb = boton(null, 'Menú ▾', function () { m.classList.toggle('open'); });
-    function it(t, s, fn) { var b = boton(null, t, function () { m.classList.remove('open'); fn(); }); if (s) b.appendChild(el('small', null, s)); l.appendChild(b); }
+    var cuerpo = el('div', 'pp-grupos'), actual = null; l.appendChild(cuerpo);
+    /* grupos con título: una lista larga y pareja obligaba a leerla entera */
+    function grupo(t) { actual = el('div', 'pp-grupo'); actual.appendChild(el('h3', null, t)); cuerpo.appendChild(actual); }
+    function it(t, s, fn) { var b = boton(null, t, function () { m.classList.remove('open'); fn(); }); if (s) b.appendChild(el('small', null, s)); actual.appendChild(b); return b; }
     function pulsar(id) { return function () { var b = $(id); if (b) b.click(); }; }
+    grupo('Con un diseño que ya tienes');
     it('Variación desde una imagen', 'Ya tengo un diseño y quiero otra versión', function () { empezarCon('imagen'); ir(4); });
     it('Arte final', 'Una sola lámina grande y lista', function () { abrirHerramienta('final'); });
     it('Varios productos a la vez', 'Mismo diseño en camiseta, hoodie…', function () { abrirHerramienta('multi'); });
     it('Pack de piezas sueltas', 'Separar un diseño en elementos', function () { abrirHerramienta('pack'); });
+    grupo('Tus ideas guardadas');
     it('Mezclas y banco personal', 'Guardar y reutilizar tus ideas', function () { abrirHerramienta('mezclas'); });
     it('Importar candidatos de banco', 'Pegar lo que te dio tu IA', function () { abrirHerramienta('banco'); });
-    l.appendChild(el('hr'));
+    grupo('Historial y copias');
     it('Historial', 'Lo que generaste antes', abrirHistorial);
     it('Lotes guardados', 'Varios productos que guardaste', function () { abrirHerramienta('multi'); setTimeout(function () { var w = $('mpHistorialWrap'); if (w) w.scrollIntoView(); }, 50); });
     it('Sincronizar y guardar', 'Tus datos en otros dispositivos', pulsar('btnMemory'));
+    grupo('Los 3 diseños actuales');
+    it('Validar set actual', 'Revisa que cumplan lo que elegiste', pulsar('btnBuild'));
+    it('Limpiar fichas', 'Quitarlos para empezar otros', pulsar('btnNewSet'));
+    grupo('Ajustes');
     it('Configurar IA', 'Tu clave y el modelo', pulsar('btnAI'));
-    l.appendChild(el('hr'));
-    it('Validar set actual', '', pulsar('btnBuild')); it('Limpiar fichas', '', pulsar('btnNewSet')); it('Borrar memoria', 'Pide confirmación', pulsar('btnReset'));
+    it('Borrar memoria', 'Pide confirmación', pulsar('btnReset')).className = 'pp-peligro';
     /* en celular la fila de páginas no cabe arriba: va aquí */
-    var pg = el('div', 'pp-paginas'); pg.appendChild(el('hr'));
+    var pg = el('div', 'pp-paginas'); pg.appendChild(el('h3', null, 'Otras páginas'));
     document.querySelectorAll('.topbar-nav a').forEach(function (a) { var c = el('a', null, a.getAttribute('href') === 'index.html' ? 'Taller completo' : a.textContent.trim()); c.href = a.getAttribute('href'); pg.appendChild(c); });
     l.appendChild(pg);
     m.appendChild(mb); m.appendChild(l); der.appendChild(m);
