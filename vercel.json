@@ -3,5 +3,10 @@
     "deploymentEnabled": {
       "feat/proporciones-mockups-stickers-2026-11": true
     }
+  },
+  "functions": {
+    "api/ia.js": {
+      "maxDuration": 60
+    }
   }
 }

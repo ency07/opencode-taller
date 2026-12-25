@@ -572,6 +572,7 @@
     const oSlot = (slots || []).filter(function (s) { return s.provider === 'OpenRouter'; })[0] || null;
     async function ping(url, provider, key, model) {
       const t0 = Date.now();
+      if (window.PorteroIA && key === window.PorteroIA.MARCA) return { ok: true, ms: 0 };   /* conecta el portero, no este equipo */
       try {
         const IC = window.IAClient;
         const headers = (IC && key && provider)

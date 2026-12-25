@@ -21,9 +21,12 @@
   /* --- Auth: Gemini exige x-goog-api-key (NUNCA Authorization: Bearer ni
          llave en la URL); Groq/OpenRouter usan Bearer. `extra` son headers
          opcionales (ej. HTTP-Referer/X-Title de OpenRouter). --- */
+  function esPortero(key) { return !!(window.PorteroIA && key === window.PorteroIA.MARCA); }
   function headers(provider, key, extra) {
     var h = { 'Content-Type': 'application/json' };
-    if (provider === 'Gemini') {
+    if (esPortero(key)) key = '';   /* la marca del portero nunca viaja como clave */
+    if (!key) { /* sin clave: sin cabecera de acceso */ }
+    else if (provider === 'Gemini') {
       h['x-goog-api-key'] = String(key || '');
     } else {
       h['Authorization'] = 'Bearer ' + String(key || '');
@@ -94,7 +97,7 @@
   };
   function pistaClave(provider, key) {
     var k = String(key || '');
-    if (!k) return '';
+    if (!k || esPortero(k)) return '';
     var base = 'clave de ' + k.length + ' caracteres';
     var ajena = '';
     Object.keys(MARCAS_CLAVE).forEach(function (p) {
@@ -197,7 +200,7 @@
     try {
       var r;
       try {
-        r = await fetch(url, {
+        r = esPortero(s.key) ? await window.PorteroIA.pedir(s.provider, model, buildBody(s.provider, model, o), ctrl ? ctrl.signal : undefined) : await fetch(url, {
           method: 'POST',
           headers: headers(s.provider, s.key, o.extraHeaders),
           body: JSON.stringify(buildBody(s.provider, model, o)),
@@ -210,13 +213,18 @@
         throw ne;
       }
       if (!r.ok) {
-        var detail = '';
+        var detail = '', codPortero = '';
         try {
           if (typeof r.json === 'function') {
             var eb = await r.json();
             detail = (eb && eb.error && eb.error.message) ? String(eb.error.message) : '';
+            codPortero = esPortero(s.key) && eb && eb.error && eb.error.portero ? String(eb.error.portero) : '';
           }
         } catch (e) { detail = ''; }
+        if (codPortero) {   /* habló el portero, no la IA: su mensaje ya dice qué hacer */
+          var ep2 = new Error(detail || 'El portero no dejó pasar el pedido.'); ep2.portero = codPortero; ep2.status = ep2.httpStatus = r.status; ep2.detail = detail;
+          throw ep2;
+        }
         // Mensaje específico para 403 de Gemini: clave probablemente vinculada
         // a Agent Platform y no a la Gemini API (o restricciones de servicio).
         if (r.status === 403 && s.provider === 'Gemini') {

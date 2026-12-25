@@ -88,8 +88,11 @@
     }
   }
 
+  /* Los que no tienen clave pegada usan la guardada en Vercel, si el portero la tiene. */
+  function getSlotsListos() { return window.PorteroIA ? window.PorteroIA.conPortero(getSlots()) : getSlots(); }
+
   function activeSlots() {
-    return getSlots().filter(function (s) {
+    return getSlotsListos().filter(function (s) {
       return s.key && s.provider && s.model;
     });
   }
@@ -457,6 +460,7 @@
   function estadoSlot(slot) {
     if (!slot) return { estado: 'incompleto', msg: 'Estado: incompleto (sin datos)' };
     var prov = slot.provider, key = String(slot.key || '').trim(), model = String(slot.model || '').trim();
+    if (!key && window.PorteroIA && window.PorteroIA.tiene(prov)) return { estado: 'configurado', msg: 'Estado: listo — usa la clave guardada en Vercel' };
     if (!key) return { estado: 'incompleto', msg: 'Estado: incompleto — falta la clave API' };
     if (!model) return { estado: 'incompleto', msg: 'Estado: incompleto — falta el modelo' };
     // Validar prefijo de clave según proveedor
@@ -541,6 +545,7 @@
       '<div style="font-weight:700;margin-bottom:4px">Revisor con IA (opcional)</div>' +
       '<div class="hint" style="margin:0 0 6px">La IA revisa la ficha escrita antes de generar; no ve ni califica la imagen final. Prioridad 1 es el modelo principal; los demás son respaldo si el proveedor falla.</div>' +
       '<div class="hint" style="margin:0 0 8px;padding:8px;border:1px solid rgba(148,163,184,.35);border-radius:8px;background:rgba(91,141,239,.06)"><b>Seguridad:</b> las claves solo permanecen en memoria mientras esta página está abierta; no se guardan en localStorage ni sessionStorage y se pierden al recargar. Esto reduce exposición persistente, pero NO las protege frente a XSS ni frente a scripts que se ejecuten en esta página. Usa claves propias con permisos y cuotas limitados; nunca pegues aquí una clave maestra del servidor. Para proteger secretos compartidos se necesita un backend/proxy. Pulsa <b>Guardar</b> después de introducirlas.</div>' +
+      '<div id="ai-portero" class="hint" style="margin:0 0 8px;padding:8px;border:1px solid rgba(74,222,128,.35);border-radius:8px;color:#a7f3c5"' + (window.PorteroIA && window.PorteroIA.texto() ? '' : ' hidden') + '>' + escA(window.PorteroIA ? window.PorteroIA.texto() : '') + '</div>' +
       '<div id="aiSlots">' + sl.map(slotHTML).join('') + '</div>' +
       '<div style="font-weight:700;margin:10px 0 4px">Visión — analizar imagen</div>' +
       '<div class="hint" style="margin:0 0 6px">OpenRouter :free con visión (NANO-OMNI free, 50 req/día, sin consumir créditos). Gemini directo: serie 3.x para proyectos nuevos. Groq no tiene visión free.</div>' +
@@ -711,6 +716,11 @@
   /* --- Exposición global --- */
   window.runAudit = runAudit;
   window.openAIPanel = openPanel;
-  window.getAISlots = getSlots;
+  window.getAISlots = getSlotsListos;
+  /* El portero contesta después de cargar la página: refresca el número y el aviso del panel. */
+  if (window.addEventListener) window.addEventListener('portero-ia', function () {
+    var b = document.getElementById('aiCfgB'); if (b) b.textContent = activeSlots().length + ' activos';
+    if (panel) { var p = panel.querySelector('#ai-portero'); if (p) { p.textContent = window.PorteroIA.texto(); p.hidden = !p.textContent; } actualizarEstadoSlots(); }
+  });
 
 })();

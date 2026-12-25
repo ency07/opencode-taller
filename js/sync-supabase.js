@@ -96,12 +96,20 @@
     return cloudClient;
   }
 
+  /* El portero de la IA usa esta misma sesión: se le avisa cuando entra o sale alguien. */
+  function avisarPortero() { if (window.PorteroIA) window.PorteroIA.revisar(); }
+  async function sessionToken() {
+    var c = await getClient(), s = await c.auth.getSession();
+    return (s.data.session && s.data.session.access_token) || '';
+  }
+
   /* --- Auth --- */
   async function signIn(email, password) {
     var c = await getClient();
     var r = await c.auth.signInWithPassword({ email: email, password: password });
     if (r.error) throw r.error;
     cloudUser = r.data.user;
+    avisarPortero();
     return cloudUser;
   }
 
@@ -119,6 +127,7 @@
     var c = await getClient();
     await c.auth.signOut();
     cloudUser = null;
+    avisarPortero();
   }
 
   async function getSessionUser() {
@@ -480,6 +489,7 @@
       if (user) {
         cloudUser = user;
       }
+      avisarPortero();
     });
   }
 
@@ -491,7 +501,7 @@
 
   /* --- Exposición global --- */
   window.openMemoryPanel = openPanel;
-  window.PODSync = { sesion: getSessionUser, ahora: mergeAndSync };
+  window.PODSync = { sesion: getSessionUser, ahora: mergeAndSync, token: sessionToken };
 
   /* ============================================================
      SQL PARA CREAR LA TABLA EN SUPABASE (ejecutar una sola vez)

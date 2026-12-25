@@ -248,7 +248,7 @@
     btn.disabled = true; $('ppIdeasMsg').textContent = 'Pidiendo ideas…';
     I.pedirIA({ idea: idea, mercado: m, espanol: enEspanol(m, val('language')), vistas: sugVistas.idea === idea ? sugVistas.lista : [] }).then(function (r) {
       if (ideaPropia() !== idea) return;   /* la idea cambió mientras tanto */
-      if (!r.ok) { ideasMsg = r.error === 'sin-clave' ? 'Falta la clave de IA.' : 'La IA no respondió bien. ' + r.error; pintarPaso4(); return; }
+      if (!r.ok) { ideasMsg = r.error === 'sin-clave' ? 'Falta la clave de IA. ' + (window.PorteroIA ? window.PorteroIA.texto() : '') : 'La IA no respondió bien. ' + r.error; pintarPaso4(); return; }
       ideasIA = { idea: idea, lista: r.ideas, citas: r.citas || {}, pide: true };
       var fuera = r.fuera ? ' Descarté ' + r.fuera + (r.fuera === 1 ? ' que se salía' : ' que se salían') + ' del texto bíblico.' : '';
       ideasMsg = I.guardarIA(m, r.ideas, r.citas).ok ? r.ideas.length + ' ideas de ' + r.via + '. Guardadas en tu banco «' + I.BANCO_IA + '».' : r.ideas.length + ' ideas de ' + r.via + '.';
