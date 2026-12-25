@@ -54,7 +54,11 @@ body.pasos-on main .shell,body.pasos-on .shell:not(.app-topbar .shell){padding-b
 .pp-lista button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit}
 .pp-lista button:hover{background:rgba(255,255,255,.08)}.pp-lista small{display:block;opacity:.65}
 .pp-lista a{display:block;padding:9px 10px;border-radius:8px;color:inherit;text-decoration:none}.pp-lista a:hover{background:rgba(255,255,255,.08)}.pp-paginas{display:none}
-.pp-lista hr{border:0;border-top:1px solid #33363f;margin:6px 0}
+.pp-lista h3{margin:0 0 2px;padding:9px 10px 5px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ff9a5c;border-bottom:1px solid #33363f}
+.pp-grupo{break-inside:avoid;margin-bottom:8px}
+.pp-lista button.pp-peligro{color:#ff8a80}
+.pp-menu .pp-lista{max-height:calc(100vh - 70px);overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+@media (min-width:761px){.pp-menu .pp-lista{width:580px}.pp-grupos{column-count:2;column-gap:12px}}
 
 /* barra superior compacta: una sola fila, sin hueco, no pegajosa */
 body.pasos-on .app-topbar{position:static !important}
@@ -80,7 +84,7 @@ body.pasos-on:not(.pp-listo) .main-grid{opacity:0;animation:ppReveal 0s linear 2
   body.pasos-on #btnRevisarIA svg,body.pasos-on #btnRevisarIA .count{display:none}
   body.pasos-on #btnRevisarIA::after{content:"Revisar IA";font-size:12px}
   body.pasos-on .app-topbar .topbar-nav,body.pasos-on #histBoton{display:none !important}   /* están en el Menú */
-  .pp-paginas{display:block}.pp-menu .pp-lista{max-height:calc(100vh - 70px);overflow:auto}
+  .pp-paginas{display:block}
   .pp-dos{grid-template-columns:minmax(0,1fr)}
   #ppToast{bottom:112px}
   /* pasos: solo números y el nombre del paso actual en el pie */
