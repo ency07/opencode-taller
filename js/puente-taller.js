@@ -36,7 +36,11 @@
     vectorMode: { label: 'Modo vectorizable (tintas)', valores: ['auto', '2', '3', '4', '5'] },
     paraphraseTone: { label: 'Tono de paráfrasis', valores: ['auto', 'presente_libre', 'literal_corto', 'declaracion', 'pregunta'] },
     capas: { label: 'Composición y texto en capas', valores: ['auto', 'completa', 'media', 'minima', 'ninguna'] },
-    tonoPublico: { label: 'Tono del público (laico)', valores: ['auto', 'conservador'] }
+    tonoPublico: { label: 'Tono del público (laico)', valores: ['auto', 'conservador'] },
+    backText: { label: 'Letras grandes detrás (texto)', valores: [], libre: 40, soloPersona: true },
+    backPos: { label: 'Letras detrás: dónde van', valores: ['auto', 'arriba', 'fondo', 'arco', 'partidas'] },
+    backFinish: { label: 'Letras detrás: cómo se ven', valores: ['auto', 'contorno', 'relleno', 'material', 'rotas', 'volumen'] },
+    stampSize: { label: 'Tamaño del estampado', valores: ['estandar', 'pecho', 'grande', 'toda'], soloPersona: true }
   };
 
   function g(name) { return (typeof window !== 'undefined') ? window[name] : undefined; }
@@ -207,7 +211,7 @@
     /* En pocos centímetros «sobria», «minima» y «ninguna» apagan el diseño: no se le ofrecen al chat, salvo que la persona los fije. */
     var FLOJOS = { capas: ['minima', 'ninguna'], richness: ['sobria'] };
     var valoresDe = function (k) { var fijo = aj[k] && String(aj[k]) !== 'auto'; return AJUSTES[k].valores.filter(function (x) { return !chica || fijo || (FLOJOS[k] || []).indexOf(x) === -1; }); };
-    var ajFijos = Object.keys(AJUSTES).filter(function (k) { return aj[k] && AJUSTES[k].valores.indexOf(String(aj[k])) !== -1 && String(aj[k]) !== 'auto'; });
+    var ajFijos = Object.keys(AJUSTES).filter(function (k) { if (AJUSTES[k].libre) return !!limpio(aj[k], AJUSTES[k].libre); return aj[k] && AJUSTES[k].valores.indexOf(String(aj[k])) !== -1 && String(aj[k]) !== 'auto'; });
     return '================================================================\n' +
       'BLOQUE TÉCNICO PARA EL TALLER POD (OBLIGATORIO)\n' +
       '================================================================\n\n' +
@@ -242,7 +246,7 @@
       (chica
         ? '- ÁREA PEQUEÑA, GOLPE GRANDE (' + producto + '): pocas piezas, pero enormes y con peso. Un protagonista en primer plano que llena el área, texto corto que es masa, negro rotundo y contraste. Nada de emblema pequeño y centrado ni de logo de empresa. Deja "capas" y "richness" en "auto": el Taller ya las ajusta a esta pieza.\n'
         : '- NIVEL DE IMPACTO: si la serie es brutal, de mucho detalle (estilo grabado, tatuaje oscuro, láminas), usa artistHand "grabador" y richness "densa" y capas "completa". Si dudas, deja "auto": el Taller ya decide por producto. Ninguna pieza va floja ni básica.\n') +
-      (ajFijos.length ? '- AJUSTES FIJADOS POR LA PERSONA (úsalos igual en todas las ideas): ' + ajFijos.map(function (k) { return '"' + k + '": "' + aj[k] + '"'; }).join(', ') + '.\n' : '') +
+      (ajFijos.length ? '- AJUSTES FIJADOS POR LA PERSONA (úsalos igual en todas las ideas): ' + ajFijos.map(function (k) { return '"' + k + '": "' + (AJUSTES[k].libre ? limpio(aj[k], AJUSTES[k].libre).replace(/"/g, '') : aj[k]) + '"'; }).join(', ') + '.\n' : '') +
       '- Usa EXACTAMENTE los ids o nombres de estas listas (o "" si ninguno encaja):\n\n' +
       'DOMINIO (id):\n' + lista(v.dominios, function (d) { return '  ' + d.id + ' — ' + d.label.replace(/^[^—]*—\s*/, ''); }) + '\n\n' +
       'AUDIENCIA (id):\n' + lista(v.audiencias, function (a) { return '  ' + a.id + ' — ' + a.label; }) + '\n\n' +
@@ -250,7 +254,7 @@
       'ESTÉTICA (id):\n' + lista(v.esteticas, function (e) { return '  ' + e.id + ' — ' + e.label; }) + '\n\n' +
       (conSub ? 'SUBNICHO (id):\n' + lista(v.subnichos, function (x) { return '  ' + x.id + ' — ' + x.label; }) + '\n\n' : '') +
       'ESTILO (nombre exacto):\n  ' + (v.estilos.length ? v.estilos.join(' | ') : '(sin lista)') + '\n\n' +
-      'AJUSTES (clave: valores permitidos):\n' + Object.keys(AJUSTES).map(function (k) { return '  ' + k + ' (' + AJUSTES[k].label + '): ' + valoresDe(k).join(' | '); }).join('\n') + '\n' + ejemplosTxt;
+      'AJUSTES (clave: valores permitidos):\n' + Object.keys(AJUSTES).filter(function (k) { return !AJUSTES[k].soloPersona; }).map(function (k) { return '  ' + k + ' (' + AJUSTES[k].label + '): ' + valoresDe(k).join(' | '); }).join('\n') + '\n' + ejemplosTxt;
   }
 
   /* ---------- Taller: leer lo que el chat devolvió ---------- */
@@ -342,7 +346,8 @@
           if (!AJUSTES[k]) { av.push('ajuste «' + limpio(k, 30) + '» no existe'); return; }
           var val = String(src[k] == null ? '' : src[k]).trim();
           if (!val) return;
-          if (AJUSTES[k].valores.indexOf(val) !== -1) aju[k] = val;
+          if (AJUSTES[k].libre) aju[k] = limpio(val, AJUSTES[k].libre);
+          else if (AJUSTES[k].valores.indexOf(val) !== -1) aju[k] = val;
           else av.push('ajuste ' + k + ' «' + limpio(val, 30) + '» no es un valor permitido');
         });
       });
@@ -425,6 +430,8 @@
     if (idea.territorio) reg('territorio', _poner('creativeTerritory', idea.territorio));
     if (idea.estetica) reg('estética', _poner('aestheticPreference', idea.estetica));
     if (idea.subnicho) reg('subnicho', _poner('subniche', idea.subnicho));
+    /* Que no queden las letras de la idea anterior. */
+    _poner('backText', ''); _poner('backPos', 'auto'); _poner('backFinish', 'auto');
     if (idea.ajustes) Object.keys(idea.ajustes).forEach(function (k) { reg(AJUSTES[k] ? AJUSTES[k].label : k, _poner(k, idea.ajustes[k])); });
     ['A', 'B', 'C'].forEach(function (k) {
       var txt = idea.motivos && idea.motivos[k];

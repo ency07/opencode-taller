@@ -102,6 +102,7 @@ ok(!/<option value="Streetwear">Streetwear<\/option>/.test(cons), 'la audiencia 
 
 /* Ajustes de dirección de arte (Mano del artista, riqueza, contenedor, tipografía, tintas, paráfrasis) */
 Object.keys(P.AJUSTES).forEach(function (k) {
+  if (P.AJUSTES[k].libre) { ok(html.indexOf('id="' + k + '"') !== -1, 'el Taller tiene la casilla «' + k + '»'); return; }
   const m = html.match(new RegExp('<select id="' + k + '">([\\s\\S]*?)</select>'));
   const vals = m ? (m[1].match(/value="([^"]*)"/g) || []).map(function (x) { return x.slice(7, -1); }) : [];
   ok(vals.length === P.AJUSTES[k].valores.length && P.AJUSTES[k].valores.every(function (v) { return vals.indexOf(v) !== -1; }), 'los valores de «' + k + '» coinciden con el selector del Taller');

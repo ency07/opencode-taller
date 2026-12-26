@@ -585,6 +585,29 @@
           </div>
 
           <div class="field">
+            <label for="backPos">Letras detrás: dónde van</label>
+            <select id="backPos">
+              <option value="auto" selected>Automático</option>
+              <option value="arriba">Arriba</option>
+              <option value="fondo">Fondo completo</option>
+              <option value="arco">En arco</option>
+              <option value="partidas">Arriba y abajo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="backFinish">Letras detrás: cómo se ven</label>
+            <select id="backFinish">
+              <option value="auto" selected>Automático</option>
+              <option value="contorno">Contorno</option>
+              <option value="relleno">Rellenas</option>
+              <option value="material">Del mismo material del tema</option>
+              <option value="rotas">Rotas y gastadas</option>
+              <option value="volumen">Con volumen</option>
+            </select>
+          </div>
+
+          <div class="field">
             <label for="support">Frase de apoyo / dato extra</label>
             <input id="support" type="text" placeholder="Ej: Cartagena · Barrio San Diego" />
             <div class="hint">Visión puede sugerir una frase aquí al analizar una imagen. Si ya escribiste una, no la reemplaza. Si la dejas vacía, el prompt le ordena a la IA de imagen proponer una.</div>

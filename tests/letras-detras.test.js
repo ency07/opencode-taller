@@ -9,6 +9,15 @@ assert.ok(/^EL CONCEPTO NO ES TEXTO DEL ARTE[^\n]*LETRAS GRANDES DETRÁS/m.test(
 assert.ok(/^RESOLUCIÓN DE CONTRADICCIONES[^\n]*LETRAS GRANDES DETRÁS/m.test(con), 'la regla que ignora el «detrás» sigue mandando');
 assert.ok(!/LETRAS GRANDES DETRÁS/.test(generar(base).texto), 'sin escribirlo no cambia nada');
 for (const product of ['GORRA', 'MUG', 'FUNDA MÓVIL']) assert.ok(!/LETRAS GRANDES DETRÁS/.test(generar(Object.assign({}, base, { product, backText: 'X' })).texto), product);
+const ver = (backPos, backFinish) => (generar(Object.assign({ backText: 'X', backPos, backFinish }, base)).texto.match(/^LETRAS GRANDES DETRÁS .*$/m) || [''])[0];
+assert.ok(/de lado a lado/.test(ver('auto', 'auto')) && !/solo contorno/.test(ver('auto', 'auto')), 'en automático no obliga contorno');
+assert.ok(/en la parte alta/.test(ver('arriba', 'contorno')) && /solo contorno/.test(ver('arriba', 'contorno')), 'arriba en contorno');
+assert.ok(/casi todo el alto/.test(ver('fondo', 'material')) && /material/.test(ver('fondo', 'material')), 'fondo de material');
+assert.ok(/en arco/.test(ver('arco', 'rotas')) && /grietas/.test(ver('arco', 'rotas')), 'arco rotas');
+assert.ok(/una parte arriba y otra abajo/.test(ver('partidas', 'volumen')) && /volumen/.test(ver('partidas', 'volumen')), 'partidas con volumen');
+assert.ok(/color sólido/.test(ver('auto', 'relleno')), 'rellenas');
+const P = require('../js/puente-taller.js');
 const mf = require('../js/modo-final.js');
+assert.ok(/EN ARCO/.test(mf.promptFinal({ producto: 'CAMISETA SOFT', textos: ['«a»'], detras: 'X', detrasForma: 'EN ARCO' })), 'arte final con la forma');
 assert.ok(/detrás del dibujo/i.test(mf.promptFinal({ producto: 'CAMISETA SOFT', textos: ['«a»'], detras: '1 SAMUEL 17' })), 'arte final');
 console.log('ok letras detrás');

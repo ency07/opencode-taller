@@ -16,6 +16,7 @@
     'motivoAprobado', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC', 'motivoVisualCustomA', 'motivoVisualCustomB', 'motivoVisualCustomC',
     'audienceSet', 'visualIdentity', 'creativeTerritory', 'aestheticPreference', 'subniche', 'dominio',
     'artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas', 'tonoPublico', 'stampSide', 'stampSize', 'workflowMode', 'decisionMode'];
+  var EXTRAS = ['backText', 'backPos', 'backFinish'];   /* solo pesan cuando se usan */
   var RADIOS = ['market', 'outputFormat'];
   var PRIMEROS = ['brand', 'market', 'product', 'marketplace', 'tipoDiseno'];
 
@@ -186,6 +187,7 @@
   function foto() {
     var campos = {}, radios = {};
     CAMPOS.forEach(function (id) { var n = $(id); if (n && 'value' in n && n.value !== '') campos[id] = n.value; });
+    EXTRAS.forEach(function (id) { var n = $(id); if (n && n.value && n.value !== 'auto') campos[id] = n.value; });
     RADIOS.forEach(function (nm) { var r = D.querySelector('input[name="' + nm + '"]:checked'); if (r) radios[nm] = r.value; });
     var origen = $('btnDirector') ? 'taller' : 'generador';
     var protag = ['A', 'B', 'C'].map(function (k) { return campos['motivoVisualCustom' + k] || ''; }).filter(Boolean);
@@ -209,6 +211,7 @@
     var c = it.campos || {}, r = it.radios || {};
     if (it.estado === 'idea' && it.concepto) { c = { concept: it.concepto }; }
     RADIOS.forEach(function (nm) { if (r[nm]) { var x = D.querySelector('input[name="' + nm + '"][value="' + r[nm] + '"]'); if (x) { x.checked = true; x.dispatchEvent(new Event('change', { bubbles: true })); var lab = x.closest && x.closest('.radio-item'); if (lab) lab.click(); } } });
+    EXTRAS.forEach(function (id) { if (c[id] == null) poner(id, id === 'backText' ? '' : 'auto'); });
     PRIMEROS.forEach(function (id) { if (c[id] != null) poner(id, c[id]); });
     setTimeout(function () { Object.keys(c).forEach(function (id) { if (PRIMEROS.indexOf(id) === -1) poner(id, c[id]); }); aviso('Cargué los ajustes del historial. Puedes cambiarlos antes de generar.', false); }, 80);
   }
