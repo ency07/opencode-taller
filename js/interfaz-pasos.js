@@ -63,7 +63,7 @@
     ppMas3: ['stampSide', 'printMethod', 'capApplication', 'displateGenre'],
     ppIdea: ['concept'],                                                            /* primero la idea: de ella salen las propuestas */
     ppTextos: ['message'],
-    ppMas4: ['support', 'microtextos', 'serie', 'coleccion', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC'],
+    ppMas4: ['backText', 'support', 'microtextos', 'serie', 'coleccion', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC'],
     ppChat: ['puenteIdeas'],
     ppImagen: ['varPanel'],
     ppMas5: ['direccionArteAvanzada', 'aestheticPreference', 'creativeTerritory', 'visualIdentity'],
@@ -482,7 +482,7 @@
     aviso('Prompt copiado. Pégalo en tu IA de imagen' + (inicio === 'imagen' ? ' y adjunta tu imagen.' : '.'));
   }
   function empezarOtro() {
-    ['concept', 'message', 'support', 'microtextos'].forEach(function (i) { cambiar(i, ''); });
+    ['concept', 'message', 'backText', 'support', 'microtextos'].forEach(function (i) { cambiar(i, ''); });
     quitarMotivo(); decideTaller(); elegido = null; alcance = 'ABC';
     ir(1);
   }
@@ -541,7 +541,7 @@
     var g = $('marketplace') && $('marketplace').querySelector('option[value="generic"]'); if (g) g.textContent = 'Cualquier tienda';
     var con = $('concept'); if (con) con.placeholder = 'Ej: el templo no es un mercado'; var men = $('message'); if (men) men.placeholder = 'Vacía: la propone la IA de imagen';
     [['btnUseBankPhrase', 'Usar una frase guardada'], ['btnUseBankConcept', 'Usar un concepto guardado'], ['btnSugerirCopy', 'Proponer frase con IA']].forEach(function (x) { var b = $(x[0]); if (b) b.textContent = x[1]; });
-    mas(2, 'Más opciones de público y tema'); mas(3, 'Impresión y detalles del producto'); mas(4, 'Frase de apoyo, textos pequeños, serie y dibujo por diseño'); mas(5, 'Ajustes finos de estilo');
+    mas(2, 'Más opciones de público y tema'); mas(3, 'Impresión y detalles del producto'); mas(4, 'Letras detrás, frase de apoyo, textos pequeños, serie y dibujo por diseño'); mas(5, 'Ajustes finos de estilo');
     [['Hacer el arte final', function () { abrirHerramienta('final'); }], ['Llevarlo a otros productos', function () { abrirHerramienta('multi'); }], ['Separarlo en piezas', function () { abrirHerramienta('pack'); }], ['Repetir uno del historial', abrirHistorial]]
       .forEach(function (x) { $('ppAprobado').appendChild(chip(x[0], false, x[1])); });
 

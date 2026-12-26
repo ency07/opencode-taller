@@ -285,6 +285,7 @@ function readStateFromDOM() {
   MOTOR_STATE.serie = v('serie', '');
   MOTOR_STATE.concept = String(v('concept', '')).slice(0, 1500);   /* un texto enorme congelaba la página */
   MOTOR_STATE.message = v('message', '');
+  MOTOR_STATE.backText = v('backText', '');
   MOTOR_STATE.support = v('support', '');
   MOTOR_STATE.microtextos = v('microtextos', '');
   MOTOR_STATE.audienceSet = v('audienceSet', 'Auto');
@@ -1307,6 +1308,20 @@ function _aplicarMochilaToda(o) {
     .replace(/PROPORCION: el arte ocupa [^;]+;/g, 'PROPORCION: el arte cubre todo el lienzo;')
     .replace(/VISTAS: dos mockups de mochila[^\n]*?herrajes\./g, 'VISTAS: dos mockups de mochila totalmente estampada (frontal y tres cuartos) más el lienzo plano completo.')
     .replace(/plantilla exacta panel frontal y bolsillo Sublimex/g, 'plantilla de Redbubble para ubicar cierres y bolsillo');
+}
+/* Letras grandes detrás del dibujo: solo si el usuario las escribe y el producto tiene área para ello. */
+function _letrasDetras() {
+  const t = String(MOTOR_STATE.backText || '').replace(/\s+/g, ' ').trim();
+  if (!t || MOTOR_STATE.workflowMode === 'variation' || /^(GORRA|MUG|FUNDA|STICKER)/.test(String(MOTOR_STATE.product || ''))) return '';
+  return t;
+}
+function _aplicarLetrasDetras(o) {
+  const t = _letrasDetras();
+  if (!t || o.indexOf('\nPRODUCTO: ') === -1) return o;
+  const regla = 'LETRAS GRANDES DETRÁS (las escribió el usuario; se imprimen en las tres fichas): «' + t + '» en letras enormes, de lado a lado del arte, DETRÁS del dibujo, que las tapa en parte sin que ninguna letra deje de reconocerse; en una sola tinta o solo contorno, más apagadas que la frase principal, que va delante. No cuentan en los porcentajes de jerarquía y son la excepción a cualquier regla que separe texto y dibujo o prohíba texto detrás.';
+  return o.replace(/\n(PRODUCTO: [^\n]*)\n/, function (x, l) { return '\n' + l + '\n' + regla + '\n'; })
+    .replace(/^(EL CONCEPTO NO ES TEXTO DEL ARTE[^\n]*)$/gm, '$1 Excepción: lo pedido en LETRAS GRANDES DETRÁS sí se escribe, una sola vez.')
+    .replace(/^(RESOLUCIÓN DE CONTRADICCIONES[^\n]*)$/gm, '$1 Excepción: LETRAS GRANDES DETRÁS se cumple siempre.');
 }
 function _tamanoEstampado() {
   if (_mochilaToda()) return null;
@@ -5790,7 +5805,7 @@ function formatPrompt(result) {
   });
 
   try { window._PROMPT_SIG = _promptSignature(); } catch (e) { /* sin DOM real */ }
-  o = _aplicarMochilaToda(_aplicarTamano(_resolverContradicciones(_citasEnIdioma(o))));
+  o = _aplicarLetrasDetras(_aplicarMochilaToda(_aplicarTamano(_resolverContradicciones(_citasEnIdioma(o)))));
   if (MOTOR_STATE.language && MOTOR_STATE.language !== 'auto') o = o.replace(/(el|del) idioma del mercado/g, '$1 idioma indicado en IDIOMA');
   return _compactoActivo() ? _compactarReglas(o) : o;
 }
