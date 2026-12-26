@@ -8,6 +8,7 @@ for (const brand of ['BERESHITH_CO', 'TOBE_DEPT']) {
   assert.ok(!/foco legible de frente|foco principal en el area visible|legible de frente y separado del asa/.test(t), 'sigue pidiendo un arte solo de frente');
   assert.ok(/el arte ocupa 90-97% del ancho/.test(t), 'no cubre el ancho de la taza');
   assert.ok(/arte plano desplegado/.test(t), 'la hoja debe mostrar el arte desplegado');
+  assert.ok(!/CARAS DEL SET|vista frontal|frontales planos/.test(t), 'habla de frente y espalda en una taza');
 }
 assert.ok(!/TAZA ENVOLVENTE/.test(generar({ product: 'CAMISETA SOFT', concept: 'Daniel 6' }).texto), 'solo en taza');
 assert.strictEqual(require('../js/modo-final.js').tamanoDe('MUG').proporcion, '9:3.5');
