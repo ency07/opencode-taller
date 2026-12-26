@@ -53,6 +53,7 @@
   function promptFinal(o) {
     o = o || {};
     var t = tamanoDe(o.producto, o.tamano);
+    var detras = /^(GORRA|MUG|FUNDA|STICKER)/.test(String(o.producto || '')) ? '' : limpia(o.detras);
     var fondoKey = t.sangrado ? null : (FONDOS[o.fondo] ? o.fondo : 'blanco'); /* si el arte llena el lienzo, el fondo es el del arte */
     var L = [];
     L.push('ARTE FINAL · ' + limpia(o.producto || 'producto') + (o.ficha ? ' · ficha ' + o.ficha : ''));
@@ -61,6 +62,7 @@
       L.push('Con la imagen aprobada adjunta (la ficha ' + (o.ficha || '') + '), reprodúcela TAL CUAL: mismo dibujo, misma composición, misma posición de cada elemento, mismo estilo, misma mano del artista (trazo, grosor y acabado), mismos colores y mismos textos con las mismas palabras exactas. No la rediseñes, no cambies la pose, no añadas ni quites elementos, no cambies la tipografía. Solo reconstrúyela más grande, con bordes y detalles nítidos.');
       L.push('Si no puedes conservar algún detalle pequeño, simplifícalo sin cambiar el resto, y no lo sustituyas por otra cosa.');
     } else {
+      if (detras) L.push('Detrás del dibujo, en letras enormes que este tapa en parte: «' + detras + '».');
       var d = o.fichaDatos || {};
       var datos = [];
       if (d.estilo) datos.push('estilo ' + limpia(d.estilo));
@@ -125,7 +127,7 @@
         producto: ($('finalProducto') || {}).value, tamano: ($('stampSize') || {}).value, ficha: k, conImagen: conImagen,
         fichaDatos: conImagen ? null : datosFicha(k),
         motivo: ($('motivoVisualCustom' + k) || {}).value || '',
-        textos: textos, fondo: ($('finalFondo') || {}).value,
+        textos: textos, detras: ($('backText') || {}).value, fondo: ($('finalFondo') || {}).value,
         formato: { proporcion: ($('finalProporcion') || {}).value, orientacion: ($('finalOrientacion') || {}).value, minPx: ($('finalMinPx') || {}).value }
       });
       $('finalOut').value = out;

@@ -308,7 +308,7 @@
   var GRUPOS_F2 = {
     contexto: ['market', 'language', 'brand', 'region', 'serie', 'coleccion'],
     producto: ['product', 'marketplace', 'printMethod', 'stampSize', 'stampSide', 'capApplication', 'displateGenre', 'artistHand', 'richness', 'container', 'typoIntegration', 'vectorMode', 'paraphraseTone', 'microTextMode', 'capas', 'tonoPublico'],
-    idea: ['workflowMode', 'decisionMode', 'concept', 'message', 'support', 'microtextos', 'audienceSet', 'audienceMulti', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC', 'motivoVisualCustomA', 'motivoVisualCustomB', 'motivoVisualCustomC'],
+    idea: ['workflowMode', 'decisionMode', 'concept', 'message', 'backText', 'support', 'microtextos', 'audienceSet', 'audienceMulti', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC', 'motivoVisualCustomA', 'motivoVisualCustomB', 'motivoVisualCustomC'],
     avanzado: ['subniche', 'dominio', 'creativeTerritory', 'visualIdentity', 'aestheticPreference']
   };
 
