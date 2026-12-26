@@ -286,6 +286,8 @@ function readStateFromDOM() {
   MOTOR_STATE.concept = String(v('concept', '')).slice(0, 1500);   /* un texto enorme congelaba la página */
   MOTOR_STATE.message = v('message', '');
   MOTOR_STATE.backText = v('backText', '');
+  MOTOR_STATE.backPos = v('backPos', 'auto');
+  MOTOR_STATE.backFinish = v('backFinish', 'auto');
   MOTOR_STATE.support = v('support', '');
   MOTOR_STATE.microtextos = v('microtextos', '');
   MOTOR_STATE.audienceSet = v('audienceSet', 'Auto');
@@ -1295,18 +1297,18 @@ function _mochilaToda() {
 function _aplicarMochilaToda(o) {
   if (!_mochilaToda() || o.indexOf('\nPRODUCTO: ') === -1) return o;
   const patron = typeof _isPatternModeActive === 'function' && _isPatternModeActive();
-  const regla = 'MOCHILA TODA IMPRESA (Redbubble; manda sobre cualquier otra medida o ubicación de este prompt): la tela entera va impresa. Cada ficha es UN lienzo horizontal de 4575×3900 px, a sangre, sin márgenes blancos ni marco. '
-    + (patron ? 'El patrón repetido cubre todo el lienzo y ningún motivo importante depende de la zona central.'
-      : 'El protagonista y la frase van dentro de la zona central (60% del ancho y del alto), que es lo que se ve de frente; alrededor, el fondo y la continuidad del mismo dibujo cubren hasta los bordes, sin nada indispensable. El LAYOUT se aplica dentro de la zona central.');
+  const regla = 'MOCHILA TODA IMPRESA (Redbubble; manda sobre cualquier otra medida o ubicación de este prompt): la mochila se arma con varias piezas de tela, todas impresas; correas, cierres y espalda son negros. '
+    + (patron ? 'Cada ficha es UN PATRÓN CONTINUO cuadrado, sin costuras visibles, que sirve para todas las piezas; ningún motivo importante depende de un lugar fijo.'
+      : 'Cada ficha son DOS imágenes aparte. (1) ARTE PRINCIPAL para la cara del frente: vertical 3900×4575 px, a sangre, con el protagonista y la frase juntos en el centro, el fondo continuo hasta los bordes y nada indispensable cerca de ellos. (2) PATRÓN CONTINUO cuadrado para las demás piezas: mismos colores y textura, sin texto ni protagonista, sin costuras visibles. El LAYOUT se aplica solo al arte principal.');
   return o.replace(/\nPRODUCTO: MOCHILA:[^\n]*/g, '\nPRODUCTO: MOCHILA toda impresa: el arte cubre la tela entera; cierres, costuras y correas pasan por encima.\n' + regla)
-    .replace(/motivo contenido para panel frontal o bolsillo delantero/g, 'arte a sangre que cubre toda la tela')
-    .replace(/composición contenida respetando cierres, costuras y correas/g, 'protagonista en la zona central')
-    .replace(/panel frontal o bolsillo delantero/g, 'tela entera')
-    .replace(/\nMARGENES DE SEGURIDAD: [^\n]*/g, '\nMARGENES DE SEGURIDAD: nada indispensable fuera de la zona central.')
-    .replace(/areaImprimible=[^;]+; (dimensionesArchivo=[^;]+; )?/g, 'areaImprimible=tela entera; dimensionesArchivo=4575x3900px; ')
+    .replace(/motivo contenido para panel frontal o bolsillo delantero/g, 'arte a sangre para la cara del frente')
+    .replace(/composición contenida respetando cierres, costuras y correas/g, 'protagonista y frase al centro')
+    .replace(/panel frontal o bolsillo delantero/g, 'cara del frente y patrón en las demás piezas')
+    .replace(/\nMARGENES DE SEGURIDAD: [^\n]*/g, '\nMARGENES DE SEGURIDAD: nada indispensable cerca de los bordes.')
+    .replace(/areaImprimible=[^;]+; (dimensionesArchivo=[^;]+; )?/g, 'areaImprimible=todas las piezas de tela; dimensionesArchivo=3900x4575px; ')
     .replace(/respetar cierres, costuras, correas y bordes del bolsillo/g, 'lo importante lejos de cierres y costuras')
     .replace(/PROPORCION: el arte ocupa [^;]+;/g, 'PROPORCION: el arte cubre todo el lienzo;')
-    .replace(/VISTAS: dos mockups de mochila[^\n]*?herrajes\./g, 'VISTAS: dos mockups de mochila totalmente estampada (frontal y tres cuartos) más el lienzo plano completo.')
+    .replace(/VISTAS: dos mockups de mochila[^\n]*?herrajes\./g, 'VISTAS: dos mockups de mochila totalmente estampada (frontal y tres cuartos) más el arte principal y el patrón por separado.')
     .replace(/plantilla exacta panel frontal y bolsillo Sublimex/g, 'plantilla de Redbubble para ubicar cierres y bolsillo');
 }
 /* Letras grandes detrás del dibujo: solo si el usuario las escribe y el producto tiene área para ello. */
@@ -1315,10 +1317,24 @@ function _letrasDetras() {
   if (!t || MOTOR_STATE.workflowMode === 'variation' || /^(GORRA|MUG|FUNDA|STICKER)/.test(String(MOTOR_STATE.product || ''))) return '';
   return t;
 }
+const _LETRAS_POS = {
+  auto: 'de lado a lado del arte', arriba: 'en la parte alta del arte, de lado a lado, asomando por encima del dibujo',
+  fondo: 'ocupando casi todo el alto y el ancho del arte, como fondo', arco: 'en arco por encima del dibujo, siguiendo su silueta',
+  partidas: 'repartidas en una parte arriba y otra abajo, con el dibujo en medio'
+};
+const _LETRAS_ACABADO = {
+  auto: 'con el acabado que pida el estilo y la mano de cada ficha (no las hagas siempre en contorno)',
+  contorno: 'en solo contorno (línea sin relleno)', relleno: 'rellenas de un color sólido de la paleta',
+  material: 'construidas con el material del tema (piedra, madera, fuego, hueso u otro que nombre el concepto)',
+  rotas: 'rotas y gastadas, con grietas y desgaste', volumen: 'con volumen: sombra o relieve'
+};
+function _formaLetrasDetras() {
+  return (_LETRAS_POS[MOTOR_STATE.backPos] || _LETRAS_POS.auto) + '; ' + (_LETRAS_ACABADO[MOTOR_STATE.backFinish] || _LETRAS_ACABADO.auto);
+}
 function _aplicarLetrasDetras(o) {
   const t = _letrasDetras();
   if (!t || o.indexOf('\nPRODUCTO: ') === -1) return o;
-  const regla = 'LETRAS GRANDES DETRÁS (las escribió el usuario; se imprimen en las tres fichas): «' + t + '» en letras enormes, de lado a lado del arte, DETRÁS del dibujo, que las tapa en parte sin que ninguna letra deje de reconocerse; en una sola tinta o solo contorno, más apagadas que la frase principal, que va delante. No cuentan en los porcentajes de jerarquía y son la excepción a cualquier regla que separe texto y dibujo o prohíba texto detrás.';
+  const regla = 'LETRAS GRANDES DETRÁS (las escribió el usuario; se imprimen en las tres fichas): «' + t + '» en letras enormes, DETRÁS del dibujo, que las tapa en parte sin que ninguna letra deje de reconocerse. Colocación y acabado: ' + _formaLetrasDetras() + '. Siempre más apagadas que la frase principal, que va delante. No cuentan en los porcentajes de jerarquía y son la excepción a cualquier regla que separe texto y dibujo o prohíba texto detrás.';
   return o.replace(/\n(PRODUCTO: [^\n]*)\n/, function (x, l) { return '\n' + l + '\n' + regla + '\n'; })
     .replace(/^(EL CONCEPTO NO ES TEXTO DEL ARTE[^\n]*)$/gm, '$1 Excepción: lo pedido en LETRAS GRANDES DETRÁS sí se escribe, una sola vez.')
     .replace(/^(RESOLUCIÓN DE CONTRADICCIONES[^\n]*)$/gm, '$1 Excepción: LETRAS GRANDES DETRÁS se cumple siempre.');

@@ -768,6 +768,14 @@
                 <select id="ajVectorMode"><option value="">— que decida la IA —</option><option value="2">2 tintas</option><option value="3">3 tintas</option><option value="4">4 tintas</option><option value="5">5 tintas</option></select></div>
               <div><label for="ajParaphraseTone">Tono de paráfrasis:</label>
                 <select id="ajParaphraseTone"><option value="">— que decida la IA —</option><option value="presente_libre">Presente y no literal (3–5 palabras + cita)</option><option value="literal_corto">Versículo literal corto + cita</option><option value="declaracion">Declaración afirmativa</option><option value="pregunta">Pregunta que invita</option></select></div>
+              <div><label for="ajBackText">Letras grandes detrás (texto):</label>
+                <input id="ajBackText" type="text" maxlength="40" placeholder="Vacío: sin letras detrás"></div>
+              <div><label for="ajBackPos">Letras detrás: dónde van:</label>
+                <select id="ajBackPos"><option value="">— automático —</option><option value="arriba">Arriba</option><option value="fondo">Fondo completo</option><option value="arco">En arco</option><option value="partidas">Arriba y abajo</option></select></div>
+              <div><label for="ajBackFinish">Letras detrás: cómo se ven:</label>
+                <select id="ajBackFinish"><option value="">— automático —</option><option value="contorno">Contorno</option><option value="relleno">Rellenas</option><option value="material">Del mismo material del tema</option><option value="rotas">Rotas y gastadas</option><option value="volumen">Con volumen</option></select></div>
+              <div><label for="ajStampSize">Tamaño del estampado:</label>
+                <select id="ajStampSize"><option value="">— el del Taller —</option><option value="estandar">Estándar</option><option value="pecho">Pequeño</option><option value="grande">Grande (imprimes tú)</option><option value="toda">Toda la mochila (Redbubble)</option></select></div>
             </div>
           </details>
         </div>
@@ -3829,7 +3837,7 @@ $('btnGenerar').addEventListener('click', () => {
   const visualIdentity = $('visualIdentity').value.trim();
   const aestheticPreference = valorTaller('aestheticPreference');
   const subnicheExtra = $('subnicheExtra').value.trim();
-  const ajustes = { artistHand: $('ajArtistHand').value, richness: $('ajRichness').value, container: $('ajContainer').value, typoIntegration: $('ajTypoIntegration').value, vectorMode: $('ajVectorMode').value, paraphraseTone: $('ajParaphraseTone').value, capas: $('ajCapas').value, tonoPublico: $('ajTonoPublico').value };
+  const ajustes = { artistHand: $('ajArtistHand').value, richness: $('ajRichness').value, container: $('ajContainer').value, typoIntegration: $('ajTypoIntegration').value, vectorMode: $('ajVectorMode').value, paraphraseTone: $('ajParaphraseTone').value, capas: $('ajCapas').value, tonoPublico: $('ajTonoPublico').value, backText: $('ajBackText').value, backPos: $('ajBackPos').value, backFinish: $('ajBackFinish').value, stampSize: $('ajStampSize').value };
 
   const gospelRules = Array.from(document.querySelectorAll('.gospel-rule:checked')).map(cb => cb.dataset.rule);
   const secularRules = Array.from(document.querySelectorAll('.secular-rule:checked')).map(cb => cb.dataset.rule);

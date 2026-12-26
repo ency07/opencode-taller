@@ -63,7 +63,7 @@
     ppMas3: ['stampSide', 'printMethod', 'capApplication', 'displateGenre'],
     ppIdea: ['concept'],                                                            /* primero la idea: de ella salen las propuestas */
     ppTextos: ['message'],
-    ppMas4: ['backText', 'support', 'microtextos', 'serie', 'coleccion', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC'],
+    ppMas4: ['backText', 'backPos', 'backFinish', 'support', 'microtextos', 'serie', 'coleccion', 'motivoVisualA', 'motivoVisualB', 'motivoVisualC'],
     ppChat: ['puenteIdeas'],
     ppImagen: ['varPanel'],
     ppMas5: ['direccionArteAvanzada', 'aestheticPreference', 'creativeTerritory', 'visualIdentity'],
