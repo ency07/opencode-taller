@@ -4943,6 +4943,12 @@ function _resolverContradicciones(o) {
     o = o.replace(/gráfico de pecho medio FRONTAL por defecto \(la espalda solo si la ficha la pide\)/g, 'gráfico de espalda media (todas las fichas piden ESPALDA)')
          .replace(/pecho centrado medio(?: \(frente\)| por defecto)?; la espalda solo si la ficha la pide/g, 'espalda centrada media (todas las fichas piden ESPALDA)');
   }
+  // 3a) la taza no tiene frente ni espalda: tiene dos costados
+  if (o.indexOf('\nTAZA ENVOLVENTE: ') !== -1) {
+    o = o.replace(/^CARAS DEL SET: .*\n/m, '')
+         .split('frontales planos del producto con el arte').join('tazas de costado con el arte')
+         .split('\'vista frontal\' y \'vista espalda\'').join('\'costado izquierdo\' y \'costado derecho\'');
+  }
   // 3b) hoodie: las vistas pedidas siguen a las caras del set
   const _caras = o.match(/CARAS DEL SET: ([^\n]*?)\. La hoja/);
   if (_caras) o = o.split('vista frontal y espalda').join(/espalda/i.test(_caras[1]) ? 'vista frontal y vista de espalda' : 'vista frontal');
