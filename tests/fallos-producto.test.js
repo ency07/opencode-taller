@@ -69,7 +69,7 @@ ok(!/sin sol, nubes ni cielo/.test(p({ product: 'DISPLATE' }).texto), '9 DISPLAT
 ok(!/4:5/.test(p({ product: 'ILUSTRACION PREMIUM APPAREL' }).texto), '10: dice 4:5 con medida 45.7x61');
 {
   const t = linea(p({ product: 'MUG' }).texto, 'CONTRATO TECNICO');
-  ok(/el arte ocupa 70-85% del ancho y 75-85% del alto/.test(t), '11 MUG: proporción choca con márgenes y asa');
+  ok(/el arte ocupa 90-97% del ancho y 75-85% del alto/.test(t), '11 MUG: el arte rodea la taza');
 }
 {
   const t = p({ product: 'HOODIE' }).texto;

@@ -5491,6 +5491,7 @@ function formatPrompt(result) {
   o += 'PRODUCTO / UBICACION / ESCALA: ' + MOTOR_STATE.product + '; ' + (_PLACEMENT[MOTOR_STATE.product] || _PLACEMENT['CAMISETA SOFT'] || 'pecho centrado') + '; ' + ((_PRODUCT_BIAS[MOTOR_STATE.product] || {}).scale || 'escala adecuada al producto') + '\n';
   const safeMarginDirective = String(((_PRODUCT_BIAS[MOTOR_STATE.product] || {}).safeMargin) || '').trim();
   if (safeMarginDirective) o += 'MARGENES DE SEGURIDAD: ' + safeMarginDirective + '\n';
+  if (MOTOR_STATE.product === 'MUG' && MOTOR_STATE.designMode !== 'patron') o += 'TAZA ENVOLVENTE: cada ficha es UNA banda horizontal (proporción 9:3.5) que rodea la taza completa. Dos puntos fuertes: el costado izquierdo (primer cuarto de la banda) lleva el protagonista y el costado derecho (último cuarto) lleva la frase grande; si la ficha no lleva texto, el derecho lleva un segundo momento o detalle del protagonista. Los une en el centro la continuidad del mismo dibujo (melena, ramas, olas, tela o trazo), sin huecos en blanco ni dos calcomanías sueltas. Los extremos junto al asa solo llevan esa continuidad. El LAYOUT y la composición de la ficha se aplican dentro de cada costado, y lo de «una sola masa compacta» vale por costado: nada de reducir el arte a un sello centrado.\n';
 
   /* CONTRATO TECNICO POR PRODUCTO (proporciones / composicion / area imprimible).
      Integracion del contrato tecnico (file, composition, surface). No reemplaza los

@@ -22,7 +22,7 @@
     'HOODIE': { proporcion: '4:5', orientacion: 'vertical', minPx: '', sangrado: false },
     'ILUSTRACION PREMIUM APPAREL': { proporcion: '3:4', orientacion: 'vertical', minPx: '', sangrado: false },
     'GORRA': { proporcion: '2:1', orientacion: 'horizontal', minPx: '', sangrado: false },
-    'MUG': { proporcion: '2:1', orientacion: 'horizontal', minPx: '', sangrado: false },
+    'MUG': { proporcion: '9:3.5', orientacion: 'horizontal', minPx: '', sangrado: false },
     'MOCHILA': { proporcion: '4:5', orientacion: 'vertical', minPx: '', sangrado: false },
     'TOTE BAG': { proporcion: '4:5', orientacion: 'vertical', minPx: '', sangrado: false },
     'FUNDA MÓVIL': { proporcion: '1:2', orientacion: 'vertical', minPx: '', sangrado: true },
