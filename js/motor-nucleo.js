@@ -1287,7 +1287,29 @@ const _TAMANOS_ESTAMPADO = {
     grande: { nombre: 'GRANDE', cm: '24–26 cm de ancho y 26 cm de alto como máximo', ref: 'cerca de cinco sextas partes del ancho del panel frontal', frente: 'centrado en el panel frontal, sin tocar cierres ni costuras' }
   }
 };
+function _mochilaToda() {
+  return MOTOR_STATE.product === 'MOCHILA' && MOTOR_STATE.stampSize === 'toda';
+}
+/* Mochila toda impresa (Redbubble): cambia las reglas de «estampado al frente» por las de tela entera. */
+function _aplicarMochilaToda(o) {
+  if (!_mochilaToda() || o.indexOf('\nPRODUCTO: ') === -1) return o;
+  const patron = typeof _isPatternModeActive === 'function' && _isPatternModeActive();
+  const regla = 'MOCHILA TODA IMPRESA (Redbubble; manda sobre cualquier otra medida o ubicación de este prompt): la tela entera va impresa. Cada ficha es UN lienzo horizontal de 4575×3900 px, a sangre, sin márgenes blancos ni marco. '
+    + (patron ? 'El patrón repetido cubre todo el lienzo y ningún motivo importante depende de la zona central.'
+      : 'El protagonista y la frase van dentro de la zona central (60% del ancho y del alto), que es lo que se ve de frente; alrededor, el fondo y la continuidad del mismo dibujo cubren hasta los bordes, sin nada indispensable. El LAYOUT se aplica dentro de la zona central.');
+  return o.replace(/\nPRODUCTO: MOCHILA:[^\n]*/g, '\nPRODUCTO: MOCHILA toda impresa: el arte cubre la tela entera; cierres, costuras y correas pasan por encima.\n' + regla)
+    .replace(/motivo contenido para panel frontal o bolsillo delantero/g, 'arte a sangre que cubre toda la tela')
+    .replace(/composición contenida respetando cierres, costuras y correas/g, 'protagonista en la zona central')
+    .replace(/panel frontal o bolsillo delantero/g, 'tela entera')
+    .replace(/\nMARGENES DE SEGURIDAD: [^\n]*/g, '\nMARGENES DE SEGURIDAD: nada indispensable fuera de la zona central.')
+    .replace(/areaImprimible=[^;]+; (dimensionesArchivo=[^;]+; )?/g, 'areaImprimible=tela entera; dimensionesArchivo=4575x3900px; ')
+    .replace(/respetar cierres, costuras, correas y bordes del bolsillo/g, 'lo importante lejos de cierres y costuras')
+    .replace(/PROPORCION: el arte ocupa [^;]+;/g, 'PROPORCION: el arte cubre todo el lienzo;')
+    .replace(/VISTAS: dos mockups de mochila[^\n]*?herrajes\./g, 'VISTAS: dos mockups de mochila totalmente estampada (frontal y tres cuartos) más el lienzo plano completo.')
+    .replace(/plantilla exacta panel frontal y bolsillo Sublimex/g, 'plantilla de Redbubble para ubicar cierres y bolsillo');
+}
 function _tamanoEstampado() {
+  if (_mochilaToda()) return null;
   const tabla = _TAMANOS_ESTAMPADO[MOTOR_STATE.product];
   if (!tabla || (typeof _isPatternModeActive === 'function' && _isPatternModeActive())) return null;
   const id = tabla[MOTOR_STATE.stampSize] ? MOTOR_STATE.stampSize : 'estandar';
@@ -5768,7 +5790,7 @@ function formatPrompt(result) {
   });
 
   try { window._PROMPT_SIG = _promptSignature(); } catch (e) { /* sin DOM real */ }
-  o = _aplicarTamano(_resolverContradicciones(_citasEnIdioma(o)));
+  o = _aplicarMochilaToda(_aplicarTamano(_resolverContradicciones(_citasEnIdioma(o))));
   if (MOTOR_STATE.language && MOTOR_STATE.language !== 'auto') o = o.replace(/(el|del) idioma del mercado/g, '$1 idioma indicado en IDIOMA');
   return _compactoActivo() ? _compactarReglas(o) : o;
 }
@@ -6919,6 +6941,12 @@ window.renderColorAudit = renderColorAudit;
     if (!productEl) return;
 
     const product = productEl.value;
+    const sizeEl = document.getElementById('stampSize');
+    const todaOpt = sizeEl && sizeEl.querySelector('option[value="toda"]');
+    if (todaOpt) {
+      todaOpt.hidden = todaOpt.disabled = product !== 'MOCHILA';
+      if (product !== 'MOCHILA' && sizeEl.value === 'toda') { sizeEl.value = 'estandar'; MOTOR_STATE.stampSize = 'estandar'; }
+    }
     if (capField) capField.style.display = product === 'GORRA' ? '' : 'none';
     if (stampField) stampField.style.display = product === 'DISPLATE' ? 'none' : '';
     const dgField = document.getElementById('displateGenreField');

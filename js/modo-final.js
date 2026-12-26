@@ -32,8 +32,9 @@
 
   function limpia(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
 
-  function tamanoDe(producto) {
+  function tamanoDe(producto, tamano) {
     var k = limpia(producto).toUpperCase();
+    if (k === 'MOCHILA' && tamano === 'toda') return { proporcion: '4575:3900', orientacion: 'horizontal', minPx: '4575x3900 px', sangrado: true };
     return TAMANOS[k] || { proporcion: '4:5', orientacion: 'vertical', minPx: '', sangrado: false };
   }
 
@@ -51,7 +52,7 @@
           motivo, textos:[...], conImagen:bool, fondo, formato:{proporcion,orientacion,minPx} } */
   function promptFinal(o) {
     o = o || {};
-    var t = tamanoDe(o.producto);
+    var t = tamanoDe(o.producto, o.tamano);
     var fondoKey = t.sangrado ? null : (FONDOS[o.fondo] ? o.fondo : 'blanco'); /* si el arte llena el lienzo, el fondo es el del arte */
     var L = [];
     L.push('ARTE FINAL · ' + limpia(o.producto || 'producto') + (o.ficha ? ' · ficha ' + o.ficha : ''));
@@ -107,7 +108,7 @@
     }
 
     function rellenarFormato() {
-      var t = tamanoDe(($('finalProducto') || {}).value);
+      var t = tamanoDe(($('finalProducto') || {}).value, ($('stampSize') || {}).value);
       if ($('finalProporcion')) $('finalProporcion').value = t.proporcion;
       if ($('finalOrientacion')) $('finalOrientacion').value = t.orientacion;
       if ($('finalMinPx')) $('finalMinPx').value = t.minPx;
@@ -121,7 +122,7 @@
       var textos = [];
       ['message', 'support', 'microtextos'].forEach(function (id) { var v = limpia(($(id) || {}).value); if (v) textos.push('«' + v.replace(/\s*\n\s*/g, '» / «') + '»'); });
       var out = promptFinal({
-        producto: ($('finalProducto') || {}).value, ficha: k, conImagen: conImagen,
+        producto: ($('finalProducto') || {}).value, tamano: ($('stampSize') || {}).value, ficha: k, conImagen: conImagen,
         fichaDatos: conImagen ? null : datosFicha(k),
         motivo: ($('motivoVisualCustom' + k) || {}).value || '',
         textos: textos, fondo: ($('finalFondo') || {}).value,
@@ -158,6 +159,7 @@
         sel.value = $('product').value;
         $('product').addEventListener('change', function () { sel.value = $('product').value; rellenarFormato(); });
         sel.addEventListener('change', rellenarFormato);
+        if ($('stampSize')) $('stampSize').addEventListener('change', rellenarFormato);
       }
       rellenarFormato();
       bGen.addEventListener('click', generar);
