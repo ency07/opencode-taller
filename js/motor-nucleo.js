@@ -5020,12 +5020,14 @@ const ENCUADRES_COLUMNA = [
 const _PIDE_ENCUADRE = /primer[ií]simo|primer plano|cuerpo entero|medio cuerpo|de espaldas|de perfil|de frente|desde (arriba|abajo)|contrapicado|picado|vista a[eé]rea|retrato|rostro|close[- ]?up|full body|from (behind|above|below)|side view|portrait|headshot/i;
 function _encuadreColumna(v, i) {
   if (v.jerarquiaVisual === 'SOLO_TEXTO' || MOTOR_STATE.designMode === 'patron' || MOTOR_STATE.workflowMode === 'variation') return '';
-  if (_PIDE_ENCUADRE.test([MOTOR_STATE.concept, MOTOR_STATE.message, MOTOR_STATE.support].join(' '))) return '';
+  const escena = _motivoUsuarioDe(['A', 'B', 'C'][i]);
+  if (_PIDE_ENCUADRE.test([MOTOR_STATE.concept, MOTOR_STATE.message, MOTOR_STATE.support, escena].join(' '))) return '';
   const calle = _composicionCalle(v.layout);
   if (calle && !calle.encuadre) return '';
   const base = calle ? calle.encuadre : ENCUADRES_COLUMNA[(i + (Number(MOTOR_STATE._generationCounter) || 0)) % 3];
   const chico = /GORRA|FUNDA|STICKER|MUG/.test(MOTOR_STATE.product) ? '; pocas piezas y grandes' : '';
-  return 'ENCUADRE DEL DIBUJO: ' + base + chico + '. Es de esta columna: las otras dos usan otro punto de vista.\n';
+  return 'ENCUADRE DEL DIBUJO: ' + base + chico + '. Es de esta columna: las otras dos usan otro punto de vista.'
+    + (escena ? ' La escena escrita dice quién está y qué pasa, no la pose ni el ángulo: acomoda cuerpos, cabezas y manos como lo pida este encuadre, sin copiar la postura de las otras columnas.' : '') + '\n';
 }
 
 function formatPrompt(result) {

@@ -36,3 +36,15 @@ for (const concept of ['un león de espaldas', 'primer plano de un burro', 'retr
   assert.strictEqual(L(r.texto).length, 0, 'no debe pisar el encuadre de «' + concept + '»');
 }
 console.log('ok encuadre por columna (' + n + ')');
+
+/* La escena escrita dice quién y qué pasa; la pose y el ángulo los pone cada columna. */
+const escena = 'un león enorme que le sirve de almohada a un hombre';
+const con = c => ({ product: 'CAMISETA SOFT', brand: 'BERESHITH_CO', concept: 'Daniel 6',
+  motivoVisual: { A: 'personalizar', B: 'personalizar', C: 'personalizar' }, motivoVisualPersonalizado: { A: c, B: c, C: c } });
+const libre = /La escena escrita dice quién está y qué pasa, no la pose ni el ángulo/;
+let rr = generar(con(escena));
+assert.strictEqual(L(rr.texto).length, 3);
+L(rr.texto).forEach(x => assert.ok(libre.test(x), 'falta soltar la pose: ' + x));
+L(generar({ product: 'CAMISETA SOFT', concept: 'Daniel 6' }).texto).forEach(x => assert.ok(!libre.test(x), 'sin escena escrita no se menciona'));
+assert.strictEqual(L(generar(con('un león de espaldas')).texto).length, 0, 'el ángulo escrito en la escena manda');
+console.log('ok la escena no fija la pose');
