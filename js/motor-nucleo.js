@@ -5010,6 +5010,24 @@ function _compactarReglas(o) {
   return secs[0].replace(/\n*$/, '\n') + bloque + '\n### 01' + secs.slice(1).map(limpia).join('\n### 01');
 }
 
+/* ENCUADRE POR COLUMNA: sin un punto de vista propio, la IA de imagen dibuja tres veces lo mismo.
+   Las composiciones de calle ya describen su dibujo: solo las de letra gigante añaden encuadre. */
+const ENCUADRES_COLUMNA = [
+  'primer plano: la cabeza o la parte más reconocible del protagonista llena el área y el resto queda fuera; lo que lo acompaña asoma detrás, pequeño',
+  'cuerpo entero en acción: el protagonista completo, haciendo algo, con lo que lo acompaña a una escala que deje ver la situación',
+  'visto desde abajo (contrapicado): el protagonista se ve enorme y en escorzo, con lo que lo acompaña alrededor o a sus pies'
+];
+const _PIDE_ENCUADRE = /primer[ií]simo|primer plano|cuerpo entero|medio cuerpo|de espaldas|de perfil|de frente|desde (arriba|abajo)|contrapicado|picado|vista a[eé]rea|retrato|rostro|close[- ]?up|full body|from (behind|above|below)|side view|portrait|headshot/i;
+function _encuadreColumna(v, i) {
+  if (v.jerarquiaVisual === 'SOLO_TEXTO' || MOTOR_STATE.designMode === 'patron' || MOTOR_STATE.workflowMode === 'variation') return '';
+  if (_PIDE_ENCUADRE.test([MOTOR_STATE.concept, MOTOR_STATE.message, MOTOR_STATE.support].join(' '))) return '';
+  const calle = _composicionCalle(v.layout);
+  if (calle && !calle.encuadre) return '';
+  const base = calle ? calle.encuadre : ENCUADRES_COLUMNA[(i + (Number(MOTOR_STATE._generationCounter) || 0)) % 3];
+  const chico = /GORRA|FUNDA|STICKER|MUG/.test(MOTOR_STATE.product) ? '; pocas piezas y grandes' : '';
+  return 'ENCUADRE DEL DIBUJO: ' + base + chico + '. Es de esta columna: las otras dos usan otro punto de vista.\n';
+}
+
 function formatPrompt(result) {
   if (!result || !result.set) return '';
   if (!_lastResultMatchesContext(result)) return '';
@@ -5676,6 +5694,7 @@ function formatPrompt(result) {
     o += 'JERARQUÍA: ' + hierarchyDirective + '\n';
     o += 'LAYOUT (ubicación): ' + v.layout + '. El layout rige dónde se ubica cada elemento y dónde respira el vacío; no cambia tamaño, área ni jerarquía.\n';
     if ((_composicionCalle(v.layout) || {}).gigante) o += window.DIRECCION_ARTE.LETRA_GIGANTE + '\n';
+    o += _encuadreColumna(v, i);
     if (v.tecnicaGorra && window.DIRECCION_ARTE.GORRA_TECNICA[v.tecnicaGorra]) o += 'TÉCNICA DE LA GORRA (obligatoria; se tiene que ver en la gorra): ' + window.DIRECCION_ARTE.GORRA_TECNICA[v.tecnicaGorra].corto + ': ' + window.DIRECCION_ARTE.GORRA_TECNICA[v.tecnicaGorra].txt + '. SE RECONOCE POR: ' + window.DIRECCION_ARTE.GORRA_TECNICA[v.tecnicaGorra].ve + '. El borde del parche y los cruces entre letras y dibujo que pide el LAYOUT son parte del arte y están autorizados.\n';
     o += 'RESOLUCIÓN DE CONTRADICCIONES: el LAYOUT fija la ubicación y la separación. Si la arquitectura textual o el nombre del layout sugiere texto detrás, superposición, marco, tarjeta, firma, sello o cinta, se ignora esa sugerencia cuando contradice la separación indicada por el LAYOUT. No se autorizan firmas, sellos, marcos, tarjetas, cintas ni rótulos decorativos salvo que el mensaje los contenga literalmente.' + _excepcionCinta() + ' Los degradados solo son permitidos como técnica del estilo cuando no afectan la legibilidad ni el fondo; nunca degradados ambientales, de fondo ni decorativos.\n';
     if (!missingGospelCopy && v.jerarquiaVisual === 'BALANCEADO') {
